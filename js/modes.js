@@ -604,15 +604,20 @@
       var m = Math.floor(s / 60), r = s % 60;
       return m + ':' + String(r).padStart(2, '0');
     },
+    /* Drafts carry a timestamp so sync can tell which device edited last.
+       Older saves were bare strings; read those too. */
     draft: function (t) {
-      try { return JSON.parse(localStorage.getItem('gg.drafts') || '{}')[t.task]; }
-      catch (e) { return ''; }
+      try {
+        var d = JSON.parse(localStorage.getItem('gg.drafts') || '{}')[t.task];
+        return (d && typeof d === 'object') ? d.text : (d || '');
+      } catch (e) { return ''; }
     },
     saveDraft: function (t, v) {
       try {
         var all = JSON.parse(localStorage.getItem('gg.drafts') || '{}');
-        all[t.task] = v;
+        all[t.task] = { text: v, at: Date.now() };
         localStorage.setItem('gg.drafts', JSON.stringify(all));
+        Store.touch();
       } catch (e) {}
     },
     toggle: function () {

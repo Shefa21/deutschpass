@@ -1,5 +1,12 @@
 /* core.js - storage, spaced repetition, sound, and the small helpers every drill uses.
-   No build step, no dependencies: this file is loaded with a plain <script> tag.      */
+   No build step, no dependencies: this file is loaded with a plain <script> tag.
+
+   A note on the stats shape. Everything that gets synced is *monotonic*: counts
+   only rise, schedules only move forward. Daily answers are bucketed per device
+   (days[date][deviceId]), so two devices used offline on the same day add up
+   instead of overwriting each other. XP and the streak are never stored - they
+   are derived from those buckets. That is what lets sync merge two devices in
+   any order, any number of times, without ever losing or double-counting.      */
 window.GG = window.GG || {};
 (function (GG) {
   'use strict';
@@ -21,13 +28,16 @@ window.GG = window.GG || {};
     return a;
   }
   function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
-  function today() {
-    var d = new Date();
+  function ymd(d) {
     return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') +
            '-' + String(d.getDate()).padStart(2, '0');
   }
-  function daysBetween(a, b) {
-    return Math.round((new Date(b) - new Date(a)) / 86400000);
+  function today() { return ymd(new Date()); }
+  function shiftDay(dateStr, delta) {
+    var p = dateStr.split('-');
+    var d = new Date(+p[0], +p[1] - 1, +p[2]);
+    d.setDate(d.getDate() + delta);
+    return ymd(d);
   }
 
   /* Typed answers are compared leniently: case, spacing and the ae/oe/ue/ss
@@ -44,7 +54,13 @@ window.GG = window.GG || {};
   }
 
   /* ---------- persistent state ------------------------------------------ */
-  var KEY = { prog: 'gg.progress.v1', stats: 'gg.stats.v1', set: 'gg.settings.v1' };
+  var KEY = {
+    prog: 'gg.progress.v1',
+    stats: 'gg.stats.v2',
+    statsV1: 'gg.stats.v1',
+    set: 'gg.settings.v1',
+    device: 'gg.device'
+  };
 
   function load(key, fallback) {
     try {
@@ -56,10 +72,52 @@ window.GG = window.GG || {};
     try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {}
   }
 
+  /* A stable per-browser id, so each device gets its own daily bucket. */
+  function deviceId() {
+    var id = null;
+    try { id = localStorage.getItem(KEY.device); } catch (e) {}
+    if (!id) {
+      id = 'd' + Math.random().toString(36).slice(2, 10);
+      try { localStorage.setItem(KEY.device, id); } catch (e) {}
+    }
+    return id;
+  }
+  var DEV = deviceId();
+
+  /* v1 kept one flat {n, ok} per day and stored xp/streak. Fold it into one
+     bucket named "legacy" so old progress survives and still counts. */
+  function migrate() {
+    var v2 = load(KEY.stats, null);
+    if (v2) return v2;
+    var v1 = load(KEY.statsV1, null);
+    var out = { days: {}, best: {} };
+    if (v1) {
+      out.best = v1.best || {};
+      var d = v1.days || {};
+      for (var date in d) {
+        if (!d.hasOwnProperty(date)) continue;
+        out.days[date] = { legacy: { n: d[date].n || 0, ok: d[date].ok || 0 } };
+      }
+    }
+    save(KEY.stats, out);
+    return out;
+  }
+
+  function dayTotals(buckets) {
+    var n = 0, ok = 0;
+    for (var k in buckets) {
+      if (!buckets.hasOwnProperty(k)) continue;
+      n += buckets[k].n || 0;
+      ok += buckets[k].ok || 0;
+    }
+    return { n: n, ok: ok };
+  }
+
   var Store = {
     settings: load(KEY.set, { levels: ['A1'], sound: true, goal: 30, speak: true }),
     progress: load(KEY.prog, {}),           /* SRS state, keyed by card id     */
-    stats: load(KEY.stats, { xp: 0, streak: 0, last: null, days: {}, best: {} }),
+    stats: migrate(),                       /* { days: {date:{dev:{n,ok}}}, best } */
+    device: DEV,
 
     saveAll: function () {
       save(KEY.set, this.settings);
@@ -71,33 +129,57 @@ window.GG = window.GG || {};
     /* Every answer anywhere in the app funnels through here. */
     record: function (correct) {
       var t = today(), s = this.stats;
-      if (s.last !== t) {
-        var gap = s.last ? daysBetween(s.last, t) : 999;
-        s.streak = gap === 1 ? s.streak + 1 : 1;
-        s.last = t;
-      }
-      if (!s.days[t]) s.days[t] = { n: 0, ok: 0 };
-      s.days[t].n++;
-      if (correct) { s.days[t].ok++; s.xp += 10; } else { s.xp += 2; }
+      if (!s.days[t]) s.days[t] = {};
+      if (!s.days[t][DEV]) s.days[t][DEV] = { n: 0, ok: 0 };
+      s.days[t][DEV].n++;
+      if (correct) s.days[t][DEV].ok++;
       save(KEY.stats, s);
+      this.touch();
     },
     setBest: function (mode, score) {
       if (!this.stats.best[mode] || score > this.stats.best[mode]) {
         this.stats.best[mode] = score;
         save(KEY.stats, this.stats);
+        this.touch();
         return true;
       }
       return false;
     },
-    todayCount: function () { return (this.stats.days[today()] || {}).n || 0; },
-    todayAccuracy: function () {
-      var d = this.stats.days[today()];
-      return d && d.n ? Math.round(100 * d.ok / d.n) : null;
+
+    /* XP and streak are derived, never stored - see the note at the top. */
+    xp: function () {
+      var total = 0, d = this.stats.days;
+      for (var date in d) {
+        if (!d.hasOwnProperty(date)) continue;
+        var t = dayTotals(d[date]);
+        total += t.ok * 10 + (t.n - t.ok) * 2;
+      }
+      return total;
     },
+    streak: function () {
+      var d = this.stats.days, cur = today();
+      if (!d[cur] || dayTotals(d[cur]).n === 0) {
+        cur = shiftDay(cur, -1);
+        if (!d[cur] || dayTotals(d[cur]).n === 0) return 0;
+      }
+      var n = 0;
+      while (d[cur] && dayTotals(d[cur]).n > 0) { n++; cur = shiftDay(cur, -1); }
+      return n;
+    },
+    todayCount: function () { return dayTotals(this.stats.days[today()] || {}).n; },
+    todayAccuracy: function () {
+      var t = dayTotals(this.stats.days[today()] || {});
+      return t.n ? Math.round(100 * t.ok / t.n) : null;
+    },
+
     reset: function () {
-      this.progress = {}; this.stats = { xp: 0, streak: 0, last: null, days: {}, best: {} };
+      this.progress = {};
+      this.stats = { days: {}, best: {} };
       this.saveAll();
-    }
+    },
+
+    /* Sync hooks in here; without it this is a no-op and everything stays local. */
+    touch: function () { if (GG.Sync && GG.Sync.markDirty) GG.Sync.markDirty(); }
   };
 
   /* ---------- spaced repetition (SM-2, simplified) -----------------------
@@ -110,6 +192,11 @@ window.GG = window.GG || {};
     isDue: function (id) {
       var c = Store.progress[id];
       return !c || c.due <= today();
+    },
+    put: function (id, c) {
+      Store.progress[id] = c;
+      save(KEY.prog, Store.progress);
+      Store.touch();
     },
     grade: function (id, g) {
       var c = this.get(id);
@@ -127,25 +214,21 @@ window.GG = window.GG || {};
       }
       var d = new Date();
       d.setDate(d.getDate() + c.ivl);
-      c.due = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') +
-              '-' + String(d.getDate()).padStart(2, '0');
-      Store.progress[id] = c;
-      save(KEY.prog, Store.progress);
+      c.due = ymd(d);
+      this.put(id, c);
       return c;
     },
     /* For the quick-fire drills: remember misses so wrong items come back sooner. */
     miss: function (id) {
       var c = this.get(id);
       c.lapses = (c.lapses || 0) + 1; c.ivl = 0; c.due = today();
-      Store.progress[id] = c;
-      save(KEY.prog, Store.progress);
+      this.put(id, c);
     },
     hit: function (id) {
       var c = this.get(id);
       c.reps = (c.reps || 0) + 1;
       if (c.lapses > 0) c.lapses--;
-      Store.progress[id] = c;
-      save(KEY.prog, Store.progress);
+      this.put(id, c);
     },
     /* Weight: unseen items first, then items you keep missing. */
     weight: function (id) {
@@ -235,7 +318,9 @@ window.GG = window.GG || {};
   }
 
   GG.el = el; GG.clear = clear; GG.shuffle = shuffle; GG.pick = pick;
-  GG.today = today; GG.normalize = normalize; GG.answerMatches = answerMatches;
+  GG.today = today; GG.ymd = ymd; GG.shiftDay = shiftDay;
+  GG.normalize = normalize; GG.answerMatches = answerMatches;
+  GG.dayTotals = dayTotals; GG.storageKeys = KEY; GG.saveRaw = save;
   GG.Store = Store; GG.SRS = SRS; GG.Sound = Sound; GG.Speech = Speech;
   GG.activeLevels = activeLevels; GG.byLevel = byLevel;
 })(window.GG);

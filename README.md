@@ -3,8 +3,11 @@
 Minimalistisches Training für die Goethe-Zertifikate **A1, A2, B1 und B2** —
 alle vier Prüfungsteile: **Lesen, Hören, Schreiben, Sprechen**.
 
-No build step, no dependencies, no accounts, no network. One HTML file, three scripts,
-six data files. Open `index.html` and start — everything is saved in your browser.
+No build step, no dependencies, no framework. One HTML file, five scripts, six data
+files. Open `index.html` and start — everything is saved in your browser.
+
+An account is **optional**: sign in and your progress follows you between devices;
+skip it and nothing ever leaves the browser.
 
 ---
 
@@ -76,8 +79,8 @@ Every drill is keyboard-first. You should never need the mouse.
 - The other drills don't schedule by date — they weight the random pick, so an item you keep
   missing shows up several times more often than one you know.
 
-Progress lives in `localStorage` under the `gg.*` keys. Clearing your browser data clears
-your progress; there is no server to sync with.
+Progress lives in `localStorage` under the `gg.*` keys. Without an account, clearing your
+browser data clears your progress — see [Sync across devices](#sync-across-devices).
 
 ## Listening without audio files
 
@@ -106,6 +109,63 @@ If you'd rather serve it locally:
 ```bash
 python -m http.server 8000
 ```
+
+## Sync across devices
+
+By default there is no account and no network: your progress lives in this browser only.
+Turning on sync gives you an email/password login, and the same streak, schedule and drafts
+on your phone and your laptop.
+
+It runs on [Supabase](https://supabase.com)'s free tier and still ships **no dependencies** —
+`js/sync.js` talks to the REST endpoints with plain `fetch`.
+
+### Setup (about five minutes, once)
+
+1. Create a free project at [supabase.com](https://supabase.com).
+2. Open **SQL Editor**, paste the contents of [`supabase/schema.sql`](supabase/schema.sql), press **Run**.
+3. Go to **Project Settings → API** and copy the **Project URL** and the **anon** (publishable) key.
+4. Paste both into [`js/config.js`](js/config.js) and push.
+5. Optional: under **Authentication → Providers → Email**, turn off *Confirm email* if you
+   want sign-up to log you straight in instead of sending a confirmation link first.
+
+An "Konto" section then appears in the settings (⚙) with sign up / sign in.
+
+### Is it safe to commit the key to a public repo?
+
+Yes — the **anon** key is designed to be shipped inside a browser. It is useless on its own
+because the table has row-level security switched on: every request is evaluated as the
+signed-in user and can only ever touch that user's own row. **Never** put the `service_role`
+key in `config.js`; that one bypasses row-level security.
+
+### How the merge works
+
+This is the part that decides whether sync can lose your progress. It can't, by construction.
+
+Everything synced is **monotonic** — counts only rise, card schedules only move forward — so
+merging is "keep the further-along value", field by field:
+
+| State | Rule |
+|---|---|
+| Card schedules | Keep the one due further out; ties go to more repetitions |
+| Daily answers | Bucketed **per device**, then per-bucket maximum |
+| Best scores | Maximum |
+| Writing drafts | Newest timestamp wins |
+
+That makes the merge commutative and idempotent: sync in any order, as often as you like,
+online or after a week offline, and you converge on the same answer. Nothing is lost and
+nothing is double-counted.
+
+Daily answers are bucketed per device rather than summed directly, so drilling 20 cards on
+your laptop and 15 on your phone — both offline, same day — gives you 35, not 20.
+
+XP and the streak are **never stored**; they are derived from those buckets on the fly. That
+is what removes the whole class of "which device's XP is right?" conflicts. One consequence
+of upgrading: your XP number is recomputed from your day records, so it may shift slightly
+the first time you open this version.
+
+Syncing happens on sign-in, four seconds after your last answer, and when you close the tab.
+"Fortschritt löschen" while signed in overwrites the server too, rather than merging — you
+asked to delete it, so it deletes on every device.
 
 ## About the exam content
 

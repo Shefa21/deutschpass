@@ -37,8 +37,8 @@
     ring.style.strokeDashoffset = C * (1 - pct);
     ring.classList.toggle('complete', pct >= 1);
     ringText.textContent = n >= goal ? '✓' : String(n);
-    streakNode.textContent = Store.stats.streak || 0;
-    xpNode.textContent = Store.stats.xp || 0;
+    streakNode.textContent = Store.streak();
+    xpNode.textContent = Store.xp();
     var badge = document.querySelector('.nav-btn[data-mode="vokabeln"] .badge');
     if (badge) {
       var d = dueCount();
@@ -107,15 +107,124 @@
       ' · ' + dueCount() + ' Karten fällig';
     box.appendChild(stats);
 
+    renderAccount(box, panel);
+
     var reset = el('button', 'btn ghost sm danger', 'Fortschritt löschen');
     reset.addEventListener('click', function () {
-      if (confirm('Wirklich den gesamten Fortschritt löschen?')) {
-        Store.reset(); renderSettings(panel); refreshHeader();
-        if (current) go(current.id);
-      }
+      var synced = GG.Sync && GG.Sync.signedIn();
+      var msg = synced
+        ? 'Wirklich den gesamten Fortschritt löschen?\n\nDas löscht ihn auch in deinem Konto und damit auf allen Geräten.'
+        : 'Wirklich den gesamten Fortschritt löschen?';
+      if (!confirm(msg)) return;
+      Store.reset();
+      /* Overwrite rather than merge - a merge would just restore it all. */
+      if (synced) GG.Sync.overwriteRemote().catch(function () {});
+      renderSettings(panel); refreshHeader();
+      if (current) go(current.id);
     });
     box.appendChild(reset);
     panel.appendChild(box);
+  }
+
+  /* ---------- account ---------------------------------------------------- */
+  function renderAccount(box, panel) {
+    var S = GG.Sync;
+    box.appendChild(el('div', 'sep'));
+    box.appendChild(el('h3', '', 'Konto'));
+
+    if (!S || !S.configured()) {
+      box.appendChild(el('div', 'muted sm',
+        'Sync ist nicht eingerichtet. Der Fortschritt bleibt in diesem Browser. ' +
+        'Wie du ein Konto aktivierst, steht in der README unter "Sync across devices".'));
+      return;
+    }
+
+    if (S.signedIn()) {
+      var who = el('div', 'row between');
+      who.appendChild(el('span', 'sm', S.email() || 'angemeldet'));
+      var dot = el('span', 'syncdot' + (S.lastError ? ' bad' : ' good'), '●');
+      who.appendChild(dot);
+      box.appendChild(who);
+
+      var status = S.lastError
+        ? 'Letzter Sync fehlgeschlagen: ' + S.lastError
+        : (S.lastSync ? 'Zuletzt synchronisiert: ' + S.lastSync.toLocaleTimeString()
+                      : 'Noch nicht synchronisiert');
+      box.appendChild(el('div', 'muted sm', status));
+
+      var row = el('div', 'row gap');
+      var syncBtn = el('button', 'btn ghost sm', 'Jetzt synchronisieren');
+      syncBtn.addEventListener('click', function () {
+        syncBtn.disabled = true;
+        syncBtn.textContent = 'Synchronisiere …';
+        S.flushNow().catch(function () {}).then(function () { renderSettings(panel); });
+      });
+      row.appendChild(syncBtn);
+
+      var outBtn = el('button', 'btn ghost sm', 'Abmelden');
+      outBtn.addEventListener('click', function () {
+        outBtn.disabled = true;
+        S.signOut().then(function () { renderSettings(panel); refreshHeader(); });
+      });
+      row.appendChild(outBtn);
+      box.appendChild(row);
+      return;
+    }
+
+    /* signed out: one form, two buttons */
+    box.appendChild(el('div', 'muted sm',
+      'Melde dich an, damit dein Fortschritt auf allen Geräten gleich ist.'));
+
+    var form = el('form', 'authform');
+    var mail = el('input', 'input sm');
+    mail.type = 'email'; mail.placeholder = 'E-Mail';
+    mail.autocomplete = 'username'; mail.required = true;
+    var pw = el('input', 'input sm');
+    pw.type = 'password'; pw.placeholder = 'Passwort (min. 6 Zeichen)';
+    pw.autocomplete = 'current-password'; pw.required = true;
+    form.appendChild(mail); form.appendChild(pw);
+
+    var msg = el('div', 'muted sm', '');
+    var btns = el('div', 'row gap');
+    var inBtn = el('button', 'btn primary sm', 'Anmelden');
+    inBtn.type = 'submit';
+    var upBtn = el('button', 'btn ghost sm', 'Registrieren');
+    upBtn.type = 'button';
+    btns.appendChild(inBtn); btns.appendChild(upBtn);
+
+    function run(p, working) {
+      msg.className = 'muted sm';
+      msg.textContent = working;
+      inBtn.disabled = upBtn.disabled = true;
+      p.then(function (res) {
+        if (res && !res.access_token) {
+          msg.textContent = 'Fast geschafft: bestätige den Link in deiner E-Mail und melde dich dann an.';
+          inBtn.disabled = upBtn.disabled = false;
+        } else {
+          renderSettings(panel); refreshHeader();
+        }
+      }).catch(function (e) {
+        msg.className = 'muted sm err';
+        msg.textContent = e.message || 'Fehlgeschlagen.';
+        inBtn.disabled = upBtn.disabled = false;
+      });
+    }
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      run(S.signIn(mail.value.trim(), pw.value), 'Melde an …');
+    });
+    upBtn.addEventListener('click', function () {
+      if (!mail.value.trim() || pw.value.length < 6) {
+        msg.className = 'muted sm err';
+        msg.textContent = 'E-Mail und mindestens 6 Zeichen Passwort.';
+        return;
+      }
+      run(S.signUp(mail.value.trim(), pw.value), 'Erstelle Konto …');
+    });
+
+    form.appendChild(btns);
+    form.appendChild(msg);
+    box.appendChild(form);
   }
 
   /* ---------- boot ------------------------------------------------------- */
@@ -225,6 +334,14 @@
     });
 
     GG.refreshHeader = refreshHeader;
+
+    /* Keep the settings panel honest while a sync runs in the background. */
+    GG.onSyncChange = function () {
+      var p = document.getElementById('settings');
+      if (p && p.classList.contains('open')) renderSettings(p);
+    };
+    if (GG.Sync) GG.Sync.init();
+
     go(location.hash.replace('#', '') || 'vokabeln');
   }
 
