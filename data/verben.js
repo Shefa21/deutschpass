@@ -1,0 +1,62 @@
+/* Verbtabellen. Präsens is stored in full (ich, du, er/sie/es, wir, ihr, sie/Sie).
+   Präteritum is only stored for the verbs the Goethe exams actually expect in that
+   tense (sein, haben, werden, Modalverben) - everything else is drilled in Perfekt.
+   Separable verbs keep the prefix in the stored form: "rufe an".                   */
+window.GG = window.GG || {}; GG.data = GG.data || {};
+GG.data.verben = [
+{inf:"sein",en:"to be",l:"A1",aux:"sein",pp:"gewesen",pres:["bin","bist","ist","sind","seid","sind"],prat:["war","warst","war","waren","wart","waren"]},
+{inf:"haben",en:"to have",l:"A1",aux:"haben",pp:"gehabt",pres:["habe","hast","hat","haben","habt","haben"],prat:["hatte","hattest","hatte","hatten","hattet","hatten"]},
+{inf:"werden",en:"to become",l:"A1",aux:"sein",pp:"geworden",pres:["werde","wirst","wird","werden","werdet","werden"],prat:["wurde","wurdest","wurde","wurden","wurdet","wurden"]},
+{inf:"können",en:"can, to be able to",l:"A1",aux:"haben",pp:"gekonnt",pres:["kann","kannst","kann","können","könnt","können"],prat:["konnte","konntest","konnte","konnten","konntet","konnten"]},
+{inf:"müssen",en:"must, to have to",l:"A1",aux:"haben",pp:"gemusst",pres:["muss","musst","muss","müssen","müsst","müssen"],prat:["musste","musstest","musste","mussten","musstet","mussten"]},
+{inf:"wollen",en:"to want",l:"A1",aux:"haben",pp:"gewollt",pres:["will","willst","will","wollen","wollt","wollen"],prat:["wollte","wolltest","wollte","wollten","wolltet","wollten"]},
+{inf:"sollen",en:"should, to be supposed to",l:"A1",aux:"haben",pp:"gesollt",pres:["soll","sollst","soll","sollen","sollt","sollen"],prat:["sollte","solltest","sollte","sollten","solltet","sollten"]},
+{inf:"dürfen",en:"may, to be allowed to",l:"A1",aux:"haben",pp:"gedurft",pres:["darf","darfst","darf","dürfen","dürft","dürfen"],prat:["durfte","durftest","durfte","durften","durftet","durften"]},
+{inf:"mögen",en:"to like",l:"A1",aux:"haben",pp:"gemocht",pres:["mag","magst","mag","mögen","mögt","mögen"],prat:["mochte","mochtest","mochte","mochten","mochtet","mochten"]},
+
+{inf:"gehen",en:"to go",l:"A1",aux:"sein",pp:"gegangen",pres:["gehe","gehst","geht","gehen","geht","gehen"],prat:null},
+{inf:"kommen",en:"to come",l:"A1",aux:"sein",pp:"gekommen",pres:["komme","kommst","kommt","kommen","kommt","kommen"],prat:null},
+{inf:"fahren",en:"to drive, travel",l:"A1",aux:"sein",pp:"gefahren",pres:["fahre","fährst","fährt","fahren","fahrt","fahren"],prat:null},
+{inf:"laufen",en:"to run, walk",l:"A1",aux:"sein",pp:"gelaufen",pres:["laufe","läufst","läuft","laufen","lauft","laufen"],prat:null},
+{inf:"bleiben",en:"to stay",l:"A1",aux:"sein",pp:"geblieben",pres:["bleibe","bleibst","bleibt","bleiben","bleibt","bleiben"],prat:null},
+{inf:"fliegen",en:"to fly",l:"A2",aux:"sein",pp:"geflogen",pres:["fliege","fliegst","fliegt","fliegen","fliegt","fliegen"],prat:null},
+{inf:"passieren",en:"to happen",l:"A2",aux:"sein",pp:"passiert",pres:["passiere","passierst","passiert","passieren","passiert","passieren"],prat:null},
+
+{inf:"machen",en:"to do, make",l:"A1",aux:"haben",pp:"gemacht",pres:["mache","machst","macht","machen","macht","machen"],prat:null},
+{inf:"sagen",en:"to say",l:"A1",aux:"haben",pp:"gesagt",pres:["sage","sagst","sagt","sagen","sagt","sagen"],prat:null},
+{inf:"arbeiten",en:"to work",l:"A1",aux:"haben",pp:"gearbeitet",pres:["arbeite","arbeitest","arbeitet","arbeiten","arbeitet","arbeiten"],prat:null},
+{inf:"warten",en:"to wait",l:"A1",aux:"haben",pp:"gewartet",pres:["warte","wartest","wartet","warten","wartet","warten"],prat:null},
+{inf:"reden",en:"to talk",l:"A2",aux:"haben",pp:"geredet",pres:["rede","redest","redet","reden","redet","reden"],prat:null},
+{inf:"sprechen",en:"to speak",l:"A1",aux:"haben",pp:"gesprochen",pres:["spreche","sprichst","spricht","sprechen","sprecht","sprechen"],prat:null},
+{inf:"essen",en:"to eat",l:"A1",aux:"haben",pp:"gegessen",pres:["esse","isst","isst","essen","esst","essen"],prat:null},
+{inf:"trinken",en:"to drink",l:"A1",aux:"haben",pp:"getrunken",pres:["trinke","trinkst","trinkt","trinken","trinkt","trinken"],prat:null},
+{inf:"lesen",en:"to read",l:"A1",aux:"haben",pp:"gelesen",pres:["lese","liest","liest","lesen","lest","lesen"],prat:null},
+{inf:"sehen",en:"to see",l:"A1",aux:"haben",pp:"gesehen",pres:["sehe","siehst","sieht","sehen","seht","sehen"],prat:null},
+{inf:"geben",en:"to give",l:"A1",aux:"haben",pp:"gegeben",pres:["gebe","gibst","gibt","geben","gebt","geben"],prat:null},
+{inf:"nehmen",en:"to take",l:"A1",aux:"haben",pp:"genommen",pres:["nehme","nimmst","nimmt","nehmen","nehmt","nehmen"],prat:null},
+{inf:"helfen",en:"to help",l:"A1",aux:"haben",pp:"geholfen",pres:["helfe","hilfst","hilft","helfen","helft","helfen"],prat:null},
+{inf:"treffen",en:"to meet",l:"A2",aux:"haben",pp:"getroffen",pres:["treffe","triffst","trifft","treffen","trefft","treffen"],prat:null},
+{inf:"schlafen",en:"to sleep",l:"A1",aux:"haben",pp:"geschlafen",pres:["schlafe","schläfst","schläft","schlafen","schlaft","schlafen"],prat:null},
+{inf:"tragen",en:"to carry, wear",l:"A2",aux:"haben",pp:"getragen",pres:["trage","trägst","trägt","tragen","tragt","tragen"],prat:null},
+{inf:"wissen",en:"to know (a fact)",l:"A1",aux:"haben",pp:"gewusst",pres:["weiß","weißt","weiß","wissen","wisst","wissen"],prat:null},
+{inf:"finden",en:"to find",l:"A1",aux:"haben",pp:"gefunden",pres:["finde","findest","findet","finden","findet","finden"],prat:null},
+{inf:"schreiben",en:"to write",l:"A1",aux:"haben",pp:"geschrieben",pres:["schreibe","schreibst","schreibt","schreiben","schreibt","schreiben"],prat:null},
+{inf:"verstehen",en:"to understand",l:"A1",aux:"haben",pp:"verstanden",pres:["verstehe","verstehst","versteht","verstehen","versteht","verstehen"],prat:null},
+{inf:"vergessen",en:"to forget",l:"A2",aux:"haben",pp:"vergessen",pres:["vergesse","vergisst","vergisst","vergessen","vergesst","vergessen"],prat:null},
+{inf:"bekommen",en:"to receive",l:"A2",aux:"haben",pp:"bekommen",pres:["bekomme","bekommst","bekommt","bekommen","bekommt","bekommen"],prat:null},
+{inf:"beginnen",en:"to begin",l:"A2",aux:"haben",pp:"begonnen",pres:["beginne","beginnst","beginnt","beginnen","beginnt","beginnen"],prat:null},
+{inf:"verlieren",en:"to lose",l:"A2",aux:"haben",pp:"verloren",pres:["verliere","verlierst","verliert","verlieren","verliert","verlieren"],prat:null},
+{inf:"entscheiden",en:"to decide",l:"B1",aux:"haben",pp:"entschieden",pres:["entscheide","entscheidest","entscheidet","entscheiden","entscheidet","entscheiden"],prat:null},
+{inf:"empfehlen",en:"to recommend",l:"B1",aux:"haben",pp:"empfohlen",pres:["empfehle","empfiehlst","empfiehlt","empfehlen","empfehlt","empfehlen"],prat:null},
+
+{inf:"aufstehen",en:"to get up",l:"A1",aux:"sein",pp:"aufgestanden",pres:["stehe auf","stehst auf","steht auf","stehen auf","steht auf","stehen auf"],prat:null,sep:true},
+{inf:"anrufen",en:"to call (phone)",l:"A2",aux:"haben",pp:"angerufen",pres:["rufe an","rufst an","ruft an","rufen an","ruft an","rufen an"],prat:null,sep:true},
+{inf:"einkaufen",en:"to go shopping",l:"A1",aux:"haben",pp:"eingekauft",pres:["kaufe ein","kaufst ein","kauft ein","kaufen ein","kauft ein","kaufen ein"],prat:null,sep:true},
+{inf:"anfangen",en:"to begin",l:"A1",aux:"haben",pp:"angefangen",pres:["fange an","fängst an","fängt an","fangen an","fangt an","fangen an"],prat:null,sep:true},
+{inf:"mitbringen",en:"to bring along",l:"A2",aux:"haben",pp:"mitgebracht",pres:["bringe mit","bringst mit","bringt mit","bringen mit","bringt mit","bringen mit"],prat:null,sep:true},
+{inf:"abholen",en:"to pick up",l:"A2",aux:"haben",pp:"abgeholt",pres:["hole ab","holst ab","holt ab","holen ab","holt ab","holen ab"],prat:null,sep:true},
+{inf:"umziehen",en:"to move house",l:"A2",aux:"sein",pp:"umgezogen",pres:["ziehe um","ziehst um","zieht um","ziehen um","zieht um","ziehen um"],prat:null,sep:true},
+{inf:"vorschlagen",en:"to suggest",l:"A2",aux:"haben",pp:"vorgeschlagen",pres:["schlage vor","schlägst vor","schlägt vor","schlagen vor","schlagt vor","schlagen vor"],prat:null,sep:true},
+{inf:"teilnehmen",en:"to take part",l:"B1",aux:"haben",pp:"teilgenommen",pres:["nehme teil","nimmst teil","nimmt teil","nehmen teil","nehmt teil","nehmen teil"],prat:null,sep:true},
+{inf:"stattfinden",en:"to take place",l:"B1",aux:"haben",pp:"stattgefunden",pres:["finde statt","findest statt","findet statt","finden statt","findet statt","finden statt"],prat:null,sep:true}
+];
