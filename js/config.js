@@ -15,6 +15,6 @@
  */
 window.GG = window.GG || {};
 GG.config = {
-  supabaseUrl: '',   /* e.g. "https://abcdefghijklm.supabase.co" */
-  supabaseKey: ''    /* the "anon" / "publishable" key, never service_role  */
+  supabaseUrl: 'https://bsdjvuqjueqwmuqqlphm.supabase.co',
+  supabaseKey: 'sb_publishable_A0K45GKuewU_LaKH38Vemw_4HxUBpeO'
 };
