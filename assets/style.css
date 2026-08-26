@@ -116,15 +116,22 @@ html, body {
 .settings-box h3:first-child { margin-top: 0; }
 
 /* ---------- nav --------------------------------------------------------- */
+.navgroup { margin-bottom: 12px; }
+.navgroup-label {
+  font-size: 10px; font-weight: 650;
+  text-transform: uppercase; letter-spacing: 0.1em;
+  color: var(--muted);
+  margin: 0 0 5px 3px;
+  opacity: 0.8;
+}
 .nav {
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
+  grid-template-columns: repeat(4, 1fr);
   gap: 5px;
   background: var(--card);
   border: 1px solid var(--line);
   border-radius: 12px;
   padding: 4px;
-  margin-bottom: 18px;
 }
 .nav-btn {
   position: relative;
@@ -358,6 +365,28 @@ html, body {
   font-size: 14px;
   line-height: 1.45;
 }
+
+
+/* ---------- lesen / hören ----------------------------------------------- */
+.card.source { gap: 10px; }
+.passage {
+  margin: 0;
+  white-space: pre-wrap;
+  font-family: var(--font);
+  font-size: 15px;
+  line-height: 1.65;
+  max-height: 300px;
+  overflow-y: auto;
+  background: var(--card2);
+  border-radius: 10px;
+  padding: 14px 15px;
+}
+.question { font-size: 17px; line-height: 1.5; font-weight: 550; }
+.center-text { text-align: center; }
+.opts.two { grid-template-columns: repeat(2, 1fr); }
+.opts.six { grid-template-columns: repeat(3, 1fr); }
+.btn.disabled, .btn:disabled { opacity: 0.4; cursor: not-allowed; }
+.btn.disabled:hover, .btn:disabled:hover { border-color: var(--line); }
 
 /* ---------- hint bar ---------------------------------------------------- */
 .hint {

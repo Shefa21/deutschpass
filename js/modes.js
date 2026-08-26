@@ -502,21 +502,23 @@
   /* ====================================================================== *
    * 5. PRÜFUNG - real task shapes with the real clock
    * ====================================================================== */
-  var Pruefung = {
-    id: 'pruefung', title: 'Prüfung', icon: 'P',
+  function makePruefung(id, title, skill) { return {
+    id: id, title: title, icon: 'P', skill: skill,
     hint: 'Leertaste = Uhr starten/stoppen · N = neue Aufgabe',
 
     mount: function (root) {
       this.root = root;
-      this.filter = this.filter || 'alle';
       this.next();
     },
     unmount: function () { clearInterval(this.timer); this.timer = null; },
 
+    /* Only this skill. If the chosen levels have no such task, fall back to
+       every level rather than showing an empty screen. */
     pool: function () {
-      var list = GG.byLevel(GG.data.pruefung), f = this.filter;
-      if (f !== 'alle') list = list.filter(function (t) { return t.skill === f; });
-      return list.length ? list : GG.byLevel(GG.data.pruefung);
+      var skill = this.skill;
+      var ofSkill = function (t) { return t.skill === skill; };
+      var list = GG.byLevel(GG.data.pruefung).filter(ofSkill);
+      return list.length ? list : GG.data.pruefung.filter(ofSkill);
     },
     next: function () {
       clearInterval(this.timer); this.timer = null;
@@ -535,19 +537,10 @@
       var root = this.root, self = this, t = this.task;
       clear(root);
 
-      var tabs = el('div', 'tabs');
-      ['alle', 'Sprechen', 'Schreiben'].forEach(function (f) {
-        var b = button(f === 'alle' ? 'Alle' : f, 'tab' + (self.filter === f ? ' on' : ''), function () {
-          self.filter = f; self.next();
-        });
-        tabs.appendChild(b);
-      });
-      root.appendChild(tabs);
-
       var c = card('task');
       var head = el('div', 'row gap wrap');
       head.appendChild(el('span', 'chip', t.l));
-      head.appendChild(el('span', 'chip ghost', t.skill + ' · ' + t.teil));
+      head.appendChild(el('span', 'chip ghost', t.teil));
       if (t.words) head.appendChild(el('span', 'chip ghost', '≈ ' + t.words + ' Wörter'));
       c.appendChild(head);
 
@@ -649,7 +642,200 @@
       if (e.key === ' ') { e.preventDefault(); this.toggle(); }
       else if (e.key === 'n' || e.key === 'N') { this.next(); }
     }
-  };
+  }; }
 
-  GG.modes = [Vokabeln, Artikel, Verben, Kasus, Pruefung];
+  /* ====================================================================== *
+   * 6 & 7. LESEN / HÖREN - one engine, two surfaces.
+   *
+   * Reading shows the text. Listening speaks it and keeps it hidden: you get
+   * two plays, exactly like the exam, and the transcript unlocks only once
+   * you have answered everything.
+   * ====================================================================== */
+  function makeTextMode(cfg) { return {
+    id: cfg.id, title: cfg.title, icon: cfg.icon, spoken: cfg.spoken,
+    hint: cfg.spoken
+      ? 'Leertaste = abspielen · 1-4 = antworten · Enter = weiter'
+      : '1-4 = antworten · Enter = weiter · H = vorlesen',
+
+    mount: function (root) {
+      this.root = root;
+      this.next();
+    },
+    unmount: function () { try { window.speechSynthesis.cancel(); } catch (e) {} },
+
+    pool: function () {
+      var list = GG.byLevel(GG.data[cfg.data]);
+      return list.length ? list : GG.data[cfg.data];
+    },
+    idOf: function (it) { return cfg.id.charAt(0) + ':' + it.teil + ':' + it.l + ':' + it.fragen.length; },
+
+    next: function () {
+      try { window.speechSynthesis.cancel(); } catch (e) {}
+      var pool = this.pool(), prev = this.item;
+      this.item = SRS.weightedPick(pool, this.idOf, prev ? this.idOf(prev) : null);
+      this.qi = 0;
+      this.right = 0;
+      this.state = 'ask';
+      this.plays = 0;
+      this.revealed = !this.spoken;
+      this.render();
+    },
+
+    play: function () {
+      if (this.state === 'sum') { Speech.say(this.item.text); return; }
+      if (this.plays >= 2) return;
+      this.plays++;
+      Speech.say(this.item.text, 0.92);
+      this.render();
+    },
+
+    render: function () {
+      var root = this.root, self = this, it = this.item;
+      clear(root);
+
+      var bar = el('div', 'progress');
+      var fill = el('div', 'progress-fill');
+      fill.style.width = (100 * this.qi / it.fragen.length) + '%';
+      bar.appendChild(fill);
+      root.appendChild(bar);
+
+      var head = el('div', 'row gap wrap');
+      head.appendChild(el('span', 'chip', it.l));
+      head.appendChild(el('span', 'chip ghost', it.teil));
+      head.appendChild(el('span', 'chip ghost', it.typ));
+      root.appendChild(head);
+
+      /* the source: a text to read, or a player */
+      var src = card('source');
+      if (this.spoken) {
+        src.appendChild(el('div', 'muted sm', it.sprecher));
+        var playRow = el('div', 'row gap center-row');
+        var canPlay = this.state === 'sum' || this.plays < 2;
+        var pb = button(this.plays === 0 ? '▶  Anhören' : '▶  Nochmal hören',
+                        'btn primary' + (canPlay ? '' : ' disabled'),
+                        function () { self.play(); });
+        if (!canPlay) pb.disabled = true;
+        playRow.appendChild(pb);
+        playRow.appendChild(button('■', 'btn ghost sm', function () {
+          try { window.speechSynthesis.cancel(); } catch (e) {}
+        }));
+        src.appendChild(playRow);
+        src.appendChild(el('div', 'muted sm center-text',
+          this.state === 'sum' ? 'Beliebig oft anhören' : this.plays + ' von 2 Durchgängen'));
+        if (!Speech.ready()) {
+          src.appendChild(el('div', 'why', 'Dieser Browser kann keine Sprache ausgeben. Öffne das Transkript, um die Aufgabe trotzdem zu lösen.'));
+        }
+        if (this.revealed) {
+          src.appendChild(el('div', 'sep'));
+          src.appendChild(el('pre', 'passage', it.text));
+        } else if (this.state === 'sum') {
+          src.appendChild(button('Transkript zeigen', 'btn ghost sm', function () {
+            self.revealed = true; self.render();
+          }));
+        }
+      } else {
+        src.appendChild(el('div', 'muted sm', it.quelle));
+        src.appendChild(el('pre', 'passage', it.text));
+        src.appendChild(speakerBtn(it.text));
+      }
+      root.appendChild(src);
+
+      /* summary */
+      if (this.state === 'sum') {
+        var s = card('center');
+        var n = it.fragen.length;
+        s.appendChild(el('div', 'big', this.right + '/' + n));
+        s.appendChild(el('h2', '', this.right === n ? 'Alles richtig' : 'Durch'));
+        s.appendChild(el('p', 'muted', Math.round(100 * this.right / n) + '% in diesem Text'));
+        s.appendChild(button('Nächster Text', 'btn primary wide', function () { self.next(); }));
+        root.appendChild(s);
+        return;
+      }
+
+      /* one question at a time, with the reason shown after answering */
+      var f = it.fragen[this.qi];
+      var c = card('');
+      this.cardNode = c;
+      c.appendChild(el('div', 'muted sm', 'Frage ' + (this.qi + 1) + ' von ' + it.fragen.length));
+      c.appendChild(el('div', 'question', f.q));
+
+      var opts = el('div', 'opts ' + (f.opts.length === 2 ? 'two' : f.opts.length > 4 ? 'six' : 'four'));
+      f.opts.forEach(function (o, i) {
+        var cls = 'btn opt';
+        if (self.state !== 'ask') {
+          if (o === f.a) cls += ' correct';
+          else if (o === self.given) cls += ' wrong';
+          else cls += ' dim';
+        }
+        var b = button(o, cls, function () { self.answer(o); });
+        if (i < 9) b.appendChild(el('span', 'kbd', String(i + 1)));
+        opts.appendChild(b);
+      });
+      c.appendChild(opts);
+
+      if (this.state !== 'ask') {
+        if (f.why) c.appendChild(el('div', 'why', f.why));
+        var last = this.qi >= it.fragen.length - 1;
+        c.appendChild(button(last ? 'Ergebnis  ↵' : 'Weiter  ↵', 'btn primary wide', function () {
+          self.advance();
+        }));
+      }
+      root.appendChild(c);
+    },
+
+    answer: function (o) {
+      if (this.state !== 'ask') return;
+      var f = this.item.fragen[this.qi];
+      var ok = o === f.a;
+      this.given = o;
+      this.state = ok ? 'ok' : 'no';
+      if (ok) { this.right++; SRS.hit(this.idOf(this.item)); Sound.right(); }
+      else { SRS.miss(this.idOf(this.item)); Sound.wrong(); }
+      Store.record(ok);
+      this.render();
+      flash(this.cardNode, ok);
+      GG.refreshHeader();
+    },
+    advance: function () {
+      if (this.qi >= this.item.fragen.length - 1) {
+        this.state = 'sum';
+        Sound.level();
+      } else {
+        this.qi++;
+        this.state = 'ask';
+      }
+      this.render();
+    },
+    onKey: function (e) {
+      if (this.state === 'sum') {
+        if (e.key === 'Enter') { e.preventDefault(); this.next(); }
+        else if (e.key === ' ' && this.spoken) { e.preventDefault(); this.play(); }
+        return;
+      }
+      if (this.state === 'ask') {
+        if (e.key === ' ' && this.spoken) { e.preventDefault(); this.play(); return; }
+        if (e.key === 'h' || e.key === 'H') { Speech.say(this.item.text); return; }
+        var f = this.item.fragen[this.qi];
+        var i = '123456'.indexOf(e.key);
+        if (i !== -1 && f.opts[i]) { e.preventDefault(); this.answer(f.opts[i]); }
+      } else if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault(); this.advance();
+      }
+    }
+  }; }
+
+  var Lesen = makeTextMode({ id: 'lesen', title: 'Lesen', icon: 'L', data: 'lesen', spoken: false });
+  var Hoeren = makeTextMode({ id: 'hoeren', title: 'Hören', icon: 'H', data: 'hoeren', spoken: true });
+
+  /* Two groups, mirroring how the exam itself is split. */
+  GG.modes = [
+    Vokabeln, Artikel, Verben, Kasus,
+    Lesen, Hoeren,
+    makePruefung('schreiben', 'Schreiben', 'Schreiben'),
+    makePruefung('sprechen', 'Sprechen', 'Sprechen')
+  ];
+  GG.groups = [
+    { label: 'Training', ids: ['vokabeln', 'artikel', 'verben', 'kasus'] },
+    { label: 'Prüfung',  ids: ['lesen', 'hoeren', 'schreiben', 'sprechen'] }
+  ];
 })(window.GG);

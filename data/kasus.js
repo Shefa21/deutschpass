@@ -71,5 +71,22 @@ GG.data.kasus = [
 {l:"B1",q:"___ es geregnet hat, sind wir spazieren gegangen.",opts:["Obwohl","Weil","Damit","Wenn"],a:"Obwohl",why:"Obwohl = Gegensatz, Verb ans Ende."},
 {l:"B1",q:"Ich lerne jeden Tag, ___ ich die Prüfung bestehe.",opts:["damit","weil","obwohl","trotzdem"],a:"damit",why:"damit = Ziel/Absicht, Verb ans Ende."},
 {l:"B1",q:"Ruf mich an, ___ du angekommen bist.",opts:["wenn","als","damit","dass"],a:"wenn",why:"wenn = wiederholt oder in der Zukunft; als nur einmal in der Vergangenheit."},
-{l:"B1",q:"___ ich ein Kind war, wohnten wir auf dem Land.",opts:["Als","Wenn","Wann","Ob"],a:"Als",why:"als = einmalige Situation in der Vergangenheit."}
+{l:"B1",q:"___ ich ein Kind war, wohnten wir auf dem Land.",opts:["Als","Wenn","Wann","Ob"],a:"Als",why:"als = einmalige Situation in der Vergangenheit."},
+
+/* --- B2: Passiv, Konjunktiv, Nominalstil, feste Wendungen --------------- */
+{l:"B2",q:"Der Antrag ___ bis Freitag bearbeitet.",opts:["wird","werdet","worden","wurde sein"],a:"wird",why:"Passiv Präsens: werden + Partizip II."},
+{l:"B2",q:"Die Ergebnisse sind gestern veröffentlicht ___.",opts:["worden","geworden","werden","wurden"],a:"worden",why:"Passiv Perfekt endet auf 'worden', nie auf 'geworden'."},
+{l:"B2",q:"Das Problem muss sofort gelöst ___.",opts:["werden","worden","wird","sein"],a:"werden",why:"Modalverb + Passiv: Infinitiv 'werden' am Satzende."},
+{l:"B2",q:"Wenn ich mehr Zeit hätte, ___ ich den Kurs machen.",opts:["würde","werde","wurde","hätte"],a:"würde",why:"Konjunktiv II irreal: hätte ... würde + Infinitiv."},
+{l:"B2",q:"An deiner Stelle ___ ich das Angebot annehmen.",opts:["würde","werde","wäre","hätte"],a:"würde",why:"Ratschlag im Konjunktiv II."},
+{l:"B2",q:"Er tut so, ___ er alles wüsste.",opts:["als ob","als wenn nicht","wie wenn dass","damit"],a:"als ob",why:"als ob + Konjunktiv II für einen irrealen Vergleich."},
+{l:"B2",q:"___ des schlechten Wetters wurde das Spiel abgesagt.",opts:["Aufgrund","Wegen dem","Trotz des","Dank dem"],a:"Aufgrund",why:"aufgrund + Genitiv, typischer Nominalstil in Sachtexten."},
+{l:"B2",q:"Die Firma hat den Vertrag gekündigt, ___ die Preise gestiegen waren.",opts:["nachdem","seitdem nicht","bevor dass","damit"],a:"nachdem",why:"nachdem = vorzeitig; Plusquamperfekt im Nebensatz."},
+{l:"B2",q:"___ er sich sehr angestrengt hat, hat er die Prüfung nicht bestanden.",opts:["Obwohl","Weil","Indem","Sodass"],a:"Obwohl",why:"Obwohl leitet den Gegensatz ein."},
+{l:"B2",q:"Man verbessert sein Deutsch, ___ man täglich liest.",opts:["indem","damit","obwohl","sodass"],a:"indem",why:"indem nennt die Methode: Wodurch? Auf welche Weise?"},
+{l:"B2",q:"Es besteht kein Zweifel ___ seiner Qualifikation.",opts:["an","über","von","für"],a:"an",why:"Zweifel an + Dativ."},
+{l:"B2",q:"Die Kosten belaufen sich ___ etwa 3000 Euro.",opts:["auf","in","zu","bei"],a:"auf",why:"sich belaufen auf + Akkusativ."},
+{l:"B2",q:"Der Erfolg ist ___ seinen Einsatz zurückzuführen.",opts:["auf","an","für","über"],a:"auf",why:"zurückführen auf + Akkusativ."},
+{l:"B2",q:"Ich gehe davon aus, ___ die Lieferung morgen kommt.",opts:["dass","ob","damit","als"],a:"dass",why:"davon ausgehen, dass ... — feste Wendung mit Präpositionaladverb."},
+{l:"B2",q:"Sie legt großen Wert ___ Pünktlichkeit.",opts:["auf","an","über","für"],a:"auf",why:"Wert legen auf + Akkusativ."}
 ];

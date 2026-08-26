@@ -60,7 +60,7 @@
 
     box.appendChild(el('h3', '', 'Niveau'));
     var lv = el('div', 'row gap');
-    ['A1', 'A2', 'B1'].forEach(function (L) {
+    ['A1', 'A2', 'B1', 'B2'].forEach(function (L) {
       var on = Store.settings.levels.indexOf(L) !== -1;
       var b = el('button', 'chip toggle' + (on ? ' on' : ''), L);
       b.addEventListener('click', function () {
@@ -175,16 +175,23 @@
     app.appendChild(panel);
 
     /* nav */
-    var nav = el('nav', 'nav');
-    GG.modes.forEach(function (m) {
-      var b = el('button', 'nav-btn');
-      b.dataset.mode = m.id;
-      b.appendChild(el('span', 'nav-label', m.title));
-      b.appendChild(el('span', 'badge', ''));
-      b.addEventListener('click', function () { go(m.id); });
-      nav.appendChild(b);
+    /* Two labelled rows: the daily drills, and the four exam sections. */
+    GG.groups.forEach(function (g) {
+      var wrap = el('div', 'navgroup');
+      wrap.appendChild(el('div', 'navgroup-label', g.label));
+      var nav = el('nav', 'nav');
+      g.ids.forEach(function (id) {
+        var m = modeById(id);
+        var b = el('button', 'nav-btn');
+        b.dataset.mode = m.id;
+        b.appendChild(el('span', 'nav-label', m.title));
+        b.appendChild(el('span', 'badge', ''));
+        b.addEventListener('click', function () { go(m.id); });
+        nav.appendChild(b);
+      });
+      wrap.appendChild(nav);
+      app.appendChild(wrap);
     });
-    app.appendChild(nav);
 
     stage = el('main', 'stage');
     app.appendChild(stage);
@@ -196,13 +203,12 @@
     document.addEventListener('keydown', function (e) {
       if (e.metaKey || e.ctrlKey || e.altKey) return;
       var typing = e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA');
-      if (!typing && e.key >= '6' && e.key <= '9') return;
       if (!typing && (e.key === 'Escape')) {
         var p = document.getElementById('settings');
         if (p.classList.contains('open')) { p.classList.remove('open'); return; }
       }
       /* Shift + 1-5 switches mode. Use e.code: with Shift held, e.key is "!" not "1". */
-      if (!typing && e.shiftKey && /^Digit[1-5]$/.test(e.code || '')) {
+      if (!typing && e.shiftKey && /^Digit[1-8]$/.test(e.code || '')) {
         e.preventDefault();
         go(GG.modes[parseInt(e.code.slice(5), 10) - 1].id);
         return;

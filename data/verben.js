@@ -58,5 +58,18 @@ GG.data.verben = [
 {inf:"umziehen",en:"to move house",l:"A2",aux:"sein",pp:"umgezogen",pres:["ziehe um","ziehst um","zieht um","ziehen um","zieht um","ziehen um"],prat:null,sep:true},
 {inf:"vorschlagen",en:"to suggest",l:"A2",aux:"haben",pp:"vorgeschlagen",pres:["schlage vor","schlägst vor","schlägt vor","schlagen vor","schlagt vor","schlagen vor"],prat:null,sep:true},
 {inf:"teilnehmen",en:"to take part",l:"B1",aux:"haben",pp:"teilgenommen",pres:["nehme teil","nimmst teil","nimmt teil","nehmen teil","nehmt teil","nehmen teil"],prat:null,sep:true},
-{inf:"stattfinden",en:"to take place",l:"B1",aux:"haben",pp:"stattgefunden",pres:["finde statt","findest statt","findet statt","finden statt","findet statt","finden statt"],prat:null,sep:true}
+{inf:"stattfinden",en:"to take place",l:"B1",aux:"haben",pp:"stattgefunden",pres:["finde statt","findest statt","findet statt","finden statt","findet statt","finden statt"],prat:null,sep:true},
+
+{inf:"beitragen",en:"to contribute",l:"B2",aux:"haben",pp:"beigetragen",pres:["trage bei","trägst bei","trägt bei","tragen bei","tragt bei","tragen bei"],prat:null,sep:true},
+{inf:"einräumen",en:"to concede",l:"B2",aux:"haben",pp:"eingeräumt",pres:["räume ein","räumst ein","räumt ein","räumen ein","räumt ein","räumen ein"],prat:null,sep:true},
+{inf:"hinweisen",en:"to point out",l:"B2",aux:"haben",pp:"hingewiesen",pres:["weise hin","weist hin","weist hin","weisen hin","weist hin","weisen hin"],prat:null,sep:true},
+{inf:"voraussetzen",en:"to presuppose",l:"B2",aux:"haben",pp:"vorausgesetzt",pres:["setze voraus","setzt voraus","setzt voraus","setzen voraus","setzt voraus","setzen voraus"],prat:null,sep:true},
+{inf:"scheitern",en:"to fail",l:"B2",aux:"sein",pp:"gescheitert",pres:["scheitere","scheiterst","scheitert","scheitern","scheitert","scheitern"],prat:null},
+{inf:"bewältigen",en:"to cope with",l:"B2",aux:"haben",pp:"bewältigt",pres:["bewältige","bewältigst","bewältigt","bewältigen","bewältigt","bewältigen"],prat:null},
+{inf:"bezweifeln",en:"to doubt",l:"B2",aux:"haben",pp:"bezweifelt",pres:["bezweifle","bezweifelst","bezweifelt","bezweifeln","bezweifelt","bezweifeln"],prat:null},
+{inf:"gewährleisten",en:"to ensure",l:"B2",aux:"haben",pp:"gewährleistet",pres:["gewährleiste","gewährleistest","gewährleistet","gewährleisten","gewährleistet","gewährleisten"],prat:null},
+{inf:"nachvollziehen",en:"to comprehend",l:"B2",aux:"haben",pp:"nachvollzogen",pres:["vollziehe nach","vollziehst nach","vollzieht nach","vollziehen nach","vollzieht nach","vollziehen nach"],prat:null,sep:true},
+{inf:"unterscheiden",en:"to distinguish",l:"B2",aux:"haben",pp:"unterschieden",pres:["unterscheide","unterscheidest","unterscheidet","unterscheiden","unterscheidet","unterscheiden"],prat:null},
+{inf:"zusammenhängen",en:"to be connected",l:"B2",aux:"haben",pp:"zusammengehangen",pres:["hänge zusammen","hängst zusammen","hängt zusammen","hängen zusammen","hängt zusammen","hängen zusammen"],prat:null,sep:true},
+{inf:"sich durchsetzen",en:"to prevail, catch on",l:"B2",aux:"haben",pp:"durchgesetzt",pres:["setze mich durch","setzt dich durch","setzt sich durch","setzen uns durch","setzt euch durch","setzen sich durch"],prat:null,sep:true}
 ];

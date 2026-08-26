@@ -80,5 +80,31 @@ GG.data.pruefung = [
 {l:"B1",skill:"Schreiben",teil:"Teil 3 - Formelle Nachricht",sec:900,words:40,
  task:"Sie haben online einen Drucker gekauft. Das Gerät funktioniert nicht. Schreiben Sie an den Kundenservice.",
  bullets:["Beschreiben Sie das Problem.","Nennen Sie die Bestellnummer.","Fordern Sie eine Lösung."],
- redemittel:["Sehr geehrte Damen und Herren,","am ... habe ich bei Ihnen ... bestellt.","Leider funktioniert das Gerät nicht.","Meine Bestellnummer lautet ...","Ich bitte Sie, mir ... zu schicken.","Mit freundlichen Grüßen, ..."]}
+ redemittel:["Sehr geehrte Damen und Herren,","am ... habe ich bei Ihnen ... bestellt.","Leider funktioniert das Gerät nicht.","Meine Bestellnummer lautet ...","Ich bitte Sie, mir ... zu schicken.","Mit freundlichen Grüßen, ..."]},
+
+/* === B2 ================================================================= */
+{l:"B2",skill:"Sprechen",teil:"Teil 1 - Vortrag halten",sec:270,
+ task:"Halten Sie einen kurzen Vortrag zum Thema 'Sollten Unternehmen ihren Mitarbeitern Homeoffice garantieren?'. Strukturieren Sie ihn klar.",
+ bullets:["Einstieg: Bedeutung des Themas","Zwei Argumente dafür","Zwei Argumente dagegen","Ihre eigene Position mit Begründung","Abschluss"],
+ redemittel:["Ich möchte im Folgenden der Frage nachgehen, ob ...","Zunächst einmal ist festzuhalten, dass ...","Ein gewichtiges Argument dafür ist ...","Dem lässt sich allerdings entgegenhalten, dass ...","Persönlich neige ich zu der Auffassung, dass ...","Abschließend lässt sich festhalten, dass ..."]},
+{l:"B2",skill:"Sprechen",teil:"Teil 1 - Vortrag halten",sec:270,
+ task:"Halten Sie einen Vortrag zum Thema 'Kostenloser Nahverkehr in Städten - sinnvoll oder nicht?'.",
+ bullets:["Einstieg","Argumente dafür","Argumente dagegen","Eigene Position","Abschluss"],
+ redemittel:["Das Thema wird derzeit intensiv diskutiert.","Befürworter argumentieren vor allem damit, dass ...","Kritiker wenden dagegen ein, dass ...","Entscheidend scheint mir die Frage, ob ...","Aus meiner Sicht überwiegen die Argumente für ..."]},
+{l:"B2",skill:"Sprechen",teil:"Teil 2 - Diskussion",sec:300,
+ task:"Diskutieren Sie mit Ihrem Partner: Ihre Firma will die Kantine schließen und stattdessen einen Essenszuschuss zahlen. Finden Sie gemeinsam eine Position für die Betriebsversammlung.",
+ bullets:["Eigene Position vertreten","Auf Gegenargumente eingehen","Nachfragen und präzisieren","Zu einem gemeinsamen Ergebnis kommen"],
+ redemittel:["Ich verstehe deinen Punkt, sehe es aber anders, weil ...","Das ist ein berechtigter Einwand, allerdings ...","Könntest du das etwas genauer ausführen?","Wenn ich dich richtig verstehe, meinst du, dass ...","Können wir uns darauf einigen, dass ...?"]},
+{l:"B2",skill:"Schreiben",teil:"Teil 1 - Forumsbeitrag",sec:1500,words:150,
+ task:"In einem Online-Forum wird diskutiert, ob soziale Netzwerke erst ab 16 Jahren erlaubt sein sollten. Schreiben Sie einen Beitrag.",
+ bullets:["Nehmen Sie klar Stellung.","Führen Sie mindestens zwei Argumente aus.","Gehen Sie auf ein Gegenargument ein.","Formulieren Sie ein Fazit."],
+ redemittel:["Die Diskussion über ... wird oft sehr emotional geführt.","Meines Erachtens spricht vieles dafür, dass ...","Hinzu kommt, dass ...","Häufig wird eingewendet, dass ... Dabei wird jedoch übersehen, dass ...","Vor diesem Hintergrund halte ich es für sinnvoll, ..."]},
+{l:"B2",skill:"Schreiben",teil:"Teil 2 - Formelle E-Mail",sec:1200,words:100,
+ task:"Sie haben an einer Weiterbildung teilgenommen, die inhaltlich nicht dem entsprach, was angekündigt war. Schreiben Sie an den Anbieter.",
+ bullets:["Nehmen Sie Bezug auf die Veranstaltung.","Beschreiben Sie sachlich die Abweichung.","Begründen Sie Ihre Erwartung.","Nennen Sie eine konkrete Forderung."],
+ redemittel:["Sehr geehrte Damen und Herren,","ich nehme Bezug auf die Weiterbildung vom ...","Der Ankündigung zufolge sollte ... behandelt werden.","Tatsächlich beschränkte sich der Kurs jedoch auf ...","Ich bitte Sie daher, ...","Für eine Rückmeldung bis zum ... wäre ich Ihnen dankbar.","Mit freundlichen Grüßen"]},
+{l:"B2",skill:"Schreiben",teil:"Teil 2 - Stellungnahme",sec:1500,words:150,
+ task:"Ihre Stadt plant, die Innenstadt vollständig autofrei zu machen. Schreiben Sie eine Stellungnahme an die Lokalzeitung.",
+ bullets:["Beziehen Sie klar Position.","Argumentieren Sie mit Beispielen.","Berücksichtigen Sie betroffene Gruppen.","Schlagen Sie gegebenenfalls einen Kompromiss vor."],
+ redemittel:["Mit großem Interesse habe ich Ihren Artikel vom ... gelesen.","Grundsätzlich begrüße ich das Vorhaben, allerdings ...","Nicht berücksichtigt wurde dabei die Situation von ...","Ein gangbarer Mittelweg bestünde darin, ...","Ich würde mich freuen, wenn diese Überlegung in die Planung einflösse."]}
 ];
