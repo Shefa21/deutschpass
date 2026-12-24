@@ -72,15 +72,52 @@
   }
 
   /* ---------- hero ------------------------------------------------------ */
+  var SKY = [['auto', 'Season'], ['live', '📍 Live'], ['clear', '☀️ Clear'], ['cloudy', '☁️ Cloudy'],
+    ['rain', '🌧️ Rain'], ['snow', '🌨️ Snow']];
+  var SKY_TEXT = { clear: 'Clear', cloudy: 'Cloudy', rain: 'Rain', snow: 'Snow' };
+  /* What falls, and what piles up, for each look. Cloudy and clear keep the season's. */
+  var LOOK = { snow: 'winter', rain: 'rain' };
+  var PILE = { winter: 'snow', autumn: 'leaves', spring: 'petals', rain: 'ripples' };
+
+  function svg(cls, inner) {
+    var box = el('div', 'pile ' + cls);
+    box.setAttribute('aria-hidden', 'true');
+    box.innerHTML = inner;
+    return box;
+  }
+
+  /* A strip along the bottom of the hero, never taller than 32px (see CSS). */
+  function pile(look) {
+    var kind = PILE[look];
+    if (!kind) return null;
+    if (kind === 'snow') {
+      return svg('pile-snow', '<svg viewBox="0 0 1200 32" preserveAspectRatio="none">' +
+        '<path d="M0 32V18C90 4 170 24 290 17S470 3 600 15s210 13 320 1 200-9 280 3V32Z"/></svg>');
+    }
+    var box = svg('pile-' + kind, '');
+    var n = kind === 'ripples' ? 14 : 70;
+    for (var i = 0; i < n; i++) {
+      var p = el('i');
+      p.style.left = ((i * 100 / n + Math.random() * 3) % 100) + '%';
+      p.style.bottom = (kind === 'ripples' ? 2 + Math.random() * 16 : Math.random() * Math.random() * 18 - 3) + 'px';
+      p.style.transform = kind === 'ripples' ? '' : 'rotate(' + Math.round(Math.random() * 360) + 'deg)';
+      p.style.animationDelay = (-Math.random() * 3) + 's';
+      p.style.setProperty('--size', (7 + Math.random() * 7).toFixed(1) + 'px');
+      box.appendChild(p);
+    }
+    return box;
+  }
+
   function particles(season) {
     var box = el('div', 'fx fx-' + season);
     box.setAttribute('aria-hidden', 'true');
-    for (var i = 0; i < 22; i++) {
+    var count = season === 'rain' ? 46 : 22;
+    for (var i = 0; i < count; i++) {
       var p = el('i');
       /* Spread evenly, then jitter, so they never clump. */
-      p.style.left = ((i * 4.6 + Math.random() * 4) % 100) + '%';
+      p.style.left = ((i * 100 / count + Math.random() * 4) % 100) + '%';
       p.style.animationDelay = (-Math.random() * 14) + 's';
-      p.style.animationDuration = (9 + Math.random() * 9) + 's';
+      p.style.animationDuration = (season === 'rain' ? 0.8 + Math.random() * 0.6 : 9 + Math.random() * 9) + 's';
       p.style.setProperty('--size', (5 + Math.random() * 8).toFixed(1) + 'px');
       box.appendChild(p);
     }
@@ -98,7 +135,7 @@
 
   GG.ExamHome = function (root, lib, on) {
     var cfg = GG.ExamStore.config();
-    var note = '';
+    var note = '', skyNote = '';
 
     function set(k, v) { cfg[k] = v; GG.ExamStore.saveConfig(cfg); draw(); }
 
@@ -130,8 +167,12 @@
     }
 
     function hero() {
-      var h = el('section', 'hero');
-      h.appendChild(particles(window.GGTheme.season()));
+      var sky = GG.Weather.current();
+      var look = LOOK[sky.kind] || window.GGTheme.season();
+      var h = el('section', 'hero' + (sky.kind ? ' sky-' + sky.kind : ''));
+      h.appendChild(particles(look));
+      var heap = pile(look);
+      if (heap) h.appendChild(heap);
 
       var seasons = el('div', 'seasons');
       seasons.setAttribute('role', 'group');
@@ -155,6 +196,7 @@
       cta.appendChild(button('Start Timed Full Mock', 'btn primary big-btn', quickMock));
       cta.appendChild(button(running() ? 'Resume Exam' : 'Continue Practice', 'btn big-btn glass', carryOn));
       copy.appendChild(cta);
+      copy.appendChild(weatherRow(sky));
       h.appendChild(copy);
 
       var goal = GG.Store.settings.goal || 30, n = GG.Store.todayCount();
@@ -169,6 +211,37 @@
       float.appendChild(el('div', 'muted sm', n >= goal ? 'Daily goal reached ✓' : (goal - n) + ' answers to your daily goal'));
       h.appendChild(float);
       return h;
+    }
+
+    function weatherRow(sky) {
+      var row = el('div', 'weather');
+      row.setAttribute('role', 'group');
+      row.setAttribute('aria-label', 'Weather');
+      var chosen = GG.Weather.choice();
+      SKY.forEach(function (o) {
+        var b = button(o[1], 'sky' + (chosen === o[0] ? ' on' : ''), function () {
+          GG.Weather.choose(o[0]);
+          skyNote = '';
+          if (o[0] === 'live') live(); else draw();
+        });
+        b.setAttribute('aria-pressed', chosen === o[0] ? 'true' : 'false');
+        row.appendChild(b);
+      });
+      var text = skyNote || (chosen !== 'live' ? '' : sky.kind
+        ? SKY_TEXT[sky.kind] + ', ' + sky.temp + ' °C where you are · Open-Meteo'
+        : 'Looking up your weather …');
+      if (text) row.appendChild(el('span', 'sm', text));
+      return row;
+    }
+
+    function live() {
+      draw();
+      GG.Weather.refresh(function (error) {
+        /* The page may have moved on while the browser was asking. */
+        if (!root.querySelector('.hero')) return;
+        skyNote = error || '';
+        draw();
+      });
     }
 
     /* ---------- exam picker --------------------------------------------- */
@@ -358,7 +431,7 @@
       root.appendChild(grid);
     }
 
-    draw();
+    if (GG.Weather.choice() === 'live' && !GG.Weather.fresh()) live(); else draw();
   };
   GG.ExamNames = NAMES;
 })(window.GG);

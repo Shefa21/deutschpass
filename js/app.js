@@ -108,6 +108,7 @@
       ' · ' + dueCount() + ' Karten fällig';
     box.appendChild(stats);
 
+    if (GG.AiUI) GG.AiUI.settings(box);
     renderAccount(box, panel);
 
     var reset = el('button', 'btn ghost sm danger', 'Fortschritt löschen');

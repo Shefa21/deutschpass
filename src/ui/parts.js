@@ -154,7 +154,21 @@
     (item.regional || []).forEach(function (r) {
       box.appendChild(el('div', 'regional', r.term + ' = ' + r.standard));
     });
+    if (!ok) box.appendChild(GG.AiUI.explainButton(explainPrompt(part, item, value, text)));
     return box;
+  }
+
+  function explainPrompt(part, item, value, text) {
+    var passage = (text ? [text] : part.texts || []).map(function (t) {
+      return t.lines ? t.lines.map(function (l) { return (l.speaker || SPEAKERS[l.voice]) + ': ' + l.text; }).join('\n') : t.body;
+    }).join('\n\n');
+    return ['I am learning German and got this exam question wrong. Explain in simple English, in at most 120 words, ' +
+      'why the correct answer is right and why mine is not. Quote the decisive German words.',
+      'TEXT\n' + passage,
+      'QUESTION: ' + (item.prompt || ''),
+      'MY ANSWER: ' + label(part, item, value),
+      'CORRECT ANSWER: ' + label(part, item, part.type === 'grid_multi' ? item.answer : [].concat(item.answer)[0])
+    ].join('\n\n');
   }
 
   /* One whole part. opts also has: play(text) -> node (Hören only), after(item) -> node */

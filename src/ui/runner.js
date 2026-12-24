@@ -3,7 +3,7 @@
   'use strict';
   var el = GG.el, clear = GG.clear, Store = GG.ExamStore;
 
-  var root, lib, s, ctx, timer, clockNode, partNode, bannerNode, alive = false;
+  var root, lib, s, ctx, timer, nextTimer, clockNode, partNode, bannerNode, alive = false;
   var FLAGS = { slow: 'Zu langsam', rushing: 'Zu hastig', skipped: 'Nicht bearbeitet', ok: 'Im Rahmen' };
 
   function fmt(sec) {
@@ -105,7 +105,7 @@
   }
 
   /* ---------- clock ----------------------------------------------------- */
-  function stopTimer() { clearInterval(timer); timer = null; }
+  function stopTimer() { clearInterval(timer); clearTimeout(nextTimer); timer = null; }
 
   function banner(text) {
     if (!bannerNode) return;
@@ -235,7 +235,10 @@
     head.appendChild(left);
     clockNode = el('div', 'clock');
     clockNode.setAttribute('role', 'timer');
-    head.appendChild(clockNode);
+    var timeBox = el('div', 'clock-box');
+    timeBox.appendChild(clockNode);
+    timeBox.appendChild(el('div', 'muted xs', s.timed ? 'Restzeit für das ganze Modul' : 'Zeit im Modul'));
+    head.appendChild(timeBox);
     var track = el('div', 'progress');
     var fill = el('div', 'progress-fill');
     var tally = el('div', 'muted xs');
@@ -315,9 +318,11 @@
       if (instant && s.answers[item.id]) slot.appendChild(GG.Parts.feedback(part, item, value(item.id), false));
     }
 
+    var playing;
     function paintPlayers(busy) {
+      playing = busy;
       players.forEach(function (p) {
-        var limit = s.timed ? rule.plays || 1 : 0;
+        var limit = limitFor();
         var left = limit ? Math.max(0, limit - ((s.plays || {})[p.text.id] || 0)) : null;
         p.button.disabled = !!busy || left === 0;
         p.button.textContent = busy === p.text.id ? '♪ läuft …' : '▶ Anhören';
@@ -344,21 +349,53 @@
       }
     };
 
+    /* Mock only: like the exam CD, run on to the next text with plays left.
+       The pause gives time to read the next question. */
+    var exam = m === 'hoeren' && s.mode === 'mock';
+    if (exam) {
+      var auto = button('Nächsten Dialog automatisch abspielen', 'chip toggle self-start' + (s.autoPlay ? ' on' : ''), function () {
+        s.autoPlay = !s.autoPlay;
+        auto.classList.toggle('on', s.autoPlay);
+        auto.setAttribute('aria-pressed', String(!!s.autoPlay));
+        clearTimeout(nextTimer);
+        paintPlayers(playing);
+        save();
+      });
+      auto.setAttribute('aria-pressed', String(!!s.autoPlay));
+      card.appendChild(auto);
+    }
+    function limitFor() { return s.timed ? rule.plays || 1 : 0; }
+
+    /* Plays the text until its plays are used up, then moves to the next one. */
+    function start(p) {
+      clearTimeout(nextTimer);
+      if (!GG.Session.play(s, p.text.id, limitFor())) return;
+      save();
+      paintPlayers(p.text.id);
+      var sitting = s;
+      GG.Audio.play(p.text.lines, function (ok) {
+        if (s !== sitting || s.phase !== 'run') return;
+        if (!ok) { GG.Session.refund(s, p.text.id); save(); banner('Die Sprachausgabe hat nicht gestartet.'); }
+        paintPlayers();
+        if (ok && exam && s.autoPlay) queueNext(p);
+      });
+    }
+
+    function queueNext(from) {
+      var next = players.slice(players.indexOf(from)).filter(function (p) {
+        return ((s.plays || {})[p.text.id] || 0) < limitFor();
+      })[0];
+      if (!next) return;
+      var wait = next === from ? 3 : 8;
+      next.note.textContent = 'startet in ' + wait + ' Sekunden …';
+      nextTimer = setTimeout(function () { start(next); }, wait * 1000);
+    }
+
     if (m === 'hoeren') opts.play = function (text) {
       var box = el('div', 'player');
       box.appendChild(el('div', 'source-title', text.title || 'Hörtext'));
       var p = { text: text, note: el('span', 'muted sm') };
-      p.button = button('▶ Anhören', 'btn', function () {
-        var limit = s.timed ? rule.plays || 1 : 0;
-        if (!GG.Session.play(s, text.id, limit)) return;
-        save();
-        paintPlayers(text.id);
-        GG.Audio.play(text.lines, function (ok) {
-          if (!s) return;
-          if (!ok) { GG.Session.refund(s, text.id); save(); banner('Die Sprachausgabe hat nicht gestartet.'); }
-          paintPlayers();
-        });
-      });
+      p.button = button('▶ Anhören', 'btn', function () { start(p); });
       var row = el('div', 'row gap');
       row.appendChild(p.button);
       row.appendChild(p.note);
@@ -387,7 +424,7 @@
     var c = el('div', 'card');
     c.appendChild(el('h2', '', GG.ExamNames[m]));
     if (sc) c.appendChild(el('div', 'score', sc.self
-      ? num(sc.points) + ' von ' + num(sc.max) + ' Punkten (Selbsteinschätzung)'
+      ? num(sc.points) + ' von ' + num(sc.max) + ' Punkten (Schätzung)'
       : sc.right + ' / ' + sc.total + ' richtig'));
     c.appendChild(el('div', 'muted sm', fmt(r.seconds) + ' gebraucht' +
       (r.timedOut ? ' · Zeit abgelaufen, automatisch abgegeben' : '')));
@@ -422,9 +459,37 @@
         v.open.map(function (m) { return GG.ExamNames[m]; }).join(' + ') + '. Bewerte dich dafür unten selbst.';
       c.appendChild(el('p', 'verdict-' + v.status, line));
       if (v.scored.some(function (m) { return scores[m].self; })) c.appendChild(el('p', 'muted sm',
-        'Schreiben und Sprechen hast du selbst bewertet. Prüfer können strenger sein.'));
+        'Schreiben und Sprechen sind geschätzt (von dir oder der KI). Prüfer können strenger sein.'));
     });
     return c;
+  }
+
+  function redraw() {
+    var y = window.scrollY;
+    draw();
+    window.scrollTo(0, y);
+  }
+
+  function apply(points) {
+    s.self = s.self || {};
+    Object.keys(points).forEach(function (k) { s.self[k] = points[k]; });
+    save();
+    if (s.historyAt) history();
+    redraw();
+  }
+
+  /* A Gemini answer can arrive late: keep it only if this sitting is still open. */
+  function keeper(sitting) {
+    return function (partId, result, node) {
+      var stored = Store.session();
+      if (s !== sitting) {
+        if (!stored || stored.historyAt !== sitting.historyAt || stored.testId !== sitting.testId) return;
+      }
+      sitting.ai = sitting.ai || {};
+      sitting.ai[partId] = result;
+      Store.saveSession(sitting);
+      if (s === sitting && node.isConnected) redraw();
+    };
   }
 
   function done() {
@@ -439,15 +504,9 @@
       root.appendChild(resultCard(m, reveal));
       if (reveal && GG.Score.AUTO.indexOf(m) === -1) root.appendChild(GG.Tasks.assess({
         session: s, test: ctx.test, spec: ctx.spec, rubrics: ctx.rubrics, module: m,
-        rate: function (key, points) {
-          s.self = s.self || {};
-          s.self[key] = points;
-          save();
-          if (s.historyAt) history();
-          var y = window.scrollY;
-          draw();
-          window.scrollTo(0, y);
-        }
+        rate: function (key, points) { var one = {}; one[key] = points; apply(one); },
+        apply: apply,
+        keep: keeper(s)
       }));
     });
     if (!reveal) root.appendChild(el('p', 'muted sm center-text', 'Lösungen und Punkte siehst du nach dem letzten Modul.'));

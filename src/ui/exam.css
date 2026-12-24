@@ -16,6 +16,7 @@ body.view-exam #app { max-width: 980px; }
 }
 .exam-bar .progress { grid-column: 1 / -1; margin: 4px 0 0; height: 5px; }
 .exam-part.over { color: var(--no); opacity: 1; }
+.clock-box { text-align: right; }
 .exam-banner {
   border: 1px solid var(--no); color: var(--no); border-radius: 10px;
   padding: 10px 14px; font-weight: 650; text-align: center;
@@ -106,3 +107,9 @@ mark { background: var(--mark); color: inherit; border-radius: 3px; padding: 1px
   .print-sheet table { width: 100%; border-collapse: collapse; margin-top: 14pt; }
   .print-sheet td { border: 1px solid #000; padding: 6pt; }
 }
+
+/* ---------- AI feedback ------------------------------------------------- */
+.ai-card { display: flex; flex-direction: column; gap: 8px; background: var(--card2); border: 1px solid var(--line); border-radius: 14px; padding: 16px; font-size: 14.5px; line-height: 1.55; }
+.ai-card del { color: var(--no); }
+.ai-card ins { color: var(--ok); text-decoration: none; }
+.ai-text { white-space: pre-wrap; }

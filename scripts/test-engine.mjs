@@ -15,7 +15,7 @@ const test = JSON.parse(read('src/data/exams/goethe-a1-01.json'));
 const window = { GG: {} };
 const sandbox = { window, localStorage: { getItem: () => null, setItem() {} } };
 vm.createContext(sandbox);
-for (const f of ['js/core.js', 'src/engine/pacing.js', 'src/engine/session.js', 'src/engine/score.js']) vm.runInContext(read(f), sandbox);
+for (const f of ['js/core.js', 'src/engine/pacing.js', 'src/engine/session.js', 'src/engine/score.js', 'src/lib/ai.js', 'src/lib/weather.js']) vm.runInContext(read(f), sandbox);
 const { Session: S, Pacing: P, Score: G } = window.GG;
 
 const ctx = { spec: S.resolveSpec(specs, 'goethe-a1'), rubrics: specs.rubrics, test };
@@ -270,6 +270,49 @@ it('a fully rated mock can pass', () => {
   const [v] = G.verdicts(ctx.spec, scores);
   assert.equal(v.status, 'pass');
   assert.equal(v.points, 100);
+});
+
+const AI = window.GG.AI;
+const writingTask = () => ({
+  exam: 'Goethe A1', part: test.modules.schreiben.parts[1],
+  rubric: ctx.rubrics['goethe-a1-writing'], text: 'Liebe Frau Schubert'
+});
+
+it('the grading request is JSON-schema output, not stored, with no key inside', () => {
+  const body = AI.gradingRequest(writingTask());
+  assert.equal(body.store, false);
+  assert.equal(body.response_format.mime_type, 'application/json');
+  assert.ok(body.input[0].text.includes('Liebe Frau Schubert'));
+  assert.ok(body.input[0].text.includes('point1'));
+  assert.ok(!/key/i.test(Object.keys(body).join()));
+});
+
+it('a recording is attached as inline audio', () => {
+  const part = test.modules.sprechen.parts[1];
+  const body = AI.gradingRequest({ exam: 'Goethe A1', part, rubric: ctx.rubrics['goethe-a1-speaking-23'] },
+    { data: 'QUJD', mime: 'audio/webm' });
+  assert.deepEqual({ ...body.input[1] }, { type: 'audio', data: 'QUJD', mime_type: 'audio/webm' });
+  assert.ok(body.response_format.schema.required.includes('pronunciation'));
+});
+
+it('a reply is read from the model_output step; points are snapped and added up', () => {
+  const answer = JSON.stringify({
+    criteria: [{ id: 'point1', points: 3 }, { id: 'point2', points: 1.4 }, { id: 'point3', points: 9 }, { id: 'form', points: 1 }]
+  });
+  const text = AI.replyText({ status: 'completed', steps: [{ type: 'thought' }, { type: 'model_output', content: [{ type: 'text', text: answer }] }] });
+  const card = AI.scorecard(text, ctx.rubrics['goethe-a1-writing']);
+  assert.equal(card.points, 8.5);
+  assert.throws(() => AI.scorecard('{"criteria":[]}', ctx.rubrics['goethe-a1-writing']));
+  assert.throws(() => AI.replyText({ status: 'failed' }));
+});
+
+it('key and quota errors get plain messages', () => {
+  assert.match(AI.errorMessage(400, [{ error: { message: 'API key not valid.' } }]), /rejected the key/);
+  assert.match(AI.errorMessage(429, {}), /limit/);
+});
+
+it('weather codes map to the four looks', () => {
+  assert.deepEqual([0, 3, 61, 73, 86, 95].map(window.GG.Weather.kindOf), ['clear', 'cloudy', 'rain', 'snow', 'snow', 'rain']);
 });
 
 console.log(`\n${count} tests passed`);

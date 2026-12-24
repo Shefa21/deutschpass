@@ -1,7 +1,8 @@
 /* tasks.js - Schreiben and Sprechen: the task screens and the self-assessment.
    render(card, part, o)  o: session, value(key), put(key, v), progress(), save(),
                              locked (no model phrases), rule, rubrics
-   assess(o)              o: session, test, spec, rubrics, module, rate(key, points) */
+   assess(o)              o: session, test, spec, rubrics, module, rate(key, points),
+                             apply({key: points}), keep(partId, aiResult, node) */
 (function (GG) {
   'use strict';
   var el = GG.el, clear = GG.clear;
@@ -325,6 +326,24 @@
     });
   }
 
+  function aiPanel(o, part, rubric, text) {
+    var result = (o.session.ai || {})[part.id];
+    var group = o.spec.groups.filter(function (g) { return g.modules.indexOf(o.module) !== -1; })[0];
+    return GG.AiUI.panel({
+      id: o.session.testId + ':' + part.id,
+      result: result,
+      pass: group ? Math.round(100 * group.pass / group.max) : 0,
+      request: { exam: o.spec.name, part: part, rubric: rubric, text: text },
+      blob: GG.Recorder.blob(clipKey(o.session, part.id)),
+      keep: function (r, node) { o.keep(part.id, r, node); },
+      apply: function () {
+        var points = {};
+        result.criteria.forEach(function (c) { points[part.id + ':' + c.id] = c.points; });
+        o.apply(points);
+      }
+    });
+  }
+
   function model(part) {
     var d = el('details', 'phrases');
     d.appendChild(el('summary', '', 'Beispiele ansehen'));
@@ -366,7 +385,10 @@
         split.appendChild(mine);
         split.appendChild(sample);
         box.appendChild(split);
-        if (rubric && value) criteria(box, part, rubric, o);
+        if (rubric && value) {
+          criteria(box, part, rubric, o);
+          box.appendChild(aiPanel(o, part, rubric, value));
+        }
         box.appendChild(button('Bewertungsbogen drucken', 'btn ghost sm self-start', function () {
           printSheet(part, rubric, value);
         }));
@@ -374,7 +396,10 @@
         box.appendChild(el('p', '', part.prompt));
         box.appendChild(player(clipKey(o.session, part.id)));
         box.appendChild(model(part));
-        if (rubric) criteria(box, part, rubric, o);
+        if (rubric) {
+          criteria(box, part, rubric, o);
+          box.appendChild(aiPanel(o, part, rubric, ''));
+        }
       }
       card.appendChild(box);
     });

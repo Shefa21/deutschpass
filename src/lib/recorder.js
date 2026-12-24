@@ -4,6 +4,7 @@
   'use strict';
 
   var clips = {};           // key -> object URL
+  var blobs = {};           // key -> Blob, for grading
   var active = null;        // { key, rec }
   var wanted = 0;           // bumped by stop(), so a late permission is dropped
   var listeners = {};
@@ -32,7 +33,8 @@
       rec.onstop = function () {
         release();
         if (clips[key]) URL.revokeObjectURL(clips[key]);
-        clips[key] = URL.createObjectURL(new Blob(chunks, { type: rec.mimeType }));
+        blobs[key] = new Blob(chunks, { type: rec.mimeType });
+        clips[key] = URL.createObjectURL(blobs[key]);
         if (listeners[key]) listeners[key](clips[key]);
       };
       rec.start();
@@ -51,11 +53,13 @@
     stop();
     Object.keys(clips).forEach(function (k) { URL.revokeObjectURL(clips[k]); });
     clips = {};
+    blobs = {};
     listeners = {};
   }
 
   GG.Recorder = {
     supported: supported, start: start, stop: stop, watch: watch, reset: reset,
+    blob: function (key) { return blobs[key] || null; },
     recording: function (key) { return !!active && active.key === key; }
   };
 })(window.GG);
