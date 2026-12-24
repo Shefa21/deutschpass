@@ -5,8 +5,8 @@
    Request:  { type: "schreiben" | "sprechen", level, exam: "goethe" | "oesd", part?, prompt, userText }
              part is the task's id in specs.json (s1, p2, ...) and picks its rubric.
    Reply:    { score, maxScore, justification, corrections: [{ original, corrected, explanation }],
-               betterAnswer, tip, criteria: [{ id, label, points, reason }], official, notRated, model }
-   Error:    { error, code } */
+               betterAnswer, tip, criteria: [{ id, label, points, reason }], official, notRated, model, tried }
+   Error:    { error, code, tried? }   tried = ["model result seconds"], to see why it was slow or failed */
 'use strict';
 
 const specs = require('../src/data/specs.json');
@@ -15,10 +15,10 @@ const Score = loadScore();
 const SITE = 'https://deutschpass-red.vercel.app';
 /* The last two: running the app locally with the live grading. */
 const ORIGINS = [SITE, 'http://localhost:8765', 'http://127.0.0.1:8765'];
-/* Asked in this order. The first answered in about 3 seconds when tried live, the second
-   often needed more than 28. The next one steps in when one is slow, busy or out of free requests.
-   Both limits together stay under maxDuration in vercel.json. */
-const MODELS = [{ id: 'gemini-3.5-flash-lite', ms: 20000 }, { id: 'gemini-3.8-flash', ms: 32000 }];
+/* Asked in this order: the next one steps in when one is slow, busy or out of free requests.
+   The light ones answer in about 3 seconds, the last often needs more than 28 on the free tier.
+   All limits together stay under maxDuration in vercel.json. */
+const MODELS = [{ id: 'gemini-3.5-flash-lite', ms: 12000 }, { id: 'gemini-3.1-flash-lite', ms: 12000 }, { id: 'gemini-3.8-flash', ms: 30000 }];
 const API = 'https://generativelanguage.googleapis.com/v1beta/interactions';
 const LIMITS = { prompt: 6000, userText: 4000 };
 const PER_VISITOR = { requests: 12, ms: 10 * 60 * 1000 };
@@ -45,7 +45,7 @@ function loadScore() {
 }
 
 class Problem extends Error {
-  constructor(status, code, message) { super(message); this.status = status; this.code = code; }
+  constructor(status, code, message, upstream) { super(message); this.status = status; this.code = code; this.upstream = upstream; }
 }
 
 function allowed(origin, host) {
@@ -182,13 +182,21 @@ function resultFrom(text, task, { rubric, official, notRated }) {
 
 async function askGemini(prompt) {
   let problem;
+  const tried = [];
   for (const model of MODELS) {
-    try { return { text: await askModel(model, prompt), model: model.id }; } catch (e) {
+    const start = Date.now();
+    const note = result => tried.push(`${model.id} ${result} ${((Date.now() - start) / 1000).toFixed(1)}s`);
+    try {
+      const text = await askModel(model, prompt);
+      note('ok');
+      return { text, model: model.id, tried };
+    } catch (e) {
       if (!(e instanceof Problem) || e.code === 'not_configured') throw e;
-      console.error('Gemini', model.id, e.code);
+      note(e.upstream || e.code);
       problem = e;
     }
   }
+  problem.tried = tried;
   throw problem;
 }
 
@@ -216,11 +224,11 @@ async function askModel(model, prompt) {
   if (res.ok) return replyText(data);
   const detail = String((([].concat(data)[0] || {}).error || {}).message || '');
   console.error('Gemini', res.status, detail.slice(0, 200));   /* never the learner's text or the key */
-  if (res.status === 429) throw new Problem(429, 'quota', 'The free AI limit is used up for the moment. Try again in a minute, or tomorrow if it stays like this.');
+  if (res.status === 429) throw new Problem(429, 'quota', 'The free AI limit is used up for the moment. Try again in a minute, or tomorrow if it stays like this.', 429);
   if (res.status === 401 || res.status === 403 || /api key/i.test(detail)) {
     throw new Problem(503, 'not_configured', 'AI grading is not set up correctly yet. Please rate yourself with the criteria for now.');
   }
-  throw new Problem(502, 'upstream', 'The AI service has a problem right now. Please try again later.');
+  throw new Problem(502, 'upstream', 'The AI service is very busy right now. Please try again in a few minutes.', res.status);
 }
 
 async function handler(req, res) {
@@ -249,12 +257,12 @@ async function handler(req, res) {
     const task = check(body);
     brake(String(req.headers['x-real-ip'] || req.headers['x-forwarded-for'] || 'unknown').split(',')[0].trim(), Date.now());
     const chosen = rubricFor(task);
-    const { text, model } = await askGemini(promptFor(task, chosen.rubric));
-    send(200, { ...resultFrom(text, task, chosen), model });
+    const { text, model, tried } = await askGemini(promptFor(task, chosen.rubric));
+    send(200, { ...resultFrom(text, task, chosen), model, tried });
   } catch (e) {
     if (!(e instanceof Problem)) console.error(e);
     const p = e instanceof Problem ? e : new Problem(500, 'error', 'Something went wrong. Please try again.');
-    send(p.status, { error: p.message, code: p.code });
+    send(p.status, { error: p.message, code: p.code, tried: p.tried });
   }
 }
 

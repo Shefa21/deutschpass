@@ -131,6 +131,10 @@ await it('a second model steps in when the first is slow, busy or used up, but n
     assert.ok(asked.every(b => b.generation_config.thinking_level === 'low'));
   }
   assert.equal((await run(good)).asked.length, 1, 'no second request without need');
+  globalThis.fetch = async () => fail(503, 'secret detail')();
+  const all = (await call(task)).body;
+  assert.equal(all.code, 'upstream');
+  assert.ok(all.tried.length > 1 && all.tried.every(t => / 503 /.test(t)) && !JSON.stringify(all).includes('secret'));
   const { res, asked } = await run(fail(400, 'API key not valid.'));
   assert.deepEqual([res.body.code, asked.length], ['not_configured', 1]);
 });
