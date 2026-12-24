@@ -40,7 +40,9 @@
       index: 0,
       phase: 'ready',
       results: {},
-      answers: {}
+      answers: {},
+      plays: {},
+      recorded: {}
     };
   }
 
@@ -177,6 +179,16 @@
     else s.phase = 'finished';
   }
 
+  /* Counts one playback of a Hören text. limit 0 means unlimited. */
+  function play(s, textId, limit) {
+    if (s.phase !== 'run') return false;
+    var used = (s.plays || (s.plays = {}))[textId] || 0;
+    if (limit && used >= limit) return false;
+    s.plays[textId] = used + 1;
+    return true;
+  }
+  function refund(s, textId) { if (s.plays && s.plays[textId]) s.plays[textId]--; }
+
   /* Seconds left in the running phase, or null when nothing is counting down. */
   function remaining(s, now) {
     var end = s.phase === 'prep' ? s.prepEndAt : (s.phase === 'run' ? s.endAt : null);
@@ -214,6 +226,6 @@
     ORDER: ORDER, resolveSpec: resolveSpec, blockers: blockers, create: create,
     moduleId: moduleId, start: start, begin: begin, account: account, pause: pause,
     resume: resume, goPart: goPart, answer: answer, submit: submit, next: next,
-    remaining: remaining, tick: tick, prepSeconds: prepSeconds
+    remaining: remaining, tick: tick, play: play, refund: refund, prepSeconds: prepSeconds
   };
 })(window.GG);

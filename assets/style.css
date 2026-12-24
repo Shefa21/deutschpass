@@ -2,36 +2,44 @@
    Genders are colour-coded everywhere: der = blue, die = red, das = green.
    Seeing the same colour every time is half the reason articles ever stick. */
 
-:root {
-  --bg: #0d0e11;
-  --card: #16181d;
-  --card2: #1c1f26;
-  --line: #262a33;
-  --text: #e9e7e4;
-  --muted: #8b8f9a;
-  --accent: #ffcf4d;
+:root, :root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #10111a;            /* charcoal with a touch of indigo */
+  --card: #181a27;
+  --card2: #202334;
+  --line: #2e3248;
+  --text: #ecebf3;
+  --muted: #9a9db3;
+  --accent: #9aa2ff;
+  --on-accent: #12132a;
   --ok: #5fd39b;
-  --no: #ff6b6b;
-  --der: #5aa9ff;
-  --die: #ff7a9c;
+  --no: #ff7b7b;
+  --der: #6db3ff;
+  --die: #ff87a5;
   --das: #5fd39b;
-  --radius: 14px;
-  --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+  --mark: rgba(255, 207, 77, 0.28);
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+  --radius: 16px;
+  --font: -apple-system, BlinkMacSystemFont, "Segoe UI Variable Text", "Segoe UI", Inter, Roboto, sans-serif;
 }
 
-@media (prefers-color-scheme: light) {
-  :root {
-    --bg: #f7f6f3;
-    --card: #ffffff;
-    --card2: #f0eeea;
-    --line: #e3e0da;
-    --text: #17181c;
-    --muted: #6b6f79;
-    --accent: #b8860b;
-    --der: #1f6fd0;
-    --die: #cf3b63;
-    --das: #1f8f63;
-  }
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f8f5ef;            /* warm ivory with slate text */
+  --card: #fffdf9;
+  --card2: #f0ede6;
+  --line: #e2ddd2;
+  --text: #222838;
+  --muted: #646b7d;
+  --accent: #4950b8;
+  --on-accent: #ffffff;
+  --ok: #1d8259;
+  --no: #c4383f;
+  --der: #1f6fd0;
+  --die: #c4335c;
+  --das: #1d8259;
+  --mark: rgba(245, 184, 0, 0.35);
+  --shadow: 0 10px 28px rgba(60, 50, 30, 0.10);
 }
 
 * { box-sizing: border-box; }
@@ -63,7 +71,7 @@ html, body {
   width: 30px; height: 30px;
   display: grid; place-items: center;
   background: var(--accent);
-  color: #14151a;
+  color: var(--on-accent);
   border-radius: 8px;
   font-weight: 800;
   font-size: 13px;
@@ -148,7 +156,7 @@ html, body {
 .badge:empty { display: none; }
 .badge {
   position: absolute; top: 3px; right: 6px;
-  background: var(--accent); color: #14151a;
+  background: var(--accent); color: var(--on-accent);
   font-size: 9px; font-weight: 750;
   min-width: 15px; padding: 1px 4px;
   border-radius: 7px;
@@ -201,7 +209,7 @@ html, body {
 }
 .btn:hover { border-color: var(--muted); }
 .btn:active { transform: scale(0.975); }
-.btn.primary { background: var(--accent); border-color: var(--accent); color: #14151a; font-weight: 650; }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-weight: 650; }
 .btn.ghost { background: none; }
 .btn.wide { width: 100%; }
 .btn.sm { padding: 7px 12px; font-size: 13px; }
@@ -218,7 +226,7 @@ html, body {
 }
 .chip.ghost { background: none; }
 .chip.toggle { cursor: pointer; }
-.chip.toggle.on { background: var(--accent); border-color: var(--accent); color: #14151a; }
+.chip.toggle.on { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
 
 .kbd {
   display: inline-block;
@@ -249,6 +257,7 @@ html, body {
 .timebar { height: 3px; background: var(--line); border-radius: 2px; overflow: hidden; margin-bottom: 14px; }
 .timebar-fill { height: 100%; background: var(--accent); transition: width 1s linear; }
 
+.row.wrap { flex-wrap: wrap; }
 .opts { display: grid; gap: 8px; width: 100%; }
 .opts.three { grid-template-columns: repeat(3, 1fr); }
 .opts.four { grid-template-columns: repeat(2, 1fr); }
@@ -308,13 +317,13 @@ html, body {
 
 /* ---------- kasus ------------------------------------------------------- */
 .sentence { font-size: 20px; line-height: 1.65; text-align: center; padding: 6px 0; }
-.gap {
+.sentence .gap {
   display: inline-block;
   min-width: 68px;
   border-bottom: 2px solid var(--accent);
   margin: 0 3px;
 }
-.gap.filled { color: var(--accent); font-weight: 650; border-color: transparent; }
+.sentence .gap.filled { color: var(--accent); font-weight: 650; border-color: transparent; }
 .why {
   background: var(--card2);
   border-left: 2px solid var(--accent);

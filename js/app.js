@@ -11,6 +11,7 @@
 
   function go(id) {
     var m = modeById(id);
+    if (m.id !== 'exam') { try { localStorage.setItem('gg.lastDrill', m.id); } catch (e) {} }
     if (current && current !== m && current.unmount) current.unmount();
     current = m;
     if (location.hash !== '#' + m.id) location.hash = m.id;
@@ -236,6 +237,11 @@
     var brand = el('div', 'brand');
     brand.appendChild(el('span', 'logo', 'GG'));
     brand.appendChild(el('span', 'brandname', 'Goethe Gym'));
+    brand.setAttribute('role', 'button');
+    brand.setAttribute('tabindex', '0');
+    brand.title = 'Home';
+    brand.addEventListener('click', function () { go('exam'); window.scrollTo(0, 0); });
+    brand.addEventListener('keydown', function (e) { if (e.key === 'Enter') go('exam'); });
     header.appendChild(brand);
 
     var stats = el('div', 'stats');
@@ -270,6 +276,17 @@
     ringText = el('span', 'ringtext', '0');
     ringWrap.appendChild(ringText);
     stats.appendChild(ringWrap);
+
+    var themeBtn = el('button', 'gear theme-toggle');
+    function paintTheme() {
+      var dark = window.GGTheme.theme() === 'dark';
+      themeBtn.textContent = dark ? '☀' : '☾';
+      themeBtn.title = dark ? 'Switch to light mode' : 'Switch to dark mode';
+      themeBtn.setAttribute('aria-label', themeBtn.title);
+    }
+    themeBtn.addEventListener('click', function () { window.GGTheme.toggle(); paintTheme(); });
+    paintTheme();
+    stats.appendChild(themeBtn);
 
     var gear = el('button', 'gear', '⚙');
     gear.title = 'Einstellungen';
@@ -334,6 +351,8 @@
     });
 
     GG.refreshHeader = refreshHeader;
+    GG.go = go;
+    GG.dueCount = dueCount;
 
     /* Keep the settings panel honest while a sync runs in the background. */
     GG.onSyncChange = function () {

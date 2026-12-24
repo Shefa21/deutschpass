@@ -1,6 +1,4 @@
-/* runner.js - the "exam" screen: home, then the running session.
-   Task texts and audio are not built yet (step 4 and 5); each part shows plain
-   answer controls so that timing and pacing can already be tried. */
+/* runner.js - the "exam" screen: home, then the running session and its results. */
 (function (GG) {
   'use strict';
   var el = GG.el, clear = GG.clear, Store = GG.ExamStore;
@@ -30,20 +28,80 @@
     };
   }
 
+  function view(name) {
+    var c = document.body.classList;
+    c.toggle('view-home', name === 'home');
+    c.toggle('view-exam', name === 'exam' || name === 'focus');
+    c.toggle('view-focus', name === 'focus');
+  }
+
   function home() {
     stopTimer();
+    GG.Audio.stop();
+    GG.Recorder.stop();
     s = null;
-    GG.ExamHome(root, lib, function (test, cfg) {
-      s = GG.Session.create(test, { mode: cfg.mode, module: cfg.module, timed: cfg.timed });
-      ctx = context(s);
-      save(); draw();
-    }, function () {
-      s = Store.session();
-      ctx = context(s);
-      if (!ctx) { alert('Der Test zu dieser Prüfung fehlt.'); Store.clearSession(); return home(); }
-      GG.Session.resume(s, Date.now());
-      save(); draw();
+    view('home');
+    GG.ExamHome(root, lib, {
+      start: function (test, cfg) {
+        GG.Recorder.reset();
+        s = GG.Session.create(test, { mode: cfg.mode, module: cfg.module, timed: cfg.timed });
+        ctx = context(s);
+        save(); draw(); window.scrollTo(0, 0);
+      },
+      resume: function () {
+        s = Store.session();
+        ctx = s && context(s);
+        if (!ctx) { alert('Der Test zu dieser Prüfung fehlt.'); Store.clearSession(); return home(); }
+        GG.Session.resume(s, Date.now());
+        save(); draw(); window.scrollTo(0, 0);
+      },
+      retry: function () {
+        view('exam');
+        GG.Review.retry(root, lib, home);
+        window.scrollTo(0, 0);
+      }
     });
+  }
+
+  /* Once per module: remember misses and count the answers for streak and XP. */
+  function record() {
+    var changed = false;
+    s.recorded = s.recorded || {};
+    Object.keys(s.results).forEach(function (m) {
+      if (s.recorded[m]) return;
+      s.recorded[m] = changed = true;
+      if (GG.Score.AUTO.indexOf(m) === -1) return;
+      Store.addMistakes(GG.Score.mistakes(ctx.test, m, s.answers));
+      ctx.test.modules[m].parts.forEach(function (p) {
+        p.items.forEach(function (it) {
+          if (s.answers[it.id]) GG.Store.record(GG.Score.correct(it, s.answers[it.id].value));
+        });
+      });
+    });
+    if (s.phase === 'finished' && !s.historyAt) {
+      s.historyAt = Date.now();
+      changed = true;
+      history();
+    }
+    if (changed) { save(); GG.refreshHeader(); }
+  }
+
+  function score(m) {
+    return GG.Score.module(ctx.spec, ctx.test, m, s.answers, s.self, ctx.rubrics);
+  }
+
+  function history() {
+    var scores = {};
+    s.modules.forEach(function (m) {
+      var sc = score(m);
+      scores[m] = {
+        seconds: s.results[m].seconds, timedOut: s.results[m].timedOut,
+        right: sc ? sc.right : null, total: sc ? sc.total : null,
+        points: sc ? sc.points : null, max: sc ? sc.max : null,
+        slow: s.results[m].parts.filter(function (p) { return p.flag === 'slow'; }).length
+      };
+    });
+    Store.saveHistory({ at: s.historyAt, testId: s.testId, title: ctx.test.title, mode: s.mode, modules: scores });
   }
 
   /* ---------- clock ----------------------------------------------------- */
@@ -88,9 +146,12 @@
   /* ---------- screens --------------------------------------------------- */
   function draw() {
     stopTimer();
+    GG.Audio.stop();
+    GG.Recorder.stop();
     clear(root);
     clockNode = partNode = bannerNode = null;
     if (!s) return home();
+    view(s.phase === 'run' || s.phase === 'prep' ? 'focus' : 'exam');
     if (s.phase === 'ready') ready();
     else if (s.phase === 'prep') prep();
     else if (s.phase === 'run') running();
@@ -102,7 +163,8 @@
   }
 
   function ready() {
-    var mod = ctx.spec.modules[GG.Session.moduleId(s)];
+    var m = GG.Session.moduleId(s);
+    var mod = ctx.spec.modules[m];
     var c = el('div', 'card center');
     c.appendChild(el('div', 'muted sm', ctx.test.title + ' · Modul ' + (s.index + 1) + ' von ' + s.modules.length));
     c.appendChild(el('h2', '', name()));
@@ -111,10 +173,33 @@
       : 'Ohne Zeitlimit. Die Uhr pausiert, wenn du die Seite verlässt.'));
     var prepSec = GG.Session.prepSeconds(s, ctx);
     if (prepSec) c.appendChild(el('p', 'muted sm', 'Zuerst ' + fmt(prepSec) + ' Vorbereitungszeit.'));
+    if (m === 'hoeren') {
+      c.appendChild(el('p', 'muted sm', GG.Audio.supported()
+        ? (s.timed ? 'Jeder Text läuft nur so oft wie in der Prüfung. Prüfe vorher deine Lautstärke.' : 'Du kannst jeden Text beliebig oft hören.')
+        : 'Dieser Browser hat keine Sprachausgabe. Hören geht hier nicht.'));
+      if (GG.Audio.supported()) {
+        var note = el('p', 'muted sm');
+        c.appendChild(button('🔊 Stimme testen', 'btn ghost sm', function () {
+          note.textContent = GG.Audio.hasGerman() ? '' : 'Keine deutsche Stimme gefunden. Installiere eine deutsche Sprachausgabe in den Systemeinstellungen.';
+          GG.Audio.play([{ voice: 'f', text: 'Guten Tag. Hören Sie mich gut?' }], function (ok) {
+            if (!ok) note.textContent = 'Die Sprachausgabe hat nicht gestartet.';
+          });
+        }));
+        c.appendChild(note);
+      }
+    }
+    if (!s.timed && GG.Score.AUTO.indexOf(m) !== -1) {
+      var instant = button('Sofort-Feedback', 'chip toggle' + (s.instant ? ' on' : ''), function () {
+        s.instant = !s.instant;
+        instant.classList.toggle('on', s.instant);
+        save();
+      });
+      c.appendChild(instant);
+    }
     c.appendChild(button('Modul beginnen', 'btn primary wide', function () {
-      GG.Session.start(s, ctx, Date.now()); save(); draw();
+      GG.Session.start(s, ctx, Date.now()); save(); draw(); window.scrollTo(0, 0);
     }));
-    c.appendChild(button('Zur Auswahl', 'btn ghost sm', home));
+    c.appendChild(button('Zur Übersicht', 'btn ghost sm', home));
     root.appendChild(c);
   }
 
@@ -129,16 +214,17 @@
     root.appendChild(c);
   }
 
-  function missing(parts) {
-    var n = 0;
+  function counts(parts) {
+    var total = 0, done = 0;
     parts.forEach(function (p) {
-      (p.items || [p]).forEach(function (x) { if (!s.answers[x.id]) n++; });
+      (p.items || [p]).forEach(function (x) { total++; if (s.answers[x.id]) done++; });
     });
-    return n;
+    return { total: total, done: done };
   }
 
   function running() {
-    var parts = ctx.test.modules[GG.Session.moduleId(s)].parts;
+    var m = GG.Session.moduleId(s);
+    var parts = ctx.test.modules[m].parts;
     var part = parts[s.part];
 
     var head = el('div', 'exam-bar');
@@ -150,6 +236,18 @@
     clockNode = el('div', 'clock');
     clockNode.setAttribute('role', 'timer');
     head.appendChild(clockNode);
+    var track = el('div', 'progress');
+    var fill = el('div', 'progress-fill');
+    var tally = el('div', 'muted xs');
+    function progress() {
+      var n = counts(parts);
+      fill.style.width = (100 * n.done / n.total) + '%';
+      tally.textContent = n.done + ' von ' + n.total + ' beantwortet';
+    }
+    track.appendChild(fill);
+    head.appendChild(track);
+    head.appendChild(tally);
+    progress();
     root.appendChild(head);
 
     bannerNode = el('div', 'exam-banner');
@@ -159,116 +257,213 @@
 
     var tabs = el('div', 'tabs');
     parts.forEach(function (p, i) {
-      tabs.appendChild(button('Teil ' + (i + 1), 'tab' + (i === s.part ? ' on' : ''), function () {
-        GG.Session.goPart(s, ctx, i, Date.now()); save(); draw();
-      }));
+      tabs.appendChild(button('Teil ' + (i + 1), 'tab' + (i === s.part ? ' on' : ''), function () { move(i); }));
     });
     root.appendChild(tabs);
 
-    var c = el('div', 'card');
-    c.appendChild(el('p', '', part.instructions || ''));
-    c.appendChild(el('div', 'why', 'Platzhalter: Texte, Audio und Aufgabenblätter folgen in Schritt 4 und 5. ' +
-      'Die Antwortfelder sind schon echt, damit du Zeit und Tempo testen kannst.'));
-    if (part.items) part.items.forEach(function (item, i) { c.appendChild(itemRow(part, item, i)); });
-    else c.appendChild(taskRow(part));
+    var c = el('div', 'card task-card');
+    c.appendChild(el('p', 'instructions', part.instructions || ''));
+    if (GG.Score.AUTO.indexOf(m) !== -1) autoPart(c, m, part, progress);
+    else GG.Tasks.render(c, part, {
+      session: s, value: value, put: put, progress: progress, save: save,
+      /* Model phrases are help, so a mock keeps them locked. */
+      locked: s.mode === 'mock',
+      rule: ((ctx.spec.modules[m].parts || []).filter(function (r) { return r.id === part.id; })[0]) || {},
+      rubrics: ctx.rubrics
+    });
     root.appendChild(c);
 
     var nav = el('div', 'row between exam-nav');
-    var back = button('← Zurück', 'btn ghost', function () {
-      GG.Session.goPart(s, ctx, s.part - 1, Date.now()); save(); draw();
-    });
+    var back = button('← Zurück', 'btn ghost', function () { move(s.part - 1); });
     back.disabled = s.part === 0;
     nav.appendChild(back);
-    if (s.part < parts.length - 1) {
-      nav.appendChild(button('Weiter →', 'btn', function () {
-        GG.Session.goPart(s, ctx, s.part + 1, Date.now()); save(); draw();
-      }));
-    }
+    if (s.part < parts.length - 1) nav.appendChild(button('Weiter →', 'btn', function () { move(s.part + 1); }));
     nav.appendChild(button('Modul abgeben', 'btn primary', function () {
-      var n = missing(parts);
-      if (!confirm((n ? n + ' Aufgaben sind noch offen. ' : '') + 'Modul wirklich abgeben?')) return;
+      var n = counts(parts);
+      var open = n.total - n.done;
+      if (!confirm((open ? open + ' Aufgaben sind noch offen. ' : '') + 'Modul wirklich abgeben?')) return;
       /* The clock may have run out while the dialog was open. */
       beat();
-      if (s.phase === 'run') { GG.Session.submit(s, ctx, Date.now(), false); save(); draw(); }
+      if (s.phase === 'run') { GG.Session.submit(s, ctx, Date.now(), false); save(); draw(); window.scrollTo(0, 0); }
     }));
     root.appendChild(nav);
+    root.appendChild(button(s.timed ? 'Verlassen (die Zeit läuft weiter)' : 'Verlassen (wird pausiert)', 'btn ghost sm', function () {
+      pause();
+      home();
+    }));
   }
 
-  function record(key, value) {
-    GG.Session.answer(s, key, value, Date.now());
+  function move(i) {
+    GG.Session.goPart(s, ctx, i, Date.now()); save(); draw(); window.scrollTo(0, 0);
+  }
+
+  function value(id) { return s.answers[id] ? s.answers[id].value : undefined; }
+  function put(key, v) {
+    GG.Session.answer(s, key, v, Date.now());
     save();
   }
 
-  function itemRow(part, item, i) {
-    var row = el('div', 'exam-item');
-    row.appendChild(el('div', 'sm', (i + 1) + '. ' + (item.prompt || '')));
-    var choices = item.options
-      ? item.options.map(function (o) { return [o.id, o.id]; })
-      : part.type === 'true_false' ? [['richtig', 'Richtig'], ['falsch', 'Falsch']]
-      : part.type === 'yes_no' ? [['ja', 'Ja'], ['nein', 'Nein']] : null;
-    var given = s.answers[item.id] ? s.answers[item.id].value : '';
-    if (!choices) {
-      var input = el('input', 'input sm');
-      input.value = given;
-      input.setAttribute('aria-label', item.prompt || item.id);
-      input.addEventListener('change', function () { record(item.id, input.value.trim()); });
-      row.appendChild(input);
-      return row;
+  /* Lesen and Hören. In a timed run nothing is revealed until the end. */
+  function autoPart(card, m, part, progress) {
+    var instant = !s.timed && s.instant;
+    var rule = ((ctx.spec.modules[m].parts || []).filter(function (r) { return r.id === part.id; })[0]) || {};
+    var slots = {}, players = [];
+
+    function fill(item) {
+      var slot = slots[item.id];
+      clear(slot);
+      if (instant && s.answers[item.id]) slot.appendChild(GG.Parts.feedback(part, item, value(item.id), false));
     }
-    var btns = el('div', 'row gap');
-    choices.forEach(function (ch) {
-      var b = button(ch[1], 'chip toggle' + (given === ch[0] ? ' on' : ''), function () {
-        record(item.id, ch[0]);
-        Array.prototype.forEach.call(btns.children, function (x) { x.classList.toggle('on', x === b); });
+
+    function paintPlayers(busy) {
+      players.forEach(function (p) {
+        var limit = s.timed ? rule.plays || 1 : 0;
+        var left = limit ? Math.max(0, limit - ((s.plays || {})[p.text.id] || 0)) : null;
+        p.button.disabled = !!busy || left === 0;
+        p.button.textContent = busy === p.text.id ? '♪ läuft …' : '▶ Anhören';
+        p.note.textContent = left === null ? 'beliebig oft' : 'noch ' + left + ' von ' + limit + ' Mal';
       });
-      btns.appendChild(b);
-    });
-    row.appendChild(btns);
-    return row;
+    }
+
+    var opts = {
+      offset: GG.Parts.offset(ctx.test.modules[m], part),
+      value: value,
+      locked: function (id) { return instant && !!s.answers[id]; },
+      onAnswer: function (id, v) {
+        if (instant && s.answers[id]) return;
+        put(id, v);
+        progress();
+        var item = part.items.filter(function (x) { return x.id === id; })[0];
+        fill(item);
+        if (instant) Array.prototype.forEach.call(slots[id].previousSibling.querySelectorAll('button, input'), function (b) { b.disabled = true; });
+      },
+      after: function (item) {
+        slots[item.id] = el('div');
+        fill(item);
+        return slots[item.id];
+      }
+    };
+
+    if (m === 'hoeren') opts.play = function (text) {
+      var box = el('div', 'player');
+      box.appendChild(el('div', 'source-title', text.title || 'Hörtext'));
+      var p = { text: text, note: el('span', 'muted sm') };
+      p.button = button('▶ Anhören', 'btn', function () {
+        var limit = s.timed ? rule.plays || 1 : 0;
+        if (!GG.Session.play(s, text.id, limit)) return;
+        save();
+        paintPlayers(text.id);
+        GG.Audio.play(text.lines, function (ok) {
+          if (!s) return;
+          if (!ok) { GG.Session.refund(s, text.id); save(); banner('Die Sprachausgabe hat nicht gestartet.'); }
+          paintPlayers();
+        });
+      });
+      var row = el('div', 'row gap');
+      row.appendChild(p.button);
+      row.appendChild(p.note);
+      box.appendChild(row);
+      players.push(p);
+      return box;
+    };
+
+    GG.Parts.render(card, part, opts);
+    paintPlayers();
   }
 
-  function taskRow(part) {
-    var done = !!s.answers[part.id];
-    var b = button(done ? 'Erledigt ✓' : 'Als erledigt markieren', 'chip toggle' + (done ? ' on' : ''), function () {
-      record(part.id, s.answers[part.id] ? '' : 'done');
-      draw();
+  function table(rows) {
+    var t = el('table', 'exam-table');
+    rows.forEach(function (cells, i) {
+      var tr = el('tr');
+      cells.forEach(function (c) { tr.appendChild(el(i ? 'td' : 'th', c.cls || '', c.cls ? c.text : c)); });
+      t.appendChild(tr);
     });
-    var row = el('div', 'row');
-    row.appendChild(b);
-    return row;
+    return t;
   }
 
-  function resultCard(m) {
+  function resultCard(m, withScore) {
     var r = s.results[m];
+    var sc = withScore ? score(m) : null;
     var c = el('div', 'card');
-    c.appendChild(el('h2', '', GG.ExamNames[m] + ': Tempo'));
+    c.appendChild(el('h2', '', GG.ExamNames[m]));
+    if (sc) c.appendChild(el('div', 'score', sc.self
+      ? num(sc.points) + ' von ' + num(sc.max) + ' Punkten (Selbsteinschätzung)'
+      : sc.right + ' / ' + sc.total + ' richtig'));
     c.appendChild(el('div', 'muted sm', fmt(r.seconds) + ' gebraucht' +
       (r.timedOut ? ' · Zeit abgelaufen, automatisch abgegeben' : '')));
-    var table = el('table', 'exam-table');
-    var head = el('tr');
-    ['Teil', 'Zeit', 'Ziel', 'Offen', 'Tempo'].forEach(function (h) { head.appendChild(el('th', '', h)); });
-    table.appendChild(head);
+    var rows = [['Teil', 'Zeit', 'Ziel', 'Offen', 'Tempo']];
+    if (sc) rows[0].splice(1, 0, sc.self ? 'Roh' : 'Richtig');
     r.parts.forEach(function (p, i) {
-      var tr = el('tr');
-      [String(i + 1), fmt(p.seconds), fmt(p.budget), String(p.total - p.answered)].forEach(function (v) {
-        tr.appendChild(el('td', '', v));
-      });
-      tr.appendChild(el('td', 'flag-' + p.flag, FLAGS[p.flag]));
-      table.appendChild(tr);
+      var row = [String(i + 1), fmt(p.seconds), fmt(p.budget), String(p.total - p.answered),
+        { cls: 'flag-' + p.flag, text: FLAGS[p.flag] }];
+      if (sc) row.splice(1, 0, sc.self
+        ? num(sc.parts[i].points) + '/' + num(sc.parts[i].max)
+        : sc.parts[i].right + '/' + sc.parts[i].total);
+      rows.push(row);
     });
-    c.appendChild(table);
+    c.appendChild(table(rows));
+    return c;
+  }
+
+  function num(n) { return String(Math.round(n * 10) / 10).replace('.', ','); }
+
+  function verdictCard() {
+    var scores = {};
+    s.modules.forEach(function (m) { scores[m] = score(m); });
+    var c = el('div', 'card');
+    c.appendChild(el('h2', '', 'Ergebnis'));
+    GG.Score.verdicts(ctx.spec, scores).forEach(function (v) {
+      if (!v.scored.length) return;
+      var line = v.label + ': ' + num(v.points) + ' von ' + v.max + ' Punkten';
+      if (v.status === 'pass') line += ' · bestanden ✓';
+      else if (v.status === 'fail') line += v.floorFailed ? ' · nicht bestanden (Mindestpunkte verfehlt)' : ' · nicht bestanden';
+      else line += ' aus ' + v.scored.map(function (m) { return GG.ExamNames[m]; }).join(' + ') +
+        '. Zum Bestehen (' + v.pass + ') fehlen ' + num(v.needed) + ' aus ' +
+        v.open.map(function (m) { return GG.ExamNames[m]; }).join(' + ') + '. Bewerte dich dafür unten selbst.';
+      c.appendChild(el('p', 'verdict-' + v.status, line));
+      if (v.scored.some(function (m) { return scores[m].self; })) c.appendChild(el('p', 'muted sm',
+        'Schreiben und Sprechen hast du selbst bewertet. Prüfer können strenger sein.'));
+    });
     return c;
   }
 
   function done() {
+    record();
     var finished = s.phase === 'finished';
-    if (finished) s.modules.forEach(function (m) { root.appendChild(resultCard(m)); });
-    else root.appendChild(resultCard(GG.Session.moduleId(s)));
-    root.appendChild(el('p', 'muted sm center-text', 'Punkte und Ergebnis folgen in Schritt 6.'));
-    var label = finished ? 'Zur Auswahl' : s.index + 1 < s.modules.length ? 'Nächstes Modul' : 'Gesamtübersicht';
+    var shown = finished ? s.modules : [GG.Session.moduleId(s)];
+    /* In a mock, answers stay hidden until the whole exam is over. */
+    var reveal = finished || s.mode !== 'mock';
+    var reviewable = reveal && shown.some(function (m) { return GG.Score.AUTO.indexOf(m) !== -1; });
+    if (finished && s.mode === 'mock') root.appendChild(verdictCard());
+    shown.forEach(function (m) {
+      root.appendChild(resultCard(m, reveal));
+      if (reveal && GG.Score.AUTO.indexOf(m) === -1) root.appendChild(GG.Tasks.assess({
+        session: s, test: ctx.test, spec: ctx.spec, rubrics: ctx.rubrics, module: m,
+        rate: function (key, points) {
+          s.self = s.self || {};
+          s.self[key] = points;
+          save();
+          if (s.historyAt) history();
+          var y = window.scrollY;
+          draw();
+          window.scrollTo(0, y);
+        }
+      }));
+    });
+    if (!reveal) root.appendChild(el('p', 'muted sm center-text', 'Lösungen und Punkte siehst du nach dem letzten Modul.'));
+    if (reviewable) {
+      root.appendChild(button('Antworten mit Belegen ansehen', 'btn wide', function () {
+        GG.Review.review(root, { test: ctx.test, spec: ctx.spec, answers: s.answers, modules: shown }, draw);
+      }));
+      var open = Store.mistakes().length;
+      if (open && finished) root.appendChild(button('Fehler wiederholen (' + open + ')', 'btn wide', function () {
+        Store.clearSession(); s = null; view('exam'); GG.Review.retry(root, lib, home);
+      }));
+    }
+    var label = finished ? 'Zur Übersicht' : s.index + 1 < s.modules.length ? 'Nächstes Modul' : 'Gesamtergebnis';
     root.appendChild(button(label, 'btn primary wide', function () {
       if (finished) { Store.clearSession(); return home(); }
-      GG.Session.next(s); save(); draw();
+      GG.Session.next(s); save(); draw(); window.scrollTo(0, 0);
     }));
   }
 
@@ -285,10 +480,13 @@
 
   var Exam = {
     id: 'exam', title: 'Prüfung simulieren',
-    hint: 'Zeitlimit und Tempo wie in der Prüfung',
+    hint: '',
     mount: function (node) {
+      /* The header logo remounts this screen without unmounting it first. */
+      if (alive) { pause(); stopTimer(); GG.Audio.stop(); GG.Recorder.stop(); }
       root = el('div', 'exam');
       node.appendChild(root);
+      view('home');
       alive = true;
       s = null;
       var mine = root;
@@ -304,7 +502,7 @@
           : 'Die Prüfungsdaten konnten nicht geladen werden: ' + e.message));
       });
     },
-    unmount: function () { pause(); stopTimer(); alive = false; s = null; }
+    unmount: function () { pause(); stopTimer(); GG.Audio.stop(); GG.Recorder.stop(); view(''); alive = false; s = null; }
   };
 
   GG.modes.push(Exam);

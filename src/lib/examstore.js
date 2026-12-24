@@ -2,7 +2,10 @@
    Its own localStorage keys, so none of this goes through account sync. */
 (function (GG) {
   'use strict';
-  var KEY = { session: 'gg.exam.session.v1', config: 'gg.exam.config.v1' };
+  var KEY = {
+    session: 'gg.exam.session.v1', config: 'gg.exam.config.v1',
+    mistakes: 'gg.exam.mistakes.v1', history: 'gg.exam.history.v1'
+  };
   var cache = {};
 
   function json(path) {
@@ -41,6 +44,32 @@
         module: c.module || 'lesen', timed: c.timed !== false, testId: c.testId || null
       };
     },
-    saveConfig: function (c) { GG.saveRaw(KEY.config, c); }
+    saveConfig: function (c) { GG.saveRaw(KEY.config, c); },
+
+    /* Questions missed in Lesen and Hören, waiting for another go. */
+    mistakes: function () { return read(KEY.mistakes, []); },
+    addMistakes: function (list) {
+      var all = read(KEY.mistakes, []);
+      list.forEach(function (m) {
+        var known = all.some(function (x) { return x.testId === m.testId && x.itemId === m.itemId; });
+        if (!known) all.push(m);
+      });
+      GG.saveRaw(KEY.mistakes, all);
+    },
+    removeMistake: function (testId, itemId) {
+      GG.saveRaw(KEY.mistakes, read(KEY.mistakes, []).filter(function (x) {
+        return !(x.testId === testId && x.itemId === itemId);
+      }));
+    },
+
+    /* Newest first, last 20 sittings. */
+    history: function () { return read(KEY.history, []); },
+    /* Adds a sitting, or replaces it after a self-assessment changed. */
+    saveHistory: function (entry) {
+      var all = read(KEY.history, []);
+      var i = all.map(function (x) { return x.at; }).indexOf(entry.at);
+      if (i === -1) all.unshift(entry); else all[i] = entry;
+      GG.saveRaw(KEY.history, all.slice(0, 20));
+    }
   };
 })(window.GG);

@@ -1,119 +1,361 @@
-/* home.js - the exam configurator. GG.ExamHome(root, lib, onStart, onResume). */
+/* home.js - the landing page: seasonal hero, exam picker, progress and drills.
+   GG.ExamHome(root, lib, { start(test, cfg), resume(), retry() }) */
 (function (GG) {
   'use strict';
   var el = GG.el, clear = GG.clear;
 
-  var BODIES = [['goethe', 'Goethe'], ['oesd', 'ÖSD'], ['combined', 'Kombiniert']];
-  var LEVELS = [['A1', 'A1'], ['A2', 'A2'], ['B1', 'B1'], ['B2', 'B2']];
-  var MODES = [['mock', 'Voller Mock (mit Zeit)'], ['practice', 'Einzelmodul']];
   var NAMES = { hoeren: 'Hören', lesen: 'Lesen', schreiben: 'Schreiben', sprechen: 'Sprechen' };
+  var BODIES = [['goethe', 'Goethe'], ['oesd', 'ÖSD'], ['combined', 'Combined']];
+  var LEVELS = ['A1', 'A2', 'B1', 'B2'];
+  var SEASONS = [['auto', '⟳', 'Auto'], ['spring', '🌸', 'Spring'], ['summer', '☀️', 'Summer'],
+    ['autumn', '🍂', 'Autumn'], ['winter', '❄️', 'Winter']];
+  var GREETING = {
+    spring: ['Frühlingsgefühle', 'Fresh start. A little every day goes a long way.'],
+    summer: ['Schönen Sommer', 'Long days: room for one full mock this week.'],
+    autumn: ['Goldener Herbst', 'Settle in. Steady practice builds exam calm.'],
+    winter: ['Schöne Winterzeit', 'Warm drink, quiet room, one module at a time.']
+  };
 
+  var ICONS = {
+    vokabeln: 'M4 5h7a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H4zM20 5h-5a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h5z',
+    artikel: 'M5 19 10 5h1l5 14M7 14h7M18 8v11',
+    verben: 'M4 9a8 8 0 0 1 14-3l2 2M20 4v4h-4M20 15a8 8 0 0 1-14 3l-2-2M4 20v-4h4',
+    kasus: 'M5 5h6v6H5zM13 13h6v6h-6zM11 8h5v5M8 11v5h5',
+    lesen: 'M6 3h9l4 4v14H6zM14 3v5h5M9 12h7M9 16h7',
+    hoeren: 'M4 14v-2a8 8 0 0 1 16 0v2M4 14h4v6H5a1 1 0 0 1-1-1zM20 14h-4v6h3a1 1 0 0 0 1-1z',
+    schreiben: 'M4 20l1-4L16 5l3 3L8 19zM14 7l3 3',
+    sprechen: 'M9 6a3 3 0 0 1 6 0v5a3 3 0 0 1-6 0zM5 11a7 7 0 0 0 14 0M12 18v3'
+  };
+  var DRILLS = [
+    ['vokabeln', 'Vokabeln', 'Spaced-repetition cards'], ['artikel', 'Artikel', 'der · die · das against the clock'],
+    ['verben', 'Verben', 'Conjugation and past forms'], ['kasus', 'Kasus', 'Cases and prepositions'],
+    ['lesen', 'Lesen', 'Short reading drills'], ['hoeren', 'Hören', 'Short listening drills'],
+    ['schreiben', 'Schreiben', 'Writing tasks'], ['sprechen', 'Sprechen', 'Speaking prompts']
+  ];
+
+  function icon(id) {
+    var span = el('span', 'tile-icon');
+    span.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + ICONS[id] + '"/></svg>';
+    return span;
+  }
+  function button(label, cls, fn) {
+    var b = el('button', cls, label);
+    b.addEventListener('click', fn);
+    return b;
+  }
   function chips(list, value, pick) {
     var row = el('div', 'row gap wrap');
     list.forEach(function (o) {
-      var b = el('button', 'chip toggle' + (o[0] === value ? ' on' : ''), o[1]);
+      var b = button(o[1], 'chip toggle' + (o[0] === value ? ' on' : ''), function () { pick(o[0]); });
       b.setAttribute('aria-pressed', o[0] === value ? 'true' : 'false');
-      b.addEventListener('click', function () { pick(o[0]); });
       row.appendChild(b);
     });
     return row;
   }
+  function panel(cls, title) {
+    var p = el('section', 'panel ' + cls);
+    if (title) p.appendChild(el('h2', '', title));
+    return p;
+  }
+  function label(text) { return el('div', 'label', text); }
 
-  function field(card, label, node) {
-    card.appendChild(el('div', 'navgroup-label', label));
-    card.appendChild(node);
+  function specFor(lib, test) {
+    return GG.Session.resolveSpec(lib.specs, test.body + '-' + test.level.toLowerCase());
+  }
+  function testsFor(lib, body, level) {
+    return lib.tests.filter(function (t) {
+      return t.level === level && (body === 'combined' || t.body === body);
+    });
+  }
+  function mockable(lib, tests) {
+    return tests.filter(function (t) { return !GG.Session.blockers(specFor(lib, t), t).length; });
   }
 
-  function rules(specs, cfg) {
-    var box = el('div', 'why');
-    var spec = GG.Session.resolveSpec(specs, cfg.body + '-' + cfg.level.toLowerCase());
-    if (!spec) { box.textContent = 'Für diese Auswahl gibt es keine Prüfung.'; return box; }
-    box.appendChild(el('b', '', spec.name));
-    box.appendChild(el('div', '', GG.Session.ORDER.map(function (m) {
-      var mod = spec.modules[m];
-      return NAMES[m] + ' ' + mod.minutes + ' Min' + (mod.prepMinutes ? ' + ' + mod.prepMinutes + ' Vorbereitung' : '');
-    }).join(' · ')));
-    box.appendChild(el('div', '', 'Bestehen: ' + spec.groups.map(function (g) {
-      return g.label + ' ' + g.pass + '/' + g.max;
-    }).join(' und ') + (GG.Session.ORDER.some(function (m) { return spec.modules[m].min; }) ? ', mit Mindestpunkten pro Teil' : '')));
-    box.appendChild(el('div', '', 'Wörterbuch: ' +
-      (spec.dictionary === null ? 'nicht bestätigt' : spec.dictionary ? 'erlaubt' : 'nicht erlaubt')));
+  /* ---------- hero ------------------------------------------------------ */
+  function particles(season) {
+    var box = el('div', 'fx fx-' + season);
+    box.setAttribute('aria-hidden', 'true');
+    for (var i = 0; i < 22; i++) {
+      var p = el('i');
+      /* Spread evenly, then jitter, so they never clump. */
+      p.style.left = ((i * 4.6 + Math.random() * 4) % 100) + '%';
+      p.style.animationDelay = (-Math.random() * 14) + 's';
+      p.style.animationDuration = (9 + Math.random() * 9) + 's';
+      p.style.setProperty('--size', (5 + Math.random() * 8).toFixed(1) + 'px');
+      box.appendChild(p);
+    }
     return box;
   }
 
-  GG.ExamHome = function (root, lib, onStart, onResume) {
+  function greeting(now) {
+    var h = now.getHours();
+    var hello = h < 11 ? 'Guten Morgen' : h < 18 ? 'Guten Tag' : 'Guten Abend';
+    var season = window.GGTheme.season();
+    var special = now.getMonth() === 11 && now.getDate() >= 20 && now.getDate() <= 26 &&
+      window.GGTheme.chosenSeason() === 'auto';
+    return { hello: hello + ' · ' + (special ? 'Frohe Weihnachten' : GREETING[season][0]), line: GREETING[season][1] };
+  }
+
+  GG.ExamHome = function (root, lib, on) {
     var cfg = GG.ExamStore.config();
+    var note = '';
 
     function set(k, v) { cfg[k] = v; GG.ExamStore.saveConfig(cfg); draw(); }
 
-    function draw() {
-      clear(root);
-      var running = GG.ExamStore.session();
-      if (running && running.phase !== 'finished') {
-        var r = el('div', 'card exam-resume');
-        r.appendChild(el('h2', '', 'Laufende Prüfung'));
-        r.appendChild(el('p', 'muted sm', running.testId + ' · ' + NAMES[GG.Session.moduleId(running)] +
-          (running.phase === 'run' || running.phase === 'prep'
-          ? (running.timed ? ' · die Zeit läuft weiter' : ' · pausiert') : '')));
-        var rr = el('div', 'row gap');
-        var go = el('button', 'btn primary', 'Fortsetzen');
-        go.addEventListener('click', onResume);
-        var drop = el('button', 'btn ghost danger', 'Verwerfen');
-        drop.addEventListener('click', function () {
-          if (!confirm('Diese Prüfung wirklich verwerfen?')) return;
-          GG.ExamStore.clearSession();
-          draw();
-        });
-        rr.appendChild(go); rr.appendChild(drop);
-        r.appendChild(rr);
-        root.appendChild(r);
-      }
+    function running() {
+      var s = GG.ExamStore.session();
+      return s && s.phase !== 'finished' ? s : null;
+    }
 
-      var card = el('div', 'card');
-      card.appendChild(el('h2', '', 'Prüfung wählen'));
-      field(card, 'Prüfung', chips(BODIES, cfg.body, function (v) { set('body', v); }));
-      field(card, 'Niveau', chips(LEVELS, cfg.level, function (v) { set('level', v); }));
-      field(card, 'Modus', chips(MODES, cfg.mode, function (v) { set('mode', v); }));
+    function begin(test, options) {
+      if (running() && !confirm('Your current exam will be discarded. Continue?')) return;
+      on.start(test, options);
+    }
 
-      if (cfg.mode === 'practice') {
-        field(card, 'Modul', chips(GG.Session.ORDER.map(function (m) { return [m, NAMES[m]]; }),
-          cfg.module, function (v) { set('module', v); }));
-        field(card, 'Zeit', chips([[true, 'Mit Zeit'], [false, 'Ohne Zeit']], cfg.timed, function (v) { set('timed', v); }));
-      }
+    function quickMock() {
+      var test = mockable(lib, testsFor(lib, cfg.body === 'combined' ? 'goethe' : cfg.body, cfg.level))[0];
+      if (test) return begin(test, { mode: 'mock', timed: true });
+      note = 'There is no full mock for this choice yet. Goethe A1 has one.';
+      draw();
+      var picker = root.querySelector('.p-exam');
+      if (picker) picker.scrollIntoView({ behavior: 'smooth' });
+    }
 
-      if (cfg.body !== 'combined') card.appendChild(rules(lib.specs, cfg));
+    function carryOn() {
+      if (running()) return on.resume();
+      if (GG.ExamStore.mistakes().length) return on.retry();
+      var last = null;
+      try { last = localStorage.getItem('gg.lastDrill'); } catch (e) {}
+      GG.go(last || 'vokabeln');
+    }
 
-      var tests = lib.tests.filter(function (t) {
-        return t.level === cfg.level && (cfg.body === 'combined' || t.body === cfg.body);
+    function hero() {
+      var h = el('section', 'hero');
+      h.appendChild(particles(window.GGTheme.season()));
+
+      var seasons = el('div', 'seasons');
+      seasons.setAttribute('role', 'group');
+      seasons.setAttribute('aria-label', 'Seasonal theme');
+      SEASONS.forEach(function (o) {
+        var on_ = window.GGTheme.chosenSeason() === o[0];
+        var b = button(o[1], 'season' + (on_ ? ' on' : ''), function () { window.GGTheme.setSeason(o[0]); draw(); });
+        b.title = o[2];
+        b.setAttribute('aria-label', o[2]);
+        b.setAttribute('aria-pressed', on_ ? 'true' : 'false');
+        seasons.appendChild(b);
       });
+      h.appendChild(seasons);
+
+      var g = greeting(new Date());
+      var copy = el('div', 'hero-copy');
+      copy.appendChild(el('div', 'hello', g.hello));
+      copy.appendChild(el('h1', '', 'Walk into your German exam knowing what to expect.'));
+      copy.appendChild(el('p', '', 'Goethe and ÖSD practice with real exam timing, pacing feedback and proof for every answer. ' + g.line));
+      var cta = el('div', 'cta');
+      cta.appendChild(button('Start Timed Full Mock', 'btn primary big-btn', quickMock));
+      cta.appendChild(button(running() ? 'Resume Exam' : 'Continue Practice', 'btn big-btn glass', carryOn));
+      copy.appendChild(cta);
+      h.appendChild(copy);
+
+      var goal = GG.Store.settings.goal || 30, n = GG.Store.todayCount();
+      var float = el('div', 'float-card');
+      float.appendChild(label('Today'));
+      float.appendChild(el('div', 'float-num', n + ' / ' + goal));
+      var track = el('div', 'progress');
+      var fill = el('div', 'progress-fill');
+      fill.style.width = Math.min(100, 100 * n / goal) + '%';
+      track.appendChild(fill);
+      float.appendChild(track);
+      float.appendChild(el('div', 'muted sm', n >= goal ? 'Daily goal reached ✓' : (goal - n) + ' answers to your daily goal'));
+      h.appendChild(float);
+      return h;
+    }
+
+    /* ---------- exam picker --------------------------------------------- */
+    function levelCards() {
+      var grid = el('div', 'levels');
+      LEVELS.forEach(function (lv) {
+        var tests = testsFor(lib, cfg.body, lv);
+        var kind = mockable(lib, tests).length ? ['Full mock', 'full']
+          : tests.length ? ['Practice test', 'part'] : ['Quick drills', 'drill'];
+        var b = button('', 'level' + (cfg.level === lv ? ' on' : ''), function () { note = ''; set('level', lv); });
+        b.appendChild(el('span', 'level-name', lv));
+        b.appendChild(el('span', 'ready ready-' + kind[1], kind[0]));
+        b.setAttribute('aria-pressed', cfg.level === lv ? 'true' : 'false');
+        grid.appendChild(b);
+      });
+      return grid;
+    }
+
+    function rules() {
+      var spec = GG.Session.resolveSpec(lib.specs, cfg.body + '-' + cfg.level.toLowerCase());
+      if (!spec) return null;
+      var box = el('div', 'rules');
+      box.appendChild(el('b', '', spec.name));
+      var times = el('div', 'times');
+      GG.Session.ORDER.forEach(function (m) {
+        var mod = spec.modules[m];
+        var t = el('span', 'time', NAMES[m] + ' ' + mod.minutes + '′');
+        if (mod.prepMinutes) t.title = mod.prepMinutes + ' minutes preparation';
+        times.appendChild(t);
+      });
+      box.appendChild(times);
+      box.appendChild(el('div', 'muted sm', 'Pass: ' + spec.groups.map(function (g) {
+        return g.label + ' ' + g.pass + '/' + g.max;
+      }).join(' and ') + ' · Dictionary ' +
+        (spec.dictionary === null ? 'not confirmed' : spec.dictionary ? 'allowed' : 'not allowed')));
+      return box;
+    }
+
+    function picker() {
+      var p = panel('p-exam', 'Your exam');
+      p.appendChild(label('Exam body'));
+      p.appendChild(chips(BODIES, cfg.body, function (v) { note = ''; set('body', v); }));
+      p.appendChild(label('Level'));
+      p.appendChild(levelCards());
+      p.appendChild(label('Mode'));
+      p.appendChild(chips([['mock', 'Timed full mock'], ['practice', 'Single module']], cfg.mode,
+        function (v) { set('mode', v); }));
+      if (cfg.mode === 'practice') {
+        p.appendChild(label('Module'));
+        p.appendChild(chips(GG.Session.ORDER.map(function (m) { return [m, NAMES[m]]; }), cfg.module,
+          function (v) { set('module', v); }));
+        p.appendChild(chips([[true, 'Timed'], [false, 'Untimed']], cfg.timed, function (v) { set('timed', v); }));
+      }
+      var box = cfg.body !== 'combined' && rules();
+      if (box) p.appendChild(box);
+
+      var tests = testsFor(lib, cfg.body, cfg.level);
       var test = tests.filter(function (t) { return t.id === cfg.testId; })[0] || tests[0];
       var reason = '';
       if (cfg.mode === 'mock' && cfg.body === 'combined') {
-        reason = 'Für den vollen Mock Goethe oder ÖSD wählen: die Bestehensregeln sind verschieden.';
+        reason = 'Pick Goethe or ÖSD for a full mock: their pass rules differ.';
       } else if (!test) {
-        reason = 'Für diese Auswahl gibt es noch keinen Modelltest.';
-      } else {
-        var spec = GG.Session.resolveSpec(lib.specs, test.body + '-' + test.level.toLowerCase());
-        if (cfg.mode === 'mock' && GG.Session.blockers(spec, test).length) {
-          reason = 'Nur zum Üben: ' + GG.Session.blockers(spec, test).join(', ');
-        }
+        reason = 'No model test for this choice yet. The quick drills below cover ' + cfg.level + '.';
+      } else if (cfg.mode === 'mock' && GG.Session.blockers(specFor(lib, test), test).length) {
+        reason = 'Practice only: some official rules for this exam are not confirmed.';
       }
-
-      if (tests.length) {
-        field(card, 'Test', chips(tests.map(function (t) { return [t.id, t.title]; }),
-          test.id, function (v) { set('testId', v); }));
+      if (tests.length > 1) {
+        p.appendChild(label('Test'));
+        p.appendChild(chips(tests.map(function (t) { return [t.id, t.title]; }), test.id,
+          function (v) { set('testId', v); }));
       }
-      if (reason) card.appendChild(el('p', 'muted sm', reason));
-
-      var start = el('button', 'btn primary wide', 'Starten');
-      start.disabled = !!reason;
-      start.addEventListener('click', function () {
-        var s = GG.ExamStore.session();
-        if (s && s.phase !== 'finished' && !confirm('Die laufende Prüfung wird verworfen. Weiter?')) return;
-        onStart(test, cfg);
+      if (reason || note) p.appendChild(el('p', 'muted sm', reason || note));
+      var start = button(test && !reason ? 'Start ' + test.title : 'Start', 'btn primary wide', function () {
+        begin(test, { mode: cfg.mode, module: cfg.module, timed: cfg.timed });
       });
-      card.appendChild(start);
-      root.appendChild(card);
+      start.disabled = !!reason;
+      p.appendChild(start);
+      return p;
+    }
+
+    /* ---------- side panels --------------------------------------------- */
+    function stat(value, name) {
+      var s = el('div', 'stat-box');
+      s.appendChild(el('b', '', String(value)));
+      s.appendChild(el('span', 'muted sm', name));
+      return s;
+    }
+
+    function progressPanel() {
+      var p = panel('p-stats', 'Your progress');
+      var grid = el('div', 'stat-grid');
+      var acc = GG.Store.todayAccuracy();
+      grid.appendChild(stat('🔥 ' + GG.Store.streak(), 'day streak'));
+      grid.appendChild(stat('★ ' + GG.Store.xp(), 'XP'));
+      grid.appendChild(stat(GG.dueCount(), 'cards due'));
+      grid.appendChild(stat(acc === null ? '–' : acc + '%', 'right today'));
+      p.appendChild(grid);
+      return p;
+    }
+
+    function mockPanel() {
+      var p = panel('p-mock', 'Last mock');
+      var last = GG.ExamStore.history().filter(function (h) { return h.mode === 'mock'; })[0];
+      if (!last) {
+        p.appendChild(el('p', 'muted sm', 'Nothing yet. A full A1 mock takes about 80 minutes and shows your scores and your pace.'));
+        return p;
+      }
+      p.appendChild(el('div', 'muted sm', last.title + ' · ' + new Date(last.at).toLocaleDateString()));
+      GG.Session.ORDER.forEach(function (m) {
+        var r = last.modules[m];
+        if (!r) return;
+        var row = el('div', 'score-row');
+        row.appendChild(el('span', '', NAMES[m]));
+        var bar = el('div', 'progress');
+        var fill = el('div', 'progress-fill');
+        var marked = typeof r.points === 'number' && r.max;
+        fill.style.width = r.total ? (100 * r.right / r.total) + '%' : marked ? (100 * r.points / r.max) + '%' : '0';
+        bar.appendChild(fill);
+        row.appendChild(bar);
+        row.appendChild(el('span', 'score-val', r.total ? r.right + '/' + r.total : marked ? Math.round(r.points) + '/' + Math.round(r.max) + ' pts' : 'not marked'));
+        p.appendChild(row);
+      });
+      var slow = GG.Session.ORDER.filter(function (m) { return last.modules[m] && last.modules[m].slow; });
+      p.appendChild(el('div', 'muted sm', slow.length
+        ? 'Too slow in: ' + slow.map(function (m) { return NAMES[m]; }).join(', ')
+        : 'No part ran over time.'));
+      return p;
+    }
+
+    function retryPanel() {
+      var p = panel('p-retry', 'Retry mistakes');
+      var n = GG.ExamStore.mistakes().length;
+      var s = running();
+      var locked = s && s.mode === 'mock';
+      p.appendChild(el('p', 'muted sm', locked ? 'Locked while a mock is running.'
+        : n ? n + ' missed Lesen and Hören question' + (n === 1 ? '' : 's') + ' waiting.'
+        : 'Questions you miss in Lesen and Hören collect here.'));
+      var b = button(n ? 'Retry ' + n : 'Nothing to retry', 'btn wide', on.retry);
+      b.disabled = !n || !!locked;
+      p.appendChild(b);
+      return p;
+    }
+
+    function drills() {
+      var p = panel('p-drills', 'Quick drills');
+      var grid = el('div', 'tiles');
+      DRILLS.forEach(function (d) {
+        var b = button('', 'tile', function () { GG.go(d[0]); window.scrollTo(0, 0); });
+        b.appendChild(icon(d[0]));
+        b.appendChild(el('b', '', d[1]));
+        b.appendChild(el('span', 'muted xs', d[2]));
+        grid.appendChild(b);
+      });
+      p.appendChild(grid);
+      return p;
+    }
+
+    function resumePanel(s) {
+      var p = panel('p-resume', 'Exam in progress');
+      var live = s.phase === 'run' || s.phase === 'prep';
+      p.appendChild(el('p', 'muted sm', s.testId + ' · ' + NAMES[GG.Session.moduleId(s)] +
+        (live ? (s.timed ? ' · the clock is still running' : ' · paused') : '')));
+      var row = el('div', 'row gap');
+      row.appendChild(button('Resume', 'btn primary', on.resume));
+      row.appendChild(button('Discard', 'btn ghost danger', function () {
+        if (!confirm('Discard this exam?')) return;
+        GG.ExamStore.clearSession();
+        draw();
+      }));
+      p.appendChild(row);
+      return p;
+    }
+
+    function draw() {
+      clear(root);
+      root.appendChild(hero());
+      var grid = el('div', 'bento');
+      var s = running();
+      if (s) grid.appendChild(resumePanel(s));
+      grid.appendChild(picker());
+      var side = el('div', 'side');
+      side.appendChild(progressPanel());
+      side.appendChild(mockPanel());
+      side.appendChild(retryPanel());
+      grid.appendChild(side);
+      grid.appendChild(drills());
+      root.appendChild(grid);
     }
 
     draw();

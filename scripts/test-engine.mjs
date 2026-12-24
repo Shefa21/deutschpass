@@ -15,8 +15,8 @@ const test = JSON.parse(read('src/data/exams/goethe-a1-01.json'));
 const window = { GG: {} };
 const sandbox = { window, localStorage: { getItem: () => null, setItem() {} } };
 vm.createContext(sandbox);
-for (const f of ['js/core.js', 'src/engine/pacing.js', 'src/engine/session.js']) vm.runInContext(read(f), sandbox);
-const { Session: S, Pacing: P } = window.GG;
+for (const f of ['js/core.js', 'src/engine/pacing.js', 'src/engine/session.js', 'src/engine/score.js']) vm.runInContext(read(f), sandbox);
+const { Session: S, Pacing: P, Score: G } = window.GG;
 
 const ctx = { spec: S.resolveSpec(specs, 'goethe-a1'), rubrics: specs.rubrics, test };
 const MIN = 60000;
@@ -156,6 +156,120 @@ it('preparation time runs before the speaking clock', () => {
   assert.equal(s.phase, 'prep');
   assert.deepEqual([...S.tick(s, prep, 12 * MIN)], ['begun']);
   assert.equal(s.startAt, 10 * MIN, 'the module started when preparation ended');
+});
+
+const rightAnswers = modules => {
+  const out = {};
+  for (const m of modules) for (const part of test.modules[m].parts) {
+    for (const item of part.items ?? []) out[item.id] = { value: Array.isArray(item.answer) ? item.answer[0] : item.answer };
+  }
+  return out;
+};
+
+it('every evidence quote can be highlighted in the text shown for it', () => {
+  let checked = 0;
+  for (const m of G.AUTO) for (const part of test.modules[m].parts) {
+    for (const item of part.items) {
+      const right = (item.options ?? []).find(o => o.id === item.answer);
+      const id = item.textId ?? right?.textId;
+      const shown = id ? part.texts.filter(t => t.id === id) : part.texts;
+      const blocks = shown.flatMap(t => t.lines ? t.lines.map(l => l.text) : [t.body]);
+      for (const quote of [item.evidence].flat()) {
+        const hits = blocks.flatMap(b => [...G.segments(b, quote)].filter(x => x.hit));
+        assert.ok(hits.length, `${item.id}: "${quote}" is not highlighted`);
+        checked++;
+      }
+    }
+  }
+  assert.ok(checked >= 30);
+});
+
+it('highlighting keeps the text unchanged and crosses line breaks', () => {
+  const parts = [...G.segments('Er kommt\num 8 Uhr (etwa).', 'kommt um 8 Uhr (etwa).')];
+  assert.equal(parts.map(x => x.text).join(''), 'Er kommt\num 8 Uhr (etwa).');
+  assert.equal(parts.filter(x => x.hit).length, 1);
+});
+
+it('a perfect Lesen and Hören paper scores 15 of 15, times 1.66', () => {
+  const answers = rightAnswers(G.AUTO);
+  for (const m of G.AUTO) {
+    const r = G.module(ctx.spec, test, m, answers);
+    assert.equal(r.right, 15);
+    assert.equal(r.total, 15);
+    assert.equal(Math.round(r.points * 10), 249);
+  }
+  assert.equal(G.module(ctx.spec, test, 'schreiben', answers), null);
+});
+
+it('Goethe A1 stays pending until Schreiben and Sprechen are marked', () => {
+  const answers = rightAnswers(G.AUTO);
+  const scores = Object.fromEntries(['hoeren', 'lesen'].map(m => [m, G.module(ctx.spec, test, m, answers)]));
+  const [v] = G.verdicts(ctx.spec, scores);
+  assert.equal(v.status, 'pending');
+  assert.equal(v.points, 50);
+  assert.equal(v.needed, 10);
+  assert.deepEqual([...v.open], ['schreiben', 'sprechen']);
+});
+
+it('ÖSD tables, over-ticking and subtest floors are applied', () => {
+  const rule = { score: { kind: 'table', table: [0, 2, 4, 6, 8, 10] } };
+  const part = { id: 'x', items: [1, 2, 3, 4, 5].map(i => ({ id: 'q' + i, answer: 'a' })) };
+  assert.equal(G.part(part, rule, { q1: { value: 'a' }, q2: { value: 'a' }, q3: { value: 'b' } }).points, 4);
+  const spec = { groups: [{ id: 'w', label: 'W', modules: ['lesen', 'hoeren'], max: 60, pass: 30, rounding: 'none' }] };
+  const [v] = G.verdicts(spec, { lesen: { points: 30, floorMet: true }, hoeren: { points: 4, floorMet: false } });
+  assert.equal(v.status, 'fail');
+});
+
+it('missed and unanswered questions go to the mistake list', () => {
+  const answers = rightAnswers(['lesen']);
+  delete answers['l1-1'];
+  answers['l1-2'] = { value: 'falsch' };
+  assert.deepEqual([...G.mistakes(test, 'lesen', answers)].map(x => x.itemId), ['l1-1', 'l1-2']);
+  assert.equal(G.mistakes(test, 'sprechen', answers).length, 0);
+});
+
+it('replay limits are counted and survive a reload', () => {
+  const s = sitting('hoeren');
+  assert.equal(S.play(s, 't', 2), true);
+  const again = JSON.parse(JSON.stringify(s));
+  assert.equal(S.play(again, 't', 2), true);
+  assert.equal(S.play(again, 't', 2), false);
+  S.refund(again, 't');
+  assert.equal(S.play(again, 't', 2), true);
+  assert.equal(S.play(again, 'u', 0), true);
+});
+
+it('word count ignores dashes and punctuation', () => {
+  assert.equal(G.words('  Liebe Frau Schubert, – ich komme um 8 Uhr!  '), 8);
+  assert.equal(G.words(''), 0);
+});
+
+it('Schreiben stays unscored until every criterion is rated', () => {
+  const answers = rightAnswers(['schreiben']);
+  answers.s2 = { value: 'Liebe Frau Schubert, ...' };
+  const self = { 's2:point1': 3, 's2:point2': 1.5, 's2:point3': 0 };
+  const score = () => G.module(ctx.spec, test, 'schreiben', answers, self, ctx.rubrics);
+  assert.equal(score(), null);
+  self['s2:form'] = 1;
+  assert.equal(score().points.toFixed(3), (10.5 * 1.66).toFixed(3));
+});
+
+it('an empty text is 0 without rating', () => {
+  const r = G.module(ctx.spec, test, 'schreiben', rightAnswers(['schreiben']), {}, ctx.rubrics);
+  assert.equal(r.raw, 5);
+});
+
+it('a fully rated mock can pass', () => {
+  const answers = rightAnswers(['hoeren', 'lesen', 'schreiben']);
+  answers.s2 = { value: 'Text' };
+  const self = {};
+  for (const m of ['schreiben', 'sprechen']) for (const part of ctx.spec.modules[m].parts) {
+    for (const c of ctx.rubrics[part.score.rubric]?.criteria ?? []) self[`${part.id}:${c.id}`] = c.steps[0];
+  }
+  const scores = Object.fromEntries(S.ORDER.map(m => [m, G.module(ctx.spec, test, m, answers, self, ctx.rubrics)]));
+  const [v] = G.verdicts(ctx.spec, scores);
+  assert.equal(v.status, 'pass');
+  assert.equal(v.points, 100);
 });
 
 console.log(`\n${count} tests passed`);
