@@ -1,5 +1,6 @@
-/* path.js - the drills as a connected skill path. A stop opens once the one before
-   it has been practised, and is complete after enough answers at this level. */
+/* path.js - the drills as a connected skill path. A stop is complete after enough
+   answers at this level. Guided: a stop opens once the one before it has been
+   practised. Free practice: every stop is open, and the order is only advice. */
 (function (GG) {
   'use strict';
   var el = GG.el;
@@ -13,15 +14,20 @@
   ];
   /* Where earlier versions of the app kept progress, by card id prefix. */
   var OLD = { vokabeln: 'v:', artikel: 'a:', verben: 'k:', kasus: 'g:', lesen: 'l:', hoeren: 'h:' };
+  var NOTE = {
+    guided: 'Practise a stop to open the next one — or switch to Free practice to jump ahead.',
+    free: 'All stops open. Recommended next stop is highlighted.'
+  };
+
   /* counts: skill.n; seen: {drill: true} for practice from before the path. */
-  function states(counts, level, seen) {
+  function states(counts, level, seen, free) {
     var open = true, next = false;
     return STOPS.map(function (s) {
       var here = (counts[level] || {})[s[0]] || 0;
       var ever = 0;
       Object.keys(counts).forEach(function (l) { ever += counts[l][s[0]] || 0; });
       var practised = ever > 0 || !!seen[s[0]];
-      var unlocked = open || practised;
+      var unlocked = free || open || practised;
       var done = here >= s[3];
       var current = unlocked && !done && !next;
       if (current) next = true;
@@ -42,19 +48,45 @@
     return seen;
   }
 
+  /* The mode is a setting of its own: switching it never touches the progress. */
+  function isFree() { return GG.Store.settings.freePath === true; }
+  function setFree(on) { GG.Store.setSetting('freePath', on); }
+
+  function modeSwitch(free, change) {
+    var box = el('div', 'path-mode');
+    box.setAttribute('role', 'group');
+    box.setAttribute('aria-label', 'Skill path mode');
+    [['Guided', false], ['Free practice', true]].forEach(function (m) {
+      var b = el('button', m[1] === free ? 'on' : '', m[0]);
+      b.type = 'button';
+      b.setAttribute('aria-pressed', String(m[1] === free));
+      b.addEventListener('click', function () { if (m[1] !== free) change(m[1]); });
+      box.appendChild(b);
+    });
+    return box;
+  }
+
   /* icons: {drill: svg path} */
   function panel(level, icons) {
-    var list = states(GG.Store.skill().n, level, seenBefore());
+    var free = isFree();
+    var list = states(GG.Store.skill().n, level, seenBefore(), free);
     var box = el('section', 'panel p-path');
     var head = el('div', 'ready-head');
     head.appendChild(el('h2', '', 'Your skill path · ' + level));
     var done = list.filter(function (s) { return s.state === 'done'; }).length;
-    head.appendChild(el('span', 'conf conf-none', done + ' / ' + list.length + ' complete'));
+    head.appendChild(modeSwitch(free, function (on) {
+      setFree(on);
+      var fresh = panel(level, icons);
+      box.parentNode.replaceChild(fresh, box);
+      fresh.querySelector('.path-mode .on').focus({ preventScroll: true });
+    }));
+    head.appendChild(el('span', 'conf conf-none path-done', done + ' / ' + list.length + ' complete'));
     box.appendChild(head);
 
     var track = el('div', 'path');
 
-    var note = el('p', 'muted sm center-text path-note', 'Practise a stop to open the next one.');
+    var note = el('p', 'muted sm center-text path-note', free ? NOTE.free : NOTE.guided);
+    note.setAttribute('role', 'status');
     list.forEach(function (s, i) {
       var stop = el('button', 'stop stop-' + s.state);
       var ring = el('span', 'stop-ring');
@@ -87,5 +119,5 @@
     return box;
   }
 
-  GG.SkillPath = { STOPS: STOPS, states: states, panel: panel };
+  GG.SkillPath = { STOPS: STOPS, states: states, NOTE: NOTE, isFree: isFree, setFree: setFree, panel: panel };
 })(window.GG);

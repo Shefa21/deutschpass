@@ -101,7 +101,9 @@ app's estimate, not an exam result, and it ignores the per-part minimums some ex
 
 The drills sit on a path: Vokabeln → Artikel → Verben → Kasus → Lesen → Hören → Schreiben → Sprechen.
 A few answers on one stop open the next; a stop is complete after enough answers at the chosen level.
-Stops you practised before the path existed stay open. Each drill runs as a round with a progress
+Stops you practised before the path existed stay open. The **Guided / Free practice** switch opens all
+eight at once, for example to go straight to Schreiben or Sprechen; progress and the recommended next stop
+stay the same. Each drill runs as a round with a progress
 bar, XP, sounds and a summary where you can retry your mistakes.
 
 ### Daily drills

@@ -477,6 +477,33 @@ it('the skill path opens one stop at a time and keeps earlier practice open', ()
   assert.equal(states({ B1: { vokabeln: 30 } })[0], 'current', 'completion is per level');
 });
 
+it('free practice opens all eight stops and keeps the next stop and the finished ones', () => {
+  const run = (counts, free, seen = {}) => [...window.GG.SkillPath.states(counts, 'A1', seen, free)];
+  assert.deepEqual(run({}, true).map(s => s.state), ['current', ...Array(7).fill('open')]);
+  for (const counts of [{}, { A1: { vokabeln: 5 } }, { A1: { vokabeln: 30, artikel: 30 } }, { A1: { sprechen: 3 }, B1: { verben: 9 } }]) {
+    const guided = run(counts, false), free = run(counts, true);
+    assert.ok(free.every(s => s.state !== 'locked'));
+    assert.deepEqual(free.map(s => s.count), guided.map(s => s.count), 'the same progress');
+    for (const state of ['current', 'done']) assert.deepEqual(free.filter(s => s.state === state).map(s => s.id), guided.filter(s => s.state === state).map(s => s.id), state);
+  }
+});
+it('the path mode starts as guided, is saved, and leaves the progress alone', () => {
+  const kept = {}, own = sandbox.localStorage.setItem, P = window.GG.SkillPath, store = window.GG.Store;
+  sandbox.localStorage.setItem = (k, v) => { kept[k] = v; };
+  const before = JSON.stringify([store.progress, store.stats]);
+  try {
+    assert.equal(P.isFree(), false);
+    P.setFree(true);
+    assert.equal(P.isFree(), true);
+    assert.deepEqual(Object.keys(kept), ['gg.settings.v1'], 'only the settings are written');
+    assert.equal(JSON.parse(kept['gg.settings.v1']).freePath, true);
+    P.setFree(false);
+    assert.equal(JSON.parse(kept['gg.settings.v1']).freePath, false);
+    assert.equal(JSON.stringify([store.progress, store.stats]), before);
+  } finally { sandbox.localStorage.setItem = own; delete store.settings.freePath; }
+  assert.notEqual(P.NOTE.guided, P.NOTE.free);
+});
+
 it('a drill round counts XP like the app and keeps each mistake once', () => {
   const r = window.GG.Juice.round(3);
   r.count(true, 'a');
