@@ -21,7 +21,9 @@
     'Anzeigen': 'Adverts', 'Dafür / Dagegen': 'For / against', 'Wer sagt was?': 'Who says what?',
     /* writing and speaking */
     'Pause': 'Pause', '▸ Redemittel': 'Useful phrases', '▾ Redemittel': 'Useful phrases',
-    'Neue Aufgabe (N)': 'New task', 'Fertig: Antwort prüfen ✓': 'Done: check my answer', 'Noch einmal prüfen': 'Check again',
+    'Neue Aufgabe (N)': 'New task', 'Tipp': 'Hint',
+    'Die Zeit ist um. Schreib oder sprich ruhig zu Ende.': 'Time is up. You can still finish your answer.',
+    'Das ist die einzige Aufgabe für dieses Niveau. Schreib sie noch einmal mit anderen Worten oder übe mit den Modelltests auf der Startseite.': 'This is the only task for this level. Write it again in other words, or practise with the model tests on the home page.', 'Fertig: Antwort prüfen ✓': 'Done: check my answer', 'Noch einmal prüfen': 'Check again',
     'Starte die Uhr, drück auf 🎤 und sprich laut. Sprich weiter, auch wenn du hängst.':
       'Start the clock, press 🎤 and speak out loud. Keep going even if you get stuck.',
     /* exam screens */

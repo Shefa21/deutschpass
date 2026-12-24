@@ -3,7 +3,7 @@
   'use strict';
   var el = GG.el, clear = GG.clear, Store = GG.ExamStore;
 
-  var root, lib, s, ctx, timer, nextTimer, clockNode, partNode, bannerNode, alive = false;
+  var root, lib, s, ctx, timer, nextTimer, clockNode, partNode, bannerNode, bannerTimer, alive = false;
   var FLAGS = { slow: 'Zu langsam', rushing: 'Zu hastig', skipped: 'Nicht bearbeitet', ok: 'Im Rahmen' };
 
   function fmt(sec) {
@@ -43,7 +43,11 @@
     c.toggle('view-focus', name === 'focus');
   }
 
+  /* Only the first intro page was opened: nothing to come back to. */
+  function untouched(x) { return !!x && x.phase === 'ready' && x.index === 0; }
+
   function home() {
+    if (untouched(Store.session())) Store.clearSession();
     stopTimer();
     GG.Audio.stop();
     GG.Recorder.stop();
@@ -143,6 +147,9 @@
     if (!bannerNode) return;
     bannerNode.textContent = text;
     bannerNode.hidden = false;
+    var shown = bannerNode;
+    clearTimeout(bannerTimer);
+    bannerTimer = setTimeout(function () { shown.hidden = true; }, 20000);
     GG.Sound.tick(); setTimeout(function () { GG.Sound.tick(); }, 150);
   }
 
@@ -326,12 +333,12 @@
     head.appendChild(track);
     head.appendChild(tally);
     progress();
-    root.appendChild(head);
-
+    /* In the bar, which stays on screen while the page scrolls. */
     bannerNode = el('div', 'exam-banner');
     bannerNode.setAttribute('role', 'alert');
     bannerNode.hidden = true;
-    root.appendChild(bannerNode);
+    head.appendChild(bannerNode);
+    root.appendChild(head);
 
     var tabs = el('div', 'tabs' + (shared ? ' tabs-shared' : ''));
     var group = tabs;
@@ -544,9 +551,10 @@
         var least = v.open.filter(function (m) { return v.scored.length + v.open.length > 1 && ctx.spec.modules[m].min; })
           .map(function (m) { return GG.ExamNames[m] + ' mindestens ' + ctx.spec.modules[m].min + ' Punkte'; }).join(', ');
         line += ' aus ' + v.scored.map(function (m) { return GG.ExamNames[m]; }).join(' + ') + '. ' +
-          (v.needed > 0 ? 'Zum Bestehen (' + v.pass + ') fehlen ' + num(v.needed) + ' aus ' + openNames + '.'
+          (v.needed > v.left + 0.5 ? 'Die ' + v.pass + ' Punkte zum Bestehen sind nicht mehr erreichbar: ' + openNames + ' bringt höchstens ' + num(v.left) + '.'
+            : v.needed > 0 ? 'Zum Bestehen (' + v.pass + ') fehlen ' + num(v.needed) + ' aus ' + openNames + '.'
             : 'Das reicht schon für die ' + v.pass + ' Punkte zum Bestehen, es fehlt nur noch die Bewertung von ' + openNames + '.') +
-          (least ? ' Nötig: ' + least + '.' : '') + ' Bewerte dich dafür unten selbst.';
+          (least ? ' Nötig: ' + least + '.' : '') + ' Bewerte dich unten selbst.';
       }
       c.appendChild(el('p', 'verdict-' + v.status, line));
       /* A grade band once every module of the group is marked. */

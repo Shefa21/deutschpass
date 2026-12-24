@@ -100,8 +100,11 @@ html, body {
 
 .gear {
   background: none; border: none; color: var(--muted);
-  font-size: 17px; cursor: pointer; padding: 2px 4px; line-height: 1;
+  font-size: 17px; cursor: pointer; line-height: 1;
+  /* Big enough for a thumb, without making the bar taller. */
+  display: inline-grid; place-items: center; min-width: 38px; height: 38px; padding: 0; margin: -8px -7px;
 }
+.drillbar .gear { margin: -8px -4px; }
 .gear:hover { color: var(--text); }
 
 /* ---------- nav --------------------------------------------------------- */
@@ -189,9 +192,9 @@ body.view-drill .timebar { display: none; }
 .kbd {
   display: inline-block;
   margin-left: 7px;
-  font-size: 10px;
+  font-size: 11px;
   color: currentColor;
-  opacity: 0.45;
+  opacity: 0.72;
   font-variant-numeric: tabular-nums;
 }
 
@@ -362,7 +365,7 @@ body.view-drill .timebar { display: none; }
   text-align: center;
   font-size: 11.5px;
   color: var(--muted);
-  opacity: 0.75;
+  opacity: 1;
 }
 
 @media (max-width: 480px) {
@@ -499,6 +502,11 @@ span[data-en]::after, b[data-en]::after { display: inline; content: ' · ' attr(
 .word-item[open] summary { border-bottom: 1px solid var(--line); }
 .word-item .word-full { padding: 16px 13px; }
 .arcade .btn.opt.correct:disabled, .arcade .btn.opt.wrong:disabled { opacity: 1; border-width: 2px; }
-/* The turning card is wider than the page for a moment. */
-body { overflow-x: clip; }
+/* The turning card is wider than the page for a moment. On html as well: a value set
+   on body alone moves to the window, and phones then zoom out. */
+html, body { overflow-x: clip; }
+.result, .why { overflow-wrap: anywhere; }
+@media (max-width: 480px) { .header { gap: 8px; } .header .stats { gap: 9px; } }
+/* No keyboard, no key numbers. */
+@media (hover: none) and (pointer: coarse) { .kbd, .hint { display: none; } }
 .view-drill .row.between.muted.sm { margin-bottom: 8px; }

@@ -121,7 +121,9 @@
       return {
         id: g.id, label: g.label, status: status, points: points, pass: g.pass, max: g.max, grades: g.grades,
         open: open, scored: have, floorFailed: floorFailed,
-        needed: Math.max(0, Math.round((g.pass - points) * 100) / 100)
+        needed: Math.max(0, Math.round((g.pass - points) * 100) / 100),
+        /* The most the unmarked modules can still bring. */
+        left: open.reduce(function (n, m) { return n + spec.modules[m].rawMax * spec.modules[m].factor; }, 0)
       };
     });
   }

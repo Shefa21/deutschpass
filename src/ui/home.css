@@ -13,7 +13,7 @@ body.view-home #app { max-width: 1400px; padding-left: clamp(16px, 3vw, 40px); p
 body.view-home .hint, body.view-exam .hint { display: none; }
 body.view-home .stage, body.view-exam .stage { min-height: 0; }
 .brand { cursor: pointer; }
-.theme-toggle { font-size: 18px; min-width: 26px; }
+.theme-toggle { font-size: 18px; }
 
 /* ---------- hero ------------------------------------------------------ */
 .hero {
@@ -144,14 +144,14 @@ body.view-home .stage, body.view-exam .stage { min-height: 0; }
   .inside-grid::-webkit-scrollbar { display: none; }
   .inside-grid > .inside-card { flex: 0 0 85vw; min-width: 0; scroll-snap-align: start; }
   .inside-dots { display: flex; justify-content: center; }
-  .inside-dot { display: grid; place-items: center; width: 28px; height: 28px; padding: 0; border: 0; background: none; cursor: pointer; }
+  .inside-dot { display: grid; place-items: center; width: 34px; height: 34px; padding: 0; border: 0; background: none; cursor: pointer; }
   .inside-dot::before { content: ""; width: 7px; height: 7px; border-radius: 999px; background: var(--muted); opacity: 0.5; transition: width 0.2s, opacity 0.2s; }
   .inside-dot[aria-current]::before { width: 18px; background: var(--accent); opacity: 1; }
 }
 @media (max-width: 620px) and (prefers-reduced-motion: reduce) {
   .inside-hint, .inside-dot::before { transition: none; }
 }
-.label { font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); }
+.label { font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); }
 .panel .chip { padding: 7px 14px; font-size: 13px; }
 
 .levels { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
@@ -161,7 +161,7 @@ body.view-home .stage, body.view-exam .stage { min-height: 0; }
 .level:hover { transform: translateY(-2px); border-color: var(--muted); }
 .level.on { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
 .level-name { font-size: 22px; font-weight: 750; }
-.ready { font-size: 10.5px; font-weight: 650; border-radius: 999px; padding: 2px 8px; border: 1px solid currentColor; white-space: nowrap; }
+.ready { font-size: 11.5px; font-weight: 650; border-radius: 999px; padding: 2px 8px; border: 1px solid currentColor; white-space: nowrap; }
 .ready-full { color: var(--ok); }
 .ready-part { color: var(--accent); }
 .ready-drill { color: var(--muted); }
@@ -219,7 +219,7 @@ button:focus-visible, .brand:focus-visible, input:focus-visible { outline: 2px s
 .ready-bars { display: flex; flex-direction: column; gap: 12px; }
 .ready-row { display: grid; grid-template-columns: 150px 1fr 130px; gap: 12px; align-items: center; font-size: 13.5px; }
 .ready-name { display: flex; align-items: center; gap: 7px; font-weight: 600; }
-.weak-tag { font-size: 10px; font-weight: 750; text-transform: uppercase; letter-spacing: 0.05em; color: var(--warn); border: 1px solid currentColor; border-radius: 999px; padding: 1px 6px; }
+.weak-tag { font-size: 11px; font-weight: 750; text-transform: uppercase; letter-spacing: 0.05em; color: var(--warn); border: 1px solid currentColor; border-radius: 999px; padding: 1px 6px; }
 .ready-track { position: relative; height: 12px; background: var(--card2); border: 1px solid var(--line); border-radius: 999px; }
 .ready-fill { height: 100%; border-radius: 999px; background: var(--accent); animation: grow 0.7s ease; transform-origin: left; }
 .ready-fill.over { background: var(--ok); }

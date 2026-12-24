@@ -256,6 +256,13 @@
           function (v) { set('testId', v); }));
       }
       if (reason || note) p.appendChild(el('p', 'muted sm', reason || note));
+      /* No model test at this level: lead to what there is instead of a dead button. */
+      if (!test) {
+        p.appendChild(button('Go to the ' + cfg.level + ' skill path', 'btn primary wide', function () {
+          root.querySelector('.p-path').scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+        }));
+        return p;
+      }
       var start = button(test && !reason ? 'Start ' + test.title : 'Start', 'btn primary wide', function () {
         begin(test, { mode: cfg.mode, module: cfg.module, timed: cfg.timed });
       });
@@ -278,7 +285,7 @@
       var acc = GG.Store.todayAccuracy();
       grid.appendChild(stat('🔥 ' + GG.Store.streak(), 'day streak'));
       grid.appendChild(stat('★ ' + GG.Store.xp(), 'XP'));
-      grid.appendChild(stat(GG.dueCount(), 'cards due'));
+      grid.appendChild(stat(GG.dueCount(), 'to review'));
       grid.appendChild(stat(acc === null ? '–' : acc + '%', 'right today'));
       p.appendChild(grid);
       return p;

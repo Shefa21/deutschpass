@@ -234,6 +234,7 @@
         input.autocomplete = 'off';
         input.autocapitalize = 'off';
         input.spellcheck = false;
+        input.maxLength = 80;
         input.placeholder = v.a ? 'der / die / das + word' : 'Type the German word';
         input.setAttribute('aria-label', 'Your German answer');
         form.appendChild(input);
@@ -258,6 +259,7 @@
           note.textContent = 'To check speech, your browser sends the audio to its online speech service.';
         }
         c.appendChild(note);
+        this.typed = { input: input, note: note };
       } else {
         var res = null;
         if (this.given) {
@@ -304,6 +306,12 @@
       var v = this.queue[0], self = this;
       var hit = guesses.filter(function (g) { return self.compare(g, v).ok; })[0];
       this.stopListening();
+      /* A second word with the same meaning is no mistake: ask for this one. */
+      if (!hit && GG.Words.twin(guesses[0], v, GG.levelWords())) {
+        this.typed.note.textContent = '"' + guesses[0] + '" is right too, but this card is about another word. Try again.';
+        this.typed.input.value = '';
+        return;
+      }
       this.given = { text: hit || guesses[0], spoken: spoken };
       if (!hit) { this.reveal(); return; }
       /* Right: show it for a moment, then the next word. */
@@ -615,6 +623,11 @@
   var Verben = {
     id: 'verben', title: 'Verben', icon: 'K',
     hint: 'Tippen und Enter · Tab = Tipp',
+    /* The first third of the answer. */
+    tip: function () {
+      var a = this.q.answer;
+      this.hintNode.textContent = 'Tipp: ' + a.slice(0, Math.ceil(a.length / 3)) + '…';
+    },
 
     mount: function (root) {
       this.root = root;
@@ -682,14 +695,19 @@
         this.input.autocomplete = 'off';
         this.input.autocapitalize = 'off';
         this.input.spellcheck = false;
+        this.input.maxLength = 80;
         this.input.placeholder = 'Verbform eingeben';
         form.appendChild(this.input);
         form.appendChild(button('Prüfen', 'btn primary', function () {}));
         form.addEventListener('submit', function (e) { e.preventDefault(); self.check(); });
         c.appendChild(form);
         c.appendChild(GG.Umlaut.bar([this.input]));
-        this.hintNode = el('div', 'muted sm', ' ');
-        c.appendChild(this.hintNode);
+        var help = el('div', 'row gap wrap');
+        help.appendChild(button('Tipp', 'btn ghost sm', function () { self.tip(); self.input.focus(); }));
+        this.hintNode = el('div', 'muted sm', '');
+        this.hintNode.setAttribute('role', 'status');
+        help.appendChild(this.hintNode);
+        c.appendChild(help);
       } else {
         var ok = this.state === 'ok';
         var res = el('div', 'result ' + (ok ? 'ok' : 'no'));
@@ -739,11 +757,11 @@
     onKey: function (e) {
       if (this.state === 'sum') return;
       if (this.state !== 'ask' && (e.key === 'Enter' || e.key === ' ')) {
-        e.preventDefault(); this.next();
-      } else if (this.state === 'ask' && e.key === 'Tab') {
-        e.preventDefault();
-        var a = this.q.answer;
-        this.hintNode.textContent = 'Tipp: ' + a.slice(0, Math.ceil(a.length / 3)) + '…';
+        /* Still holding the Enter that checked the answer. */
+        e.preventDefault(); if (!e.repeat) this.next();
+      } else if (this.state === 'ask' && e.key === 'Tab' && !e.shiftKey && e.target === this.input && !this.hintNode.textContent) {
+        /* The first Tab gives the hint; after that it moves on as usual. */
+        e.preventDefault(); this.tip();
       }
     }
   };
@@ -882,6 +900,7 @@
       GG.Dictation.stop();
       var pool = this.pool();
       var prev = this.task;
+      this.only = pool.length < 2;
       this.task = pool.length > 1
         ? (function (p, pr) { var t; do { t = pick(p); } while (pr && t.task === pr.task); return t; })(pool, prev)
         : pool[0];
@@ -896,6 +915,9 @@
 
     render: function () {
       var root = this.root, self = this, t = this.task;
+      /* Drawn again while someone writes: the cursor stays where it was. */
+      var old = document.activeElement;
+      var at = old && old.classList.contains('writer') && root.contains(old) ? [old.selectionStart, old.selectionEnd, old.scrollTop] : null;
       clear(root);
       GG.Juice.progress(1 - this.left / t.sec);
 
@@ -924,6 +946,11 @@
       }));
       clockRow.appendChild(ctrl);
       c.appendChild(clockRow);
+      if (this.left <= 0) {
+        var up = el('p', 'muted sm center-text', 'Die Zeit ist um. Schreib oder sprich ruhig zu Ende.');
+        up.setAttribute('role', 'status');
+        c.appendChild(up);
+      }
 
       if (t.skill === 'Schreiben') {
         var ta = el('textarea', 'writer');
@@ -961,9 +988,15 @@
       }
 
       c.appendChild(this.aiNode);
-      this.nextNode = button('Neue Aufgabe  (N)', 'btn wide' + (this.recorded ? ' primary' : ''), function () { self.next(); });
-      c.appendChild(this.nextNode);
+      if (this.only) c.appendChild(el('p', 'muted sm', 'Das ist die einzige Aufgabe für dieses Niveau. Schreib sie noch einmal mit anderen Worten oder übe mit den Modelltests auf der Startseite.'));
+      else c.appendChild(button('Neue Aufgabe  (N)', 'btn wide' + (this.recorded ? ' primary' : ''), function () { self.next(); }));
       root.appendChild(c);
+      if (at) {
+        var again = root.querySelector('.writer');
+        again.focus({ preventScroll: true });
+        again.setSelectionRange(at[0], at[1]);
+        again.scrollTop = at[2];
+      }
     },
 
     fmt: function (s) {
@@ -1052,6 +1085,7 @@
         this.render();
         return;
       }
+      if (this.left <= 0) this.left = this.task.sec;
       this.running = true;
       this.render();
       this.timer = setInterval(function () {
@@ -1069,7 +1103,7 @@
     onKey: function (e) {
       if (!this.task || (e.target && e.target.tagName === 'TEXTAREA')) return;
       if (e.key === ' ') { e.preventDefault(); this.toggle(); }
-      else if (e.key === 'n' || e.key === 'N') { this.next(); }
+      else if ((e.key === 'n' || e.key === 'N') && !this.only) { this.next(); }
     }
   }; }
 
@@ -1159,7 +1193,7 @@
         if (this.revealed) {
           src.appendChild(el('div', 'sep'));
           src.appendChild(el('pre', 'passage', it.text));
-        } else if (this.state === 'sum') {
+        } else if (this.state === 'sum' || !Speech.ready()) {
           src.appendChild(button('Transkript zeigen', 'btn ghost sm', function () {
             self.revealed = true; self.render();
           }));
@@ -1245,7 +1279,7 @@
       }
       if (this.state === 'ask') {
         if (e.key === ' ' && this.spoken) { e.preventDefault(); this.play(); return; }
-        if (e.key === 'h' || e.key === 'H') { Speech.say(this.item.text); return; }
+        if (!this.spoken && (e.key === 'h' || e.key === 'H')) { Speech.say(this.item.text); return; }
         var f = this.qs[this.qi];
         var i = '123456'.indexOf(e.key);
         if (i !== -1 && f.opts[i]) { e.preventDefault(); this.answer(f.opts[i]); }

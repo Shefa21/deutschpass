@@ -270,10 +270,13 @@
     r.appendChild(note);
 
     var synced = GG.Sync && GG.Sync.signedIn();
-    row(card, 'Delete progress', synced ? 'Removes your answers and cards here and in your account' : 'Removes your answers and cards from this browser',
+    row(card, 'Delete progress', 'Removes your answers, cards, texts and mock results ' + (synced ? 'here and in your account' : 'from this browser'),
       actions(button('btn sm danger', 'Delete …', function () {
-        if (!confirm('Delete all your progress?\n\n' + (synced ? 'It is also deleted in your account, so on all your devices. ' : '') + 'This cannot be undone.')) return;
+        if (!confirm('Delete all your progress, texts and mock results?\n\n' + (synced ? 'It is also deleted in your account, so on all your devices. ' : '') + 'This cannot be undone.')) return;
+        /* An exam left open would save itself again: go home first. */
+        GG.go('exam');
         Store.reset();
+        GG.Backup.forget(localStorage);
         /* Overwrite rather than merge - a merge would just restore it all. */
         if (synced) GG.Sync.overwriteRemote().catch(function () {});
         render();
@@ -296,7 +299,7 @@
   function load(text) {
     var backup = GG.Backup.read(text);
     var day = new Date(backup.at).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
-    if (!confirm('Load the backup from ' + day + '?\n\nIt replaces the progress in this browser.')) return;
+    if (!confirm('Load ' + (isNaN(new Date(backup.at)) ? 'this backup' : 'the backup from ' + day) + '?\n\nIt replaces the progress in this browser.')) return;
     /* Leaving an exam or a sync under way saves what is in memory: do that first, and
        leave nothing old in memory. */
     GG.go('exam');
@@ -310,7 +313,7 @@
   function paintToday() {
     var right = Store.todayAccuracy(), n = Store.todayCount();
     today.textContent = 'Today: ' + n + (n === 1 ? ' answer' : ' answers') + (right !== null ? ', ' + right + ' % right' : '') +
-      ' · ' + GG.dueCount() + ' cards due';
+      ' · ' + GG.dueCount() + ' cards to review';
   }
 
   function render() {

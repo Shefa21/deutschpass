@@ -43,5 +43,12 @@
     try { put(data); } catch (e) { put(old); throw new Error('There is not enough space in this browser for the backup.'); }
   }
 
-  GG.Backup = { KEYS: KEYS, make: make, read: read, restore: restore };
+  /* "Delete progress": everything the learner did. How the app is set up stays, and
+     answers and cards are emptied by the store itself. */
+  var STAYS = ['gg.progress.v1', 'gg.stats.v2', 'gg.skill.v1', 'gg.settings.v1', 'gg.theme.v1', 'gg.exam.config.v1'];
+  function forget(storage) {
+    KEYS.forEach(function (k) { if (STAYS.indexOf(k) === -1) storage.removeItem(k); });
+  }
+
+  GG.Backup = { KEYS: KEYS, make: make, read: read, restore: restore, forget: forget };
 })(window.GG);

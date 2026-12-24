@@ -75,9 +75,25 @@
       .map(function (x) { return { word: x.word, note: x.hit.note }; });
   }
 
+  /* "the menu, card (short)" -> menu, card */
+  function meanings(en) {
+    return en.toLowerCase().replace(/\(.*?\)/g, '').split(/[,;\/]/)
+      .map(function (m) { return m.replace(/^\s*(to|the|a|an)\s+/, '').trim(); }).filter(Boolean);
+  }
+
+  /* Another word of the list that was typed and shares a meaning with v: right in
+     itself, but not the one this card is about. */
+  function twin(given, v, list) {
+    var mine = meanings(v.en);
+    return list.filter(function (x) {
+      return x !== v && x.p === v.p && [full(x)].concat(x.alt || []).some(function (f) { return GG.answerMatches(given, f); }) &&
+        meanings(x.en).some(function (m) { return mine.indexOf(m) !== -1; });
+    })[0] || null;
+  }
+
   /* Missed before, and not yet remembered for a week. c: the saved card or nothing. */
   function weak(c) { return !!c && c.lapses > 0 && c.ivl < 7; }
 
-  GG.Words = { search: search, weak: weak, load: load, merge: merge, pick: pick, kind: kind, key: key, full: full, spoken: spoken,
+  GG.Words = { search: search, weak: weak, twin: twin, load: load, merge: merge, pick: pick, kind: kind, key: key, full: full, spoken: spoken,
     topics: function () { return topics; } };
 })(window.GG);

@@ -12,7 +12,8 @@
   function go(id) {
     var m = modeById(id);
     if (m.id !== 'exam') { try { localStorage.setItem('gg.lastDrill', m.id); } catch (e) {} }
-    if (current && current !== m && current.unmount) current.unmount();
+    /* Also when the same drill starts over, so that its old timers do not run on. */
+    if (current && current.unmount) current.unmount();
     current = m;
     if (location.hash !== '#' + m.id) location.hash = m.id;
     document.body.classList.toggle('view-drill', m.id !== 'exam');
@@ -30,8 +31,10 @@
     return id.replace('ö', 'oe');
   }
 
+  /* Words you have met that are due again; new words do not count. */
   function dueCount() {
-    var ids = GG.levelWords().map(function (v) { return 'v:' + GG.Words.key(v); });
+    var ids = GG.levelWords().map(function (v) { return 'v:' + GG.Words.key(v); })
+      .filter(function (id) { return Store.progress[id]; });
     return SRS.dueCount(ids);
   }
 

@@ -863,6 +863,30 @@ it('the word list finds a word by English, German, plural and other forms', () =
   assert.equal(find('').length, a1.words.length);
   assert.equal(find('qqqq').length, 0);
 });
+it('a second word with the same meaning is recognised, other words are not', () => {
+  const { twin, full } = window.GG.Words, v = a1.words.find(w => full(w) === 'der Ehemann');
+  assert.equal(twin('der Mann', v, a1.words)?.w, 'Mann');
+  assert.equal(twin('Der  mann', v, a1.words)?.w, 'Mann', 'spelled loosely');
+  assert.equal(twin('der Ehemann', v, a1.words), null, 'the word itself is no twin');
+  assert.equal(twin('die Frau', v, a1.words), null);
+  assert.equal(twin('helfen', a1.words.find(w => full(w) === 'die Hilfe'), a1.words), null, 'a verb is not a second noun');
+});
+
+it('deleting progress also removes texts, mock results and mistakes, but no settings', () => {
+  const B = window.GG.Backup, kept = Object.fromEntries(B.KEYS.map(k => [k, '{}']));
+  B.forget({ removeItem: k => { delete kept[k]; } });
+  for (const k of ['gg.drafts', 'gg.exam.lastmock.v1', 'gg.exam.mistakes.v1', 'gg.exam.history.v1', 'gg.exam.diagnosis.v1', 'gg.exam.plan.v1', 'gg.exam.session.v1'])
+    assert.equal(k in kept, false, k);
+  for (const k of ['gg.settings.v1', 'gg.theme.v1', 'gg.exam.config.v1']) assert.equal(k in kept, true, k);
+});
+
+it('a verdict knows how much the unmarked modules can still bring', () => {
+  const none = Object.fromEntries(['hoeren', 'lesen', 'schreiben'].map(m => [m, { points: 0, floorMet: true }]));
+  const [v] = G.verdicts(ctx.spec, none);
+  assert.equal(v.needed, 60);
+  assert.ok(v.left > 24 && v.left <= 25, 'only Sprechen is open');
+});
+
 it('a word is weak after a mistake until it is remembered for a week', () => {
   const weak = window.GG.Words.weak;
   assert.equal(weak(undefined), false);
