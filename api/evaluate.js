@@ -181,9 +181,12 @@ function resultFrom(text, task, { rubric, target, official, notRated }) {
       : c.steps.reduce((best, s) => (Math.abs(s - got.points) < Math.abs(best - got.points) ? s : best));
     return { id: c.id, label: c.label, points: rated[c.id], reason: say(got.reason, 400) };
   });
-  const score = Score.rubricPoints(rubric, id => rated[id], task.type === 'schreiben' ? task.userText : undefined, target);
+  const given = [rubric, id => rated[id], task.type === 'schreiben' ? task.userText : undefined, target];
+  const score = Score.rubricPoints(...given);
+  /* Why the total is 0 although a criterion may have points. */
+  const zero = score > 0 ? null : raw.inGerman === false ? { why: 'language' } : Score.zeroReason(...given);
   return {
-    score, maxScore: rubric.max, justification: say(raw.justification, 600),
+    score, zero, maxScore: rubric.max, justification: say(raw.justification, 600),
     corrections: array(raw.corrections).map(c => ({
       original: say(c.original, 300), corrected: say(c.corrected, 300), explanation: say(c.explanation, 400)
     })).filter(c => c.original && c.corrected && c.original !== c.corrected).slice(0, 10),

@@ -58,7 +58,7 @@ await it('points are snapped to the rubric; length and off-topic rules apply', a
   assert.deepEqual([(await write(30)).body.score, (await write(21)).body.score, (await write(5)).body.score], [10, 9, 0]);
   says(answer({ ...oesd, task: -99 }));
   const off = (await write(30)).body;
-  assert.deepEqual([off.score, off.criteria[0].points], [0, 'fail']);
+  assert.deepEqual([off.score, off.criteria[0].points, off.zero.why], [0, 'fail', 'topic']);
 });
 await it('Goethe A2 writing: too few words or 0 for the task gives 0', async () => {
   says(answer({ task: 5, language: 5 }));
@@ -66,6 +66,14 @@ await it('Goethe A2 writing: too few words or 0 for the task gives 0', async () 
   assert.deepEqual([await grade('s1', 10), await grade('s1', 9), await grade('s2', 15), await grade('s2', 14)], [10, 0, 10, 0]);
   says(answer({ task: 0, language: 5 }));
   assert.equal(await grade('s1', 25), 0);
+});
+await it('a total of 0 comes with its reason, any other total without one', async () => {
+  const b2 = async (points, n, more) => { says(answer(points, more)); return (await call({ ...task, level: 'B2', part: 's2', userText: Array(n).fill('Wort').join(' ') })).body; };
+  const good = { task: 5, coherence: 5, vocabulary: 7.5, structures: 7.5 };
+  const short = await b2(good, 49);
+  assert.deepEqual([short.score, short.zero], [0, { why: 'length', words: 49, min: 50 }]);
+  assert.deepEqual([(await b2(good, 50)).score, (await b2(good, 50)).zero], [25, null]);
+  assert.deepEqual((await b2({ ...good, task: 0 }, 60)).zero, { why: 'criterion', id: 'task' });
 });
 await it('speaking is graded from text, without pronunciation', async () => {
   says(answer({ task1: 4, task2: 4, task3: 4, vocabulary: 5, accuracy: 4 }));
@@ -193,7 +201,8 @@ await it('a second model steps in when the first is slow, busy or used up, but n
 });
 await it('an answer that is not in German gets no points, whatever the model gives', async () => {
   says(answer(A1, { inGerman: false }));
-  assert.equal((await call({ ...task, userText: 'Dear Maria, I am sorry.' })).body.score, 0);
+  const english = (await call({ ...task, userText: 'Dear Maria, I am sorry.' })).body;
+  assert.deepEqual([english.score, english.zero.why], [0, 'language']);
   assert.ok(sent.body.response_format.schema.required.includes('inGerman'));
   says(answer(A1, { inGerman: true }));
   assert.equal((await call(task)).body.score, 8.5);

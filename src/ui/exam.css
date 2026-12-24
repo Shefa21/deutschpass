@@ -181,6 +181,7 @@ mark { background: var(--mark); color: inherit; border-radius: 3px; padding: 1px
 .ai-score { flex: none; font-size: 32px; font-weight: 750; line-height: 1.1; color: var(--accent); font-variant-numeric: tabular-nums; }
 .ai-score span { font-size: 17px; font-weight: 600; color: var(--muted); }
 .ai-why { min-width: 0; }
+.ai-zero { padding: 11px 14px; border-radius: 10px; font-weight: 600; line-height: 1.5; border: 1px solid color-mix(in srgb, #d99a1c 45%, transparent); background: color-mix(in srgb, #d99a1c 11%, var(--card)); }
 .ai-criteria { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
 .ai-criteria li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; padding: 9px 0; border-bottom: 1px solid var(--line); }
 .ai-criteria .muted { grid-column: 1 / -1; }

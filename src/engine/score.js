@@ -89,23 +89,35 @@
     return { words: n, min: min, fail: fail, points: fail || !step ? 0 : step.points };
   }
 
+  /* Why a rubric gives 0 whatever else was earned, or null.
+     { why: 'length', words, min } or { why: 'topic' | 'criterion', id } */
+  function zeroReason(rubric, get, text, target) {
+    var len = text === undefined ? null : length(rubric, text, target);
+    if (len && len.fail) return { why: 'length', words: len.words, min: len.min };
+    var hit = null;
+    rubric.criteria.forEach(function (c) {
+      var v = get(c.id);
+      if (hit) return;
+      if (v === 'fail' && c.canFail) hit = { why: 'topic', id: c.id };
+      /* Goethe: no points for the task means none for the language either.
+         ÖSD B1 Österreich and B2: 0 in one of several criteria fails the task. */
+      else if (v === 0 && [].concat(rubric.zeroIfZero || []).indexOf(c.id) !== -1) hit = { why: 'criterion', id: c.id };
+    });
+    return hit;
+  }
+
   /* Points for one rubric, or null while a criterion is unrated. get(id) returns
      the rating: a number, or 'fail' where missing the task makes everything 0.
      `text` (and the word `target`) is given for writing only. A total never goes below 0. */
   function rubricPoints(rubric, get, text, target) {
-    var len = text === undefined ? null : length(rubric, text, target);
-    if (len && len.fail) return 0;
-    var points = len ? len.points : 0, open = false, fail = false;
+    if (zeroReason(rubric, get, text, target)) return 0;
+    var points = text === undefined ? 0 : length(rubric, text, target).points, open = false;
     rubric.criteria.forEach(function (c) {
       var v = get(c.id);
-      if (v === 'fail' && c.canFail) fail = true;
-      /* Goethe: no points for the task means none for the language either.
-         ÖSD B1 Österreich and B2: 0 in one of several criteria fails the task. */
-      else if (v === 0 && [].concat(rubric.zeroIfZero || []).indexOf(c.id) !== -1) fail = true;
-      else if (typeof v !== 'number') open = true;
+      if (typeof v !== 'number') open = true;
       else points += v;
     });
-    return fail ? 0 : open ? null : Math.max(0, points);
+    return open ? null : Math.max(0, points);
   }
 
   /* A rubric rated by the learner: self[key + ':' + criterionId] = points. */
@@ -216,7 +228,7 @@
   }
 
   GG.Score = {
-    words: words, length: length, rubricPoints: rubricPoints, band: band, overall: overall,
+    words: words, length: length, rubricPoints: rubricPoints, zeroReason: zeroReason, band: band, overall: overall,
     AUTO: AUTO, correct: correct, cells: cells, part: part, module: module,
     verdicts: verdicts, mistakes: mistakes, segments: segments
   };

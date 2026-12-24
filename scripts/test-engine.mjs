@@ -346,6 +346,13 @@ it('a drill answer counts from 60 % on, and too short or empty ones are not even
   assert.deepEqual([0, 5.5, 6, 10].map(n => AI.passed(r(n))), [false, false, true, true]);
   assert.equal(AI.passed(r(12, 20)), true);
   for (const bad of [null, undefined, {}, { score: 9 }]) assert.equal(AI.passed(bad), false);
+  // A 0 says why; older saved results without a reason stay as they were.
+  const zero = (z, points = 7.5) => AI.zeroText({ score: 0, maxScore: 40, zero: z, criteria: [{ id: 'task', label: 'Erfüllung', points: 0 }, { id: 'vocabulary', label: 'Wortschatz', points }] });
+  assert.equal(zero({ why: 'length', words: 22, min: 50 }), 'Too short: your text has 22 words and this task needs at least 50. So it gets 0 points in total. The points below only show how good the rest is.');
+  assert.equal(zero({ why: 'criterion', id: 'task' }, 0), '0 points for "Erfüllung" means 0 points for the whole task.');
+  assert.match(zero({ why: 'topic', id: 'task' }), /^Off topic/);
+  assert.match(zero({ why: 'language' }, 0), /not in German/);
+  assert.deepEqual([zero(null), zero(undefined), AI.zeroText({ score: 5, zero: { why: 'topic' } })], ['', '', '']);
   assert.equal(AI.wordsMissing('', 30), 15);
   assert.equal(AI.wordsMissing('Ich bin krank.', 30), 12);
   assert.equal(AI.wordsMissing('1 2 3 ... !!! 4 5', undefined), 5, 'numbers and dots are not words');

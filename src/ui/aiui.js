@@ -34,6 +34,8 @@
     text.appendChild(el('div', '', r.justification));
     top.appendChild(text);
     box.appendChild(top);
+    var zero = GG.AI.zeroText(r);
+    if (zero) box.appendChild(el('div', 'ai-zero', zero));
     if (!r.official) box.appendChild(el('div', 'muted xs', 'Practice points: this level has no confirmed official points table in the app yet, so every criterion counts 0 to 5.'));
 
     var list = el('ul', 'ai-criteria');

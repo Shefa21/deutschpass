@@ -54,6 +54,21 @@
   function percent(r) { return Math.round(100 * r.score / r.maxScore); }
   function passed(r) { return usable(r) && percent(r) >= PASS; }
 
+  /* Why a task got 0 in total, in words; '' when no rule was the reason. */
+  function zeroText(r) {
+    var z = r.score === 0 && r.zero;
+    if (!z) return '';
+    var name = ((r.criteria || []).filter(function (c) { return c.id === z.id; })[0] || {}).label;
+    var why = {
+      length: 'Too short: your text has ' + z.words + (z.words === 1 ? ' word' : ' words') + ' and this task needs at least ' + z.min + '. So it gets 0 points in total.',
+      topic: 'Off topic: the text does not answer the task. So it gets 0 points in total.',
+      criterion: '0 points for "' + name + '" means 0 points for the whole task.',
+      language: 'Your answer is not in German. So it gets 0 points in total.'
+    }[z.why];
+    if (!why) return '';
+    return why + ((r.criteria || []).some(function (c) { return c.points > 0; }) ? ' The points below only show how good the rest is.' : '');
+  }
+
   /* How many words an answer needs before it is worth grading: half of what the task
      asks for, or five where it names no number. */
   function wordCount(text) { return (text || '').trim().split(/\s+/).filter(function (w) { return /[a-zäöüß]/i.test(w); }).length; }
@@ -74,6 +89,6 @@
     }).finally(function () { clearTimeout(timer); });
   }
 
-  GG.AI = { address: address, taskText: taskText, request: request, usable: usable, PASS: PASS, percent: percent, passed: passed,
+  GG.AI = { address: address, taskText: taskText, request: request, usable: usable, PASS: PASS, percent: percent, passed: passed, zeroText: zeroText,
     wordsMissing: wordsMissing, evaluate: evaluate };
 })(window.GG);
