@@ -585,5 +585,4 @@
   };
 
   GG.modes.push(Exam);
-  GG.groups.unshift({ label: 'Simulation', ids: ['exam'] });
 })(window.GG);

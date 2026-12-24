@@ -15,13 +15,18 @@
     if (current && current !== m && current.unmount) current.unmount();
     current = m;
     if (location.hash !== '#' + m.id) location.hash = m.id;
-    document.querySelectorAll('.nav-btn').forEach(function (b) {
-      b.classList.toggle('on', b.dataset.mode === m.id);
-    });
+    document.body.classList.toggle('view-drill', m.id !== 'exam');
     hintNode.textContent = m.hint || '';
     clear(stage);
     m.mount(stage);
     refreshHeader();
+  }
+
+  /* The mode named in the address; "#hören" means the same as "#hoeren". */
+  function route() {
+    var id = location.hash.replace('#', '');
+    try { id = decodeURIComponent(id); } catch (e) {}
+    return id.replace('ö', 'oe');
   }
 
   function dueCount() {
@@ -40,12 +45,6 @@
     ringText.textContent = n >= goal ? '✓' : String(n);
     streakNode.textContent = Store.streak();
     xpNode.textContent = Store.xp();
-    var badge = document.querySelector('.nav-btn[data-mode="vokabeln"] .badge');
-    if (badge) {
-      var d = dueCount();
-      badge.textContent = d ? String(d) : '';
-      badge.style.display = d ? '' : 'none';
-    }
   }
 
   /* ---------- settings panel -------------------------------------------- */
@@ -301,24 +300,10 @@
     panel.id = 'settings';
     app.appendChild(panel);
 
-    /* nav */
-    /* Two labelled rows: the daily drills, and the four exam sections. */
-    GG.groups.forEach(function (g) {
-      var wrap = el('div', 'navgroup');
-      wrap.appendChild(el('div', 'navgroup-label', g.label));
-      var nav = el('nav', 'nav' + (g.ids.length === 1 ? ' single' : ''));
-      g.ids.forEach(function (id) {
-        var m = modeById(id);
-        var b = el('button', 'nav-btn');
-        b.dataset.mode = m.id;
-        b.appendChild(el('span', 'nav-label', m.title));
-        b.appendChild(el('span', 'badge', ''));
-        b.addEventListener('click', function () { go(m.id); });
-        nav.appendChild(b);
-      });
-      wrap.appendChild(nav);
-      app.appendChild(wrap);
-    });
+    /* Drill pages show only the way back; the home page is the menu. */
+    var back = el('button', 'btn ghost sm drill-back', '← Back to Home');
+    back.addEventListener('click', function () { go('exam'); window.scrollTo(0, 0); });
+    app.appendChild(back);
 
     stage = el('main', 'stage');
     app.appendChild(stage);
@@ -347,7 +332,7 @@
     });
 
     window.addEventListener('hashchange', function () {
-      var id = location.hash.replace('#', '');
+      var id = route();
       if (id && (!current || id !== current.id)) go(id);
     });
 
@@ -362,7 +347,7 @@
     };
     if (GG.Sync) GG.Sync.init();
 
-    go(location.hash.replace('#', '') || 'exam');
+    go(route() || 'exam');
   }
 
   GG.refreshHeader = function () {};   /* replaced on boot */

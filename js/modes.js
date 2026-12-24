@@ -831,16 +831,10 @@
 
   var Lesen = makeTextMode({ id: 'lesen', title: 'Lesen', icon: 'L', data: 'lesen', spoken: false });
   var Hoeren = makeTextMode({ id: 'hoeren', title: 'Hören', icon: 'H', data: 'hoeren', spoken: true });
-
-  /* Two groups, mirroring how the exam itself is split. */
   GG.modes = [
     Vokabeln, Artikel, Verben, Kasus,
     Lesen, Hoeren,
     makePruefung('schreiben', 'Schreiben', 'Schreiben'),
     makePruefung('sprechen', 'Sprechen', 'Sprechen')
-  ];
-  GG.groups = [
-    { label: 'Training', ids: ['vokabeln', 'artikel', 'verben', 'kasus'] },
-    { label: 'Prüfung',  ids: ['lesen', 'hoeren', 'schreiben', 'sprechen'] }
   ];
 })(window.GG);

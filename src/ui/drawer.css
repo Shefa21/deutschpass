@@ -1,0 +1,18 @@
+/* Grammar & Strategy drawer. */
+body { padding-bottom: 72px; }
+.guide-toggle { position: fixed; right: 16px; bottom: 16px; z-index: 20; display: flex; align-items: center; gap: 8px;
+  background: var(--card); border: 1px solid var(--line); border-radius: 999px; padding: 11px 16px;
+  color: var(--text); font-family: inherit; font-size: 14px; font-weight: 650; cursor: pointer; box-shadow: var(--shadow); }
+.guide-toggle[hidden], .guide[hidden] { display: none; }
+.guide { position: fixed; top: 0; right: 0; bottom: 0; z-index: 19; width: min(420px, 100%); overflow-y: auto;
+  background: var(--card); border-left: 1px solid var(--line); box-shadow: var(--shadow);
+  padding: 20px 20px 90px; display: flex; flex-direction: column; gap: 10px; }
+.guide-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.guide h2 { margin: 0; font-size: 18px; }
+.guide h3 { margin: 10px 0 0; font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); }
+.guide-item { flex: none; background: var(--card2); border: 1px solid var(--line); border-radius: 12px; padding: 11px 14px; line-height: 1.55; font-size: 14.5px; }
+.guide-item summary { cursor: pointer; font-weight: 650; }
+.guide-item p { margin: 8px 0 0; }
+.guide-item .points { margin-top: 8px; line-height: 1.6; }
+.guide-item .example { color: var(--accent); }
+@media (max-width: 560px) { .guide-label { display: none; } }

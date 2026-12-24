@@ -15,7 +15,7 @@ const test = JSON.parse(read('src/data/exams/goethe-a1-01.json'));
 const window = { GG: {} };
 const sandbox = { window, localStorage: { getItem: () => null, setItem() {} } };
 vm.createContext(sandbox);
-for (const f of ['js/core.js', 'src/engine/pacing.js', 'src/engine/session.js', 'src/engine/score.js', 'src/engine/diagnosis.js', 'src/lib/ai.js', 'src/lib/weather.js']) vm.runInContext(read(f), sandbox);
+for (const f of ['js/core.js', 'src/engine/pacing.js', 'src/engine/session.js', 'src/engine/score.js', 'src/engine/diagnosis.js', 'src/lib/ai.js', 'src/lib/weather.js', 'src/data/guide.js', 'src/ui/drawer.js']) vm.runInContext(read(f), sandbox);
 const { Session: S, Pacing: P, Score: G } = window.GG;
 
 const ctx = { spec: S.resolveSpec(specs, 'goethe-a1'), rubrics: specs.rubrics, test };
@@ -354,6 +354,18 @@ it('a Gemini plan is cleaned: unknown actions dropped, empty plans refused', () 
   assert.equal(plan.days[0].tasks[0].minutes, 45);
   assert.throws(() => Dx.parsePlan('{"days":[]}'));
   assert.throws(() => Dx.parsePlan('nope'));
+});
+
+it('the drawer is locked during a timed mock and open everywhere else', () => {
+  const ok = window.GG.Drawer.allowed;
+  const mock = (phase, endAt) => ({ mode: 'mock', phase, endAt });
+  assert.equal(ok(null, false, 0), true);
+  assert.equal(ok(mock('run', 100), true, 50), false);
+  assert.equal(ok(mock('run', 100), false, 50), false, 'leaving the screen must not unlock it');
+  assert.equal(ok(mock('done'), true, 50), false, 'between modules');
+  assert.equal(ok(mock('run', 100), false, 200), true, 'an abandoned mock does not lock it forever');
+  assert.equal(ok(mock('finished'), true, 50), true);
+  assert.equal(ok({ mode: 'practice', phase: 'run', endAt: 100 }, true, 50), true);
 });
 
 console.log(`\n${count} tests passed`);

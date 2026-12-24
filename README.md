@@ -1,24 +1,36 @@
 # Goethe Gym
 
-Minimalistisches Training für die Goethe-Zertifikate **A1, A2, B1 und B2** —
-alle vier Prüfungsteile: **Lesen, Hören, Schreiben, Sprechen**.
+Training for the German exams **Goethe-Zertifikat** and **ÖSD**, A1 to B2: timed mock exams that
+show where you lose points and time, plus short daily drills.
 
-No build step, no dependencies, no framework. One HTML file, five scripts, six data
-files. Open `index.html` and start — everything is saved in your browser.
-
-An account is **optional**: sign in and your progress follows you between devices;
-skip it and nothing ever leaves the browser.
-
----
-
-## Why this exists
-
-Most German apps are either too soft (endless streaks, no real exam content) or too heavy
-(500 MB, ads, a login). This one is built around a single idea: **short drills that hit the
-exact things Goethe exams actually test**, with a scheduler that makes sure the words you
-keep missing come back and the ones you know don't waste your time.
+No build step, no dependencies, no framework: plain HTML, CSS and JavaScript. Progress is saved in
+your browser. An account and AI grading are both optional.
 
 ## What's in it
+
+### Exam simulation
+
+- **Timed full mock:** module clocks with automatic submission, 5-minute and 1-minute warnings,
+  limited audio replays, and no help until the end.
+- **Single-module practice:** timed or untimed, with optional instant feedback when untimed.
+- **Lesen and Hören:** graded on your device, with the proof highlighted in the text or transcript,
+  an explanation of the trap, and a **Retry mistakes** queue.
+- **Schreiben and Sprechen:** editor with word count and umlaut buttons, printable rubric, speaking
+  cards, microphone recording, and self-assessment against the rubric.
+- **Diagnosis and study roadmap** after a timed full mock: score, pacing per part, weak areas, and a
+  daily plan with tasks you can tick off.
+- **Grammar & Strategy drawer:** everywhere except while a timed full mock is on screen or its clock
+  is running.
+
+**Current coverage:** the exam rules in [`src/data/specs.json`](src/data/specs.json) span Goethe and
+ÖSD A1–B2, but there is **one model test so far: Goethe A1**. The other choices have the drills only.
+See [`exam-specs.md`](exam-specs.md) for the rules and their sources.
+
+**Where the app differs from the real exam:** Goethe A1 gives Lesen and Schreiben 45 minutes
+together; the app times them separately (25 and 20). The time targets per part are the app's own
+estimate where the exam does not set them. Self and AI ratings are estimates, not exam results.
+
+### Daily drills
 
 **Training** — the daily habit, a few minutes each:
 
@@ -29,18 +41,9 @@ keep missing come back and the ones you know don't waste your time.
 | **Verben** | Typed conjugation: Präsens, Perfekt, Präteritum | Perfekt is required in every A2+ writing task |
 | **Kasus** | Cases, prepositions, connectors, Passiv and Konjunktiv II | Where most Lesen and Schreiben points are lost |
 
-**Prüfung** — the four exam sections, in their real formats:
+There are also short Lesen, Hören, Schreiben and Sprechen drills.
 
-| Section | Format | Notes |
-|---|---|---|
-| **Lesen** | Richtig/Falsch, Multiple Choice, Zuordnung, Dafür/Dagegen | One question at a time, each with the reason it's right |
-| **Hören** | Same formats, spoken aloud | **Two plays only**, like the real exam. Transcript unlocks after you answer |
-| **Schreiben** | E-Mail, Forumsbeitrag, formelle Nachricht | Live word count against the target, drafts auto-saved |
-| **Sprechen** | Vortrag, Diskussion, Planungsaufgabe | Exam clock, plus Redemittel you can have read aloud |
-
-Every drill is keyboard-first. You should never need the mouse.
-
-### Content per level
+### Drill content per level
 
 | | A1 | A2 | B1 | B2 |
 |---|---|---|---|---|
@@ -54,6 +57,120 @@ Every drill is keyboard-first. You should never need the mouse.
 331 words, 64 verbs, 74 grammar items, 26 reading and listening texts carrying
 104 comprehension questions, 24 speaking and writing tasks.
 
+## Running it locally
+
+The exam screens load JSON files, so the app needs a small web server. Opening `index.html` straight
+from disk does not work. In the project folder:
+
+```bash
+python -m http.server 8000
+```
+
+Then open <http://localhost:8000>. Any other static file server works too.
+
+To publish it on GitHub Pages: push, then **Settings → Pages → Source: `main`, folder `/ (root)`**.
+
+### Tests
+
+Both need [Node.js](https://nodejs.org) and no packages:
+
+```bash
+node scripts/test-engine.mjs
+```
+
+```bash
+node scripts/validate-exams.mjs
+```
+
+## Browser features
+
+| Feature | Needs | Without it |
+|---|---|---|
+| Hören audio | Speech synthesis with a German voice | Practice cannot play the text |
+| Speaking recording | Microphone permission | Mark the part done without a recording |
+| Live weather on the home page | Location already allowed for the site | The season's look. The app never asks |
+| AI grading and plans | Your own Gemini API key | Self-assessment and a rule-based plan |
+
+On Windows, add a German voice under *Settings → Time & language → Language & region*. Recordings
+stay in the open tab and are gone after a reload.
+
+## Privacy and the optional Gemini key
+
+Add a key under ⚙ (get one at <https://aistudio.google.com/apikey>). It is stored only in this
+browser's `localStorage`, is sent only to Google, and is not part of account sync.
+
+- Nothing goes to Google until you press a button: your text or recording when you ask for grading,
+  the question and passage for "explain further", your scores, timings and exam date for a plan.
+- On the free tier Google may use what you send to improve its products, and people may review it.
+- Google's terms require users to be 18 or over, and paid access for apps offered to users in the
+  EEA, UK or Switzerland. Check the current terms before you share the app.
+- With live weather, your position (rounded to about 1 km) is sent to
+  [Open-Meteo](https://open-meteo.com).
+
+## Adding a model test
+
+1. Copy [`src/data/exams/goethe-a1-01.json`](src/data/exams/goethe-a1-01.json) to a new file named
+   after its `id`, for example `goethe-a1-02.json`.
+2. Set `id`, `title`, `body` (`goethe` or `oesd`) and `level` (`A1`–`B2`), then replace the content.
+3. Add the file name to [`src/data/exams/index.json`](src/data/exams/index.json).
+4. Run `node scripts/validate-exams.mjs` and fix what it reports.
+5. Reload the app and do a run of each module.
+
+### File shape
+
+```json
+{
+  "id": "goethe-a1-02",
+  "title": "Goethe A1 Model Test 2",
+  "body": "goethe",
+  "level": "A1",
+  "modules": {
+    "lesen": { "parts": [] },
+    "hoeren": { "parts": [] },
+    "schreiben": { "parts": [] },
+    "sprechen": { "parts": [] }
+  }
+}
+```
+
+Times, replay limits, scoring and pass marks come from `specs.json`, never from a test file. Part
+ids, types and item counts must match the rules for that exam. Every id must be unique in the file.
+
+A Lesen part:
+
+```json
+{
+  "id": "l1",
+  "type": "true_false",
+  "instructions": "Sind die Sätze richtig oder falsch?",
+  "texts": [{ "id": "l1-t1", "title": "Eine E-Mail", "body": "Ich komme am Freitag." }],
+  "items": [{
+    "id": "l1-1", "textId": "l1-t1", "prompt": "Er kommt am Samstag.", "answer": "falsch",
+    "evidence": "Ich komme am Freitag.", "trap": "Friday, not Saturday."
+  }]
+}
+```
+
+- **Hören** texts use `lines` instead of `body`: `{ "speaker": "Frau", "voice": "f", "text": "…" }`,
+  with `voice` `f` or `m`.
+- `evidence` must be copied **word for word** from the text; it is what gets highlighted.
+- `trap` is the short explanation shown after answering.
+- **Multiple choice** items carry `options: [{ "id": "a", "text": "…" }]`; `answer` is an option id.
+- **Writing** parts need `prompt`, `points` and `sample`. **Speaking** parts need `prompt`, `points`,
+  `phrases` and, where used, `cards` or `topics`.
+
+A new test counts as a **full mock** only if it has all four modules and its exam has no `unverified`
+rules in `specs.json`; otherwise it is practice only.
+
+### Limits to know before writing for another exam
+
+Only Goethe A1 has been run from start to finish. The validator accepts more than the app handles:
+
+- `multi_select` shows as a single choice, `gap_text` has no layout of its own, and picture options
+  show their text description instead of the picture.
+- Rubrics with automatic-fail or length-penalty rules are not scored yet (Goethe A2 and ÖSD A2
+  writing, for example), and neither are scores given once for a whole module.
+
 ## Keyboard
 
 | Key | Does |
@@ -66,7 +183,7 @@ Every drill is keyboard-first. You should never need the mouse.
 | `H` | Hear it spoken |
 | `N` | New exam task |
 | `Shift` + `1`–`8` | Jump between drills |
-| `Esc` | Close settings |
+| `Esc` | Close settings or the Grammar & Strategy drawer |
 
 ## How the scheduling works
 
@@ -81,34 +198,6 @@ Every drill is keyboard-first. You should never need the mouse.
 
 Progress lives in `localStorage` under the `gg.*` keys. Without an account, clearing your
 browser data clears your progress — see [Sync across devices](#sync-across-devices).
-
-## Listening without audio files
-
-The Hören section has no `.mp3` anywhere. The browser speaks the text through its built-in
-speech synthesis, which means the repo stays tiny and every text is replayable at will.
-You get **two plays per text**, as in the real exam, and the transcript stays locked until
-you've answered — otherwise it isn't listening practice.
-
-Quality depends on your installed voices. On Windows, add the German voice under
-*Settings → Time & language → Language & region* for a noticeably better one.
-
-## Running it
-
-Just open `index.html` in a browser. That's it — it works straight off the file system.
-
-To publish it for free at `https://<user>.github.io/goethe-gym/`:
-
-```bash
-git push -u origin main
-```
-
-Then in the repo: **Settings → Pages → Source: `main`, folder `/ (root)`**.
-
-If you'd rather serve it locally:
-
-```bash
-python -m http.server 8000
-```
 
 ## Sync across devices
 
@@ -163,6 +252,8 @@ is what removes the whole class of "which device's XP is right?" conflicts. One 
 of upgrading: your XP number is recomputed from your day records, so it may shift slightly
 the first time you open this version.
 
+Exam sittings, mistakes, diagnoses, plans and the Gemini key stay on the device; they are not synced.
+
 Syncing happens on sign-in, four seconds after your last answer, and when you close the tab.
 "Fortschritt löschen" while signed in overwrites the server too, rather than merging — you
 asked to delete it, so it deletes on every device.
@@ -186,7 +277,7 @@ themes, not the official complete wordlists (which run to roughly 650 / 1,300 / 
 for A1 / A2 / B1). They cover the highest-value core, and the format below is designed so you
 can paste the official list in as you work through it.
 
-## Adding your own content
+## Adding drill content
 
 Every data file is a plain array. Append a line and reload — nothing to rebuild.
 
@@ -227,5 +318,5 @@ documents its own fields at the top.
 
 ## Licence
 
-MIT — see [LICENSE](LICENSE). The practice content in `data/` is original and covered by
+MIT — see [LICENSE](LICENSE). The practice content in `data/` and `src/data/exams/` is original and covered by
 the same licence.
