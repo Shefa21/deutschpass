@@ -55,11 +55,25 @@
         GG.Session.resume(s, Date.now());
         save(); draw(); window.scrollTo(0, 0);
       },
+      roadmap: function () { roadmap(home); },
       retry: function () {
         view('exam');
         GG.Review.retry(root, lib, home);
         window.scrollTo(0, 0);
       }
+    });
+  }
+
+  /* The diagnosis and study plan. `from` is the screen to go back to. */
+  function roadmap(from) {
+    stopTimer();
+    GG.Audio.stop();
+    view('exam');
+    var stored = Store.session();
+    GG.Roadmap.show(root, {
+      mockRunning: !!stored && stored.mode === 'mock' && stored.phase !== 'finished',
+      back: function (toHome) { if (toHome) home(); else from(); },
+      retry: function () { GG.Review.retry(root, lib, function () { roadmap(from); }); window.scrollTo(0, 0); }
     });
   }
 
@@ -91,9 +105,9 @@
   }
 
   function history() {
-    var scores = {};
+    var scores = {}, marked = {};
     s.modules.forEach(function (m) {
-      var sc = score(m);
+      var sc = marked[m] = score(m);
       scores[m] = {
         seconds: s.results[m].seconds, timedOut: s.results[m].timedOut,
         right: sc ? sc.right : null, total: sc ? sc.total : null,
@@ -102,6 +116,9 @@
       };
     });
     Store.saveHistory({ at: s.historyAt, testId: s.testId, title: ctx.test.title, mode: s.mode, modules: scores });
+    if (s.mode === 'mock') {
+      Store.saveDiagnosis(GG.Diagnosis.profile(s, ctx.spec, ctx.test, marked, ctx.rubrics, s.historyAt));
+    }
   }
 
   /* ---------- clock ----------------------------------------------------- */
@@ -499,7 +516,10 @@
     /* In a mock, answers stay hidden until the whole exam is over. */
     var reveal = finished || s.mode !== 'mock';
     var reviewable = reveal && shown.some(function (m) { return GG.Score.AUTO.indexOf(m) !== -1; });
-    if (finished && s.mode === 'mock') root.appendChild(verdictCard());
+    if (finished && s.mode === 'mock') {
+      root.appendChild(verdictCard());
+      root.appendChild(button('Diagnose und Lernplan ansehen', 'btn primary wide', function () { roadmap(draw); }));
+    }
     shown.forEach(function (m) {
       root.appendChild(resultCard(m, reveal));
       if (reveal && GG.Score.AUTO.indexOf(m) === -1) root.appendChild(GG.Tasks.assess({

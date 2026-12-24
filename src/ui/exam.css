@@ -113,3 +113,11 @@ mark { background: var(--mark); color: inherit; border-radius: 3px; padding: 1px
 .ai-card del { color: var(--no); }
 .ai-card ins { color: var(--ok); text-decoration: none; }
 .ai-text { white-space: pre-wrap; }
+
+/* ---------- roadmap ----------------------------------------------------- */
+.table-wrap { overflow-x: auto; }
+.task-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.task-label { display: flex; align-items: flex-start; gap: 10px; flex: 1 1 260px; line-height: 1.5; cursor: pointer; }
+.task-label input { margin-top: 4px; width: 17px; height: 17px; accent-color: var(--accent); }
+.task-label input:checked + span { color: var(--muted); text-decoration: line-through; }
+.input.date { display: inline-block; width: auto; margin-left: 8px; }

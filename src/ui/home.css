@@ -20,7 +20,7 @@ body.view-home .stage, body.view-exam .stage { min-height: 0; }
 .hero {
   position: relative; overflow: hidden; isolation: isolate;
   display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 28px;
-  padding: clamp(56px, 6vw, 88px) clamp(20px, 4vw, 64px) clamp(44px, 4vw, 56px);
+  padding: clamp(36px, 5vw, 72px) clamp(20px, 4vw, 64px) clamp(44px, 4vw, 56px);
   border-radius: 24px;
   border: 1px solid var(--line);
   background:
@@ -47,11 +47,6 @@ body.view-home .stage, body.view-exam .stage { min-height: 0; }
 .float-num { font-size: 30px; font-weight: 750; font-variant-numeric: tabular-nums; }
 @keyframes float { 50% { transform: translateY(-8px); } }
 
-.seasons { position: absolute; top: 14px; right: 14px; z-index: 1; display: flex; gap: 2px;
-  background: color-mix(in srgb, var(--card) 65%, transparent); border: 1px solid var(--line); border-radius: 999px; padding: 3px; }
-.season { background: none; border: none; border-radius: 999px; width: 32px; height: 28px; cursor: pointer; color: var(--text); font-size: 14px; }
-.season.on { background: var(--card); box-shadow: 0 0 0 1px var(--sa); }
-
 /* ---------- particles: snow, blossom, sun motes, leaves ---------------- */
 .fx { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
 .fx i { position: absolute; top: -20px; width: var(--size); height: var(--size); background: var(--sa); opacity: 0.55;
@@ -68,10 +63,6 @@ body.view-home .stage, body.view-exam .stage { min-height: 0; }
 }
 @keyframes rise { 30% { opacity: 0.6; } 100% { transform: translate3d(20px, -420px, 0); opacity: 0; } }
 /* ---------- weather ----------------------------------------------------- */
-.weather { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 16px; }
-.sky { background: color-mix(in srgb, var(--card) 55%, transparent); border: 1px solid var(--line); border-radius: 999px;
-  padding: 4px 11px; font-family: inherit; font-size: 12px; color: var(--text); cursor: pointer; }
-.sky.on { background: var(--card); border-color: var(--sa); }
 .hero.sky-cloudy, .hero.sky-rain { --s1: #2a3142; --s2: #1b1f2b; --sa: #9db4cf; }
 :root[data-theme="light"] .hero.sky-cloudy, :root[data-theme="light"] .hero.sky-rain { --s1: #dde3ea; --s2: #eef0f3; --sa: #5f7f9f; }
 .fx-rain i { width: 1.5px; height: calc(var(--size) * 1.8); border-radius: 2px; opacity: 0.5; }

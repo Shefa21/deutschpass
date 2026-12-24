@@ -1,5 +1,5 @@
 /* home.js - the landing page: seasonal hero, exam picker, progress and drills.
-   GG.ExamHome(root, lib, { start(test, cfg), resume(), retry() }) */
+   GG.ExamHome(root, lib, { start(test, cfg), resume(), retry(), roadmap() }) */
 (function (GG) {
   'use strict';
   var el = GG.el, clear = GG.clear;
@@ -7,8 +7,6 @@
   var NAMES = { hoeren: 'Hören', lesen: 'Lesen', schreiben: 'Schreiben', sprechen: 'Sprechen' };
   var BODIES = [['goethe', 'Goethe'], ['oesd', 'ÖSD'], ['combined', 'Combined']];
   var LEVELS = ['A1', 'A2', 'B1', 'B2'];
-  var SEASONS = [['auto', '⟳', 'Auto'], ['spring', '🌸', 'Spring'], ['summer', '☀️', 'Summer'],
-    ['autumn', '🍂', 'Autumn'], ['winter', '❄️', 'Winter']];
   var GREETING = {
     spring: ['Frühlingsgefühle', 'Fresh start. A little every day goes a long way.'],
     summer: ['Schönen Sommer', 'Long days: room for one full mock this week.'],
@@ -72,10 +70,7 @@
   }
 
   /* ---------- hero ------------------------------------------------------ */
-  var SKY = [['auto', 'Season'], ['live', '📍 Live'], ['clear', '☀️ Clear'], ['cloudy', '☁️ Cloudy'],
-    ['rain', '🌧️ Rain'], ['snow', '🌨️ Snow']];
-  var SKY_TEXT = { clear: 'Clear', cloudy: 'Cloudy', rain: 'Rain', snow: 'Snow' };
-  /* What falls, and what piles up, for each look. Cloudy and clear keep the season's. */
+  /* What falls and piles up. Rain and snow override the season; clear and cloudy keep it. */
   var LOOK = { snow: 'winter', rain: 'rain' };
   var PILE = { winter: 'snow', autumn: 'leaves', spring: 'petals', rain: 'ripples' };
 
@@ -128,14 +123,13 @@
     var h = now.getHours();
     var hello = h < 11 ? 'Guten Morgen' : h < 18 ? 'Guten Tag' : 'Guten Abend';
     var season = window.GGTheme.season();
-    var special = now.getMonth() === 11 && now.getDate() >= 20 && now.getDate() <= 26 &&
-      window.GGTheme.chosenSeason() === 'auto';
+    var special = now.getMonth() === 11 && now.getDate() >= 20 && now.getDate() <= 26;
     return { hello: hello + ' · ' + (special ? 'Frohe Weihnachten' : GREETING[season][0]), line: GREETING[season][1] };
   }
 
   GG.ExamHome = function (root, lib, on) {
     var cfg = GG.ExamStore.config();
-    var note = '', skyNote = '';
+    var note = '';
 
     function set(k, v) { cfg[k] = v; GG.ExamStore.saveConfig(cfg); draw(); }
 
@@ -168,24 +162,11 @@
 
     function hero() {
       var sky = GG.Weather.current();
-      var look = LOOK[sky.kind] || window.GGTheme.season();
-      var h = el('section', 'hero' + (sky.kind ? ' sky-' + sky.kind : ''));
+      var look = LOOK[sky] || window.GGTheme.season();
+      var h = el('section', 'hero' + (sky ? ' sky-' + sky : ''));
       h.appendChild(particles(look));
       var heap = pile(look);
       if (heap) h.appendChild(heap);
-
-      var seasons = el('div', 'seasons');
-      seasons.setAttribute('role', 'group');
-      seasons.setAttribute('aria-label', 'Seasonal theme');
-      SEASONS.forEach(function (o) {
-        var on_ = window.GGTheme.chosenSeason() === o[0];
-        var b = button(o[1], 'season' + (on_ ? ' on' : ''), function () { window.GGTheme.setSeason(o[0]); draw(); });
-        b.title = o[2];
-        b.setAttribute('aria-label', o[2]);
-        b.setAttribute('aria-pressed', on_ ? 'true' : 'false');
-        seasons.appendChild(b);
-      });
-      h.appendChild(seasons);
 
       var g = greeting(new Date());
       var copy = el('div', 'hero-copy');
@@ -196,7 +177,6 @@
       cta.appendChild(button('Start Timed Full Mock', 'btn primary big-btn', quickMock));
       cta.appendChild(button(running() ? 'Resume Exam' : 'Continue Practice', 'btn big-btn glass', carryOn));
       copy.appendChild(cta);
-      copy.appendChild(weatherRow(sky));
       h.appendChild(copy);
 
       var goal = GG.Store.settings.goal || 30, n = GG.Store.todayCount();
@@ -211,37 +191,6 @@
       float.appendChild(el('div', 'muted sm', n >= goal ? 'Daily goal reached ✓' : (goal - n) + ' answers to your daily goal'));
       h.appendChild(float);
       return h;
-    }
-
-    function weatherRow(sky) {
-      var row = el('div', 'weather');
-      row.setAttribute('role', 'group');
-      row.setAttribute('aria-label', 'Weather');
-      var chosen = GG.Weather.choice();
-      SKY.forEach(function (o) {
-        var b = button(o[1], 'sky' + (chosen === o[0] ? ' on' : ''), function () {
-          GG.Weather.choose(o[0]);
-          skyNote = '';
-          if (o[0] === 'live') live(); else draw();
-        });
-        b.setAttribute('aria-pressed', chosen === o[0] ? 'true' : 'false');
-        row.appendChild(b);
-      });
-      var text = skyNote || (chosen !== 'live' ? '' : sky.kind
-        ? SKY_TEXT[sky.kind] + ', ' + sky.temp + ' °C where you are · Open-Meteo'
-        : 'Looking up your weather …');
-      if (text) row.appendChild(el('span', 'sm', text));
-      return row;
-    }
-
-    function live() {
-      draw();
-      GG.Weather.refresh(function (error) {
-        /* The page may have moved on while the browser was asking. */
-        if (!root.querySelector('.hero')) return;
-        skyNote = error || '';
-        draw();
-      });
     }
 
     /* ---------- exam picker --------------------------------------------- */
@@ -371,6 +320,19 @@
       return p;
     }
 
+    function roadmapPanel() {
+      var profile = GG.ExamStore.diagnosis();
+      if (!profile) return null;
+      var p = panel('p-road', 'Study roadmap');
+      var saved = GG.ExamStore.plan();
+      var total = saved ? saved.plan.days.reduce(function (n, d) { return n + d.tasks.length; }, 0) : 0;
+      p.appendChild(el('p', 'muted sm', saved
+        ? Object.keys(saved.done).length + ' of ' + total + ' tasks done.'
+        : 'Your last full mock has been analysed. Turn it into a plan.'));
+      p.appendChild(button('Open diagnosis and plan', 'btn wide', on.roadmap));
+      return p;
+    }
+
     function retryPanel() {
       var p = panel('p-retry', 'Retry mistakes');
       var n = GG.ExamStore.mistakes().length;
@@ -425,13 +387,20 @@
       var side = el('div', 'side');
       side.appendChild(progressPanel());
       side.appendChild(mockPanel());
+      var road = roadmapPanel();
+      if (road) side.appendChild(road);
       side.appendChild(retryPanel());
       grid.appendChild(side);
       grid.appendChild(drills());
       root.appendChild(grid);
     }
 
-    if (GG.Weather.choice() === 'live' && !GG.Weather.fresh()) live(); else draw();
+    draw();
+    /* Swap only the hero, so nothing else on the page jumps. */
+    GG.Weather.refresh(function () {
+      var old = root.querySelector('.hero');
+      if (old) root.replaceChild(hero(), old);
+    });
   };
   GG.ExamNames = NAMES;
 })(window.GG);

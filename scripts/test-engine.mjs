@@ -15,7 +15,7 @@ const test = JSON.parse(read('src/data/exams/goethe-a1-01.json'));
 const window = { GG: {} };
 const sandbox = { window, localStorage: { getItem: () => null, setItem() {} } };
 vm.createContext(sandbox);
-for (const f of ['js/core.js', 'src/engine/pacing.js', 'src/engine/session.js', 'src/engine/score.js', 'src/lib/ai.js', 'src/lib/weather.js']) vm.runInContext(read(f), sandbox);
+for (const f of ['js/core.js', 'src/engine/pacing.js', 'src/engine/session.js', 'src/engine/score.js', 'src/engine/diagnosis.js', 'src/lib/ai.js', 'src/lib/weather.js']) vm.runInContext(read(f), sandbox);
 const { Session: S, Pacing: P, Score: G } = window.GG;
 
 const ctx = { spec: S.resolveSpec(specs, 'goethe-a1'), rubrics: specs.rubrics, test };
@@ -313,6 +313,47 @@ it('key and quota errors get plain messages', () => {
 
 it('weather codes map to the four looks', () => {
   assert.deepEqual([0, 3, 61, 73, 86, 95].map(window.GG.Weather.kindOf), ['clear', 'cloudy', 'rain', 'snow', 'snow', 'rain']);
+});
+
+const Dx = window.GG.Diagnosis;
+const mockProfile = () => {
+  const s = { modules: S.ORDER, answers: rightAnswers(['lesen']), self: { 's2:point3': 0 }, results: {} };
+  for (const m of S.ORDER) {
+    const parts = test.modules[m].parts.map(p => ({
+      id: p.id, seconds: 60, budget: 400, total: p.items?.length ?? 1,
+      answered: m === 'lesen' ? (p.items?.length ?? 1) : 0, flag: m === 'hoeren' && p.id === 'h1' ? 'slow' : 'ok'
+    }));
+    s.results[m] = { seconds: 200, timedOut: false, parts };
+  }
+  const scores = Object.fromEntries(S.ORDER.map(m => [m, G.module(ctx.spec, test, m, s.answers, s.self, ctx.rubrics)]));
+  return Dx.profile(s, ctx.spec, test, scores, ctx.rubrics, 1);
+};
+
+it('the diagnosis has scores, pacing, task types and weak criteria', () => {
+  const p = mockProfile();
+  assert.equal(p.modules.lesen.pct, 100);
+  assert.equal(p.modules.sprechen.pct, null);
+  assert.equal(p.modules.hoeren.pace, 'slow');
+  assert.equal(p.modules.hoeren.unanswered, 15);
+  assert.equal(p.weakCriteria[0].label, 'Inhaltspunkt 3');
+  assert.equal(Object.values(p.types).reduce((n, t) => n + t.total, 0), 35);
+});
+
+it('the offline plan puts the weakest module first and stays within 20-45 minutes', () => {
+  const plan = Dx.rulePlan(mockProfile(), { now: Date.parse('2026-12-24T12:00:00'), targetDate: '2027-01-20', mistakes: 3 });
+  assert.equal(plan.priorities[0].module, 'Hören');
+  assert.equal(plan.days.length, 7);
+  for (const d of plan.days) assert.ok(d.minutes >= 20 && d.minutes <= 45, `day ${d.day}: ${d.minutes}`);
+  assert.ok(plan.speed[0].startsWith('Hören Teil 1'));
+  assert.ok(plan.milestones.some(m => m.includes('27 days left')));
+});
+
+it('a Gemini plan is cleaned: unknown actions dropped, empty plans refused', () => {
+  const plan = Dx.parsePlan(JSON.stringify({ days: [{ tasks: [{ text: 'x', minutes: 500, action: 'delete' }] }] }));
+  assert.equal(plan.days[0].tasks[0].action, null);
+  assert.equal(plan.days[0].tasks[0].minutes, 45);
+  assert.throws(() => Dx.parsePlan('{"days":[]}'));
+  assert.throws(() => Dx.parsePlan('nope'));
 });
 
 console.log(`\n${count} tests passed`);

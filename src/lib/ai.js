@@ -163,7 +163,16 @@
 
   function explain(prompt) { return send({ model: MODEL, input: prompt, store: false }); }
 
+  /* A JSON answer following `schema`. */
+  function ask(prompt, schema) {
+    return send({
+      model: MODEL, input: prompt, store: false,
+      response_format: { type: 'text', mime_type: 'application/json', schema: schema }
+    });
+  }
+
   GG.AI = {
+    ask: ask,
     MODEL: MODEL, getKey: getKey, setKey: setKey,
     gradingPrompt: gradingPrompt, gradingRequest: gradingRequest,
     replyText: replyText, scorecard: scorecard, errorMessage: errorMessage,

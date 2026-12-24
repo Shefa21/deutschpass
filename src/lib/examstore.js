@@ -4,7 +4,8 @@
   'use strict';
   var KEY = {
     session: 'gg.exam.session.v1', config: 'gg.exam.config.v1',
-    mistakes: 'gg.exam.mistakes.v1', history: 'gg.exam.history.v1'
+    mistakes: 'gg.exam.mistakes.v1', history: 'gg.exam.history.v1',
+    diagnosis: 'gg.exam.diagnosis.v1', plan: 'gg.exam.plan.v1'
   };
   var cache = {};
 
@@ -45,6 +46,12 @@
       };
     },
     saveConfig: function (c) { GG.saveRaw(KEY.config, c); },
+
+    /* The last full mock's profile, and the study plan made from it. */
+    diagnosis: function () { return read(KEY.diagnosis, null); },
+    saveDiagnosis: function (p) { GG.saveRaw(KEY.diagnosis, p); },
+    plan: function () { return read(KEY.plan, null); },
+    savePlan: function (p) { GG.saveRaw(KEY.plan, p); },
 
     /* Questions missed in Lesen and Hören, waiting for another go. */
     mistakes: function () { return read(KEY.mistakes, []); },
