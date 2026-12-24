@@ -1,0 +1,194 @@
+/* help.js - English for the German the app uses to give instructions and
+   feedback. Exercise content (questions, texts, answers) is left in German. */
+(function (GG) {
+  'use strict';
+
+  /* Exact German line -> English. */
+  var TEXT = {
+    /* cards and rounds */
+    'Wie heißt das auf Deutsch?': 'How do you say this in German?', '▶ anhören': 'Listen',
+    'Nochmal': 'Again', 'Schwer': 'Hard', 'Gut': 'Good', 'Leicht': 'Easy', 'Stapel geschafft': 'Deck finished',
+    'So viele Artikel wie möglich. Jeder Treffer in Serie zählt mehr — ein Fehler setzt die Serie zurück. Nach jeder Antwort siehst du, warum; dabei steht die Uhr.':
+      'Pick as many articles as you can. A streak scores more; one mistake resets it. After every answer you see why, and the clock waits.',
+    '60 Sekunden': '60 seconds', 'Neuer Bestwert!': 'New best score!', 'Zeit um': 'Time is up',
+    'Prüfen': 'Check', 'Weiter ↵': 'Next', 'Weiter →': 'Next', 'Richtig': 'True / correct', 'Falsch': 'False',
+    'Präsens': 'present tense', 'Perfekt': 'past tense (spoken)', 'Präteritum': 'past tense (written)',
+    'Durch': 'Finished', 'Alles richtig': 'All correct', 'Aufgabe fertig': 'Task done', 'Gut gesprochen.': 'Well spoken.',
+    /* reading and listening */
+    '▶ Anhören': 'Listen', '▶ Nochmal hören': 'Listen again', 'Beliebig oft anhören': 'Play as often as you like',
+    'Transkript zeigen': 'Show the text', 'Ergebnis ↵': 'Result', 'Nächster Text': 'Next text',
+    'Richtig / Falsch': 'True / false', 'Multiple Choice': 'Multiple choice', 'Zuordnung': 'Matching',
+    'Anzeigen': 'Adverts', 'Dafür / Dagegen': 'For / against', 'Wer sagt was?': 'Who says what?',
+    /* writing and speaking */
+    'Pause': 'Pause', '▸ Redemittel': 'Useful phrases', '▾ Redemittel': 'Useful phrases', 'Fertig ✓': 'Done',
+    'Neue Aufgabe (N)': 'New task', 'Schreib zuerst ein paar Sätze.': 'Write a few sentences first.',
+    'Starte zuerst die Uhr und sprich.': 'Start the clock and speak first.',
+    'Laut sprechen. Die Uhr läuft wie in der Prüfung — sprich weiter, auch wenn du hängst.':
+      'Speak out loud. The clock runs as in the exam: keep going even if you get stuck.',
+    /* exam screens */
+    'Modul beginnen': 'Start the module', 'Zur Übersicht': 'Back to the overview', '🔊 Stimme testen': 'Test the voice',
+    'Sofort-Feedback': 'Instant feedback', 'Jetzt beginnen': 'Start now', '← Zurück': 'Back',
+    '← Zurück zur Übersicht': 'Back to the overview', 'Modul abgeben': 'Hand in this module',
+    'Lesen + Schreiben abgeben': 'Hand in reading and writing', 'Verlassen (die Zeit läuft weiter)': 'Leave (the clock keeps running)',
+    'Verlassen (wird pausiert)': 'Leave (the clock pauses)', 'Ergebnis': 'Result', 'Gesamtergebnis': 'Overall result',
+    'Nächstes Modul': 'Next module', 'Antworten mit Belegen ansehen': 'See answers with the proof',
+    'Diagnose und Lernplan ansehen': 'See your diagnosis and study plan', 'Nur Fehler zeigen': 'Show only mistakes',
+    'Keine Fehler.': 'No mistakes.', 'Runde fertig': 'Round finished', 'Keine offenen Fehler': 'No mistakes left',
+    'Fehler aus Lesen und Hören landen hier.': 'Reading and listening mistakes are collected here.',
+    'Lösungen und Punkte siehst du nach dem letzten Modul.': 'You see answers and points after the last module.',
+    'Teil': 'Part', 'Zeit': 'Time', 'Ziel': 'Target', 'Offen': 'Unanswered', 'Tempo': 'Pace', 'Roh': 'Raw points',
+    'Zu langsam': 'Too slow', 'Zu hastig': 'Rushed', 'Nicht bearbeitet': 'Not attempted', 'Im Rahmen': 'On pace',
+    'Bewertungsbogen drucken': 'Print the marking sheet',
+    /* settings */
+    'Niveau': 'Level', 'Tagesziel': 'Daily goal', 'Ton': 'Sound', 'Effekte': 'Effects', 'Vorlesen': 'Read aloud',
+    'Konto': 'Account', 'Fortschritt löschen': 'Delete progress',
+    /* keyboard hints */
+    'Enter = prüfen / weiter · H = anhören': 'Enter = check / next · H = listen',
+    '🎤 Sprechen': 'Say it', 'Karte ansehen': 'See the full card', 'Weiß ich nicht': "I don't know, show me", 'Ich habe es richtig gesagt': 'I said it correctly',
+    '1/2/3 oder ← ↓ → = der/die/das': '1/2/3 or arrow keys = der/die/das',
+    'Tippen und Enter · Tab = Tipp': 'Type, then Enter · Tab = hint',
+    '1-4 = antworten · Enter = weiter': '1-4 = answer · Enter = next',
+    '1-4 = antworten · Enter = weiter · H = vorlesen': '1-4 = answer · Enter = next · H = read aloud',
+    'Leertaste = abspielen · 1-4 = antworten · Enter = weiter': 'Space = play · 1-4 = answer · Enter = next',
+    'Leertaste = Uhr starten/stoppen · N = neue Aufgabe': 'Space = start/stop clock · N = new task',
+
+    /* model test instructions */
+    'Was ist richtig? Wählen Sie a, b oder c. Sie hören jeden Text zweimal.': 'What is correct? Choose a, b or c. You hear each text twice.',
+    'Wählen Sie: Richtig oder Falsch. Sie hören jeden Text einmal.': 'Choose true or false. You hear each text once.',
+    'Lesen Sie die beiden Texte und die Aufgaben 1 bis 5. Wählen Sie: Richtig oder Falsch.': 'Read both texts and questions 1 to 5. Choose true or false.',
+    'Lesen Sie die Texte und die Aufgaben 6 bis 10. Wo finden Sie Informationen? Wählen Sie a oder b.': 'Read the texts and questions 6 to 10. Where do you find the information? Choose a or b.',
+    'Lesen Sie die Texte und die Aufgaben 11 bis 15. Wählen Sie: Richtig oder Falsch.': 'Read the texts and questions 11 to 15. Choose true or false.',
+    'In dem Formular fehlen fünf Informationen. Helfen Sie Ihrer Freundin und ergänzen Sie das Formular.': 'Five details are missing from the form. Help your friend and fill them in.',
+    'Schreiben Sie zu jedem Punkt ein bis zwei Sätze (circa 30 Wörter). Vergessen Sie Anrede und Gruß nicht.': 'Write one or two sentences on each point (about 30 words). Do not forget a greeting and a sign-off.',
+    'Teil 1: Sich vorstellen.': 'Part 1: introduce yourself.',
+    'Teil 2: Um Informationen bitten und Informationen geben.': 'Part 2: ask for and give information.',
+    'Teil 3: Bitten formulieren und darauf reagieren.': 'Part 3: make requests and respond to them.',
+
+    /* A1 and A2 speaking and writing tasks */
+    'Teil 1 - Sich vorstellen': 'Introduce yourself', 'Teil 2 - Um Informationen bitten': 'Ask for information',
+    'Teil 3 - Bitten formulieren': 'Make requests', 'Teil 2 - Kurze Mitteilung': 'Short message',
+    'Teil 1 - Fragen zur Person': 'Personal questions', 'Teil 2 - Von sich erzählen': 'Talk about yourself',
+    'Teil 3 - Gemeinsam planen': 'Plan together', 'Teil 1 - Nachricht an Freunde': 'Message to friends',
+    'Teil 2 - Halbformelle E-Mail': 'Semi-formal email',
+    'Stell dich vor. Sag etwas zu jedem Stichwort. Buchstabiere danach deinen Namen und nenne deine Telefonnummer.': 'Introduce yourself. Say something about each keyword, then spell your name and give your phone number.',
+    'Name': 'name', 'Alter': 'age', 'Land': 'country', 'Wohnort': 'where you live', 'Sprachen': 'languages', 'Beruf': 'job', 'Hobby': 'hobby',
+    "Thema: Einkaufen. Stell eine Frage mit dem Stichwort 'Brot' und beantworte danach die Gegenfrage zu 'Supermarkt'.": "Topic: shopping. Ask a question using 'bread', then answer the question about 'supermarket'.",
+    'Frage stellen': 'Ask a question', 'Antwort geben': 'Give an answer', 'W-Frage oder Ja/Nein-Frage': 'A question word, or yes/no',
+    'Du siehst eine Bildkarte: ein geschlossenes Fenster. Formuliere eine höfliche Bitte und reagiere auf die Bitte deines Partners.': "Your picture card shows a closed window. Make a polite request and respond to your partner's request.",
+    'Höfliche Bitte': 'A polite request', 'Reaktion: ja oder nein': 'Respond yes or no', "Immer 'bitte' benutzen": "Always say 'bitte' (please)",
+    'Deine Freundin Maria hat Geburtstag. Du kannst nicht zur Party kommen. Schreib ihr eine kurze Nachricht.': "It is your friend Maria's birthday and you cannot come to the party. Write her a short message.",
+    'Entschuldige dich.': 'Apologise.', 'Schreib, warum du nicht kommst.': 'Say why you are not coming.', 'Mach einen anderen Vorschlag.': 'Suggest something else.',
+    "Stichwortkarte: 'Sport'. Stell deinem Partner eine Frage dazu und beantworte seine Frage zu 'Urlaub'.": "Keyword card: 'sport'. Ask your partner about it, then answer their question about 'holidays'.",
+    'Eine klare Frage stellen': 'Ask a clear question', 'Mit Begründung antworten': 'Answer and give a reason', 'Nachfragen': 'Ask a follow-up',
+    'Bildkarte: eine Familie beim Frühstück. Erzähl von deinem Alltag am Morgen.': 'Picture card: a family at breakfast. Talk about your mornings.',
+    'Was passiert auf dem Bild?': 'What is happening in the picture?', 'Wie ist das bei dir?': 'How is it for you?', 'Wie war das früher?': 'How was it in the past?',
+    'Ihr wollt zusammen für einen Freund ein Geburtstagsgeschenk kaufen. Plant, was ihr kauft, wann ihr einkauft und wie viel Geld ihr ausgebt.': 'You want to buy a friend a birthday present together. Plan what to buy, when, and how much to spend.',
+    'Vorschlag machen': 'Make a suggestion', 'Auf Vorschläge reagieren': 'React to suggestions', 'Zu einer Entscheidung kommen': 'Reach a decision',
+    'Du bist umgezogen. Schreib deinem Freund Tom eine Nachricht über deine neue Wohnung.': 'You have moved. Write your friend Tom about your new flat.',
+    'Beschreib die Wohnung.': 'Describe the flat.', 'Schreib, was dir gefällt.': 'Say what you like.', 'Lade Tom ein.': 'Invite Tom.',
+    'Du hast einen Termin beim Zahnarzt, kannst aber nicht kommen. Schreib eine E-Mail an die Praxis.': 'You cannot make your dentist appointment. Email the practice.',
+    'Nenne den Grund.': 'Give the reason.', 'Sag den Termin ab.': 'Cancel the appointment.', 'Bitte um einen neuen Termin.': 'Ask for a new one.',
+
+    /* A1 and A2 grammar explanations */
+    'Wohin? Bewegung → Akkusativ (die Wand).': 'Where to? Movement takes the accusative.',
+    'Wo? Position → Dativ (die Wand → der).': 'Where? Position takes the dative (die → der).',
+    "Wohin? → Akkusativ. Meist zu 'ins' verkürzt.": "Where to takes the accusative, usually shortened to 'ins'.",
+    "Wo? → Dativ. Meist zu 'im' verkürzt.": "Where takes the dative, usually shortened to 'im'.",
+    'stellen = Bewegung → Akkusativ (der Tisch → den).': 'stellen (to put) is movement: accusative (der → den).',
+    'stehen = Position → Dativ (der Tisch → dem).': 'stehen (to stand) is position: dative (der → dem).',
+    'Wo? → Dativ (das Haus → dem).': 'Where takes the dative (das → dem).', 'Wo? → Dativ.': 'Where takes the dative.',
+    "Wohin? → Akkusativ (das Bett bleibt 'das').": "Where to takes the accusative ('das' stays 'das').",
+    'Wohin? in + das = ins.': 'Where to: in + das = ins.', 'zu + der = zur (die Apotheke).': 'zu + der = zur.', 'zu + dem = zum (der Arzt).': 'zu + dem = zum.',
+    'mit + Dativ, immer.': 'mit (with) always takes the dative.', 'nach + Dativ (die Arbeit → der).': 'nach (after) takes the dative.',
+    'seit + Dativ (das Jahr → einem).': 'seit (since) takes the dative.', 'aus + Dativ; Länder mit Artikel behalten ihn.': 'aus (from) takes the dative; countries with an article keep it.',
+    'bei + Dativ.': 'bei (at, with) takes the dative.', 'für + Akkusativ (der Bruder → meinen).': 'für (for) takes the accusative.',
+    'ohne + Akkusativ (die Jacke → meine).': 'ohne (without) takes the accusative.', 'durch + Akkusativ.': 'durch (through) takes the accusative.',
+    'um + Akkusativ.': 'um (around) takes the accusative.', 'helfen + Dativ (die Nachbarin → der).': 'helfen (to help) takes the dative.',
+    'danken + Dativ.': 'danken (to thank) takes the dative.', 'gehören + Dativ.': 'gehören (to belong) takes the dative.',
+    'Es geht + Dativ. Feste Wendung.': "'Es geht' + dative is a fixed phrase.", 'gratulieren + Dativ.': 'gratulieren (to congratulate) takes the dative.',
+    'geben: Person im Dativ, Sache im Akkusativ.': 'geben (to give): the person is dative, the thing accusative.',
+    'zeigen: Person im Dativ (der Tourist → dem Touristen).': 'zeigen (to show): the person is dative.', 'helfen + Dativ.': 'helfen takes the dative.',
+    'Akkusativobjekt (der Hunger → keinen).': 'It is the direct object, so accusative (kein → keinen).', 'antworten + Dativ.': 'antworten (to answer) takes the dative.',
+    'warten auf + Akkusativ.': 'warten auf (wait for) takes the accusative.', 'sich interessieren für + Akkusativ.': 'sich interessieren für (be interested in) takes the accusative.',
+    'sich freuen auf = Vorfreude (Zukunft).': 'sich freuen auf = looking forward to something.', 'sich freuen über = etwas, das schon passiert ist.': 'sich freuen über = being glad about something that happened.',
+    'denken an + Akkusativ.': 'denken an (think of) takes the accusative.', 'Angst haben vor + Dativ.': 'Angst haben vor (be afraid of) takes the dative.',
+    'weil = Nebensatz, Verb ans Ende.': "After 'weil' (because) the verb goes to the end.", 'deshalb steht auf Position 1, das Verb folgt sofort.': "'deshalb' (so) comes first and the verb follows at once.",
+
+    /* A1 and A2 reading and listening explanations */
+    '"Ich komme am Samstag nach Berlin."': '"I am coming to Berlin on Saturday."',
+    'Der Zug kommt um 15 Uhr an, also um drei Uhr nachmittags.': 'The train arrives at 15:00, which is 3 pm.',
+    'Sie bleibt drei Tage.': 'She stays three days.', '"Am Sonntag möchte ich gern ins Museum gehen."': '"On Sunday I would like to go to the museum."',
+    'Am Montag muss sie wieder arbeiten.': 'She has to work again on Monday.', 'Nur Anzeige b bietet den Kurs am Wochenende an (samstags).': 'Only advert b offers the course at the weekend (Saturdays).',
+    'Sie brauchen nur zwei Nächte. Anzeige b verlangt mindestens sechs Monate.': 'They need only two nights; advert b requires at least six months.',
+    '"Sonntag geschlossen."': '"Closed on Sunday."', 'Samstags von 6:00 bis 12:00 Uhr.': 'Saturdays from 6:00 to 12:00.',
+    '"Aufzug außer Betrieb" heißt: er funktioniert nicht.': '"Aufzug außer Betrieb" means the lift is out of order.',
+    '"Die Milch ist alle. Bitte kauf welche!"': '"The milk is used up. Please buy some!"',
+    '"im dritten Stock und hat leider keinen Aufzug". Der Balkon und das Licht sind Vorteile.': '"On the third floor and sadly no lift." The balcony and light are good points.',
+    '"etwas teurer als meine alte Wohnung".': '"A bit more expensive than my old flat."', '"wir brauchen noch jemanden mit einem Auto".': '"We still need someone with a car."',
+    '"Am Abend gibt es dann Pizza für alle Helfer."': '"In the evening there is pizza for all helpers."', 'Nachhilfe in Mathematik.': 'Maths tutoring.',
+    'Gebrauchte Möbel günstig abzugeben.': 'Used furniture going cheap.', 'Fahrradwerkstatt, Reparaturen aller Art.': 'Bike workshop, all kinds of repairs.',
+    'Hundebetreuung, auch am Wochenende.': 'Dog sitting, weekends too.', 'Sportverein sucht neue Mitglieder.': 'Sports club looking for new members.',
+    'Nur von 8 bis 16 Uhr, nicht den ganzen Tag.': 'Only from 8:00 to 16:00, not all day.', '"Bitte füllen Sie vorher Wasser ab."': '"Please fill up with water beforehand."',
+    'Der Grund ist, dass die Kursleiterin krank ist.': 'The reason is that the course teacher is ill.',
+    'Der Kurs wird nachgeholt, "eine Rückzahlung ist nicht nötig".': 'The class will be made up, so no refund is needed.',
+    '"Donnerstag um vierzehn Uhr" — 14 Uhr, nicht 10.': '"Thursday at fourteen hundred": 14:00, not 10:00.', '"die Ärztin ist krank".': '"The doctor is ill."',
+    '"Der Regionalzug nach Hamburg".': '"The regional train to Hamburg."', 'Er hat etwa zehn Minuten Verspätung.': 'It is about ten minutes late.',
+    'Achtung: die Durchsage kommt für Gleis drei, aber der Zug fährt heute von Gleis fünf.': 'Careful: platform three is mentioned, but today the train leaves from platform five.',
+    '"eine Jacke für meinen Sohn".': '"A jacket for my son."', '"Blau, bitte."': '"Blue, please."', '"fünfundzwanzig Euro".': '"Twenty-five euros."',
+    '"ich muss länger arbeiten".': '"I have to work late."', '"Der Film läuft auch am Freitag um acht."': '"The film is also on Friday at eight."',
+    '"Kannst du bitte deinem Bruder sagen, dass ich sein Buch noch habe?"': '"Can you tell your brother I still have his book?"',
+    '"bleibt heute wegen einer Renovierung geschlossen".': '"Closed today for renovation."', 'Das Café hat wie gewohnt bis 20 Uhr geöffnet.': 'The café is open until 20:00 as usual.',
+    '"zum halben Preis" heißt 50 Prozent weniger.': '"Half price" means 50 percent off.',
+    'Die Jacken sind in der zweiten Etage; im vierten Stock ist das Restaurant.': 'Jackets are on the second floor; the restaurant is on the fourth.',
+    'Beide Gründe werden genannt: kaputtes Rad und Baustelle.': 'Both reasons are given: a broken bike and roadworks.',
+    '"halb sieben" ist 6:30 Uhr — ein klassischer Stolperstein.': '"halb sieben" is 6:30, not 7:30: a classic trap.',
+    '"ich habe eine Besprechung".': '"I have a meeting."'
+  };
+
+  var WORDS = { Nomen: 'noun', Verb: 'verb', Adjektiv: 'adjective', Adverb: 'adverb', 'Präposition': 'preposition',
+    Konjunktion: 'connector', Pronomen: 'pronoun or small word', Zahl: 'number', Ausdruck: 'phrase' };
+
+  /* Lines with a number or a word inside them. */
+  var PATTERNS = [
+    [/^Level \w\d · (Nomen|Verb|Adjektiv|Adverb|Präposition|Konjunktion|Pronomen|Zahl|Ausdruck)$/, function (m) { return 'word type: ' + WORDS[m[1]]; }],
+    [/^Plural: die (.+)$/, function () { return 'more than one'; }],
+    [/^(\d+) Karten wiederholt\.$/, function (m) { return m[1] + ' cards reviewed.'; }],
+    [/^(\d+) Wörter geschrieben\.$/, function (m) { return m[1] + ' words written.'; }],
+    [/^(\d+) Punkte · längste Serie (\d+)$/, function (m) { return m[1] + ' points · longest streak ' + m[2]; }],
+    [/^Bestwert: (\d+)$/, function () { return 'best score'; }],
+    [/^(\d+) Nomen im aktuellen Niveau$/, function (m) { return m[1] + ' nouns at this level'; }],
+    [/^Deine Antwort: /, function () { return 'your answer'; }],
+    [/^Hilfsverb: .+ · Partizip II: /, function () { return 'helper verb · past participle'; }],
+    [/^Tipp: /, function () { return 'hint'; }],
+    [/^Frage (\d+) von (\d+)$/, function (m) { return 'Question ' + m[1] + ' of ' + m[2]; }],
+    [/^(\d+) von 2 Durchgängen$/, function (m) { return m[1] + ' of 2 plays'; }],
+    [/^noch (\d+) von (\d+) Mal$/, function (m) { return m[1] + ' of ' + m[2] + ' plays left'; }],
+    [/^(\d+) von (\d+) beantwortet$/, function (m) { return m[1] + ' of ' + m[2] + ' answered'; }],
+    [/^≈ (\d+) Wörter$/, function (m) { return 'about ' + m[1] + ' words'; }],
+    [/^(\d+) Wörter( \/ Ziel (\d+))?$/, function (m) { return m[1] + ' words' + (m[3] ? ', aim for ' + m[3] : ''); }],
+    [/^(\d+) \/ (\d+) richtig$/, function (m) { return m[1] + ' of ' + m[2] + ' correct'; }],
+    [/^Fehler wiederholen \((\d+)\)$/, function () { return 'Retry your mistakes'; }],
+    [/^Restzeit für /, function () { return 'time left'; }]
+  ];
+
+  function translate(text) {
+    var t = String(text).replace(/\s+/g, ' ').trim();
+    if (!t) return null;
+    if (Object.prototype.hasOwnProperty.call(TEXT, t)) return TEXT[t] === t ? null : TEXT[t];
+    for (var i = 0; i < PATTERNS.length; i++) {
+      var m = PATTERNS[i][0].exec(t);
+      if (m) return PATTERNS[i][1](m);
+    }
+    return null;
+  }
+
+  /* What each module asks, shown before it starts. */
+  var MODULES = {
+    hoeren: 'Listening. You hear short conversations, announcements and messages in German and tick the right answer. Read the question before you press play: some texts play only once.',
+    lesen: 'Reading. You read short emails, notes, adverts and signs, then decide whether a statement is true or which option fits.',
+    schreiben: 'Writing. First you fill in a form, then you write a short message that covers three points, with a greeting and a sign-off.',
+    sprechen: 'Speaking. You introduce yourself, ask and answer questions, and make and respond to requests.'
+  };
+
+  GG.help = { translate: translate, modules: MODULES, text: TEXT };
+})(window.GG);

@@ -82,7 +82,12 @@
       input.value = value || '';
       input.disabled = !!locked;
       input.setAttribute('aria-label', item.prompt || item.id);
-      input.addEventListener('change', function () { opts.onAnswer(item.id, input.value.trim()); });
+      /* On leaving the field: the umlaut keys do not cause a change event. */
+      var sent = input.value;
+      input.addEventListener('blur', function () {
+        if (input.value !== sent) { sent = input.value; opts.onAnswer(item.id, input.value.trim()); }
+      });
+      if (!locked) box.appendChild(GG.Umlaut.bar([input]));
       box.appendChild(input);
       return box;
     }

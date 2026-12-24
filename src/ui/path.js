@@ -13,9 +13,6 @@
   ];
   /* Where earlier versions of the app kept progress, by card id prefix. */
   var OLD = { vokabeln: 'v:', artikel: 'a:', verben: 'k:', kasus: 'g:', lesen: 'l:', hoeren: 'h:' };
-  var SWING = [50, 72, 50, 28];
-  var STEP = 112, TOP = 52;
-
   /* counts: skill.n; seen: {drill: true} for practice from before the path. */
   function states(counts, level, seen) {
     var open = true, next = false;
@@ -55,24 +52,11 @@
     head.appendChild(el('span', 'conf conf-none', done + ' / ' + list.length + ' complete'));
     box.appendChild(head);
 
-    var height = TOP * 2 + STEP * (list.length - 1) + 20;
     var track = el('div', 'path');
-    track.style.height = height + 'px';
-    var d = list.map(function (s, i) {
-      var x = SWING[i % 4], y = TOP + i * STEP;
-      if (!i) return 'M' + x + ' ' + y;
-      var px = SWING[(i - 1) % 4], py = y - STEP;
-      return 'C' + px + ' ' + (py + STEP / 2) + ' ' + x + ' ' + (y - STEP / 2) + ' ' + x + ' ' + y;
-    }).join('');
-    var line = el('div', 'path-line');
-    line.innerHTML = '<svg viewBox="0 0 100 ' + height + '" preserveAspectRatio="none" aria-hidden="true"><path d="' + d + '"/></svg>';
-    track.appendChild(line);
 
     var note = el('p', 'muted sm center-text path-note', 'Practise a stop to open the next one.');
     list.forEach(function (s, i) {
       var stop = el('button', 'stop stop-' + s.state);
-      stop.style.left = SWING[i % 4] + '%';
-      stop.style.top = (TOP + i * STEP - 36) + 'px';
       var ring = el('span', 'stop-ring');
       ring.style.setProperty('--p', Math.round(100 * s.count / s.goal));
       var face = el('span', 'stop-face');
@@ -98,8 +82,8 @@
       });
       track.appendChild(stop);
     });
-    box.appendChild(note);
     box.appendChild(track);
+    box.appendChild(note);
     return box;
   }
 

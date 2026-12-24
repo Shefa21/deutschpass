@@ -7,7 +7,6 @@
   'use strict';
   var el = GG.el, clear = GG.clear;
 
-  var UMLAUTS = ['ä', 'ö', 'ü', 'ß', 'Ä', 'Ö', 'Ü'];
   var LEVELS = ['erfüllt', 'teilweise', 'nicht erfüllt'];
 
   function button(label, cls, fn) {
@@ -16,26 +15,6 @@
     return b;
   }
   function num(n) { return String(n).replace('.', ','); }
-
-  /* Inserts into whichever of `fields` was used last. */
-  function umlautBar(fields) {
-    var last = null, bar = el('div', 'umlauts');
-    bar.setAttribute('aria-label', 'Umlaute einfügen');
-    fields.forEach(function (f) { f.addEventListener('focus', function () { last = f; }); });
-    UMLAUTS.forEach(function (ch) {
-      var b = button(ch, 'umlaut', function () {
-        var f = last || fields[0];
-        if (!f || f.disabled) return;
-        f.setRangeText(ch, f.selectionStart, f.selectionEnd, 'end');
-        f.focus();
-        f.dispatchEvent(new Event('input'));
-      });
-      /* Keep the cursor where it is. */
-      b.addEventListener('mousedown', function (e) { e.preventDefault(); });
-      bar.appendChild(b);
-    });
-    return bar;
-  }
 
   function plain(field) {
     field.lang = 'de';
@@ -92,7 +71,7 @@
       }
       sheet.appendChild(line);
     });
-    right.appendChild(umlautBar(fields));
+    right.appendChild(GG.Umlaut.bar(fields));
     right.appendChild(sheet);
     split.appendChild(left);
     split.appendChild(right);
@@ -122,7 +101,7 @@
       o.progress();
     });
     recount();
-    right.appendChild(umlautBar([area]));
+    right.appendChild(GG.Umlaut.bar([area]));
     right.appendChild(area);
     right.appendChild(count);
     right.appendChild(button('Bewertungsbogen drucken', 'btn ghost sm self-start', function () {

@@ -31,24 +31,128 @@
   /* ====================================================================== *
    * 1. VOKABELN - spaced repetition flashcards
    * ====================================================================== */
+  /* The browser's speech recognition, where it has one. */
+  function Recognition() { return window.SpeechRecognition || window.webkitSpeechRecognition || null; }
+
   var Vokabeln = {
     id: 'vokabeln', title: 'Vokabeln', icon: 'V',
-    hint: 'Leertaste = umdrehen · 1-4 = bewerten · H = anhören',
+    hint: 'Enter = prüfen / weiter · H = anhören',
 
     mount: function (root, again) {
       this.root = root;
-      var all = GG.byLevel(GG.data.vokabeln);
-      var self = this;
+      this.browsing = false;
+      var all = this.chosen(), self = this;
       this.extra = false;
       var due = again || all.filter(function (v) { return SRS.isDue(self.idOf(v)); });
       if (!due.length) { due = shuffle(all).slice(0, 20); this.extra = true; }
-      this.queue = shuffle(due).slice(0, Math.max(10, Store.settings.goal));
+      /* Words you have met come back before new ones. */
+      var known = due.filter(function (v) { return Store.progress[self.idOf(v)]; });
+      var fresh = due.filter(function (v) { return !Store.progress[self.idOf(v)]; });
+      this.queue = shuffle(known).concat(shuffle(fresh)).slice(0, Math.max(10, Store.settings.goal));
       this.total = this.queue.length;
       this.round = GG.Juice.round(this.total, !!again);
       this.shown = false;
+      this.right = false;
+      this.given = null;
       this.render();
     },
-    idOf: function (v) { return 'v:' + v.w; },
+    idOf: function (v) { return 'v:' + GG.Words.key(v); },
+
+    /* The words of the chosen topic and type; everything if that leaves none. */
+    chosen: function () {
+      var all = GG.byLevel(GG.data.vokabeln), s = Store.settings;
+      var some = GG.Words.pick(all, s.vocabTopic, s.vocabType);
+      return some.length ? some : all;
+    },
+
+    /* Topic, word type, and the way to the word list. */
+    tools: function () {
+      var self = this, s = Store.settings, all = GG.byLevel(GG.data.vokabeln);
+      var filtered = GG.Words.pick(all, s.vocabTopic, s.vocabType).length > 0;
+      var bar = el('div', 'vocab-tools');
+      bar.lang = 'en';
+      function chooser(name, setting, value, options) {
+        var sel = el('select', 'input sm');
+        sel.setAttribute('aria-label', name);
+        options.forEach(function (o) {
+          var opt = el('option', '', o[1] + ' (' + o[2] + ')');
+          opt.value = o[0];
+          opt.disabled = !o[2];
+          sel.appendChild(opt);
+        });
+        sel.value = filtered ? value || '' : '';
+        sel.addEventListener('change', function () {
+          if (!filtered) { Store.setSetting('vocabTopic', ''); Store.setSetting('vocabType', ''); }
+          Store.setSetting(setting, sel.value);
+          if (self.browsing) self.browse(); else { self.unmount(); self.mount(self.root); }
+        });
+        bar.appendChild(sel);
+      }
+      var type = filtered ? s.vocabType : '', topic = filtered ? s.vocabTopic : '';
+      function count(t, k) { return GG.Words.pick(all, t, k).length; }
+      if (all.some(function (v) { return v.t; })) {
+        chooser('Topic', 'vocabTopic', topic, [['', 'All topics', count('', type)]].concat(
+          GG.Words.topics().map(function (t) { return [t.id, t.en, count(t.id, type)]; })));
+      }
+      chooser('Word type', 'vocabType', type, [['', 'All word types'], ['noun', 'Nouns'], ['verb', 'Verbs'],
+        ['adjective', 'Adjectives'], ['other', 'Phrases and other']].map(function (k) { return [k[0], k[1], count(topic, k[0])]; }));
+      bar.appendChild(button(this.browsing ? 'Practise' : 'Word list', 'btn ghost sm', function () {
+        self.unmount();
+        if (self.browsing) self.mount(self.root); else self.browse();
+      }));
+      return bar;
+    },
+
+    /* The word list: search, and open a word to see its full card. */
+    browse: function () {
+      var root = this.root, words = this.chosen(), shown = 60;
+      this.browsing = true;
+      clear(root);
+      GG.Juice.progress(0);
+      root.appendChild(this.tools());
+      var c = card('');
+      var search = el('input', 'input');
+      search.type = 'search';
+      search.placeholder = 'Search German or English';
+      search.setAttribute('aria-label', 'Search the word list');
+      c.appendChild(search);
+      c.appendChild(GG.Umlaut.bar([search]));
+      var info = el('div', 'muted sm');
+      info.setAttribute('role', 'status');
+      info.lang = 'en';
+      c.appendChild(info);
+      var list = el('div', 'word-list');
+      c.appendChild(list);
+      root.appendChild(c);
+      function row(v) {
+        var d = el('details', 'word-item'), sum = el('summary');
+        var de = el('span', 'word-item-de');
+        de.lang = 'de';
+        if (v.a) de.appendChild(el('b', 'art-' + v.a, v.a + ' '));
+        de.appendChild(document.createTextNode(v.w));
+        sum.appendChild(de);
+        sum.appendChild(el('span', 'muted sm', v.en));
+        d.appendChild(sum);
+        d.addEventListener('toggle', function () {
+          if (d.open && d.children.length === 1) d.appendChild(GG.WordCard.details(v));
+        });
+        return d;
+      }
+      function draw() {
+        var q = GG.normalize(search.value);
+        var hits = !q ? words : words.filter(function (v) {
+          return GG.normalize(GG.Words.full(v)).indexOf(q) !== -1 || GG.normalize(v.en).indexOf(q) !== -1;
+        });
+        clear(list);
+        info.textContent = hits.length + (hits.length === 1 ? ' word' : ' words');
+        hits.slice(0, shown).forEach(function (v) { list.appendChild(row(v)); });
+        if (hits.length > shown) {
+          list.appendChild(button('Show more', 'btn ghost', function () { shown += 100; draw(); }));
+        }
+      }
+      search.addEventListener('input', function () { shown = 60; draw(); });
+      draw();
+    },
 
     render: function () {
       var root = this.root, self = this;
@@ -66,53 +170,171 @@
         return;
       }
 
+      root.appendChild(this.tools());
       var v = this.queue[0];
-      var front = v.a ? v.a + ' ' + v.w : v.w;
 
       var meta = el('div', 'row between muted sm');
-      meta.appendChild(el('span', '', v.l + ' · ' + this.posLabel(v.p)));
+      meta.appendChild(el('span', '', 'Level ' + v.l + ' · ' + this.posLabel(v.p)));
       meta.appendChild(el('span', '', r.done + ' / ' + this.total + (this.extra ? '  (Extrarunde)' : '')));
       root.appendChild(meta);
 
       var c = card('flash' + (this.shown ? ' flipped' : ''));
       this.cardNode = c;
+      var input = null;
 
       if (!this.shown) {
+        /* Answer first: right moves on, wrong or unknown turns the card. */
         c.appendChild(el('div', 'term', v.en));
         c.appendChild(el('p', 'muted', 'Wie heißt das auf Deutsch?'));
-        c.appendChild(button('Umdrehen', 'btn primary wide', function () { self.reveal(); }));
-      } else {
-        c.appendChild(el('div', 'term de', front));
-        if (v.pl) c.appendChild(el('div', 'muted sm', 'Plural: die ' + v.pl));
-        c.appendChild(el('div', 'sep'));
-        c.appendChild(el('div', 'example', v.ex));
-        c.appendChild(el('div', 'muted sm', v.exEn));
-        c.appendChild(speakerBtn(v.ex));
+        var form = el('form', 'answer-form');
+        input = el('input', 'input');
+        input.type = 'text';
+        input.autocomplete = 'off';
+        input.autocapitalize = 'off';
+        input.spellcheck = false;
+        input.placeholder = v.a ? 'der / die / das + word' : 'Type the German word';
+        input.setAttribute('aria-label', 'Your German answer');
+        form.appendChild(input);
+        form.appendChild(el('button', 'btn primary', 'Prüfen'));
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          if (input.value.trim()) self.answer([input.value.trim()], false);
+        });
+        c.appendChild(form);
+        c.appendChild(GG.Umlaut.bar([input]));
 
-        var grades = el('div', 'grades');
-        [['Nochmal', 0, 'g0'], ['Schwer', 1, 'g1'], ['Gut', 2, 'g2'], ['Leicht', 3, 'g3']]
-          .forEach(function (g, i) {
-            var b = button(g[0], 'btn grade ' + g[2], function () { self.grade(g[1]); });
-            b.appendChild(el('span', 'kbd', String(i + 1)));
-            grades.appendChild(b);
-          });
-        c.appendChild(grades);
+        var row = el('div', 'row gap wrap center-row');
+        var note = el('div', 'muted sm center-text');
+        note.lang = 'en';
+        note.setAttribute('role', 'status');
+        if (Recognition()) {
+          row.appendChild(button('🎤 Sprechen', 'btn', function () { self.listen(note); }));
+        }
+        row.appendChild(button('Weiß ich nicht', 'btn ghost', function () { self.reveal(); }));
+        c.appendChild(row);
+        if (Recognition()) {
+          note.textContent = 'To check speech, your browser sends the audio to its online speech service.';
+        }
+        c.appendChild(note);
+      } else {
+        var res = null;
+        if (this.given) {
+          var verdict = this.compare(this.given.text, v, this.given.spoken);
+          res = el('div', 'result ' + verdict.cls, verdict.text);
+          res.lang = 'en';
+        }
+        c.appendChild(GG.WordCard.details(v, { verdict: res }));
+        c.appendChild(button('Weiter →', 'btn primary wide', function () { self.grade(self.right ? 2 : 0); }));
+        if (!this.right) {
+          /* Speech recognition mishears, so the learner has the last word. */
+          if (this.given && this.given.spoken) {
+            c.appendChild(button('Ich habe es richtig gesagt', 'btn ghost', function () { self.grade(2); }));
+          }
+        }
       }
       root.appendChild(c);
+      /* Not on touch screens: the keyboard would cover the card. */
+      if (input && window.matchMedia('(pointer: fine)').matches) input.focus();
+    },
+
+    /* How an answer compares. Nouns want their article too. */
+    compare: function (given, v, spoken) {
+      var full = GG.Words.full(v), accept = [full].concat(v.alt || []);
+      if (v.num === 'pl') accept.push(v.w);
+      /* Speech recognition writes "fünf" as 5. */
+      var digits = v.p === 'num' && /\((\d[\d,]*)/.exec(v.en);
+      if (digits) accept.push(digits[1].replace(/,/g, ''));
+      function same(x) { return GG.answerMatches(given, x); }
+      function plain(x) { return x.toLowerCase().trim().replace(/ß/g, 'ss').normalize('NFD').replace(/[\u0300-\u036f]/g, ''); }
+      if (accept.some(same)) return { ok: true, cls: 'ok', text: 'Correct ✓' };
+      if (v.a && GG.answerMatches(given.replace(/^(der|die|das)\s+/i, ''), v.w)) {
+        return { ok: false, cls: 'no', text: 'Right word. Learn it with its article: ' + full };
+      }
+      if (/[äöüß]/i.test(full) && plain(given) === plain(full)) {
+        return { ok: false, cls: 'no', text: 'Almost! Watch the ' + (/[äöü]/i.test(full) ? 'umlaut' : 'ß') + ': ' + full };
+      }
+      return { ok: false, cls: 'no', text: (spoken ? 'I heard: ' : 'You typed: ') + given };
+    },
+
+    /* guesses: what was typed, or the recogniser's alternatives, best first. */
+    answer: function (guesses, spoken) {
+      if (this.shown || this.right || !this.queue.length) return;
+      var v = this.queue[0], self = this;
+      var hit = guesses.filter(function (g) { return self.compare(g, v).ok; })[0];
+      this.stopListening();
+      this.given = { text: hit || guesses[0], spoken: spoken };
+      if (!hit) { this.reveal(); return; }
+      /* Right: show it for a moment, then the next word. */
+      this.right = true;
+      var ok = el('div', 'result ok', 'Correct ✓ ' + GG.Words.full(v));
+      ok.lang = 'en';
+      ok.setAttribute('role', 'status');
+      this.cardNode.appendChild(ok);
+      Array.prototype.forEach.call(this.cardNode.querySelectorAll('input,button'), function (n) { n.disabled = true; });
+      var forms = GG.WordCard.formsLine(v);
+      if (forms) this.cardNode.appendChild(el('div', 'word-forms', forms));
+      this.cardNode.appendChild(button('Karte ansehen', 'btn ghost sm', function () {
+        clearTimeout(self.timer);
+        self.shown = true;
+        self.render();
+      }));
+      this.timer = setTimeout(function () { self.grade(2); }, 1800);
+    },
+
+    listen: function (note) {
+      var self = this, Rec = Recognition();
+      this.stopListening();
+      var rec = new Rec(), heard = false;
+      rec.lang = 'de-DE';
+      rec.interimResults = false;
+      rec.maxAlternatives = 5;
+      rec.onresult = function (e) {
+        if (self.rec !== rec) return;
+        heard = true;
+        self.answer(Array.prototype.map.call(e.results[0], function (a) { return a.transcript.trim(); }), true);
+      };
+      rec.onerror = function (e) {
+        if (self.rec !== rec) return;
+        heard = true;
+        note.textContent = e.error === 'not-allowed' ? 'The microphone was not allowed. You can type instead.'
+          : e.error === 'no-speech' ? 'I did not hear anything. Try again.'
+          : 'Speech checking is not available right now. You can type instead.';
+      };
+      rec.onend = function () {
+        if (self.rec === rec && !heard) note.textContent = 'I did not catch that. Try again.';
+      };
+      this.rec = rec;
+      note.textContent = 'Listening… say the German word.';
+      try { rec.start(); } catch (e) { note.textContent = 'Speech checking is not available right now. You can type instead.'; }
+    },
+    stopListening: function () {
+      var rec = this.rec;
+      this.rec = null;
+      if (rec) { try { rec.abort(); } catch (e) {} }
+    },
+    unmount: function () {
+      clearTimeout(this.timer);
+      this.stopListening();
+      this.right = false;
+      this.given = null;
     },
     posLabel: function (p) {
-      return { n: 'Nomen', v: 'Verb', adj: 'Adjektiv', adv: 'Adverb' }[p] || p;
+      return { n: 'Nomen', v: 'Verb', adj: 'Adjektiv', adv: 'Adverb', prep: 'Präposition', conj: 'Konjunktion',
+        pron: 'Pronomen', num: 'Zahl', phr: 'Ausdruck' }[p] || p;
     },
     reveal: function () {
+      this.stopListening();
       this.shown = true;
       this.render();
-      var v = this.queue[0];
-      Speech.say(v.a ? v.a + ' ' + v.w : v.w);
+      Speech.say(GG.Words.spoken(this.queue[0]), 0, { auto: true });
     },
     grade: function (g) {
       if (!this.queue.length) return;
       var rect = this.cardNode.getBoundingClientRect();
       var v = this.queue.shift();
+      clearTimeout(this.timer);
+      this.right = false;
+      this.given = null;
       SRS.grade(this.idOf(v), g);
       Store.record(g > 0, { level: v.l, skill: 'vokabeln' });
       if (g > 0) Sound.right(); else Sound.wrong();
@@ -130,15 +352,15 @@
     },
     onKey: function (e) {
       var v = this.queue[0];
-      if (!v) return;
+      /* While typing, the form handles Enter. */
+      if (this.browsing || !v || e.repeat || (e.target && /^(INPUT|SELECT|SUMMARY)$/.test(e.target.tagName))) return;
       if (e.key === ' ' || e.key === 'Enter') {
         e.preventDefault();
-        if (!this.shown) this.reveal();
-        else this.grade(2);
-      } else if (this.shown && '1234'.indexOf(e.key) !== -1) {
-        this.grade(parseInt(e.key, 10) - 1);
-      } else if (e.key === 'h' || e.key === 'H') {
-        Speech.say(this.shown ? v.ex : (v.a ? v.a + ' ' + v.w : v.w));
+        if (this.right) this.grade(2);
+        else if (!this.shown) this.reveal();
+        else this.grade(0);
+      } else if (this.shown && (e.key === 'h' || e.key === 'H')) {
+        Speech.say(v.ex);
       }
     }
   };
@@ -153,12 +375,12 @@
 
     mount: function (root) {
       this.root = root;
-      this.nouns = GG.byLevel(GG.data.vokabeln).filter(function (v) { return v.a; });
+      this.nouns = GG.byLevel(GG.data.vokabeln).filter(function (v) { return v.a && v.num !== 'pl'; });
       this.state = 'idle';
       GG.Juice.progress(0);
       this.renderIdle();
     },
-    unmount: function () { clearInterval(this.timer); this.timer = null; },
+    unmount: function () { clearInterval(this.timer); this.timer = null; clearTimeout(this.wait); },
     idOf: function (v) { return 'a:' + v.w; },
 
     renderIdle: function () {
@@ -167,7 +389,7 @@
       var c = card('center');
       c.appendChild(el('div', 'big', 'der die das'));
       c.appendChild(el('h2', '', '60 Sekunden'));
-      c.appendChild(el('p', 'muted', 'So viele Artikel wie möglich. Jeder Treffer in Serie zählt mehr — ein Fehler setzt die Serie zurück.'));
+      c.appendChild(el('p', 'muted', 'So viele Artikel wie möglich. Jeder Treffer in Serie zählt mehr — ein Fehler setzt die Serie zurück. Nach jeder Antwort siehst du, warum; dabei steht die Uhr.'));
       var best = Store.stats.best.artikel;
       if (best) c.appendChild(el('div', 'best', 'Bestwert: ' + best));
       c.appendChild(button('Start', 'btn primary wide', function () { self.start(); }));
@@ -184,6 +406,7 @@
       this.left = this.ROUND;
       this.next();
       this.timer = setInterval(function () {
+        if (self.locked) return;      /* reading the explanation costs no time */
         self.left--;
         if (self.left <= 0) { self.finish(); }
         else {
@@ -208,6 +431,7 @@
       } else {
         this.current = SRS.weightedPick(this.nouns, this.idOf, this.current ? this.idOf(this.current) : null);
       }
+      clearTimeout(this.wait);
       this.locked = false;
       this.renderRound();
     },
@@ -238,17 +462,39 @@
       this.cardNode = c;
       c.appendChild(el('div', 'term de big-word', this.current.w));
       c.appendChild(el('div', 'muted sm', this.current.en));
-      this.feedback = el('div', 'feedback', ' ');
-      c.appendChild(this.feedback);
-
       var opts = el('div', 'opts three');
       ['der', 'die', 'das'].forEach(function (a, i) {
         var b = button(a, 'btn opt art-' + a, function () { self.answer(a); });
+        b.dataset.art = a;
         b.appendChild(el('span', 'kbd', String(i + 1)));
         opts.appendChild(b);
       });
       c.appendChild(opts);
+      this.after = el('div', 'art-after');
+      this.after.setAttribute('role', 'status');
+      c.appendChild(this.after);
       root.appendChild(c);
+    },
+    /* The answer explained: a short reason when right, reason and trick when wrong. */
+    explain: function (given, ok) {
+      var v = this.current, self = this, why = GG.WordCard.why(v), box = this.after;
+      var known = !/^No strict/.test(why.rule);
+      Array.prototype.forEach.call(this.cardNode.querySelectorAll('.opt'), function (b) {
+        b.disabled = true;
+        b.classList.add(b.dataset.art === v.a ? 'correct' : b.dataset.art === given ? 'wrong' : 'dim');
+      });
+      box.lang = 'en';
+      var head = el('div', 'result ' + (ok ? 'ok' : 'no'));
+      head.appendChild(document.createTextNode(ok ? 'Right! ' : 'Not ' + given + '. It is '));
+      head.appendChild(el('b', 'art-' + v.a, v.a));
+      head.appendChild(document.createTextNode(' ' + v.w + (v.pl ? ', plural die ' + v.pl : '')));
+      box.appendChild(head);
+      if (ok) box.appendChild(el('div', 'art-badge edge-' + v.a, known ? why.rule : why.trick || why.rule));
+      else box.appendChild(GG.WordCard.articleNote(v));
+      var next = button('Weiter →', 'btn primary wide', function () { self.next(); });
+      box.appendChild(next);
+      if (!this.queue) box.appendChild(el('div', 'muted sm center-text', 'The clock is paused.'));
+      if (ok) this.wait = setTimeout(function () { if (self.state === 'run') self.next(); }, 2600);
     },
     paint: function () {
       GG.Juice.progress(1 - this.left / this.ROUND);
@@ -260,7 +506,7 @@
       if (this.locked || this.state !== 'run') return;
       this.locked = true;
       this.tries++;
-      var v = this.current, ok = (a === v.a), self = this;
+      var v = this.current, ok = (a === v.a);
       if (ok) {
         this.hits++; this.combo++;
         this.maxCombo = Math.max(this.maxCombo, this.combo);
@@ -268,15 +514,11 @@
         SRS.hit(this.idOf(v));
         Sound.right();
         flash(this.cardNode, true);
-        this.feedback.textContent = v.a + ' ' + v.w + (v.pl ? '  ·  die ' + v.pl : '');
-        this.feedback.className = 'feedback ok';
       } else {
         this.combo = 0;
         SRS.miss(this.idOf(v));
         Sound.wrong();
         flash(this.cardNode, false);
-        this.feedback.textContent = 'richtig: ' + v.a + ' ' + v.w;
-        this.feedback.className = 'feedback no';
       }
       Store.record(ok, { level: v.l, skill: 'artikel' });
       this.round.count(ok, v);
@@ -285,7 +527,7 @@
       GG.refreshHeader();
       this.scoreNode.textContent = String(this.score);
       this.comboNode.textContent = this.combo > 1 ? '×' + (1 + Math.floor(this.combo / 5)) + ' Serie ' + this.combo : ' ';
-      setTimeout(function () { if (self.state === 'run') self.next(); }, ok ? 260 : 800);
+      this.explain(a, ok);
     },
     finish: function () {
       clearInterval(this.timer); this.timer = null;
@@ -315,6 +557,10 @@
       if (this.state === 'idle' && (e.key === ' ' || e.key === 'Enter')) { e.preventDefault(); this.start(); return; }
       if (this.state === 'done' && (e.key === ' ' || e.key === 'Enter')) { e.preventDefault(); this.start(); return; }
       if (this.state !== 'run') return;
+      if (this.locked) {
+        if (!e.repeat && (e.key === ' ' || e.key === 'Enter')) { e.preventDefault(); this.next(); }
+        return;
+      }
       var map = { '1': 'der', '2': 'die', '3': 'das', ArrowLeft: 'der', ArrowDown: 'die', ArrowRight: 'das' };
       if (map[e.key]) { e.preventDefault(); this.answer(map[e.key]); }
     }
@@ -368,7 +614,7 @@
       this.round.bar();
 
       var meta = el('div', 'row between muted sm');
-      meta.appendChild(el('span', '', q.verb.l + ' · ' + q.verb.en));
+      meta.appendChild(el('span', '', 'Level ' + q.verb.l + ' · ' + q.verb.en));
       meta.appendChild(el('span', '', this.streak ? 'Serie ' + this.streak : ' '));
       root.appendChild(meta);
 
@@ -398,6 +644,7 @@
         form.appendChild(button('Prüfen', 'btn primary', function () {}));
         form.addEventListener('submit', function (e) { e.preventDefault(); self.check(); });
         c.appendChild(form);
+        c.appendChild(GG.Umlaut.bar([this.input]));
         this.hintNode = el('div', 'muted sm', ' ');
         c.appendChild(this.hintNode);
       } else {
@@ -493,7 +740,7 @@
       this.round.bar();
 
       var meta = el('div', 'row between muted sm');
-      meta.appendChild(el('span', '', it.l));
+      meta.appendChild(el('span', '', 'Level ' + it.l));
       meta.appendChild(el('span', '', this.streak ? 'Serie ' + this.streak : ' '));
       root.appendChild(meta);
 
@@ -645,6 +892,7 @@
         }
         ta.addEventListener('input', function () { upd(); self.saveDraft(t, ta.value); });
         upd();
+        c.appendChild(GG.Umlaut.bar([ta]));
         c.appendChild(ta);
         c.appendChild(count);
       } else {
@@ -766,7 +1014,7 @@
       this.root = root;
       this.next();
     },
-    unmount: function () { try { window.speechSynthesis.cancel(); } catch (e) {} },
+    unmount: function () { Speech.stop(); },
 
     pool: function () {
       var list = GG.byLevel(GG.data[cfg.data]);
@@ -775,7 +1023,7 @@
     idOf: function (it) { return cfg.id.charAt(0) + ':' + it.teil + ':' + it.l + ':' + it.fragen.length; },
 
     next: function (again) {
-      try { window.speechSynthesis.cancel(); } catch (e) {}
+      Speech.stop();
       var pool = this.pool(), prev = this.item;
       if (!again) this.item = SRS.weightedPick(pool, this.idOf, prev ? this.idOf(prev) : null);
       /* A retry keeps the text and asks only what was missed. */
@@ -792,7 +1040,11 @@
       if (this.state === 'sum') { Speech.say(this.item.text); return; }
       if (this.plays >= 2) return;
       this.plays++;
-      Speech.say(this.item.text, 0.92);
+      var self = this, item = this.item;
+      /* A play that never sounded does not count. */
+      Speech.say(item.text, 0.92, { fail: function () {
+        if (self.item === item && self.plays) { self.plays--; if (self.state === 'ask') self.render(); }
+      } });
       this.render();
     },
 
@@ -820,7 +1072,7 @@
         if (!canPlay) pb.disabled = true;
         playRow.appendChild(pb);
         playRow.appendChild(button('■', 'btn ghost sm', function () {
-          try { window.speechSynthesis.cancel(); } catch (e) {}
+          Speech.stop();
         }));
         src.appendChild(playRow);
         src.appendChild(el('div', 'muted sm center-text',

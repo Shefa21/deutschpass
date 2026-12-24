@@ -220,6 +220,14 @@
       });
       c.appendChild(instant);
     }
+    if (GG.Help.on()) {
+      var english = el('div', 'why help-intro');
+      english.lang = 'en';
+      together.forEach(function (x) { english.appendChild(el('p', '', GG.help.modules[x])); });
+      english.appendChild(el('p', '', (s.timed ? 'You have ' + GG.Session.blockMinutes(s, ctx) + ' minutes, and the clock keeps running if you leave.' : 'There is no time limit.') +
+        (s.mode === 'mock' ? ' While the clock runs, everything is in German, as in the real exam.' : '')));
+      c.appendChild(english);
+    }
     c.appendChild(button('Modul beginnen', 'btn primary wide', function () {
       GG.Session.start(s, ctx, Date.now()); save(); draw(); window.scrollTo(0, 0);
     }));

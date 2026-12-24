@@ -31,7 +31,7 @@
   }
 
   function dueCount() {
-    var ids = GG.byLevel(GG.data.vokabeln).map(function (v) { return 'v:' + v.w; });
+    var ids = GG.byLevel(GG.data.vokabeln).map(function (v) { return 'v:' + GG.Words.key(v); });
     return SRS.dueCount(ids);
   }
 
@@ -93,6 +93,13 @@
     return bar;
   }
 
+  /* The home page's level is always one of the drill levels, so the skill path
+     and the predicted score show what you are actually practising. */
+  function followLevels() {
+    var cfg = GG.ExamStore.config(), levels = GG.activeLevels();
+    if (levels.indexOf(cfg.level) === -1) { cfg.level = levels[0]; GG.ExamStore.saveConfig(cfg); }
+  }
+
   /* ---------- settings panel -------------------------------------------- */
   function toggleSettings() {
     var panel = document.getElementById('settings');
@@ -115,12 +122,23 @@
         if (i === -1) arr.push(L); else arr.splice(i, 1);
         if (!arr.length) arr = [L];
         Store.setSetting('levels', arr);
+        followLevels();
         renderSettings(panel);
         if (current) go(current.id);
       });
       lv.appendChild(b);
     });
     box.appendChild(lv);
+
+    box.appendChild(el('h3', '', 'English help'));
+    var helpChip = el('button', 'chip toggle self-start' + (GG.Help.on() ? ' on' : ''), 'English under German instructions');
+    helpChip.setAttribute('aria-pressed', String(GG.Help.on()));
+    helpChip.addEventListener('click', function () {
+      Store.setSetting('help', !GG.Help.on());
+      renderSettings(panel);
+      GG.Help.refresh();
+    });
+    box.appendChild(helpChip);
 
     box.appendChild(el('h3', '', 'Tagesziel'));
     var goalRow = el('div', 'row gap');
@@ -281,7 +299,10 @@
     /* header */
     var header = el('header', 'header');
     var brand = el('div', 'brand');
-    brand.appendChild(el('span', 'logo', 'DP'));
+    var flag = el('span', 'logo');
+    flag.setAttribute('role', 'img');
+    flag.setAttribute('aria-label', 'German flag');
+    brand.appendChild(flag);
     var names = el('span', 'brandtext');
     names.appendChild(el('span', 'brandname', 'DeutschPass'));
     names.appendChild(el('span', 'tagline', 'Goethe & ÖSD Exam Prep · A1–B2'));
@@ -395,7 +416,15 @@
     };
     if (GG.Sync) GG.Sync.init();
 
-    go(route() || 'exam');
+    /* Earlier versions could leave the two apart: the home page's choice wins. */
+    var level = GG.ExamStore.config().level;
+    if (GG.activeLevels().indexOf(level) === -1) Store.setSetting('levels', [level]);
+
+    GG.Words.load().catch(function () {
+      var note = el('div', 'notice', 'The A1 word list did not load. Check your connection and reload the page.');
+      note.setAttribute('role', 'alert');
+      document.body.appendChild(note);
+    }).then(function () { go(route() || 'exam'); });
   }
 
   GG.refreshHeader = function () {};   /* replaced on boot */

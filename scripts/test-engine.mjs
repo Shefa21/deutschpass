@@ -15,7 +15,7 @@ const test = JSON.parse(read('src/data/exams/goethe-a1-01.json'));
 const window = { GG: {} };
 const sandbox = { window, localStorage: { getItem: () => null, setItem() {} } };
 vm.createContext(sandbox);
-for (const f of ['js/core.js', 'src/engine/pacing.js', 'src/engine/session.js', 'src/engine/score.js', 'src/engine/diagnosis.js', 'src/engine/predict.js', 'src/ui/juice.js', 'src/ui/path.js', 'src/lib/ai.js', 'src/lib/weather.js', 'src/data/guide.js', 'src/ui/drawer.js']) vm.runInContext(read(f), sandbox);
+for (const f of ['js/core.js', 'src/lib/words.js', 'src/ui/umlaut.js', 'src/ui/wordcard.js', 'src/engine/pacing.js', 'src/engine/session.js', 'src/engine/score.js', 'src/engine/diagnosis.js', 'src/engine/predict.js', 'src/ui/juice.js', 'src/ui/path.js', 'src/data/help.js', 'src/ui/help.js', 'src/lib/ai.js', 'src/lib/weather.js', 'src/data/guide.js', 'src/ui/drawer.js']) vm.runInContext(read(f), sandbox);
 const { Session: S, Pacing: P, Score: G } = window.GG;
 
 const ctx = { spec: S.resolveSpec(specs, 'goethe-a1'), rubrics: specs.rubrics, test };
@@ -479,6 +479,111 @@ it('a drill round counts XP like the app and keeps each mistake once', () => {
   r.count(false, 'b');
   assert.equal(r.xp, 14);
   assert.deepEqual([...r.missed], ['b']);
+});
+
+it('English help is on for A1 and A2 unless the learner chose otherwise', () => {
+  const on = window.GG.Help.wanted;
+  assert.equal(on(undefined, ['A1']), true);
+  assert.equal(on(undefined, ['B1', 'A2']), true);
+  assert.equal(on(undefined, ['B1', 'B2']), false);
+  assert.equal(on(false, ['A1']), false);
+  assert.equal(on(true, ['B2']), true);
+});
+
+it('every model test instruction has English help', () => {
+  for (const mod of Object.values(test.modules)) {
+    for (const part of mod.parts) assert.ok(window.GG.help.translate(part.instructions), part.instructions);
+  }
+});
+
+// ---- the A1 word list ----
+const a1 = JSON.parse(read('src/data/words/a1.json'));
+const key = v => v.id ?? v.w;
+const list = (words, bad) => assert.deepEqual(words.filter(bad).map(key), []);
+const ofPos = pos => a1.words.filter(v => v.pos === pos);
+const filled = v => typeof v === 'string' && v.trim() !== '';
+
+it('A1 words: every entry has a meaning, an example, a known topic and type', () => {
+  const topics = new Set(a1.topics.map(t => t.id));
+  list(a1.words, v => !filled(v.w) || !filled(v.en) || !filled(v.ex) || !filled(v.exEn) || v.l !== 'A1');
+  list(a1.words, v => !topics.has(v.t) || !['noun', 'verb', 'adjective', 'other'].includes(v.pos));
+  list(a1.words, v => window.GG.Words.kind(v) !== v.pos);
+  for (const t of topics) assert.ok(a1.words.some(v => v.t === t), `empty topic ${t}`);
+});
+
+it('A1 nouns: article, plural (or a reason for none), genitive, rule and trick', () => {
+  list(ofPos('noun'), v => !['der', 'die', 'das'].includes(v.a) && !v.noart);
+  list(ofPos('noun'), v => !filled(v.pl) && !['sg', 'pl'].includes(v.num));
+  list(ofPos('noun'), v => v.num !== 'pl' && !filled(v.gen));
+  list(ofPos('noun'), v => !filled(v.rule) || !filled(v.trick));
+  list(ofPos('noun'), v => v.w[0] !== v.w[0].toUpperCase());
+});
+
+it('A1 nouns: the ending rules agree with the articles', () => {
+  const must = [[/(ung|heit|keit|schaft|ion)$/, 'die'], [/chen$/, 'das']];
+  for (const [ending, article] of must) list(ofPos('noun'), v => v.num !== 'pl' && ending.test(v.w) && v.a !== article && v.w !== 'Kuchen');
+});
+
+it('A1 verbs: all three forms, matching helper verb, and a type', () => {
+  list(ofPos('verb'), v => !v.forms || !['er', 'praet', 'perf'].every(k => filled(v.forms[k])));
+  list(ofPos('verb'), v => !v.forms.perf.startsWith(v.aux === 'sein' ? 'ist ' : 'hat '));
+  list(ofPos('verb'), v => !['regular', 'irregular', 'mixed', 'modal'].includes(v.kind));
+  list(ofPos('verb'), v => !!v.refl !== v.w.startsWith('sich '));
+});
+
+it('A1 verbs agree with the conjugation tables', () => {
+  vm.runInContext('window.GG.data = {}; var GG = window.GG;' + read('data/verben.js'), sandbox);
+  for (const t of window.GG.data.verben) {
+    const v = ofPos('verb').find(x => x.w === t.inf);
+    if (!v) continue;
+    assert.equal(v.forms.perf, `${t.aux === 'sein' ? 'ist' : 'hat'} ${t.pp}`, v.w);
+    assert.equal(v.forms.er, t.pres[2], v.w);
+    if (t.prat) assert.equal(v.forms.praet, t.prat[2], v.w);
+  }
+});
+
+it('A1 words: no duplicate keys, words, meanings or examples', () => {
+  const none = (name, of) => {
+    const seen = new Set();
+    list(a1.words, v => seen.size === seen.add(of(v)).size);
+  };
+  none('key', key);
+  none('meaning', v => v.en.toLowerCase());
+  none('example', v => v.ex);
+});
+
+it('A1 replaces the same word at other levels and keeps progress keys', () => {
+  vm.runInContext(read('data/vokabeln.js'), sandbox);
+  const rest = window.GG.data.vokabeln;
+  assert.ok(!rest.some(v => v.l === 'A1'));
+  assert.equal(window.GG.Words.merge(rest, a1.words).length, rest.length + a1.words.length, 'a word is at two levels');
+  // Keys saved by earlier versions.
+  for (const w of ['Haus', 'sein', 'aufstehen', 'gern', 'E-Mail', 'sich freuen', 'Problem']) assert.ok(a1.words.some(v => key(v) === w), w);
+});
+
+it('topic and type filters', () => {
+  const { pick } = window.GG.Words;
+  assert.equal(pick(a1.words, '', '').length, a1.words.length);
+  assert.ok(pick(a1.words, 'food', '').every(v => v.t === 'food'));
+  assert.ok(pick(a1.words, 'food', 'verb').some(v => v.w === 'essen'));
+});
+
+it('the umlaut shortcut: Alt with A, O, U, S, and nothing else', () => {
+  const press = o => window.GG.Umlaut.forKey({ altKey: true, ctrlKey: false, metaKey: false, shiftKey: false, ...o });
+  assert.equal(press({ key: 'a', code: 'KeyA' }), 'ä');
+  assert.equal(press({ key: 'U', code: 'KeyU', shiftKey: true }), 'Ü');
+  assert.equal(press({ key: 'S', code: 'KeyS', shiftKey: true }), 'ß');
+  assert.equal(press({ key: 'å', code: 'KeyA' }), 'ä', 'Mac');
+  assert.equal(press({ key: 'x', code: 'KeyX' }), null);
+  assert.equal(press({ key: 'a', code: 'KeyA', altKey: false }), null);
+  assert.equal(press({ key: 'a', code: 'KeyA', ctrlKey: true }), null, 'AltGr');
+});
+
+it('every noun gets a reason for its article, also without its own note', () => {
+  const { why } = window.GG.WordCard;
+  assert.match(why({ w: 'Erfahrung', a: 'die' }).rule, /-ung are always die/);
+  assert.match(why({ w: 'Grund', a: 'der' }).rule, /No strict ending rule/);
+  assert.equal(why(a1.words.find(v => v.w === 'Wohnung')).trick.length > 0, true);
 });
 
 console.log(`\n${count} tests passed`);

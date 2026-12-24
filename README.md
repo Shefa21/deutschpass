@@ -19,7 +19,7 @@ your browser. An account and AI grading are both optional.
 - **Single-module practice:** timed or untimed, with optional instant feedback when untimed.
 - **Lesen and Hören:** graded on your device, with the proof highlighted in the text or transcript,
   an explanation of the trap, and a **Retry mistakes** queue.
-- **Schreiben and Sprechen:** editor with word count and umlaut buttons, printable rubric, speaking
+- **Schreiben and Sprechen:** editor with word count and umlaut keys, printable rubric, speaking
   cards, microphone recording, and self-assessment against the rubric.
 - **Diagnosis and study roadmap** after a timed full mock: score, pacing per part, weak areas, and a
   daily plan with tasks you can tick off.
@@ -31,6 +31,25 @@ your browser. An account and AI grading are both optional.
 See [`exam-specs.md`](exam-specs.md) for the rules and their sources.
 
 The time targets per part are the app's own estimate where the exam does not set them.
+
+### Help for English speakers
+
+For A1 and A2, a small English line appears under German instructions, buttons and feedback, and each
+mock module is explained in English before it starts. While a mock's clock is running everything is in
+German, as in the exam. Turn it on or off under ⚙ → English help. Questions and texts are not translated.
+
+### Vocabulary: the complete A1 list
+
+All headwords of the official Goethe A1 list, 798 cards in 17 topics, plus 12 useful extras. Choose a
+topic or a word type above the card, or open **Word list** to search and browse. The back of a card shows
+the forms (plural and genitive; er/sie/es, Präteritum and Perfekt; comparative and superlative), an
+example, and for nouns the reason for the article with a memory trick.
+
+On the cards you answer before the card turns, by typing the German word or saying it
+(**🎤 Sprechen**, shown where the browser has speech recognition). A right answer moves to the next word.
+A wrong one, or **Weiß ich nicht**, turns the card to teach it, and the word comes back later. Speech
+recognition can mishear, so after a spoken miss you can overrule it. Edge and Chrome send that audio to
+their own online speech services.
 
 ### Predicted exam score
 
@@ -66,7 +85,7 @@ bar, XP, sounds and a summary where you can retry your mistakes.
 | Drill | What it trains | Why it matters for the exam |
 |---|---|---|
 | **Vokabeln** | Spaced-repetition flashcards, EN → DE | The whole exam sits on top of your word list |
-| **Artikel** | 60 seconds of `der/die/das`, scored with a combo streak | Gender is the single most common written error |
+| **Artikel** | 60 seconds of `der/die/das`, with the reason after every answer and a trick after a miss (the clock pauses) | Gender is the single most common written error |
 | **Verben** | Typed conjugation: Präsens, Perfekt, Präteritum | Perfekt is required in every A2+ writing task |
 | **Kasus** | Cases, prepositions, connectors, Passiv and Konjunktiv II | Where most Lesen and Schreiben points are lost |
 
@@ -79,14 +98,14 @@ than one under ⚙.
 
 | | A1 | A2 | B1 | B2 |
 |---|---|---|---|---|
-| Wörter | 132 | 84 | 66 | 49 |
+| Wörter | 810 | 51 | 64 | 49 |
 | Verben | 34 | 14 | 4 | 12 |
 | Grammatik | 13 | 26 | 20 | 15 |
 | Lesetexte | 4 | 3 | 5 | 3 |
 | Hörtexte | 3 | 3 | 3 | 2 |
 | Prüfungsaufgaben | 4 | 5 | 9 | 6 |
 
-331 words, 64 verbs, 74 grammar items, 26 reading and listening texts carrying
+974 words, 64 verbs, 74 grammar items, 26 reading and listening texts carrying
 104 comprehension questions, 24 speaking and writing tasks.
 
 ## Running it locally
@@ -100,9 +119,20 @@ python -m http.server 8000
 
 Then open <http://localhost:8000>. Any other static file server works too.
 
-To publish it on GitHub Pages: push, then **Settings → Pages → Source: `main`, folder `/ (root)`**.
+## Deploy to Vercel
 
-### Tests
+There is nothing to build; [`vercel.json`](vercel.json) only sets a few security headers.
+
+1. Push the repository to GitHub. `references/` is in `.gitignore`: keep it that way, those PDFs are copyrighted.
+2. On [vercel.com](https://vercel.com), choose **Add New → Project** and import the repository.
+3. Leave the framework on **Other** and the build and output settings as they are. Press **Deploy**.
+4. Open the `https://….vercel.app` address and share it. Every later push to `main` redeploys.
+
+If you use accounts, add the new address in Supabase under **Authentication → URL Configuration**, or
+confirmation emails will link to the old one. GitHub Pages works too: **Settings → Pages → Source:
+`main`, folder `/ (root)`**.
+
+## Tests
 
 Both need [Node.js](https://nodejs.org) and no packages:
 
@@ -207,8 +237,9 @@ Only Goethe A1 has been run from start to finish. The validator accepts more tha
 
 | Key | Does |
 |---|---|
-| `Space` | Flip card / play the listening text / start-stop the exam clock |
-| `1` – `6` | Rate a card, or pick an answer |
+| `Alt` + `A` `O` `U` `S` | `ä` `ö` `ü` `ß` in German text fields (with `Shift`: capitals) |
+| `Space` | Turn the card / play the listening text / start-stop the exam clock |
+| `1` – `6` | Pick an answer |
 | `←` `↓` `→` | `der` / `die` / `das` in the Artikel round |
 | `Enter` | Check answer / next question |
 | `Tab` | Hint (Verben) |
@@ -305,14 +336,30 @@ Use it alongside the real thing: the Goethe-Institut publishes **free official
 Work this app daily; do the official model sets under exam conditions in the weeks before
 your date.
 
-The vocabulary lists are likewise **curated high-frequency subsets** matched to the Goethe
-themes, not the official complete wordlists (which run to roughly 650 / 1,300 / 2,400 entries
-for A1 / A2 / B1). They cover the highest-value core, and the format below is designed so you
-can paste the official list in as you work through it.
+The A1 vocabulary covers every headword of the official A1 list; the translations, example sentences,
+rules and memory tricks were written for this app. A2 to B2 are still **curated high-frequency
+subsets**. Words that belong to A1 were moved there, so they no longer appear at A2 or B1.
 
 ## Adding drill content
 
-Every data file is a plain array. Append a line and reload — nothing to rebuild.
+**A1 words** live in [`src/data/words/a1.json`](src/data/words/a1.json), one word per line. Edit it, then run
+`node scripts/test-engine.mjs`, which reports missing articles, plurals, verb forms and duplicates.
+
+| Field | Meaning |
+|---|---|
+| `w`, `a`, `pl`, `gen` | Word, article, plural, genitive |
+| `pos`, `p` | `noun`, `verb`, `adjective` or `other`; `p` is the finer type (`prep`, `num`, …) |
+| `t` | Topic, one of the `topics` at the top of the file |
+| `en`, `ex`, `exEn` | Meaning, example, translated example |
+| `rule`, `trick` | Nouns: why it has this article, and a memory trick |
+| `num`, `noart` | Nouns: `sg` or `pl` only; used without an article |
+| `forms`, `aux`, `kind`, `sep`, `refl` | Verbs: er-form, Präteritum, Perfekt; helper verb; type |
+| `comp`, `sup` | Comparative and superlative |
+| `f`, `note`, `alt`, `say` | Female form, usage note, other accepted answers, how to read it aloud |
+| `id` | Only for a word spelled like another one: its own progress key |
+| `src` | `list` (official list), `intro` (named only in its introduction) or `extra` |
+
+The other data files are plain arrays. Append a line and reload — nothing to rebuild.
 
 **`data/vokabeln.js`**
 

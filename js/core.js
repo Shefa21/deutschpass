@@ -316,19 +316,64 @@ window.GG = window.GG || {};
       this.voice = vs.filter(function (v) { return /^de/i.test(v.lang); })[0] || null;
       return this.voice;
     },
-    say: function (text, rate) {
-      if (!this.ready() || !Store.settings.speak) return;
-      try {
-        window.speechSynthesis.cancel();
-        var u = new SpeechSynthesisUtterance(text);
+    /* o.auto: read on its own, so the "Vorlesen" setting applies. A button the
+       user presses always tries. o.fail() runs if nothing could be spoken. */
+    say: function (text, rate, o) {
+      o = o || {};
+      if (o.auto && !Store.settings.speak) return;
+      var self = this, turn = ++this.turn;
+      function failed() {
+        if (turn !== self.turn) return;
+        self.turn++;
+        if (o.fail) o.fail();
+        if (!o.auto) notice('No sound. This browser could not start a German voice. Check the volume, or add German ' +
+          'under Windows Settings → Time & language → Language & region, then restart the browser.');
+      }
+      if (!this.ready()) return failed();
+      var synth = window.speechSynthesis;
+      function speak(useVoice) {
+        if (turn !== self.turn) return;
+        var u = new SpeechSynthesisUtterance(text), started = false;
         u.lang = 'de-DE';
         u.rate = rate || 0.95;
-        if (!this.voice) this.pickVoice();
-        if (this.voice) u.voice = this.voice;
-        window.speechSynthesis.speak(u);
-      } catch (e) {}
+        if (useVoice && (self.voice || self.pickVoice())) u.voice = self.voice;
+        u.onstart = function () { started = true; };
+        u.onerror = function (e) {
+          if (turn !== self.turn || e.error === 'interrupted' || e.error === 'canceled') return;
+          /* An online voice can fail; try once with the browser's default. */
+          if (useVoice && u.voice) speak(false); else failed();
+        };
+        self.current = u;      /* kept so the browser does not drop it */
+        synth.resume();
+        synth.speak(u);
+        setTimeout(function () {
+          if (turn !== self.turn || started || synth.speaking) return;
+          synth.cancel();
+          if (useVoice && u.voice) speak(false); else failed();
+        }, 2500);
+      }
+      try {
+        synth.cancel();
+        /* Speaking straight after cancel() is silently ignored by some browsers. */
+        setTimeout(function () { speak(true); }, 60);
+      } catch (e) { failed(); }
+    },
+    turn: 0,
+    stop: function () {
+      this.turn++;
+      try { window.speechSynthesis.cancel(); } catch (e) {}
     }
   };
+
+  /* A short message at the bottom of the screen. */
+  function notice(text) {
+    var old = document.querySelector('.notice');
+    if (old) old.remove();
+    var n = el('div', 'notice', text);
+    n.setAttribute('role', 'alert');
+    document.body.appendChild(n);
+    setTimeout(function () { n.remove(); }, 8000);
+  }
   if (Speech.ready()) {
     window.speechSynthesis.onvoiceschanged = function () { Speech.pickVoice(); };
     Speech.pickVoice();

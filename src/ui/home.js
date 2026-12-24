@@ -372,17 +372,21 @@
       if (s) top.appendChild(resumePanel(s));
       var ready = GG.Readiness.card(lib, cfg, quickMock);
       top.appendChild(ready);
-      /* The exam configurator and the skill path side by side. */
-      top.appendChild(picker());
       top.appendChild(GG.SkillPath.panel(cfg.level, ICONS));
-      root.appendChild(top);
+      top.appendChild(picker());
       var side = el('div', 'side');
       side.appendChild(progressPanel());
       side.appendChild(mockPanel());
       var road = roadmapPanel();
       if (road) side.appendChild(road);
       side.appendChild(retryPanel());
-      root.appendChild(side);
+      top.appendChild(side);
+      root.appendChild(top);
+      var fine = el('p', 'fineprint', 'Privacy: your progress is saved in this browser, and in your account if you sign in. An optional Gemini API key stays in this ' +
+        'browser\'s localStorage and is sent only to Google, when you ask for AI feedback. DeutschPass is an independent practice ' +
+        'tool, not affiliated with the Goethe-Institut or ÖSD; predicted scores are estimates.');
+      fine.lang = 'en';
+      root.appendChild(fine);
     }
 
     draw();
