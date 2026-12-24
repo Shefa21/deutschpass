@@ -1,0 +1,283 @@
+{
+  "version": 1,
+  "checked": "2026-12-24",
+  "sources": {
+    "ref-sd1": { "title": "Goethe-Zertifikat A1 Start Deutsch 1, Modellsatz, 9. Auflage", "date": "2026-10", "file": "references/sd_1_modellsatz.pdf" },
+    "ref-za1": { "title": "ÖSD Zertifikat A1, Modellsatz", "file": "references/ZA1_Modellsatz-1.zip" },
+    "ref-za2": { "title": "ÖSD Zertifikat A2, Modellsatz", "file": "references/ZA2_Modellsatz.zip" },
+    "goethe-a1-dfb": { "title": "Durchführungsbestimmungen Start Deutsch 1", "date": "2025-09-01", "url": "https://lansad.unistra.fr/websites/lge/LANSAD/CERTIFICATIONS/Cellule_de_certifications_en_langues/Durchfuehrungsbestimmungen_A1_Start_Deutsch_1.pdf" },
+    "goethe-a2-ms": { "title": "Goethe-Zertifikat A2, Modellsatz Erwachsene", "date": "2015-2016", "url": "https://goethe.szczecin.pl/wp-content/uploads/2019/01/A2_Modellsatz_Erwachsene.pdf" },
+    "goethe-b-dfb": { "title": "Durchführungsbestimmungen Goethe-Zertifikat B1 und B2", "date": "2025-09-01", "url": "https://www.unifr.ch/centredelangues/fr/assets/public/documents/Goethe/DFB_Sept25_DE_FR.pdf" },
+    "oesd-a1-br": { "title": "ÖSD Zertifikat A1, Modellsatzbroschüre", "date": "2024", "url": "https://www.osd.at/wp-content/uploads/2024/09/ZA1-Modellsatzbroschure_WEB.pdf" },
+    "oesd-a1-gb": { "title": "ÖSD Zertifikat A1, Gesamtbogen Vers. 3.0", "date": "2026-06-05", "url": "https://osd.at/wp-content/uploads/2026/08/ZA1-GB_Ver.3.0_05_06_26.pdf" },
+    "oesd-a1-dfb": { "title": "Durchführungsbestimmungen ÖSD Zertifikat A1", "date": "2023-10", "url": "https://www.osd.at/wp-content/uploads/2023/09/ZA1-Durchfuhrungsbestimmungen_10_2023.pdf" },
+    "oesd-a2-gb": { "title": "ÖSD Zertifikat A2, Gesamtbogen Vers. 3.0", "date": "2026-06-05", "url": "https://osd.at/wp-content/uploads/2026/08/ZA2-GB_Ver.3.0_05_06_26.pdf" },
+    "oesd-a2-dfb": { "title": "Durchführungsbestimmungen ÖSD Zertifikat A2", "date": "2023-10", "url": "https://osd.at/wp-content/uploads/2023/09/ZA2-Durchfuhrungsbestimmungen_10_2023.pdf" },
+    "oesd-a2-aws": { "title": "ÖSD Zertifikat A2, Auswertungsbogen Schreiben Vers. 4.0", "date": "2026-09-17", "url": "https://osd.at/wp-content/uploads/2026/10/ZA2-AW_s_Ver.4.0_17_09_26_WEB.pdf" },
+    "oesd-a2-awm": { "title": "ÖSD Zertifikat A2, Auswertungsbogen Sprechen Vers. 4.0", "date": "2026-09-17", "url": "https://osd.at/wp-content/uploads/2026/10/ZA2-AW_m_Ver.4.0_17_09_26_WEB.pdf" },
+    "oesd-b1-gb": { "title": "ÖSD Zertifikat B1, Gesamtbogen Vers. 2.0", "date": "2026-06-05", "url": "https://osd.at/wp-content/uploads/2026/08/ZB1-GB_Ver.2.0_05_06_26.pdf" },
+    "oesd-b1-dfb": { "title": "Durchführungsbestimmungen ÖSD Zertifikat B1", "date": "2023-10", "url": "https://www.osd.at/wp-content/uploads/2023/09/ZB1-Durchfuhrungsbestimmungen_10_2023.pdf" },
+    "oesd-b1-lv": { "title": "ÖSD Zertifikat B1, Modellsatz Lesen", "date": "2026-12", "url": "https://osd.at/wp-content/uploads/2026/12/ZB1-Modellsatz-Homepage-LV.pdf" },
+    "oesd-b1-sa": { "title": "ÖSD Zertifikat B1, Modellsatz Schreiben", "date": "2026-12", "url": "https://osd.at/wp-content/uploads/2026/12/ZB1-Modellsatz-Homepage-SA.pdf" },
+    "oesd-b1-ma": { "title": "ÖSD Zertifikat B1, Modellsatz Sprechen", "date": "2026-12", "url": "https://osd.at/wp-content/uploads/2026/12/ZB1-Modellsatz-Homepage-MA.pdf" },
+    "oesd-b2-gb": { "title": "ÖSD Zertifikat B2, Gesamtbogen Vers. 5.0", "date": "2026-06-05", "url": "https://osd.at/wp-content/uploads/2026/08/ZB2-GB_Ver.5.0_05_06_26.pdf" },
+    "oesd-b2-dfb": { "title": "Durchführungsbestimmungen ÖSD Zertifikat B2", "date": "2023-10", "url": "https://www.osd.at/wp-content/uploads/2023/09/ZB2-Durchfuhrungsbestimmungen_10_2023.pdf" },
+    "oesd-b2-lv": { "title": "ÖSD Zertifikat B2, Modellsatz Lesen", "date": "2026-12", "url": "https://osd.at/wp-content/uploads/2026/12/ZB2-Modellsatz-Homepage-LV.pdf" },
+    "oesd-b2-sa": { "title": "ÖSD Zertifikat B2, Modellsatz Schreiben", "date": "2026-12", "url": "https://osd.at/wp-content/uploads/2026/12/ZB2-Modellsatz-Homepage-SA.pdf" },
+    "oesd-b2-ma": { "title": "ÖSD Zertifikat B2, Modellsatz Sprechen", "date": "2026-12", "url": "https://osd.at/wp-content/uploads/2026/12/ZB2-Modellsatz-Homepage-MA.pdf" }
+  },
+  "rubrics": {
+    "goethe-a1-writing": {
+      "max": 10, "source": "ref-sd1",
+      "criteria": [
+        { "id": "point1", "label": "Inhaltspunkt 1", "steps": [3, 1.5, 0] },
+        { "id": "point2", "label": "Inhaltspunkt 2", "steps": [3, 1.5, 0] },
+        { "id": "point3", "label": "Inhaltspunkt 3", "steps": [3, 1.5, 0] },
+        { "id": "form", "label": "Kommunikative Gestaltung", "steps": [1, 0.5, 0] }
+      ]
+    },
+    "goethe-a1-speaking-1": { "max": 3, "source": "ref-sd1", "criteria": [{ "id": "task", "label": "Aufgabe und sprachliche Realisierung", "steps": [3, 1.5, 0] }] },
+    "goethe-a1-speaking-23": { "max": 6, "source": "ref-sd1", "criteria": [{ "id": "task", "label": "Aufgabe und sprachliche Realisierung", "steps": [6, 3, 0] }] },
+    "goethe-a2-writing": {
+      "max": 10, "source": "goethe-a2-ms", "zeroIfZero": "task", "failBelowWordShare": 0.5,
+      "criteria": [
+        { "id": "task", "label": "Aufgabenerfüllung", "steps": [5, 3.5, 2, 0.5, 0] },
+        { "id": "language", "label": "Sprache", "steps": [5, 3.5, 2, 0.5, 0] }
+      ]
+    },
+    "goethe-a2-speaking-1": { "max": 4, "source": "goethe-a2-ms", "criteria": [{ "id": "task", "label": "Aufgabenerfüllung", "steps": [2, 1.5, 1, 0.5, 0] }, { "id": "language", "label": "Sprache", "steps": [2, 1.5, 1, 0.5, 0] }] },
+    "goethe-a2-speaking-23": { "max": 8, "source": "goethe-a2-ms", "criteria": [{ "id": "task", "label": "Aufgabenerfüllung", "steps": [4, 3, 2, 1, 0] }, { "id": "language", "label": "Sprache", "steps": [4, 3, 2, 1, 0] }] },
+    "goethe-a2-pronunciation": { "max": 5, "source": "goethe-a2-ms", "criteria": [{ "id": "pronunciation", "label": "Aussprache", "steps": [5, 3.5, 2, 0.5, 0] }] },
+    "oesd-a2-writing": {
+      "max": 15, "source": "oesd-a2-aws",
+      "lengthDeductions": [
+        { "minWords": 40, "points": 0 },
+        { "minWords": 36, "points": -1 },
+        { "minWords": 31, "points": -2 },
+        { "minWords": 26, "points": -3 }
+      ],
+      "failBelowWords": 26,
+      "criteria": [
+        { "id": "task", "label": "Aufgabe", "steps": [1, 0, -1, -2], "canFail": true },
+        { "id": "form", "label": "Kommunikative Angemessenheit / Textsorte", "steps": [2, 1, 0] },
+        { "id": "coherence", "label": "Textaufbau / Textkohärenz", "steps": [2, 1, 0] },
+        { "id": "vocabulary", "label": "Lexik", "steps": [5, 4, 3, 2, 1, 0] },
+        { "id": "accuracy", "label": "Formale Richtigkeit", "steps": [5, 4, 3, 2, 1, 0] }
+      ]
+    },
+    "oesd-a2-speaking": {
+      "max": 20, "source": "oesd-a2-awm",
+      "criteria": [
+        { "id": "task1", "label": "Erfüllung der Aufgabe 1", "steps": [3, 2, 1, 0] },
+        { "id": "task2", "label": "Erfüllung der Aufgabe 2", "steps": [3, 2, 1, 0] },
+        { "id": "vocabulary", "label": "Ausdruck, Wortschatz", "steps": [5, 4, 3, 2, 1, 0] },
+        { "id": "pronunciation", "label": "Verständlichkeit, Aussprache und Intonation, Flüssigkeit", "steps": [4, 3, 2, 1, 0] },
+        { "id": "accuracy", "label": "Formale Richtigkeit", "steps": [5, 4, 3, 2, 1, 0] }
+      ]
+    }
+  },
+  "exams": {
+    "goethe-a1": {
+      "body": "goethe", "level": "A1", "name": "Goethe-Zertifikat A1: Start Deutsch 1",
+      "sources": ["ref-sd1", "goethe-a1-dfb"],
+      "dictionary": false, "regionalGerman": false, "unverified": [],
+      "groups": [{ "id": "total", "label": "Gesamt", "modules": ["hoeren", "lesen", "schreiben", "sprechen"], "max": 100, "pass": 60, "rounding": "nearest" }],
+      "modules": {
+        "hoeren": { "minutes": 20, "rawMax": 15, "factor": 1.66, "min": 0, "parts": [
+          { "id": "h1", "type": "multiple_choice", "items": 6, "options": 3, "plays": 2, "score": { "kind": "perItem", "points": 1 } },
+          { "id": "h2", "type": "true_false", "items": 4, "plays": 1, "score": { "kind": "perItem", "points": 1 } },
+          { "id": "h3", "type": "multiple_choice", "items": 5, "options": 3, "plays": 2, "score": { "kind": "perItem", "points": 1 } }
+        ] },
+        "lesen": { "minutes": 25, "rawMax": 15, "factor": 1.66, "min": 0, "parts": [
+          { "id": "l1", "type": "true_false", "items": 5, "score": { "kind": "perItem", "points": 1 } },
+          { "id": "l2", "type": "multiple_choice", "items": 5, "options": 2, "score": { "kind": "perItem", "points": 1 } },
+          { "id": "l3", "type": "true_false", "items": 5, "score": { "kind": "perItem", "points": 1 } }
+        ] },
+        "schreiben": { "minutes": 20, "rawMax": 15, "factor": 1.66, "min": 0, "parts": [
+          { "id": "s1", "type": "form", "items": 5, "score": { "kind": "perItem", "points": 1 } },
+          { "id": "s2", "type": "writing", "words": { "target": 30 }, "score": { "kind": "rubric", "rubric": "goethe-a1-writing" } }
+        ] },
+        "sprechen": { "minutes": 15, "prepMinutes": 0, "setting": "group", "rawMax": 15, "factor": 1.66, "min": 0, "parts": [
+          { "id": "p1", "type": "speaking", "score": { "kind": "rubric", "rubric": "goethe-a1-speaking-1" } },
+          { "id": "p2", "type": "speaking", "score": { "kind": "rubric", "rubric": "goethe-a1-speaking-23" } },
+          { "id": "p3", "type": "speaking", "score": { "kind": "rubric", "rubric": "goethe-a1-speaking-23" } }
+        ] }
+      }
+    },
+    "goethe-a2": {
+      "body": "goethe", "level": "A2", "name": "Goethe-Zertifikat A2",
+      "sources": ["goethe-a2-ms"],
+      "dictionary": false, "regionalGerman": false,
+      "unverified": [],
+      "groups": [
+        { "id": "written", "label": "Schriftlicher Teil", "modules": ["lesen", "hoeren", "schreiben"], "max": 75, "pass": 45, "rounding": "none" },
+        { "id": "oral", "label": "Sprechen", "modules": ["sprechen"], "max": 25, "pass": 15, "rounding": "none" }
+      ],
+      "modules": {
+        "lesen": { "minutes": 30, "rawMax": 20, "factor": 1.25, "min": 0, "parts": [
+          { "id": "l1", "type": "multiple_choice", "items": 5, "options": 3, "score": { "kind": "perItem", "points": 1 } },
+          { "id": "l2", "type": "multiple_choice", "items": 5, "options": 3, "score": { "kind": "perItem", "points": 1 } },
+          { "id": "l3", "type": "multiple_choice", "items": 5, "options": 3, "score": { "kind": "perItem", "points": 1 } },
+          { "id": "l4", "type": "matching", "items": 5, "options": 6, "noneOption": true, "score": { "kind": "perItem", "points": 1 } }
+        ] },
+        "hoeren": { "minutes": 30, "rawMax": 20, "factor": 1.25, "min": 0, "parts": [
+          { "id": "h1", "type": "multiple_choice", "items": 5, "options": 3, "plays": 2, "score": { "kind": "perItem", "points": 1 } },
+          { "id": "h2", "type": "matching", "items": 5, "options": 9, "plays": 1, "score": { "kind": "perItem", "points": 1 } },
+          { "id": "h3", "type": "multiple_choice", "items": 5, "options": 3, "plays": 1, "score": { "kind": "perItem", "points": 1 } },
+          { "id": "h4", "type": "yes_no", "items": 5, "plays": 2, "score": { "kind": "perItem", "points": 1 } }
+        ] },
+        "schreiben": { "minutes": 30, "rawMax": 20, "factor": 1.25, "min": 0, "parts": [
+          { "id": "s1", "type": "writing", "words": { "target": 20, "upTo": 30 }, "score": { "kind": "rubric", "rubric": "goethe-a2-writing" } },
+          { "id": "s2", "type": "writing", "words": { "target": 30, "upTo": 40 }, "score": { "kind": "rubric", "rubric": "goethe-a2-writing" } }
+        ] },
+        "sprechen": { "minutes": 15, "prepMinutes": 0, "setting": "pair", "rawMax": 25, "factor": 1, "min": 0,
+          "moduleRubric": "goethe-a2-pronunciation", "parts": [
+          { "id": "p1", "type": "speaking", "score": { "kind": "rubric", "rubric": "goethe-a2-speaking-1" } },
+          { "id": "p2", "type": "speaking", "score": { "kind": "rubric", "rubric": "goethe-a2-speaking-23" } },
+          { "id": "p3", "type": "speaking", "score": { "kind": "rubric", "rubric": "goethe-a2-speaking-23" } }
+        ] }
+      }
+    },
+    "goethe-b1": {
+      "body": "goethe", "level": "B1", "name": "Goethe-Zertifikat B1", "sharedFormat": "b1",
+      "sources": ["goethe-b-dfb", "oesd-b1-lv", "oesd-b1-sa", "oesd-b1-ma"],
+      "dictionary": false, "regionalGerman": true,
+      "unverified": ["modules.hoeren.parts", "modules.schreiben.rubrics", "modules.sprechen.rubrics"],
+      "groups": [
+        { "id": "lesen", "label": "Modul Lesen", "modules": ["lesen"], "max": 100, "pass": 60, "rounding": "nearest" },
+        { "id": "hoeren", "label": "Modul Hören", "modules": ["hoeren"], "max": 100, "pass": 60, "rounding": "nearest" },
+        { "id": "schreiben", "label": "Modul Schreiben", "modules": ["schreiben"], "max": 100, "pass": 60, "rounding": "nearest" },
+        { "id": "sprechen", "label": "Modul Sprechen", "modules": ["sprechen"], "max": 100, "pass": 60, "rounding": "nearest" }
+      ],
+      "modules": {
+        "lesen": { "minutes": 65, "transferMinutes": 5, "rawMax": 30, "factor": 3.33, "min": 0, "parts": [
+          { "id": "l1", "type": "true_false", "items": 6, "minutes": 10, "score": { "kind": "perItem", "points": 1 } },
+          { "id": "l2", "type": "multiple_choice", "items": 6, "options": 3, "minutes": 20, "score": { "kind": "perItem", "points": 1 } },
+          { "id": "l3", "type": "matching", "items": 7, "options": 10, "noneOption": true, "minutes": 10, "score": { "kind": "perItem", "points": 1 } },
+          { "id": "l4", "type": "yes_no", "items": 7, "minutes": 15, "score": { "kind": "perItem", "points": 1 } },
+          { "id": "l5", "type": "multiple_choice", "items": 4, "options": 3, "minutes": 10, "score": { "kind": "perItem", "points": 1 } }
+        ] },
+        "hoeren": { "minutes": 40, "rawMax": 30, "factor": 3.33, "min": 0, "partCount": 4, "parts": null },
+        "schreiben": { "minutes": 60, "rawMax": 100, "factor": 1, "min": 0, "parts": [
+          { "id": "s1", "type": "writing", "words": { "target": 80 }, "minutes": 20, "score": { "kind": "rubric", "rubric": null, "max": 40 } },
+          { "id": "s2", "type": "writing", "words": { "target": 80 }, "minutes": 25, "score": { "kind": "rubric", "rubric": null, "max": 40 } },
+          { "id": "s3", "type": "writing", "words": { "target": 40 }, "minutes": 15, "score": { "kind": "rubric", "rubric": null, "max": 20 } }
+        ] },
+        "sprechen": { "minutes": 15, "prepMinutes": 15, "setting": "pair", "rawMax": 100, "factor": 1, "min": 0, "pronunciationMax": 16, "parts": [
+          { "id": "p1", "type": "speaking", "minutes": 3, "score": { "kind": "rubric", "rubric": null, "max": 28 } },
+          { "id": "p2", "type": "speaking", "minutes": 3, "score": { "kind": "rubric", "rubric": null, "max": 40 } },
+          { "id": "p3", "type": "speaking", "minutes": 2, "score": { "kind": "rubric", "rubric": null, "max": 16 } }
+        ] }
+      }
+    },
+    "goethe-b2": {
+      "body": "goethe", "level": "B2", "name": "Goethe-Zertifikat B2",
+      "sources": ["goethe-b-dfb"],
+      "dictionary": null, "regionalGerman": false,
+      "unverified": ["dictionary", "modules.lesen.parts", "modules.hoeren.parts", "modules.schreiben.parts", "modules.sprechen.parts"],
+      "groups": [
+        { "id": "lesen", "label": "Modul Lesen", "modules": ["lesen"], "max": 100, "pass": 60, "rounding": "nearest" },
+        { "id": "hoeren", "label": "Modul Hören", "modules": ["hoeren"], "max": 100, "pass": 60, "rounding": "nearest" },
+        { "id": "schreiben", "label": "Modul Schreiben", "modules": ["schreiben"], "max": 100, "pass": 60, "rounding": "nearest" },
+        { "id": "sprechen", "label": "Modul Sprechen", "modules": ["sprechen"], "max": 100, "pass": 60, "rounding": "nearest" }
+      ],
+      "modules": {
+        "lesen": { "minutes": 65, "rawMax": 30, "factor": 3.33, "min": 0, "partCount": 5, "parts": null },
+        "hoeren": { "minutes": 40, "rawMax": 30, "factor": 3.33, "min": 0, "partCount": 4, "parts": null },
+        "schreiben": { "minutes": 75, "rawMax": 100, "factor": 1, "min": 0, "partCount": 2, "parts": null },
+        "sprechen": { "minutes": 15, "prepMinutes": 15, "setting": "pair", "rawMax": 100, "factor": 1, "min": 0, "partCount": 2, "parts": null }
+      }
+    },
+    "oesd-a1": {
+      "body": "oesd", "level": "A1", "name": "ÖSD Zertifikat A1",
+      "sources": ["ref-za1", "oesd-a1-br", "oesd-a1-gb", "oesd-a1-dfb"],
+      "dictionary": false, "regionalGerman": true,
+      "unverified": ["modules.schreiben.rubrics", "modules.sprechen.rubrics"],
+      "groups": [
+        { "id": "written", "label": "Schriftliche Prüfung", "modules": ["lesen", "hoeren", "schreiben"], "max": 75, "pass": 38, "rounding": "none" },
+        { "id": "oral", "label": "Mündliche Prüfung", "modules": ["sprechen"], "max": 25, "pass": 12, "rounding": "none" }
+      ],
+      "modules": {
+        "lesen": { "minutes": 25, "rawMax": 30, "factor": 1, "min": 6, "parts": [
+          { "id": "l1", "type": "matching", "items": 5, "options": 6, "score": { "kind": "table", "table": [0, 2, 4, 6, 8, 10] } },
+          { "id": "l2", "type": "yes_no", "items": 6, "score": { "kind": "table", "table": [0, 0, 2, 4, 6, 8, 10] } },
+          { "id": "l3", "type": "matching", "items": 5, "options": 6, "score": { "kind": "table", "table": [0, 2, 4, 6, 8, 10] } }
+        ] },
+        "hoeren": { "minutes": 10, "rawMax": 30, "factor": 1, "min": 6, "parts": [
+          { "id": "h1", "type": "matching", "items": 5, "options": 6, "plays": 1, "readSeconds": 30, "score": { "kind": "table", "table": [0, 2, 4, 6, 8, 10] } },
+          { "id": "h2", "type": "notes", "items": 5, "plays": 2, "readSeconds": 30, "score": { "kind": "table", "table": [0, 2, 4, 6, 8, 10] } },
+          { "id": "h3", "type": "grid_single", "items": 5, "options": 4, "plays": 1, "readSeconds": 10, "score": { "kind": "table", "table": [0, 2, 4, 6, 8, 10] } }
+        ] },
+        "schreiben": { "minutes": 20, "rawMax": 15, "factor": 1, "min": 4, "parts": [
+          { "id": "s1", "type": "form", "items": 10, "score": { "kind": "table", "table": [0, 0, 1, 1, 2, 2, 3, 3, 4, 4, 5] } },
+          { "id": "s2", "type": "writing", "words": { "target": 30 }, "score": { "kind": "rubric", "rubric": null, "max": 10 } }
+        ] },
+        "sprechen": { "minutes": 10, "prepMinutes": 10, "setting": "individual", "rawMax": 25, "factor": 1, "min": 12, "moduleRubricMax": 25, "parts": [
+          { "id": "p1", "type": "speaking", "score": { "kind": "module" } },
+          { "id": "p2", "type": "speaking", "score": { "kind": "module" } },
+          { "id": "p3", "type": "speaking", "score": { "kind": "module" } }
+        ] }
+      }
+    },
+    "oesd-a2": {
+      "body": "oesd", "level": "A2", "name": "ÖSD Zertifikat A2",
+      "sources": ["ref-za2", "oesd-a2-gb", "oesd-a2-dfb", "oesd-a2-aws", "oesd-a2-awm"],
+      "dictionary": false, "regionalGerman": true, "unverified": [],
+      "groups": [
+        { "id": "written", "label": "Schriftliche Prüfung", "modules": ["lesen", "hoeren", "schreiben"], "max": 70, "pass": 35, "rounding": "none" },
+        { "id": "oral", "label": "Mündliche Prüfung", "modules": ["sprechen"], "max": 20, "pass": 10, "rounding": "none" }
+      ],
+      "modules": {
+        "lesen": { "minutes": 30, "rawMax": 25, "factor": 1, "min": 5, "parts": [
+          { "id": "l1", "type": "matching", "items": 5, "options": 10, "score": { "kind": "table", "table": [0, 3, 6, 9, 12, 15] } },
+          { "id": "l2", "type": "multiple_choice", "items": 5, "options": 3, "score": { "kind": "table", "table": [0, 2, 4, 6, 8, 10] } }
+        ] },
+        "hoeren": { "minutes": 15, "rawMax": 30, "factor": 1, "min": 6, "parts": [
+          { "id": "h1", "type": "multi_select", "items": 4, "options": 8, "plays": 1, "readSeconds": 30, "score": { "kind": "table", "table": [0, 1, 4, 7, 10], "overSelect": { "deductAt": 5, "deduct": 3, "zeroAbove": 5 } } },
+          { "id": "h2", "type": "notes", "items": 5, "plays": 2, "readSeconds": 30, "score": { "kind": "table", "table": [0, 2, 4, 6, 8, 10] } },
+          { "id": "h3", "type": "grid_multi", "items": 5, "options": 5, "plays": 1, "readSeconds": 30, "score": { "kind": "gridRow", "byErrors": [2, 1, 0], "zeroIfAllOrNone": true } }
+        ] },
+        "schreiben": { "minutes": 30, "rawMax": 15, "factor": 1, "min": 3, "parts": [
+          { "id": "s1", "type": "writing", "words": { "target": 50 }, "score": { "kind": "rubric", "rubric": "oesd-a2-writing" } }
+        ] },
+        "sprechen": { "minutes": 10, "prepMinutes": 10, "setting": "pair", "rawMax": 20, "factor": 1, "min": 10, "moduleRubric": "oesd-a2-speaking", "parts": [
+          { "id": "p1", "type": "speaking", "score": { "kind": "module" } },
+          { "id": "p2", "type": "speaking", "score": { "kind": "module" } }
+        ] }
+      }
+    },
+    "oesd-b1": {
+      "body": "oesd", "level": "B1", "name": "ÖSD Zertifikat B1", "sharedFormat": "b1",
+      "sameAs": "goethe-b1",
+      "sources": ["oesd-b1-gb", "oesd-b1-dfb", "oesd-b1-lv", "oesd-b1-sa", "oesd-b1-ma"]
+    },
+    "oesd-b2": {
+      "body": "oesd", "level": "B2", "name": "ÖSD Zertifikat B2",
+      "sources": ["oesd-b2-gb", "oesd-b2-dfb", "oesd-b2-lv", "oesd-b2-sa", "oesd-b2-ma"],
+      "dictionary": true, "regionalGerman": true,
+      "unverified": ["modules.hoeren.parts", "modules.schreiben.rubrics", "modules.sprechen.rubrics"],
+      "groups": [
+        { "id": "written", "label": "Schriftliche Prüfung", "modules": ["lesen", "hoeren", "schreiben"], "max": 70, "pass": 42, "rounding": "none" },
+        { "id": "oral", "label": "Mündliche Prüfung", "modules": ["sprechen"], "max": 30, "pass": 18, "rounding": "none" }
+      ],
+      "modules": {
+        "lesen": { "minutes": 90, "rawMax": 20, "factor": 1, "min": 10, "parts": [
+          { "id": "l1", "type": "multiple_choice", "items": 5, "options": 3, "score": { "kind": "table", "table": [0, 1, 2, 3, 4, 5] } },
+          { "id": "l2", "type": "matching", "items": 5, "options": 10, "score": { "kind": "table", "table": [0, 1, 2, 3, 4, 5] } },
+          { "id": "l3", "type": "gap_text", "items": 20, "score": { "kind": "table", "table": [0, 0, 0, 0, 1, 1, 1, 2, 2, 2, 2, 3, 3, 3, 3, 4, 4, 4, 5, 5, 5] } },
+          { "id": "l4", "type": "gap_text", "items": 10, "score": { "kind": "table", "table": [0, 1, 1, 2, 2, 3, 3, 4, 4, 5, 5] } }
+        ] },
+        "hoeren": { "minutes": 30, "rawMax": 20, "factor": 1, "min": 10, "partCount": 2, "parts": null },
+        "schreiben": { "minutes": 90, "rawMax": 30, "factor": 1, "min": 15, "parts": [
+          { "id": "s1", "type": "writing", "words": { "target": 120 }, "score": { "kind": "rubric", "rubric": null, "max": 15 } },
+          { "id": "s2", "type": "writing", "words": { "target": 120 }, "score": { "kind": "rubric", "rubric": null, "max": 15 } }
+        ] },
+        "sprechen": { "minutes": 20, "prepMinutes": 15, "setting": "pair", "rawMax": 30, "factor": 1, "min": 18, "moduleRubricMax": 30, "parts": [
+          { "id": "p1", "type": "speaking", "minutes": 5, "score": { "kind": "module" } },
+          { "id": "p2", "type": "speaking", "minutes": 5, "score": { "kind": "module" } },
+          { "id": "p3", "type": "speaking", "minutes": 5, "score": { "kind": "module" } }
+        ] }
+      }
+    }
+  }
+}

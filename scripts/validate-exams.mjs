@@ -1,0 +1,310 @@
+// Checks src/data/specs.json and the model tests in src/data/exams/.
+//
+//   node scripts/validate-exams.mjs                 every test listed in index.json
+//   node scripts/validate-exams.mjs path/to/x.json  one file, listed or not
+//
+// Errors exit with code 1. Warnings do not.
+import { readFileSync, readdirSync } from 'node:fs';
+import { basename, dirname, join, resolve } from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+
+const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+const EXAMS = join(ROOT, 'src/data/exams');
+const MODULES = ['lesen', 'hoeren', 'schreiben', 'sprechen'];
+const TYPES = ['true_false', 'yes_no', 'multiple_choice', 'matching', 'multi_select',
+  'grid_single', 'grid_multi', 'notes', 'form', 'gap_text', 'writing', 'speaking'];
+const SHARED_OPTIONS = ['matching', 'multi_select', 'grid_single', 'grid_multi'];
+// These belong in specs.json. A copy in a test file could silently disagree with it.
+const RULE_KEYS = ['minutes', 'prepMinutes', 'plays', 'pass', 'min', 'max', 'factor', 'score'];
+
+const isObj = v => v !== null && typeof v === 'object' && !Array.isArray(v);
+const list = v => (Array.isArray(v) ? v : []);
+const filled = v => typeof v === 'string' && v.trim() !== '';
+const squash = s => String(s).replace(/\s+/g, ' ').trim();
+const readJson = path => JSON.parse(readFileSync(path, 'utf8').replace(/^\uFEFF/, ''));
+
+/** ÖSD B1 shares Goethe B1's format; follow `sameAs` and keep its own name and sources. */
+export function resolveSpec(specs, key) {
+  const own = specs.exams?.[key];
+  if (!own?.sameAs) return own;
+  return { ...specs.exams[own.sameAs], ...own };
+}
+
+/** Highest score a part can give, or null when the rule is not confirmed. */
+export function partMax(part, specs) {
+  const s = part.score ?? {};
+  switch (s.kind) {
+    case 'perItem': return part.items * s.points;
+    case 'table': return s.table.at(-1);
+    case 'gridRow': return part.items * s.byErrors[0];
+    case 'rubric': return s.rubric ? specs.rubrics[s.rubric]?.max ?? null : s.max ?? null;
+    case 'module': return 0; // scored once for the whole module
+    default: return null;
+  }
+}
+
+export function validateSpecs(specs) {
+  const errors = [];
+  const err = (where, msg) => errors.push(`specs.json ${where}: ${msg}`);
+
+  for (const [id, r] of Object.entries(specs.rubrics)) {
+    const top = r.criteria.reduce((n, c) => n + Math.max(...c.steps), 0);
+    if (top !== r.max) err(`rubric ${id}`, `criteria add up to ${top}, max is ${r.max}`);
+    if (!specs.sources[r.source]) err(`rubric ${id}`, `unknown source "${r.source}"`);
+  }
+
+  for (const key of Object.keys(specs.exams)) {
+    const own = specs.exams[key];
+    if (own.sameAs && !specs.exams[own.sameAs]) { err(key, `sameAs points to missing "${own.sameAs}"`); continue; }
+    const exam = resolveSpec(specs, key);
+    if (key !== `${exam.body}-${exam.level.toLowerCase()}`) err(key, 'key does not match body and level');
+    for (const s of exam.sources) if (!specs.sources[s]) err(key, `unknown source "${s}"`);
+
+    const gaps = list(exam.unverified);
+    const needGap = (path, why) => { if (!gaps.includes(path)) err(key, `${why}, so "${path}" must be in unverified`); };
+    if (exam.dictionary === null) needGap('dictionary', 'dictionary is null');
+
+    for (const m of MODULES) {
+      const mod = exam.modules[m];
+      if (!mod) { err(key, `module ${m} is missing`); continue; }
+      const at = `${key}.${m}`;
+      if (!(mod.minutes > 0)) err(at, 'minutes must be above 0');
+      if (mod.min > mod.rawMax) err(at, 'floor is above the maximum');
+      if (m === 'sprechen' && mod.prepMinutes === null) needGap('modules.sprechen.prepMinutes', 'prepMinutes is null');
+      if (mod.parts === null) { needGap(`modules.${m}.parts`, 'parts are null'); continue; }
+
+      const ids = new Set();
+      let total = mod.pronunciationMax ?? mod.moduleRubricMax ?? 0;
+      if (mod.moduleRubric) {
+        const r = specs.rubrics[mod.moduleRubric];
+        if (!r) err(at, `unknown rubric "${mod.moduleRubric}"`); else total += r.max;
+      }
+      if (mod.moduleRubricMax || mod.pronunciationMax) needGap(`modules.${m}.rubrics`, 'criteria are missing');
+
+      for (const p of mod.parts) {
+        const pa = `${at}.${p.id}`;
+        if (ids.has(p.id)) err(pa, 'duplicate part id');
+        ids.add(p.id);
+        if (!TYPES.includes(p.type)) err(pa, `unknown type "${p.type}"`);
+        if (m === 'hoeren' && !(p.plays >= 1)) err(pa, 'plays is missing');
+        if (SHARED_OPTIONS.includes(p.type) && !(p.options > 1)) err(pa, 'options count is missing');
+        if (p.score?.kind === 'rubric') {
+          if (p.score.rubric === null) needGap(`modules.${m}.rubrics`, 'a rubric is null');
+          else if (!specs.rubrics[p.score.rubric]) err(pa, `unknown rubric "${p.score.rubric}"`);
+        }
+        if (p.score?.kind === 'table') {
+          const t = p.score.table;
+          if (t.length !== p.items + 1) err(pa, `table needs ${p.items + 1} entries (0 to ${p.items} correct), has ${t.length}`);
+          if (t.some((v, i) => i && v < t[i - 1])) err(pa, 'table goes down as answers go up');
+        }
+        const max = partMax(p, specs);
+        if (max === null) err(pa, 'cannot work out the maximum score'); else total += max;
+      }
+      if (total !== mod.rawMax) err(at, `parts add up to ${total}, rawMax is ${mod.rawMax}`);
+      const fixed = mod.parts.reduce((n, p) => n + (p.minutes ?? 0), 0);
+      if (fixed > mod.minutes) err(at, `part minutes add up to ${fixed}, module has ${mod.minutes}`);
+    }
+
+    const grouped = exam.groups.flatMap(g => g.modules);
+    if (grouped.length !== 4 || MODULES.some(m => !grouped.includes(m))) err(key, 'groups must cover each module exactly once');
+    for (const g of exam.groups) {
+      if (g.pass > g.max) err(`${key} group ${g.id}`, 'pass mark is above the maximum');
+      const sum = g.modules.reduce((n, m) => n + (exam.modules[m]?.rawMax ?? 0) * (exam.modules[m]?.factor ?? 0), 0);
+      const got = g.rounding === 'nearest' ? Math.round(sum) : sum;
+      if (Math.abs(got - g.max) > 1e-9) err(`${key} group ${g.id}`, `modules give ${got} points, max is ${g.max}`);
+    }
+  }
+  return errors;
+}
+
+export function validateExam(test, specs, fileName) {
+  const errors = [], warnings = [];
+  const err = (where, msg) => errors.push(`${where}: ${msg}`);
+  const done = blockers => ({ errors, warnings, blockers });
+
+  if (!isObj(test)) { err('file', 'must contain one JSON object'); return done([]); }
+  for (const k of ['id', 'title', 'body', 'level']) if (!filled(test[k])) err('test', `"${k}" is missing`);
+  if (fileName && test.id && `${test.id}.json` !== fileName) err('test', `file must be named ${test.id}.json`);
+
+  const spec = resolveSpec(specs, `${test.body}-${String(test.level).toLowerCase()}`);
+  if (!spec) { err('test', `no rules for body "${test.body}" at level "${test.level}"`); return done([]); }
+  if (!isObj(test.modules)) { err('test', '"modules" is missing'); return done([]); }
+
+  const seen = new Set();
+  const claim = (id, where) => {
+    if (!filled(id)) return err(where, '"id" is missing');
+    if (seen.has(id)) err(where, `id "${id}" is used twice; retry tracking needs unique ids`);
+    seen.add(id);
+  };
+
+  for (const m of Object.keys(test.modules)) if (!MODULES.includes(m)) err('test', `unknown module "${m}"`);
+
+  const blockers = list(spec.unverified).map(u => `rule not confirmed: ${u}`);
+  for (const m of MODULES) {
+    const mod = test.modules[m];
+    if (!mod) { blockers.push(`module ${m} is missing`); continue; }
+    noRuleKeys(mod, m);
+    if (!Array.isArray(mod.parts) || !mod.parts.length) { err(m, '"parts" is missing or empty'); continue; }
+    const rules = spec.modules[m].parts;
+    if (rules) {
+      const want = rules.map(p => p.id).join(', '), got = mod.parts.map(p => p?.id).join(', ');
+      if (want !== got) err(m, `parts must be [${want}] in that order, found [${got}]`);
+    } else warnings.push(`${m}: the official split is not confirmed, so part and item counts were not checked`);
+    for (const part of mod.parts) checkPart(part, m, rules?.find(r => r.id === part?.id));
+  }
+  return done(blockers);
+
+  function noRuleKeys(o, where) {
+    for (const k of RULE_KEYS) if (k in o) err(where, `"${k}" is an exam rule; it belongs in specs.json`);
+  }
+
+  function checkPart(part, m, rule) {
+    if (!isObj(part)) return err(m, 'every part must be an object');
+    const at = `${m}.${part.id ?? '?'}`;
+    noRuleKeys(part, at);
+    if (!TYPES.includes(part.type)) return err(at, `unknown type "${part.type}"`);
+    if (rule && part.type !== rule.type) return err(at, `type must be ${rule.type}, found ${part.type}`);
+    if (!filled(part.instructions)) err(at, '"instructions" is missing');
+    if (part.type === 'writing' || part.type === 'speaking') return checkTask(part, at);
+
+    // Everything evidence can quote: reading texts, transcripts, and the ads or headings themselves.
+    const texts = new Map();
+    for (const t of list(part.texts)) {
+      claim(t?.id, `${at} text`);
+      let body = t?.body;
+      if (m === 'hoeren') {
+        const lines = list(t?.lines);
+        if (!lines.length || lines.some(l => !filled(l?.speaker) || !filled(l?.text))) {
+          err(`${at} text ${t?.id}`, 'needs "lines", each with "speaker" and "text"');
+        }
+        body = lines.map(l => l?.text ?? '').join('\n');
+      } else if (!filled(body)) err(`${at} text ${t?.id}`, '"body" is missing');
+      texts.set(t?.id, squash(body ?? ''));
+    }
+    if (!texts.size) err(at, '"texts" is missing or empty');
+
+    let options = null;
+    if (SHARED_OPTIONS.includes(part.type)) {
+      options = checkOptions(part.options, at, rule?.options);
+      if (m === 'lesen') for (const o of list(part.options)) if (filled(o?.text)) texts.set(o.id, squash(o.text));
+    }
+
+    const items = list(part.items);
+    if (!items.length) return err(at, '"items" is missing or empty');
+    if (rule && items.length !== rule.items) err(at, `needs ${rule.items} items, found ${items.length}`);
+
+    const used = new Set();
+    for (const item of items) {
+      const ia = `${at} item ${item?.id ?? '?'}`;
+      if (!isObj(item)) { err(at, 'every item must be an object'); continue; }
+      claim(item.id, ia);
+      noRuleKeys(item, ia);
+      if (part.type !== 'multi_select' && !filled(item.prompt)) err(ia, '"prompt" is missing');
+      checkAnswer(item, part, rule, options, used, ia);
+      checkFeedback(item, m, texts, ia);
+    }
+  }
+
+  function checkOptions(opts, at, count) {
+    const ids = new Set();
+    if (!Array.isArray(opts) || opts.length < 2) { err(at, '"options" is missing'); return ids; }
+    if (count && opts.length !== count) err(at, `needs ${count} options, found ${opts.length}`);
+    for (const o of opts) {
+      if (!filled(o?.id)) err(at, 'every option needs an "id"');
+      else if (ids.has(o.id)) err(at, `option id "${o.id}" is used twice`);
+      if (!filled(o?.text) && !filled(o?.image)) err(at, `option ${o?.id} needs "text" or "image"`);
+      if (filled(o?.image) && !filled(o?.alt)) err(at, `option ${o.id} has an image but no "alt"`);
+      ids.add(o?.id);
+    }
+    return ids;
+  }
+
+  function checkAnswer(item, part, rule, options, used, at) {
+    const a = item.answer;
+    const oneOf = allowed => { if (!allowed.includes(a)) err(at, `answer must be ${allowed.map(x => `"${x}"`).join(' or ')}, found ${JSON.stringify(a)}`); };
+    switch (part.type) {
+      case 'true_false': return oneOf(['richtig', 'falsch']);
+      case 'yes_no': return oneOf(['ja', 'nein']);
+      case 'multiple_choice': return oneOf([...checkOptions(item.options, at, rule?.options)]);
+      case 'grid_single': return oneOf([...options]);
+      case 'matching':
+      case 'multi_select': {
+        const none = part.type === 'matching' && rule?.noneOption;
+        oneOf(none ? [...options, 'none'] : [...options]);
+        if (used.has(a)) err(at, `"${a}" is already the answer to another item`);
+        used.add(a);
+        return;
+      }
+      case 'grid_multi':
+        if (!Array.isArray(a) || !a.length || a.some(x => !options.has(x)) || new Set(a).size !== a.length) {
+          err(at, 'answer must be a list of different option ids');
+        } else if (a.length === options.size) err(at, 'answer cannot be every option; that row always scores 0');
+        return;
+      default: // notes, form, gap_text: accepted spellings, or a tick-box inside a form
+        if (item.options) return oneOf([...checkOptions(item.options, at)]);
+        if (!Array.isArray(a) || !a.length || !a.every(filled)) err(at, 'answer must be a list of accepted answers');
+    }
+  }
+
+  function checkFeedback(item, m, texts, at) {
+    const required = m === 'lesen' || m === 'hoeren';
+    const quotes = [item.evidence ?? []].flat();
+    if (item.textId !== undefined && !texts.has(item.textId)) err(at, `textId "${item.textId}" does not exist in this part`);
+    if (required && !quotes.length) err(at, '"evidence" is missing');
+    if (required && !filled(item.trap)) err(at, '"trap" is missing');
+    const pool = texts.has(item.textId) ? [texts.get(item.textId)] : [...texts.values()];
+    for (const q of quotes) {
+      if (!filled(q)) err(at, 'evidence is empty');
+      else if (!pool.some(t => t.includes(squash(q)))) err(at, `evidence is not word for word in the text: "${q}"`);
+    }
+    if (item.regional === undefined) return;
+    if (!spec.regionalGerman) err(at, `regional notes are not used for ${spec.name}`);
+    if (!Array.isArray(item.regional)) return err(at, '"regional" must be a list');
+    const words = [...texts.values(), squash(item.prompt ?? '')].join(' ').toLowerCase();
+    for (const r of item.regional) {
+      if (!filled(r?.term) || !filled(r?.standard)) err(at, 'each regional note needs "term" and "standard"');
+      else if (!words.includes(r.term.toLowerCase())) err(at, `regional term "${r.term}" is not in this part`);
+    }
+  }
+
+  function checkTask(part, at) {
+    if (!filled(part.prompt)) err(at, '"prompt" is missing');
+    if (!list(part.points).length || !part.points.every(filled)) err(at, '"points" must list what to cover');
+    if (part.type === 'writing' && !filled(part.sample)) err(at, '"sample" answer is missing');
+    if (part.type === 'speaking' && (!list(part.phrases).length || !part.phrases.every(filled))) err(at, '"phrases" is missing');
+  }
+}
+
+function main(args) {
+  const specs = readJson(join(ROOT, 'src/data/specs.json'));
+  const specErrors = validateSpecs(specs);
+  let failed = specErrors.length;
+  specErrors.forEach(e => console.log(`ERROR ${e}`));
+  if (!failed) console.log(`OK    specs.json (${Object.keys(specs.exams).length} exams)`);
+
+  let files = args.map(a => resolve(a));
+  if (!files.length) {
+    const listed = list(readJson(join(EXAMS, 'index.json')).tests);
+    files = listed.map(f => join(EXAMS, f));
+    for (const f of readdirSync(EXAMS)) {
+      if (f.endsWith('.json') && f !== 'index.json' && !listed.includes(f)) console.log(`WARN  ${f} is not in index.json, so the app will not show it`);
+    }
+    if (!listed.length) console.log('      no model tests listed yet');
+  }
+
+  for (const path of files) {
+    const name = basename(path);
+    let result;
+    try { result = validateExam(readJson(path), specs, name); }
+    catch (e) { result = { errors: [`cannot check file: ${e.message}`], warnings: [], blockers: [] }; }
+    failed += result.errors.length;
+    result.errors.forEach(e => console.log(`ERROR ${name} ${e}`));
+    result.warnings.forEach(w => console.log(`WARN  ${name} ${w}`));
+    if (result.errors.length) continue;
+    console.log(`OK    ${name}: ${result.blockers.length ? 'practice only' : 'ready for a full mock'}`);
+    result.blockers.forEach(b => console.log(`        ${b}`));
+  }
+  if (failed) { console.log(`\n${failed} error(s)`); process.exitCode = 1; }
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) main(process.argv.slice(2));
