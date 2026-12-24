@@ -120,6 +120,12 @@
     var note = '';
 
     function set(k, v) { cfg[k] = v; GG.ExamStore.saveConfig(cfg); draw(); }
+    /* The level picked on this page is the drill level too; ⚙ can still mix several. */
+    function setLevel(lv) { note = ''; GG.Store.setSetting('levels', [lv]); set('level', lv); }
+    function showPicker() {
+      var picker = root.querySelector('.p-exam');
+      if (picker) picker.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    }
 
     function running() {
       var s = GG.ExamStore.session();
@@ -136,9 +142,20 @@
       if (test) return begin(test, { mode: 'mock', timed: true });
       note = 'There is no full mock for this choice yet. Goethe A1 and ÖSD A1 have one.';
       draw();
-      var picker = root.querySelector('.p-exam');
-      if (picker) picker.scrollIntoView({ behavior: 'smooth' });
+      showPicker();
     }
+
+    /* What each card of the "What's inside" section leads to. */
+    var INSIDE = {
+      level: function (lv) { setLevel(lv); GG.go('vokabeln'); window.scrollTo(0, 0); },
+      mock: function (test) {
+        cfg.body = test.body; cfg.mode = 'mock'; cfg.testId = test.id;
+        setLevel(test.level);
+        showPicker();
+        root.querySelector('.p-exam .btn.primary').focus({ preventScroll: true });
+      },
+      guide: function (tab, from) { GG.Drawer.open(tab, 'A1', from); }
+    };
 
     function carryOn() {
       if (running()) return on.resume();
@@ -189,12 +206,7 @@
         var tests = testsFor(lib, cfg.body, lv);
         var kind = mockable(lib, tests).length ? ['Full mock', 'full']
           : tests.length ? ['Practice test', 'part'] : ['Skill path', 'drill'];
-        var b = button('', 'level' + (cfg.level === lv ? ' on' : ''), function () {
-          note = '';
-          /* The level picked here is the drill level too; ⚙ can still mix several. */
-          GG.Store.setSetting('levels', [lv]);
-          set('level', lv);
-        });
+        var b = button('', 'level' + (cfg.level === lv ? ' on' : ''), function () { setLevel(lv); });
         b.appendChild(el('span', 'level-name', lv));
         b.appendChild(el('span', 'ready ready-' + kind[1], kind[0]));
         b.setAttribute('aria-pressed', cfg.level === lv ? 'true' : 'false');
@@ -209,16 +221,9 @@
       var box = el('div', 'rules');
       box.appendChild(el('b', '', spec.name));
       var times = el('div', 'times');
-      var together = cfg.mode === 'mock' ? spec.shared || [] : [];
-      (spec.order || GG.Session.ORDER).forEach(function (m) {
-        var mod = spec.modules[m];
-        var block = together.filter(function (b) { return b.modules.indexOf(m) !== -1; })[0];
-        if (block) {
-          if (block.modules[0] === m) times.appendChild(el('span', 'time',
-            block.modules.map(function (x) { return NAMES[x]; }).join(' + ') + ' ' + block.minutes + '′ together'));
-          return;
-        }
-        times.appendChild(el('span', 'time', NAMES[m] + ' ' + (mod.prepMinutes ? mod.prepMinutes + '′ preparation + ' : '') + mod.minutes + '′'));
+      GG.Session.timetable(spec, cfg.mode === 'mock').forEach(function (b) {
+        times.appendChild(el('span', 'time', b.modules.map(function (m) { return NAMES[m]; }).join(' + ') + ' ' +
+          (b.prep ? b.prep + '′ preparation + ' : '') + b.minutes + '′' + (b.modules.length > 1 ? ' together' : '')));
       });
       var floors = (spec.order || GG.Session.ORDER).filter(function (m) { return spec.modules[m].min && spec.groups.some(function (g) {
         return g.modules.length > 1 && g.modules.indexOf(m) !== -1;
@@ -392,6 +397,8 @@
       if (s) top.appendChild(resumePanel(s));
       var ready = GG.Readiness.card(lib, cfg, quickMock);
       top.appendChild(ready);
+      /* Not while an exam is open: then the page is about getting back to it. */
+      if (!s) top.appendChild(GG.Overview.section(GG.Overview.facts(lib), INSIDE));
       top.appendChild(GG.SkillPath.panel(cfg.level, ICONS));
       top.appendChild(picker());
       var side = el('div', 'side');

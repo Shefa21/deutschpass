@@ -10,6 +10,9 @@ your browser. An account and AI grading are both optional.
 
 ## What's in it
 
+The home page sums this up under **What's inside**. Its numbers are counted from the data files, so a new
+word or test shows up there by itself.
+
 ### Exam simulation
 
 - **Timed full mock:** module clocks with automatic submission, 5-minute and 1-minute warnings,

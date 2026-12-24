@@ -16,7 +16,7 @@
   /* An open book. Icon: Lucide "book-open" (ISC licence). */
   var BOOK = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" ' +
     'stroke-linejoin="round" aria-hidden="true"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg>';
-  var toggle, panel, scrim, level = null, tab = 'tips', open = false;
+  var toggle, panel, scrim, level = null, tab = 'tips', open = false, from = null;
 
   function onExam() { return document.body.classList.contains('view-exam'); }
 
@@ -99,7 +99,7 @@
     head.appendChild(names);
     var shut = el('button', 'btn ghost sm guide-close', '✕');
     shut.setAttribute('aria-label', 'Close');
-    shut.addEventListener('click', function () { show(false); toggle.focus(); });
+    shut.addEventListener('click', function () { leave(); });
     head.appendChild(shut);
     top.appendChild(head);
     top.appendChild(choices('guide-tabs', 'Section', [['tips', 'Exam tips'], ['grammar', 'Grammar'], ['phrases', 'Phrases']], tab,
@@ -161,14 +161,22 @@
     }
   }
 
-  function show(value) {
+  /* where: { tab, level }, or nothing for the exam tips. */
+  function show(value, where) {
     open = value;
-    if (open) { level = null; tab = 'tips'; draw(); }
+    if (open) { level = where ? where.level : null; tab = where ? where.tab : 'tips'; draw(); }
     panel.hidden = !open;
     scrim.hidden = !open;
     document.body.classList.toggle('guide-open', open);
     toggle.setAttribute('aria-expanded', String(open));
     if (open) panel.querySelector('.guide-close').focus();
+  }
+
+  /* Closes, and puts the focus back on the button that opened the drawer. */
+  function leave() {
+    show(false);
+    (from && from.isConnected ? from : toggle).focus();
+    from = null;
   }
 
   function sync() {
@@ -186,6 +194,7 @@
     toggle.setAttribute('aria-expanded', 'false');
     toggle.addEventListener('click', function () {
       sync();
+      from = null;
       if (!toggle.hidden) show(!open);
     });
     panel = el('aside', 'guide');
@@ -195,7 +204,7 @@
     /* Keys pressed in here must not also drive the drill underneath. */
     panel.addEventListener('keydown', function (e) {
       e.stopPropagation();
-      if (e.key === 'Escape') { show(false); toggle.focus(); }
+      if (e.key === 'Escape') leave();
     });
     scrim = el('div', 'guide-scrim');
     scrim.hidden = true;
@@ -208,6 +217,14 @@
     sync();
   }
 
-  GG.Drawer = { allowed: allowed };
+  /* Opens one section directly; button: where the focus returns to. */
+  function openAt(t, lv, button) {
+    sync();
+    if (toggle.hidden) return;
+    from = button || null;
+    show(true, { tab: t, level: lv });
+  }
+
+  GG.Drawer = { allowed: allowed, open: openAt };
   if (typeof document !== 'undefined') document.addEventListener('DOMContentLoaded', init);
 })(window.GG);

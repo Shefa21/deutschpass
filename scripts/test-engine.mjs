@@ -15,7 +15,7 @@ const test = JSON.parse(read('src/data/exams/goethe-a1-01.json'));
 const window = { GG: {} };
 const sandbox = { window, localStorage: { getItem: () => null, setItem() {} } };
 vm.createContext(sandbox);
-for (const f of ['js/core.js', 'src/lib/words.js', 'src/ui/umlaut.js', 'src/ui/wordcard.js', 'src/engine/pacing.js', 'src/engine/session.js', 'src/engine/score.js', 'src/engine/diagnosis.js', 'src/engine/predict.js', 'src/ui/juice.js', 'src/ui/path.js', 'src/data/help.js', 'src/ui/help.js', 'src/lib/ai.js', 'src/lib/weather.js', 'src/data/guide.js', 'src/data/guide-a1.js', 'src/ui/phrases.js', 'src/ui/drawer.js', 'src/lib/audio.js']) vm.runInContext(read(f), sandbox);
+for (const f of ['js/core.js', 'src/lib/words.js', 'src/ui/umlaut.js', 'src/ui/wordcard.js', 'src/engine/pacing.js', 'src/engine/session.js', 'src/engine/score.js', 'src/engine/diagnosis.js', 'src/engine/predict.js', 'src/ui/juice.js', 'src/ui/path.js', 'src/data/help.js', 'src/ui/help.js', 'src/lib/ai.js', 'src/lib/weather.js', 'src/data/guide.js', 'src/data/guide-a1.js', 'src/ui/phrases.js', 'src/ui/drawer.js', 'src/ui/overview.js', 'src/lib/audio.js']) vm.runInContext(read(f), sandbox);
 const { Session: S, Pacing: P, Score: G } = window.GG;
 
 const oesd = JSON.parse(read('src/data/exams/oesd-a1-01.json'));
@@ -844,6 +844,38 @@ it('the browser bar colour matches the page background in both themes', () => {
   const [dark, light] = [...read('assets/style.css').matchAll(/--bg: (#\w+)/g)].map(m => m[1]);
   assert.ok(read('src/ui/theme.js').includes(`'light' ? '${light}' : '${dark}'`));
   assert.ok(read('index.html').includes(`<meta name="theme-color" content="${dark}">`));
+});
+
+// ---- what's inside ----
+it('the overview counts words, mocks, topics and phrases from the data itself', () => {
+  const GG = window.GG, before = GG.data.vokabeln, guide = GG.guide;
+  vm.runInContext(read('data/vokabeln.js'), sandbox);
+  const lists = ['a1', 'a2', 'b1'].map(l => JSON.parse(read(`src/data/words/${l}.json`)).words);
+  GG.data.vokabeln = GG.Words.merge(GG.data.vokabeln, lists.flat());
+  const lib = { specs, tests: JSON.parse(read('src/data/exams/index.json')).tests.map(f => JSON.parse(read('src/data/exams/' + f))) };
+  try {
+    const f = GG.Overview.facts(lib);
+    const count = Object.fromEntries(f.levels.map(l => [l.level, l.count]));
+    assert.deepEqual([count.A1, count.A2, count.B1], lists.map(l => l.length));
+    assert.ok(count.B2 > 0);
+    assert.equal(f.total, count.A1 + count.A2 + count.B1 + count.B2, 'the levels add up to the total');
+    assert.deepEqual(f.mocks.map(m => [m.name, m.minutes, m.modules]).sort(), [['Goethe A1', 80, 4], ['ÖSD A1', 75, 4]]);
+    assert.equal(f.grammar, guide.a1grammar.length);
+    assert.equal(f.situations, guide.phrases.length);
+    assert.ok(f.tricks > 1000 && f.regional > 0);
+    GG.data.vokabeln = GG.data.vokabeln.concat({ w: 'Neu', a: '', l: 'B2' });
+    assert.equal(GG.Overview.facts(lib).total, f.total + 1, 'a new word changes the count');
+    assert.equal(GG.Overview.facts({ specs, tests: lib.tests.slice(0, 1) }).mocks.length, 1);
+  } finally { GG.data.vokabeln = before; }
+});
+it('modules that share a clock are one entry of the timetable, but only in a full mock', () => {
+  const list = (key, together) => Array.from(S.timetable(S.resolveSpec(specs, key), together), b => b.modules.join('+') + ' ' + b.prep + '+' + b.minutes);
+  assert.deepEqual(list('goethe-a1', true), ['hoeren 0+20', 'lesen+schreiben 0+45', 'sprechen 0+15']);
+  assert.equal(list('goethe-a1', false).length, 4);
+  assert.deepEqual(list('oesd-a1', true), ['lesen 0+25', 'hoeren 0+10', 'schreiben 0+20', 'sprechen 10+10']);
+});
+it('the footer links to the public profile', () => {
+  assert.ok(read('js/app.js').includes("link.href = 'https://github.com/Shefa21';"));
 });
 
 console.log(`\n${count} tests passed`);

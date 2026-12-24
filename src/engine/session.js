@@ -260,7 +260,20 @@
     return events;
   }
 
+  /* The clocks of an exam, in order. together: modules that share one clock in a
+     full mock count as one entry. [{ modules, minutes, prep }] */
+  function timetable(spec, together) {
+    var out = [], shared = together ? spec.shared || [] : [];
+    (spec.order || ORDER).forEach(function (m) {
+      var b = shared.filter(function (x) { return x.modules.indexOf(m) !== -1; })[0];
+      if (!b) out.push({ modules: [m], minutes: spec.modules[m].minutes, prep: spec.modules[m].prepMinutes || 0 });
+      else if (b.modules[0] === m) out.push({ modules: b.modules, minutes: b.minutes, prep: 0 });
+    });
+    return out;
+  }
+
   GG.Session = {
+    timetable: timetable,
     ORDER: ORDER, resolveSpec: resolveSpec, blockers: blockers, create: create,
     moduleId: moduleId, block: block, blockMinutes: blockMinutes, goModule: goModule, start: start, begin: begin, account: account, pause: pause,
     resume: resume, goPart: goPart, answer: answer, submit: submit, next: next,

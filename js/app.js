@@ -369,7 +369,7 @@
   function credit() {
     var foot = el('footer', 'credit', 'Built by ');
     var link = el('a', '', 'Shefa Tabassum');
-    link.href = 'https://github.com/Shefa21/deutschpass';
+    link.href = 'https://github.com/Shefa21';
     link.target = '_blank';
     link.rel = 'noopener';
     foot.lang = 'en';
