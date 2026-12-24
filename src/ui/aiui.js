@@ -119,7 +119,9 @@
   }
 
   /* o: { id, result, pass, spoken: [transcript options], request(): body for GG.AI.evaluate,
-         keep(result, node), apply() } */
+         keep(result, node, body), apply() }
+     In a drill also: label (of the one button that hands the answer in), refuse(body): why it
+     is too early to grade, verdict: { ok, title, text }, failed: added to an error. */
   function panel(o) {
     var box = el('div', 'stack ai-panel');
     var old = GG.AI.usable(o.result) ? o.result : null;
@@ -128,31 +130,41 @@
     var note = el('div', 'sm ai-note');
     note.lang = 'en';
     note.setAttribute('role', 'status');
-    var go = button(old ? 'Evaluate again with AI' : 'Evaluate with AI', 'btn' + (old ? '' : ' primary') + ' self-start', function () {
+    var go = button(o.label || (old ? 'Evaluate again with AI' : 'Evaluate with AI'),
+      'btn' + (o.label ? (o.verdict && o.verdict.ok ? '' : ' primary') + ' wide' : (old ? '' : ' primary') + ' self-start'), function () {
       GG.Dictation.stop();
       if (locked()) { note.textContent = 'AI grading is locked while your timed mock is running.'; return; }
       var body = o.request();
       if (!body.userText.trim()) { note.textContent = o.spoken ? 'Say or type your answer first.' : 'Write your text first.'; return; }
+      var early = o.refuse && o.refuse(body);
+      if (early) { note.textContent = early; return; }
       pending[o.id] = true;
       go.disabled = true;
       note.textContent = 'Reading your answer … this can take up to a minute.';
       GG.AI.evaluate(body).then(function (result) {
         delete pending[o.id];
         note.textContent = '';
-        o.keep(result, box);
+        o.keep(result, box, body);
       }, function (e) {
         delete pending[o.id];
         go.disabled = false;
-        note.textContent = e.message;
+        note.textContent = e.message + (o.failed ? ' ' + o.failed : '');
       });
     });
-    go.lang = 'en';
+    if (!o.label) go.lang = 'en';
     go.disabled = !!pending[o.id];
     box.appendChild(go);
     box.appendChild(note);
     var privacy = el('div', 'muted xs', 'Only this task and your text are sent, to Google Gemini, when you press the button. Google may use them to improve its products, so leave out personal details.');
     privacy.lang = 'en';
     box.appendChild(privacy);
+    if (o.verdict) {
+      var v = block('ai-verdict ' + (o.verdict.ok ? 'ok' : 'no'), o.verdict.title);
+      v.lang = 'en';
+      v.setAttribute('role', 'status');
+      v.appendChild(el('span', '', o.verdict.text));
+      box.appendChild(v);
+    }
     if (old) {
       box.appendChild(scoreBox(old, o.pass));
       if (o.apply) box.appendChild(button('Diese Punkte übernehmen', 'btn primary self-start', o.apply));

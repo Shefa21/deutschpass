@@ -89,8 +89,8 @@
     fill.parentNode.setAttribute('aria-valuenow', String(Math.round(pct)));
   }
 
-  /* o: {title, note, onContinue, onRetry}. r.wrong/right may both be 0 for
-     writing and speaking, where nothing is marked. */
+  /* o: {title, note, onContinue, onRetry}. r.wrong/right may both be 0
+     where nothing is marked. */
   function summary(root, r, o) {
     var tried = r.right + r.wrong;
     var box = el('div', 'card center summary');

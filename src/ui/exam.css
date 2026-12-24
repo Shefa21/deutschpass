@@ -127,6 +127,10 @@ mark { background: var(--mark); color: inherit; border-radius: 3px; padding: 1px
 .ai-card ins { color: var(--ok); text-decoration: none; }
 .ai-text { white-space: pre-wrap; }
 .ai-note:empty { display: none; }
+.ai-verdict { --tone: var(--ok); display: flex; flex-direction: column; gap: 3px; padding: 14px 16px; border-radius: 12px; line-height: 1.5; font-size: 14.5px;
+  border: 1px solid color-mix(in srgb, var(--tone) 45%, transparent); background: color-mix(in srgb, var(--tone) 11%, var(--card)); }
+.ai-verdict.no { --tone: #d99a1c; }
+.ai-verdict b { font-size: 16px; }
 .ai-top { display: flex; align-items: center; gap: 16px; }
 .ai-score { flex: none; font-size: 32px; font-weight: 750; line-height: 1.1; color: var(--accent); font-variant-numeric: tabular-nums; }
 .ai-score span { font-size: 17px; font-weight: 600; color: var(--muted); }

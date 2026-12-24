@@ -122,6 +122,7 @@ function promptFor(task, rubric) {
       'Only the candidate\'s side of a conversation is in it.',
     [
       'Speak to the candidate as "you", never as "the candidate", "he" or "she". Answer with:',
+      '- inGerman: false if the candidate\'s answer is mostly in another language or not a language at all, otherwise true. The exam is in German: an answer that is not gets the lowest points everywhere, and so does copied task text.',
       '- criteria: for each criterion its id, the points and a one-sentence reason in simple English.',
       '- justification: the overall result in at most two short sentences of simple English.',
       `- corrections: the real language mistakes, at most 10, most important first. original = the candidate's exact words, corrected = correct German, explanation = a short reason in simple English. An empty list if there are none.`,
@@ -136,6 +137,7 @@ function schema() {
   const object = properties => ({ type: 'object', properties, required: Object.keys(properties) });
   const list = items => ({ type: 'array', items });
   return object({
+    inGerman: { type: 'boolean' },
     criteria: list(object({ id: text, points: { type: 'number' }, reason: text })),
     justification: text,
     corrections: list(object({ original: text, corrected: text, explanation: text })),
@@ -164,7 +166,8 @@ function resultFrom(text, task, { rubric, official, notRated }) {
   const criteria = rubric.criteria.map(c => {
     const got = array(raw && raw.criteria).find(x => x.id === c.id);
     if (!got || typeof got.points !== 'number') throw unreadable();
-    rated[c.id] = c.canFail && got.points <= -50 ? 'fail'
+    rated[c.id] = raw.inGerman === false ? Math.min(...c.steps)
+      : c.canFail && got.points <= -50 ? 'fail'
       : c.steps.reduce((best, s) => (Math.abs(s - got.points) < Math.abs(best - got.points) ? s : best));
     return { id: c.id, label: c.label, points: rated[c.id], reason: say(got.reason, 400) };
   });

@@ -337,6 +337,22 @@ it('grading goes to our own function; only the plain local server borrows the li
   assert.equal(AI.usable({ points: 5, max: 10, criteria: [] }), false, 'a result from an older version');
   assert.equal(AI.usable({ score: 5, maxScore: 10, criteria: [] }), true);
 });
+it('a drill answer counts from 60 % on, and too short or empty ones are not even graded', () => {
+  const r = (score, maxScore = 10) => ({ score, maxScore, criteria: [] });
+  assert.deepEqual([0, 5.5, 6, 10].map(n => AI.passed(r(n))), [false, false, true, true]);
+  assert.equal(AI.passed(r(12, 20)), true);
+  for (const bad of [null, undefined, {}, { score: 9 }]) assert.equal(AI.passed(bad), false);
+  assert.equal(AI.wordsMissing('', 30), 15);
+  assert.equal(AI.wordsMissing('Ich bin krank.', 30), 12);
+  assert.equal(AI.wordsMissing('1 2 3 ... !!! 4 5', undefined), 5, 'numbers and dots are not words');
+  assert.equal(AI.wordsMissing('Ich heiße Ana und komme', undefined), 0);
+  assert.equal(AI.wordsMissing('wort '.repeat(75), 150), 0);
+});
+it('writing and speaking drills record an answer only after it was judged', () => {
+  const src = read('js/modes.js'), drill = src.slice(src.indexOf('function makePruefung('), src.indexOf('function makeTextMode('));
+  assert.equal(drill.split('Store.record(').length, 2);
+  assert.ok(drill.indexOf('Store.record(') > drill.indexOf('judge: function'));
+});
 it('no page file talks to Google\'s API or asks for a key', () => {
   for (const f of ['src/lib/ai.js', 'src/ui/aiui.js', 'src/ui/tasks.js', 'src/ui/roadmap.js', 'src/ui/home.js', 'src/ui/settings.js', 'js/app.js', 'js/modes.js', 'index.html']) {
     assert.ok(!/generativelanguage|x-goog-api-key|AIza|aistudio/i.test(read(f)), f);

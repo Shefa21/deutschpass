@@ -28,7 +28,7 @@ word or test shows up there by itself.
   Schreiben and Sprechen or look at the answers again. Recordings are gone after a reload.
 - **Evaluate with AI:** a score by the official criteria, corrections, a better answer and one tip for
   Schreiben and Sprechen, in the drills and after an exam. Learners need no key. It is locked while a
-  mock's clock runs.
+  mock's clock runs. A drill task counts only from 60 % on; below that you correct it and check again.
 - **Diagnosis and study roadmap** after a timed full mock: score, pacing per part, weak areas, and a
   daily plan with tasks you can tick off.
 - **Grammar & Strategy drawer:** exam tips, grammar and useful phrases (Redemittel). A1 grammar is
@@ -91,8 +91,8 @@ module with the 60 % line, and the weakest module.
 | under 60 | Nicht bestanden |
 
 Per module it combines your last three exam results (weight 0.7, newer and full mocks count more),
-drill accuracy (0.2) and Retry Mistakes accuracy (0.1), using whichever exist. Drills cannot mark
-writing or speaking, so grammar and vocabulary drills stand in for them there. The badge says how much
+drill accuracy (0.2) and Retry Mistakes accuracy (0.1), using whichever exist. Drills only estimate
+writing and speaking, so grammar and vocabulary drills stand in for them there. The badge says how much
 to trust it: **No data yet** (under 20 drill answers and no exam), **Low data** (no full mock, or a
 module missing), **Estimated**, or **solid data** (two full mocks with all four modules). It is the
 app's estimate, not an exam result, and it ignores the per-part minimums some exams have.
@@ -117,7 +117,9 @@ bar, XP, sounds and a summary where you can retry your mistakes.
 | **Verben** | Typed conjugation: Präsens, Perfekt, Präteritum | Perfekt is required in every A2+ writing task |
 | **Kasus** | Cases, prepositions, connectors, Passiv and Konjunktiv II | Where most Lesen and Schreiben points are lost |
 
-There are also short Lesen, Hören, Schreiben and Sprechen drills.
+There are also short Lesen, Hören, Schreiben and Sprechen drills. In the last two, **Fertig** has the answer graded: it
+needs half the words the task asks for and 60 % to count. Without a connection to the grading nothing is counted, and a
+written text stays saved.
 
 ### Drill content per level
 

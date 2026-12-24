@@ -45,6 +45,16 @@
   /* Results saved by versions before the server function look different. */
   function usable(r) { return !!r && typeof r.score === 'number' && Array.isArray(r.criteria); }
 
+  /* A drill task counts from Goethe's pass mark on. */
+  var PASS = 60;
+  function percent(r) { return Math.round(100 * r.score / r.maxScore); }
+  function passed(r) { return usable(r) && percent(r) >= PASS; }
+
+  /* How many words an answer needs before it is worth grading: half of what the task
+     asks for, or five where it names no number. */
+  function wordCount(text) { return (text || '').trim().split(/\s+/).filter(function (w) { return /[a-zäöüß]/i.test(w); }).length; }
+  function wordsMissing(text, target) { return Math.max(0, Math.max(5, Math.ceil((target || 0) / 2)) - wordCount(text)); }
+
   function evaluate(body) {
     var abort = new AbortController();
     var timer = setTimeout(function () { abort.abort(); }, 65000);
@@ -60,5 +70,6 @@
     }).finally(function () { clearTimeout(timer); });
   }
 
-  GG.AI = { address: address, taskText: taskText, request: request, usable: usable, evaluate: evaluate };
+  GG.AI = { address: address, taskText: taskText, request: request, usable: usable, PASS: PASS, percent: percent, passed: passed,
+    wordsMissing: wordsMissing, evaluate: evaluate };
 })(window.GG);

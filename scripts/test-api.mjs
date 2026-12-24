@@ -138,6 +138,13 @@ await it('a second model steps in when the first is slow, busy or used up, but n
   const { res, asked } = await run(fail(400, 'API key not valid.'));
   assert.deepEqual([res.body.code, asked.length], ['not_configured', 1]);
 });
+await it('an answer that is not in German gets no points, whatever the model gives', async () => {
+  says(answer(A1, { inGerman: false }));
+  assert.equal((await call({ ...task, userText: 'Dear Maria, I am sorry.' })).body.score, 0);
+  assert.ok(sent.body.response_format.schema.required.includes('inGerman'));
+  says(answer(A1, { inGerman: true }));
+  assert.equal((await call(task)).body.score, 8.5);
+});
 await it('an unreadable answer is an error, not a made-up score', async () => {
   for (const a of [{ criteria: [] }, null, 'x', { criteria: [{ id: 'point1', points: 'three' }] }]) { says(a); assert.equal((await call(task)).body.code, 'bad_answer'); }
   reply({ status: 'incomplete' });

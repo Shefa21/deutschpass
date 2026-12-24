@@ -4,8 +4,8 @@
   'use strict';
 
   var MODULES = ['hoeren', 'lesen', 'schreiben', 'sprechen'];
-  /* Which drills say something about each module. Writing and speaking cannot be
-     auto-marked in a drill, so vocabulary and grammar stand in for them. */
+  /* Which drills say something about each module. Writing and speaking are only
+     estimated in a drill, so vocabulary and grammar stand in for them. */
   var DRILLS = {
     hoeren: ['hoeren'], lesen: ['lesen'],
     schreiben: ['verben', 'kasus', 'artikel', 'vokabeln'], sprechen: ['vokabeln']

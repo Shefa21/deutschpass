@@ -887,7 +887,6 @@
         : pool[0];
       this.left = this.task.sec;
       this.running = false;
-      this.started = false;
       this.recorded = false;
       this.showRedemittel = false;
       this.heard = '';
@@ -942,7 +941,7 @@
         c.appendChild(ta);
         c.appendChild(count);
       } else {
-        c.appendChild(el('p', 'muted sm', 'Laut sprechen. Die Uhr läuft wie in der Prüfung — sprich weiter, auch wenn du hängst.'));
+        c.appendChild(el('p', 'muted sm', 'Starte die Uhr, drück auf 🎤 und sprich laut. Sprich weiter, auch wenn du hängst.'));
       }
 
       var rmBtn = button((this.showRedemittel ? '▾ ' : '▸ ') + 'Redemittel', 'btn ghost sm', function () {
@@ -961,11 +960,9 @@
         if (t.sit) c.appendChild(GG.Phrases.bank(t.sit, t.skill.toLowerCase()));
       }
 
-      this.doneNote = el('div', 'muted sm center-text');
-      c.appendChild(button('Fertig ✓', 'btn primary wide', function () { self.finish(); }));
-      c.appendChild(this.doneNote);
       c.appendChild(this.aiNode);
-      c.appendChild(button('Neue Aufgabe  (N)', 'btn wide', function () { self.next(); }));
+      this.nextNode = button('Neue Aufgabe  (N)', 'btn wide' + (this.recorded ? ' primary' : ''), function () { self.next(); });
+      c.appendChild(this.nextNode);
       root.appendChild(c);
     },
 
@@ -976,11 +973,18 @@
 
     /* The AI part keeps its node while the rest is drawn again, so that a text
        being spoken or graded is not lost. */
-    evaluated: function (result) {
+    evaluated: function (result, verdict) {
       var self = this, t = this.task, spoken = t.skill === 'Sprechen';
       var node = GG.AiUI.panel({
         id: 'drill:' + t.task,
         result: result,
+        verdict: verdict,
+        label: result ? 'Noch einmal prüfen' : 'Fertig: Antwort prüfen ✓',
+        failed: 'Your answer is not counted yet.',
+        refuse: function (body) {
+          var missing = GG.AI.wordsMissing(body.userText, t.words);
+          return missing ? 'Too short to check: ' + (spoken ? 'say' : 'write') + ' at least ' + missing + (missing === 1 ? ' more word.' : ' more words.') : '';
+        },
         spoken: spoken ? [{ label: 'What you said', get: function () { return self.heard; }, set: function (v) { if (self.task === t) self.heard = v; } }] : null,
         request: function () {
           return {
@@ -989,10 +993,41 @@
             userText: (spoken ? self.heard : self.draft(t)) || ''
           };
         },
-        keep: function (r) { if (self.task === t) self.evaluated(r); }
+        keep: function (r, node, body) { if (self.task === t) self.judge(r, body.userText); }
       });
       if (this.aiNode && this.aiNode.parentNode) this.aiNode.parentNode.replaceChild(node, this.aiNode);
       this.aiNode = node;
+    },
+    /* The task counts only when the checked answer reaches the pass mark. */
+    judge: function (r, text) {
+      var t = this.task, pct = GG.AI.percent(r), ok = GG.AI.passed(r), pass = GG.AI.PASS;
+      var written = t.skill === 'Schreiben', old = written && this.counted(t);
+      var first = ok && !this.recorded && !old;
+      clearInterval(this.timer); this.timer = null; this.running = false;
+      if (first) {
+        this.recorded = true;
+        Store.record(true, { level: t.l, skill: this.id });
+        if (written) this.markCounted(t, text);
+      }
+      this.evaluated(r, ok
+        ? { ok: true, title: first ? '✓ Task done · +10 XP' : '✓ Passed', text: pct + ' %. ' + (first ? 'It counts for your skill path. The corrections below show what to polish.' : 'This task already counted, so there are no new points.') }
+        : { ok: false, title: 'Not done yet: ' + pct + ' %', text: 'You need ' + pass + ' %. Use the corrections, improve your answer and check it again.' });
+      this.render();
+      var v = this.aiNode.querySelector('.ai-verdict');
+      v.scrollIntoView({ block: 'center' });
+      if (first) { GG.Juice.answer(v, true); GG.Juice.celebrate(); GG.refreshHeader(); }
+    },
+    counted: function (t) {
+      try { return !!JSON.parse(localStorage.getItem('gg.drafts') || '{}')[t.task].counted; } catch (e) { return false; }
+    },
+    /* Until the text is edited, handing the same one in again brings nothing. */
+    markCounted: function (t, text) {
+      if ((this.draft(t) || '').trim() !== text.trim()) return;
+      try {
+        var all = JSON.parse(localStorage.getItem('gg.drafts') || '{}');
+        all[t.task].counted = true;
+        localStorage.setItem('gg.drafts', JSON.stringify(all));
+      } catch (e) {}
     },
     /* Drafts carry a timestamp so sync can tell which device edited last.
        Older saves were bare strings; read those too. */
@@ -1018,7 +1053,6 @@
         return;
       }
       this.running = true;
-      this.started = true;
       this.render();
       this.timer = setInterval(function () {
         self.left--;
@@ -1028,37 +1062,9 @@
         if (self.left <= 0) {
           clearInterval(self.timer); self.timer = null; self.running = false;
           Sound.level();
-          self.credit();
           self.render();
         }
       }, 1000);
-    },
-    /* One finished task counts once. */
-    credit: function () {
-      if (this.recorded) return;
-      this.recorded = true;
-      Store.record(true, { level: this.task.l, skill: this.id });
-      GG.refreshHeader();
-    },
-    finish: function () {
-      var t = this.task, self = this;
-      var written = (this.draft(t) || '').trim().split(/\s+/).filter(Boolean).length;
-      if (t.skill === 'Schreiben' ? written < 5 : !this.started) {
-        this.doneNote.textContent = t.skill === 'Schreiben' ? 'Schreib zuerst ein paar Sätze.' : 'Starte zuerst die Uhr und sprich.';
-        return;
-      }
-      clearInterval(this.timer); this.timer = null; this.running = false;
-      GG.Dictation.stop();
-      this.credit();
-      var r = GG.Juice.round(1);
-      r.xp = 10;
-      this.task = null;
-      clear(this.root);
-      GG.Juice.summary(this.root, r, {
-        title: 'Aufgabe fertig',
-        note: t.skill === 'Schreiben' ? written + ' Wörter geschrieben.' : 'Gut gesprochen.',
-        onContinue: function () { self.task = t; self.next(); }
-      });
     },
     onKey: function (e) {
       if (!this.task || (e.target && e.target.tagName === 'TEXTAREA')) return;

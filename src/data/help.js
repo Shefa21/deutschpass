@@ -13,18 +13,17 @@
     '60 Sekunden': '60 seconds', 'Neuer Bestwert!': 'New best score!', 'Zeit um': 'Time is up',
     'Prüfen': 'Check', 'Weiter ↵': 'Next', 'Weiter →': 'Next', 'Richtig': 'True / correct', 'Falsch': 'False',
     'Präsens': 'present tense', 'Perfekt': 'past tense (spoken)', 'Präteritum': 'past tense (written)',
-    'Durch': 'Finished', 'Alles richtig': 'All correct', 'Aufgabe fertig': 'Task done', 'Gut gesprochen.': 'Well spoken.',
+    'Durch': 'Finished', 'Alles richtig': 'All correct',
     /* reading and listening */
     '▶ Anhören': 'Listen', '▶ Nochmal hören': 'Listen again', 'Beliebig oft anhören': 'Play as often as you like',
     'Transkript zeigen': 'Show the text', 'Ergebnis ↵': 'Result', 'Nächster Text': 'Next text',
     'Richtig / Falsch': 'True / false', 'Multiple Choice': 'Multiple choice', 'Zuordnung': 'Matching',
     'Anzeigen': 'Adverts', 'Dafür / Dagegen': 'For / against', 'Wer sagt was?': 'Who says what?',
     /* writing and speaking */
-    'Pause': 'Pause', '▸ Redemittel': 'Useful phrases', '▾ Redemittel': 'Useful phrases', 'Fertig ✓': 'Done',
-    'Neue Aufgabe (N)': 'New task', 'Schreib zuerst ein paar Sätze.': 'Write a few sentences first.',
-    'Starte zuerst die Uhr und sprich.': 'Start the clock and speak first.',
-    'Laut sprechen. Die Uhr läuft wie in der Prüfung — sprich weiter, auch wenn du hängst.':
-      'Speak out loud. The clock runs as in the exam: keep going even if you get stuck.',
+    'Pause': 'Pause', '▸ Redemittel': 'Useful phrases', '▾ Redemittel': 'Useful phrases',
+    'Neue Aufgabe (N)': 'New task', 'Fertig: Antwort prüfen ✓': 'Done: check my answer', 'Noch einmal prüfen': 'Check again',
+    'Starte die Uhr, drück auf 🎤 und sprich laut. Sprich weiter, auch wenn du hängst.':
+      'Start the clock, press 🎤 and speak out loud. Keep going even if you get stuck.',
     /* exam screens */
     'Modul beginnen': 'Start the module', 'Zur Übersicht': 'Back to the overview', '🔊 Stimme testen': 'Test the voice',
     'Sofort-Feedback': 'Instant feedback', 'Jetzt beginnen': 'Start now', '← Zurück': 'Back',
@@ -178,7 +177,6 @@
     [/^Level \w\d · (Nomen|Verb|Adjektiv|Adverb|Präposition|Konjunktion|Pronomen|Zahl|Ausdruck)$/, function (m) { return 'word type: ' + WORDS[m[1]]; }],
     [/^Plural: die (.+)$/, function () { return 'more than one'; }],
     [/^(\d+) Karten wiederholt\.$/, function (m) { return m[1] + ' cards reviewed.'; }],
-    [/^(\d+) Wörter geschrieben\.$/, function (m) { return m[1] + ' words written.'; }],
     [/^(\d+) Punkte · längste Serie (\d+)$/, function (m) { return m[1] + ' points · longest streak ' + m[2]; }],
     [/^Bestwert: (\d+)$/, function () { return 'best score'; }],
     [/^(\d+) Nomen im aktuellen Niveau$/, function (m) { return m[1] + ' nouns at this level'; }],
