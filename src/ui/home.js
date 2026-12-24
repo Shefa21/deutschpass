@@ -200,7 +200,12 @@
         var tests = testsFor(lib, cfg.body, lv);
         var kind = mockable(lib, tests).length ? ['Full mock', 'full']
           : tests.length ? ['Practice test', 'part'] : ['Quick drills', 'drill'];
-        var b = button('', 'level' + (cfg.level === lv ? ' on' : ''), function () { note = ''; set('level', lv); });
+        var b = button('', 'level' + (cfg.level === lv ? ' on' : ''), function () {
+          note = '';
+          /* The level picked here is the drill level too; ⚙ can still mix several. */
+          GG.Store.setSetting('levels', [lv]);
+          set('level', lv);
+        });
         b.appendChild(el('span', 'level-name', lv));
         b.appendChild(el('span', 'ready ready-' + kind[1], kind[0]));
         b.setAttribute('aria-pressed', cfg.level === lv ? 'true' : 'false');

@@ -45,6 +45,9 @@ There are also short Lesen, Hören, Schreiben and Sprechen drills.
 
 ### Drill content per level
 
+Picking a level on the home page sets the drills to that level. To mix levels, turn on more
+than one under ⚙.
+
 | | A1 | A2 | B1 | B2 |
 |---|---|---|---|---|
 | Wörter | 132 | 84 | 66 | 49 |
