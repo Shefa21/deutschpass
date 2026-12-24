@@ -365,6 +365,18 @@
     box.appendChild(form);
   }
 
+  /* The creator line under every page; hidden during an exam (see CSS). */
+  function credit() {
+    var foot = el('footer', 'credit', 'Built by ');
+    var link = el('a', '', 'Shefa Tabassum');
+    link.href = 'https://github.com/Shefa21/deutschpass';
+    link.target = '_blank';
+    link.rel = 'noopener';
+    foot.lang = 'en';
+    foot.appendChild(link);
+    return foot;
+  }
+
   /* ---------- boot ------------------------------------------------------- */
   function boot() {
     var app = document.getElementById('app');
@@ -450,6 +462,7 @@
 
     hintNode = el('div', 'hint');
     app.appendChild(hintNode);
+    app.appendChild(credit());
 
     /* global keys */
     document.addEventListener('keydown', function (e) {

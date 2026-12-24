@@ -4,10 +4,10 @@
 :root[data-season="summer"] { --s1: #16405c; --s2: #3d3320; --sa: #ffcf4d; }
 :root[data-season="autumn"] { --s1: #4a2c19; --s2: #2c1f2e; --sa: #ffab52; }
 :root[data-season="winter"] { --s1: #1f2f5c; --s2: #171a30; --sa: #bfe0ff; }
-:root[data-theme="light"][data-season="spring"] { --s1: #dff2e2; --s2: #fbe6ee; --sa: #d0628c; }
-:root[data-theme="light"][data-season="summer"] { --s1: #d5edfc; --s2: #fdf0cc; --sa: #d98e00; }
-:root[data-theme="light"][data-season="autumn"] { --s1: #fde6c4; --s2: #f6d9cc; --sa: #c2620f; }
-:root[data-theme="light"][data-season="winter"] { --s1: #dce8fb; --s2: #f1f5fc; --sa: #5b8fd6; }
+:root[data-theme="light"][data-season="spring"] { --s1: #bfe8cd; --s2: #f8d0e0; --sa: #c9527f; }
+:root[data-theme="light"][data-season="summer"] { --s1: #b3dcfb; --s2: #fde7a8; --sa: #d98e00; }
+:root[data-theme="light"][data-season="autumn"] { --s1: #fbd39a; --s2: #f1c3b2; --sa: #c2620f; }
+:root[data-theme="light"][data-season="winter"] { --s1: #bcc6fb; --s2: #c3e6fc; --sa: #4f8fe0; }   /* indigo to sky */
 
 body.view-home #app { max-width: 1400px; padding-left: clamp(16px, 3vw, 40px); padding-right: clamp(16px, 3vw, 40px); }
 body.view-home .hint, body.view-exam .hint { display: none; }
@@ -63,7 +63,7 @@ body.view-home .stage, body.view-exam .stage { min-height: 0; }
 @keyframes rise { 30% { opacity: 0.6; } 100% { transform: translate3d(20px, -420px, 0); opacity: 0; } }
 /* ---------- weather ----------------------------------------------------- */
 .hero.sky-cloudy, .hero.sky-rain { --s1: #2a3142; --s2: #1b1f2b; --sa: #9db4cf; }
-:root[data-theme="light"] .hero.sky-cloudy, :root[data-theme="light"] .hero.sky-rain { --s1: #dde3ea; --s2: #eef0f3; --sa: #5f7f9f; }
+:root[data-theme="light"] .hero.sky-cloudy, :root[data-theme="light"] .hero.sky-rain { --s1: #c3cfe2; --s2: #dde5f0; --sa: #56789c; }
 .fx-rain i { width: 1.5px; height: calc(var(--size) * 1.8); border-radius: 2px; opacity: 0.5; }
 @keyframes fall-rain { to { transform: translate3d(-12px, 620px, 0); } }
 .fx-rain i { animation-name: fall-rain; }
@@ -86,6 +86,21 @@ body.view-home .stage, body.view-exam .stage { min-height: 0; }
   .fx i, .float-card { animation: none; }
   .fx, .pile { display: none; }
 }
+
+/* ---------- light theme: depth ------------------------------------------- */
+:root[data-theme="light"] .hero { border-color: var(--edge); }
+:root[data-theme="light"] .fx-winter i { background: #fff; opacity: 0.9; box-shadow: 0 0 0 1px rgba(73, 80, 184, 0.16), 0 1px 6px rgba(73, 80, 184, 0.4); }
+:root[data-theme="light"] .btn.glass { background: rgba(255, 255, 255, 0.82); border-color: color-mix(in srgb, var(--accent) 38%, transparent); color: #3a41a0;
+  box-shadow: 0 3px 0 color-mix(in srgb, var(--accent) 26%, transparent); }
+:root[data-theme="light"] .btn.glass:hover { background: #fff; border-color: var(--accent); }
+:root[data-theme="light"] .btn.glass:active:not(:disabled) { box-shadow: 0 0 0 transparent; }
+:root[data-theme="light"] .float-card { background: rgba(255, 255, 255, 0.92); border-color: var(--edge); }
+:root[data-theme="light"] .panel { box-shadow: var(--shadow-card); }
+:root[data-theme="light"] .panel:not(.p-resume) { border-color: var(--edge); }
+:root[data-theme="light"] .ready-track { background: var(--track); border-color: transparent; }
+:root[data-theme="light"] .dial { background: conic-gradient(var(--ring) calc(var(--p) * 1%), var(--track) 0); }
+:root[data-theme="light"] .stop-ring { background: conic-gradient(var(--ring) calc(var(--p) * 1%), var(--track) 0); }
+:root[data-theme="light"] .stop + .stop::before { border-top-color: var(--track); }
 
 /* ---------- bento ------------------------------------------------------ */
 .bento { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 16px; margin-top: 16px; align-items: start; }

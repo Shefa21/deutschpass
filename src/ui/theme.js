@@ -26,7 +26,7 @@
     root.setAttribute('data-theme', theme());
     root.setAttribute('data-season', season());
     var meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute('content', theme() === 'light' ? '#f8f5ef' : '#10111a');
+    if (meta) meta.setAttribute('content', theme() === 'light' ? '#eceff6' : '#10111a');
   }
 
   if (light && light.addEventListener) light.addEventListener('change', apply);

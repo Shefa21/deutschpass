@@ -25,21 +25,24 @@
 
 :root[data-theme="light"] {
   color-scheme: light;
-  --bg: #f8f5ef;            /* warm ivory with slate text */
-  --card: #fffdf9;
-  --card2: #f0ede6;
-  --line: #e2ddd2;
-  --text: #222838;
-  --muted: #646b7d;
+  --bg: #eceff6;            /* cool slate-lavender, so white cards stand out */
+  --card: #ffffff;
+  --card2: #f2f4fa;
+  --line: #d6dcea;
+  --edge: rgba(15, 23, 42, 0.08);
+  --track: #bfc8de;         /* the unfilled part of bars and rings */
+  --text: #1e2536;
+  --muted: #586077;
   --accent: #4950b8;
   --on-accent: #ffffff;
-  --ok: #1d8259;
-  --no: #c4383f;
-  --der: #1f6fd0;
-  --die: #c4335c;
-  --das: #1d8259;
+  --ok: #1a7a53;
+  --no: #c0343b;
+  --der: #1b67c4;
+  --die: #c02f58;
+  --das: #1a7a53;
   --mark: rgba(245, 184, 0, 0.35);
-  --shadow: 0 10px 28px rgba(60, 50, 30, 0.10);
+  --shadow: 0 1px 2px rgba(15, 23, 42, 0.06), 0 4px 10px rgba(15, 23, 42, 0.05), 0 16px 32px -10px rgba(15, 23, 42, 0.14);
+  --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.05), 0 8px 20px -6px rgba(15, 23, 42, 0.10);
 }
 
 * { box-sizing: border-box; }
@@ -398,6 +401,27 @@ body.view-drill .timebar { display: none; }
   .drillbar { gap: 7px; }
   .drill-long { display: none; }
   .drillbar .stat { font-size: 13px; }
+}
+
+/* ---------- creator line -------------------------------------------------- */
+.credit { margin-top: 26px; text-align: center; font-size: 12px; color: var(--muted); }
+.credit a { color: inherit; font-weight: 600; text-decoration: underline; text-decoration-color: color-mix(in srgb, currentColor 35%, transparent); text-underline-offset: 3px; }
+.credit a:hover { color: var(--text); text-decoration-color: currentColor; }
+.credit a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+body.view-exam .credit { display: none; }   /* nothing to click away from a running exam */
+
+/* ---------- light theme: depth ------------------------------------------- */
+/* White cards with a fine edge and a soft shadow; dark mode does not use these. */
+:root[data-theme="light"] .card, :root[data-theme="light"] .settings-box, :root[data-theme="light"] .header, :root[data-theme="light"] .drillbar { border-color: var(--edge); box-shadow: var(--shadow-card); }
+:root[data-theme="light"] .header, :root[data-theme="light"] .drillbar { background: var(--card); border: 1px solid var(--edge); border-radius: var(--radius); padding: 10px 16px; }
+:root[data-theme="light"] .drillbar { padding: 8px 12px; }
+:root[data-theme="light"] .progress, :root[data-theme="light"] .drillbar-track { background: var(--track); }
+:root[data-theme="light"] .drillbar-track { border-color: transparent; }
+:root[data-theme="light"] .ring-bg { stroke: var(--track); }
+@media (max-width: 480px) {
+  :root[data-theme="light"] .header { padding: 9px 10px; }
+  :root[data-theme="light"] .header .stats { gap: 8px; }
+  :root[data-theme="light"] .header .logo { width: 30px; height: 20px; }
 }
 
 /* ---------- brand ------------------------------------------------------- */
