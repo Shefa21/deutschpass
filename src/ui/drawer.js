@@ -13,6 +13,9 @@
     return !(end > now);
   }
 
+  /* An open book. Icon: Lucide "book-open" (ISC licence). */
+  var BOOK = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" ' +
+    'stroke-linejoin="round" aria-hidden="true"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg>';
   var toggle, panel, scrim, level = null, tab = 'tips', open = false;
 
   function onExam() { return document.body.classList.contains('view-exam'); }
@@ -176,7 +179,7 @@
 
   function init() {
     toggle = el('button', 'guide-toggle');
-    toggle.appendChild(el('span', '', '📘'));
+    toggle.innerHTML = BOOK;
     toggle.appendChild(el('span', 'guide-label', 'Grammar & Strategy'));
     toggle.setAttribute('aria-label', 'Grammar & Strategy');
     toggle.setAttribute('aria-controls', 'guide');

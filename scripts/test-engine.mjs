@@ -810,4 +810,10 @@ it('the last mock stays saved while other sittings come and go', () => {
   } finally { delete sandbox.localStorage.removeItem; Object.assign(sandbox.localStorage, before); }
 });
 
+it('the browser bar colour matches the page background in both themes', () => {
+  const [dark, light] = [...read('assets/style.css').matchAll(/--bg: (#\w+)/g)].map(m => m[1]);
+  assert.ok(read('src/ui/theme.js').includes(`'light' ? '${light}' : '${dark}'`));
+  assert.ok(read('index.html').includes(`<meta name="theme-color" content="${dark}">`));
+});
+
 console.log(`\n${count} tests passed`);
