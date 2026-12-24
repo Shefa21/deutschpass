@@ -39,6 +39,9 @@ Minutes. Hören and Sprechen times are approximate in the regulations.
 | ÖSD A2 | 30 | 15 | 30 | 10, pair or individual | 10 | no |
 | ÖSD B2 | 90 | 30 | 90 | 20, pair (15 individual) | 15 | **yes**, general mono- or bilingual |
 
+Goethe A1: the app runs Lesen and Schreiben on one shared 45-minute clock in a full mock (`shared` in
+`specs.json`); the 25 and 20 minutes above are the recommended split and the single-module limits.
+
 ## Part by part
 
 "Table" means correct answers convert to points through an official table, held in `specs.json`.

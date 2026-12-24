@@ -102,7 +102,8 @@
           Array.prototype.forEach.call(card.querySelectorAll('.question-box button, .question-box input'), function (b) { b.disabled = true; });
           var right = GG.Score.correct(q.item, v);
           if (right) { cleared++; GG.ExamStore.removeMistake(q.test.id, q.item.id); }
-          GG.Store.record(right); GG.refreshHeader();
+          GG.Store.record(right, { level: q.test.level, skill: 'retry-' + q.module }); GG.refreshHeader();
+          if (GG.Juice) GG.Juice.answer(card, right);
           after.appendChild(GG.Parts.feedback(q.part, q.item, v, listening));
           after.appendChild(button('Weiter →', 'btn primary wide', function () { i++; show(); }));
         }

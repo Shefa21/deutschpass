@@ -35,16 +35,16 @@
     id: 'vokabeln', title: 'Vokabeln', icon: 'V',
     hint: 'Leertaste = umdrehen · 1-4 = bewerten · H = anhören',
 
-    mount: function (root) {
+    mount: function (root, again) {
       this.root = root;
       var all = GG.byLevel(GG.data.vokabeln);
       var self = this;
-      var due = all.filter(function (v) { return SRS.isDue(self.idOf(v)); });
       this.extra = false;
+      var due = again || all.filter(function (v) { return SRS.isDue(self.idOf(v)); });
       if (!due.length) { due = shuffle(all).slice(0, 20); this.extra = true; }
       this.queue = shuffle(due).slice(0, Math.max(10, Store.settings.goal));
       this.total = this.queue.length;
-      this.done = 0;
+      this.round = GG.Juice.round(this.total, !!again);
       this.shown = false;
       this.render();
     },
@@ -54,32 +54,27 @@
       var root = this.root, self = this;
       clear(root);
 
+      var r = this.round;
+      r.bar();
       if (!this.queue.length) {
-        var d = card('done');
-        d.appendChild(el('div', 'big', '✓'));
-        d.appendChild(el('h2', '', 'Stapel geschafft'));
-        d.appendChild(el('p', 'muted', this.total + ' Karten wiederholt. Komm morgen wieder — oder leg gleich noch eine Runde nach.'));
-        d.appendChild(button('Noch eine Runde', 'btn primary', function () { self.mount(root); }));
-        root.appendChild(d);
-        Sound.level();
+        GG.Juice.summary(root, r, {
+          title: 'Stapel geschafft',
+          note: r.done + ' Karten wiederholt.',
+          onContinue: function () { self.mount(root); },
+          onRetry: function () { self.mount(root, r.missed); }
+        });
         return;
       }
 
       var v = this.queue[0];
       var front = v.a ? v.a + ' ' + v.w : v.w;
 
-      var bar = el('div', 'progress');
-      var fill = el('div', 'progress-fill');
-      fill.style.width = (100 * this.done / this.total) + '%';
-      bar.appendChild(fill);
-      root.appendChild(bar);
-
       var meta = el('div', 'row between muted sm');
       meta.appendChild(el('span', '', v.l + ' · ' + this.posLabel(v.p)));
-      meta.appendChild(el('span', '', this.done + ' / ' + this.total + (this.extra ? '  (Extrarunde)' : '')));
+      meta.appendChild(el('span', '', r.done + ' / ' + this.total + (this.extra ? '  (Extrarunde)' : '')));
       root.appendChild(meta);
 
-      var c = card('flash');
+      var c = card('flash' + (this.shown ? ' flipped' : ''));
       this.cardNode = c;
 
       if (!this.shown) {
@@ -115,18 +110,22 @@
       Speech.say(v.a ? v.a + ' ' + v.w : v.w);
     },
     grade: function (g) {
+      if (!this.queue.length) return;
+      var rect = this.cardNode.getBoundingClientRect();
       var v = this.queue.shift();
       SRS.grade(this.idOf(v), g);
-      Store.record(g > 0);
+      Store.record(g > 0, { level: v.l, skill: 'vokabeln' });
       if (g > 0) Sound.right(); else Sound.wrong();
+      this.round.count(g > 0, v);
       if (g === 0) {
         var at = Math.min(this.queue.length, 4);
         this.queue.splice(at, 0, v);   /* lapsed cards come back this session */
       } else {
-        this.done++;
+        this.round.done++;
       }
       this.shown = false;
       this.render();
+      GG.Juice.answer(this.queue.length ? this.cardNode : null, g > 0, rect);
       GG.refreshHeader();
     },
     onKey: function (e) {
@@ -156,6 +155,7 @@
       this.root = root;
       this.nouns = GG.byLevel(GG.data.vokabeln).filter(function (v) { return v.a; });
       this.state = 'idle';
+      GG.Juice.progress(0);
       this.renderIdle();
     },
     unmount: function () { clearInterval(this.timer); this.timer = null; },
@@ -179,7 +179,8 @@
       var self = this;
       this.state = 'run';
       this.score = 0; this.hits = 0; this.tries = 0; this.combo = 0; this.maxCombo = 0;
-      this.misses = [];
+      this.round = GG.Juice.round(0);
+      this.queue = null;
       this.left = this.ROUND;
       this.next();
       this.timer = setInterval(function () {
@@ -191,8 +192,22 @@
         }
       }, 1000);
     },
+    /* The missed nouns once more, without the clock. */
+    again: function (misses) {
+      this.state = 'run';
+      this.score = 0; this.hits = 0; this.tries = 0; this.combo = 0; this.maxCombo = 0;
+      this.queue = misses.slice();
+      this.round = GG.Juice.round(misses.length, true);
+      this.next();
+    },
     next: function () {
-      this.current = SRS.weightedPick(this.nouns, this.idOf, this.current ? this.idOf(this.current) : null);
+      if (this.queue) {
+        if (!this.queue.length) return this.finish();
+        this.current = this.queue.shift();
+        this.round.bar();
+      } else {
+        this.current = SRS.weightedPick(this.nouns, this.idOf, this.current ? this.idOf(this.current) : null);
+      }
       this.locked = false;
       this.renderRound();
     },
@@ -201,7 +216,7 @@
       clear(root);
 
       var hud = el('div', 'hud');
-      this.clock = el('div', 'clock', String(this.left));
+      this.clock = el('div', 'clock', this.queue ? '∞' : String(this.left));
       hud.appendChild(this.clock);
       var mid = el('div', 'hud-mid');
       this.scoreNode = el('div', 'score', String(this.score));
@@ -214,7 +229,10 @@
       this.timeFill.style.width = (100 * this.left / this.ROUND) + '%';
       this.timeBar.appendChild(this.timeFill);
       root.appendChild(hud);
-      root.appendChild(this.timeBar);
+      if (!this.queue) {
+        root.appendChild(this.timeBar);
+        GG.Juice.progress(1 - this.left / this.ROUND);
+      }
 
       var c = card('center arcade');
       this.cardNode = c;
@@ -233,6 +251,7 @@
       root.appendChild(c);
     },
     paint: function () {
+      GG.Juice.progress(1 - this.left / this.ROUND);
       if (this.clock) this.clock.textContent = String(this.left);
       if (this.timeFill) this.timeFill.style.width = (100 * this.left / this.ROUND) + '%';
       if (this.left <= 10 && this.clock) this.clock.classList.add('urgent');
@@ -254,13 +273,16 @@
       } else {
         this.combo = 0;
         SRS.miss(this.idOf(v));
-        this.misses.push(v);
         Sound.wrong();
         flash(this.cardNode, false);
         this.feedback.textContent = 'richtig: ' + v.a + ' ' + v.w;
         this.feedback.className = 'feedback no';
       }
-      Store.record(ok);
+      Store.record(ok, { level: v.l, skill: 'artikel' });
+      this.round.count(ok, v);
+      if (this.queue) this.round.done++;
+      GG.Juice.answer(this.cardNode, ok);
+      GG.refreshHeader();
       this.scoreNode.textContent = String(this.score);
       this.comboNode.textContent = this.combo > 1 ? '×' + (1 + Math.floor(this.combo / 5)) + ' Serie ' + this.combo : ' ';
       setTimeout(function () { if (self.state === 'run') self.next(); }, ok ? 260 : 800);
@@ -268,29 +290,25 @@
     finish: function () {
       clearInterval(this.timer); this.timer = null;
       this.state = 'done';
-      var root = this.root, self = this;
-      var record = Store.setBest('artikel', this.score);
+      var root = this.root, self = this, r = this.round;
+      var record = !r.retry && Store.setBest('artikel', this.score);
       clear(root);
-      var c = card('center');
-      c.appendChild(el('div', 'big', String(this.score)));
-      c.appendChild(el('h2', '', record ? 'Neuer Bestwert!' : 'Zeit um'));
-      var acc = this.tries ? Math.round(100 * this.hits / this.tries) : 0;
-      c.appendChild(el('p', 'muted', this.hits + ' von ' + this.tries + ' richtig · ' + acc + '% · längste Serie ' + this.maxCombo));
-      if (this.misses.length) {
-        c.appendChild(el('div', 'sep'));
-        c.appendChild(el('div', 'muted sm', 'Diese kommen wieder:'));
+      GG.Juice.summary(root, r, {
+        title: record ? 'Neuer Bestwert!' : r.retry ? 'Retry done' : 'Zeit um',
+        note: r.retry ? '' : this.score + ' Punkte · längste Serie ' + this.maxCombo,
+        onContinue: function () { self.start(); },
+        onRetry: function () { self.again(r.missed); }
+      });
+      if (r.missed.length) {
         var list = el('div', 'misslist');
-        this.misses.slice(0, 12).forEach(function (v) {
+        r.missed.slice(0, 12).forEach(function (v) {
           var m = el('div', 'missitem');
           m.appendChild(el('b', 'art-' + v.a, v.a));
           m.appendChild(el('span', '', ' ' + v.w));
           list.appendChild(m);
         });
-        c.appendChild(list);
+        root.appendChild(list);
       }
-      c.appendChild(button('Nochmal', 'btn primary wide', function () { self.start(); }));
-      root.appendChild(c);
-      Sound.level();
       GG.refreshHeader();
     },
     onKey: function (e) {
@@ -313,11 +331,23 @@
       this.root = root;
       this.verbs = GG.byLevel(GG.data.verben);
       this.streak = 0;
-      this.next();
+      this.restart();
     },
     idOf: function (v) { return 'k:' + v.inf; },
 
+    restart: function (again) {
+      this.queue = again ? again.slice() : null;
+      this.round = GG.Juice.round(again ? again.length : 10, !!again);
+      this.next();
+    },
+
     next: function () {
+      if (this.round.done >= this.round.total) return this.finish();
+      if (this.queue) {
+        this.q = this.queue[this.round.done];
+        this.state = 'ask';
+        return this.render();
+      }
       var v = SRS.weightedPick(this.verbs, this.idOf, this.q ? this.idOf(this.q.verb) : null);
       var tenses = ['praesens', 'perfekt'];
       if (v.prat) tenses.push('praeteritum');
@@ -335,6 +365,7 @@
     render: function () {
       var root = this.root, self = this, q = this.q;
       clear(root);
+      this.round.bar();
 
       var meta = el('div', 'row between muted sm');
       meta.appendChild(el('span', '', q.verb.l + ' · ' + q.verb.en));
@@ -396,13 +427,27 @@
       this.state = ok ? 'ok' : 'no';
       if (ok) { this.streak++; SRS.hit(this.idOf(this.q.verb)); Sound.right(); }
       else { this.streak = 0; SRS.miss(this.idOf(this.q.verb)); Sound.wrong(); }
-      Store.record(ok);
+      Store.record(ok, { level: this.q.verb.l, skill: 'verben' });
+      this.round.count(ok, this.q);
+      this.round.done++;
       this.render();
       flash(this.cardNode, ok);
+      GG.Juice.answer(this.cardNode, ok);
       GG.refreshHeader();
+    },
+    finish: function () {
+      var self = this, r = this.round;
+      this.state = 'sum';
+      this.input = null;
+      clear(this.root);
+      GG.Juice.summary(this.root, r, {
+        onContinue: function () { self.restart(); },
+        onRetry: function () { self.restart(r.missed); }
+      });
     },
 
     onKey: function (e) {
+      if (this.state === 'sum') return;
       if (this.state !== 'ask' && (e.key === 'Enter' || e.key === ' ')) {
         e.preventDefault(); this.next();
       } else if (this.state === 'ask' && e.key === 'Tab') {
@@ -424,12 +469,20 @@
       this.root = root;
       this.items = GG.byLevel(GG.data.kasus);
       this.streak = 0;
-      this.next();
+      this.restart();
     },
     idOf: function (it) { return 'g:' + it.q; },
 
+    restart: function (again) {
+      this.queue = again ? again.slice() : null;
+      this.round = GG.Juice.round(again ? again.length : 10, !!again);
+      this.next();
+    },
+
     next: function () {
-      this.item = SRS.weightedPick(this.items, this.idOf, this.item ? this.idOf(this.item) : null);
+      if (this.round.done >= this.round.total) return this.finish();
+      this.item = this.queue ? this.queue[this.round.done]
+        : SRS.weightedPick(this.items, this.idOf, this.item ? this.idOf(this.item) : null);
       this.opts = shuffle(this.item.opts);
       this.state = 'ask';
       this.render();
@@ -437,6 +490,7 @@
     render: function () {
       var root = this.root, self = this, it = this.item;
       clear(root);
+      this.round.bar();
 
       var meta = el('div', 'row between muted sm');
       meta.appendChild(el('span', '', it.l));
@@ -484,12 +538,25 @@
       this.state = ok ? 'ok' : 'no';
       if (ok) { this.streak++; SRS.hit(this.idOf(this.item)); Sound.right(); }
       else { this.streak = 0; SRS.miss(this.idOf(this.item)); Sound.wrong(); }
-      Store.record(ok);
+      Store.record(ok, { level: this.item.l, skill: 'kasus' });
+      this.round.count(ok, this.item);
+      this.round.done++;
       this.render();
       flash(this.cardNode, ok);
+      GG.Juice.answer(this.cardNode, ok);
       GG.refreshHeader();
     },
+    finish: function () {
+      var self = this, r = this.round;
+      this.state = 'sum';
+      clear(this.root);
+      GG.Juice.summary(this.root, r, {
+        onContinue: function () { self.restart(); },
+        onRetry: function () { self.restart(r.missed); }
+      });
+    },
     onKey: function (e) {
+      if (this.state === 'sum') return;
       if (this.state === 'ask') {
         var i = '1234'.indexOf(e.key);
         if (i !== -1 && this.opts[i]) { e.preventDefault(); this.answer(this.opts[i]); }
@@ -529,6 +596,8 @@
         : pool[0];
       this.left = this.task.sec;
       this.running = false;
+      this.started = false;
+      this.recorded = false;
       this.showRedemittel = false;
       this.render();
     },
@@ -536,6 +605,7 @@
     render: function () {
       var root = this.root, self = this, t = this.task;
       clear(root);
+      GG.Juice.progress(1 - this.left / t.sec);
 
       var c = card('task');
       var head = el('div', 'row gap wrap');
@@ -596,6 +666,9 @@
         c.appendChild(box);
       }
 
+      this.doneNote = el('div', 'muted sm center-text');
+      c.appendChild(button('Fertig ✓', 'btn primary wide', function () { self.finish(); }));
+      c.appendChild(this.doneNote);
       c.appendChild(button('Neue Aufgabe  (N)', 'btn wide', function () { self.next(); }));
       root.appendChild(c);
     },
@@ -628,22 +701,49 @@
         return;
       }
       this.running = true;
+      this.started = true;
       this.render();
       this.timer = setInterval(function () {
         self.left--;
         if (self.clockNode) self.clockNode.textContent = self.fmt(Math.max(0, self.left));
+        GG.Juice.progress(1 - self.left / self.task.sec);
         if (self.left <= 5 && self.left > 0) Sound.tick();
         if (self.left <= 0) {
           clearInterval(self.timer); self.timer = null; self.running = false;
           Sound.level();
-          Store.record(true);
-          GG.refreshHeader();
+          self.credit();
           self.render();
         }
       }, 1000);
     },
+    /* One finished task counts once. */
+    credit: function () {
+      if (this.recorded) return;
+      this.recorded = true;
+      Store.record(true, { level: this.task.l, skill: this.id });
+      GG.refreshHeader();
+    },
+    finish: function () {
+      var t = this.task, self = this;
+      var written = (this.draft(t) || '').trim().split(/\s+/).filter(Boolean).length;
+      if (t.skill === 'Schreiben' ? written < 5 : !this.started) {
+        this.doneNote.textContent = t.skill === 'Schreiben' ? 'Schreib zuerst ein paar Sätze.' : 'Starte zuerst die Uhr und sprich.';
+        return;
+      }
+      clearInterval(this.timer); this.timer = null; this.running = false;
+      this.credit();
+      var r = GG.Juice.round(1);
+      r.xp = 10;
+      this.task = null;
+      clear(this.root);
+      GG.Juice.summary(this.root, r, {
+        title: 'Aufgabe fertig',
+        note: t.skill === 'Schreiben' ? written + ' Wörter geschrieben.' : 'Gut gesprochen.',
+        onContinue: function () { self.task = t; self.next(); }
+      });
+    },
     onKey: function (e) {
-      if (e.target && e.target.tagName === 'TEXTAREA') return;
+      if (!this.task || (e.target && e.target.tagName === 'TEXTAREA')) return;
       if (e.key === ' ') { e.preventDefault(); this.toggle(); }
       else if (e.key === 'n' || e.key === 'N') { this.next(); }
     }
@@ -674,12 +774,14 @@
     },
     idOf: function (it) { return cfg.id.charAt(0) + ':' + it.teil + ':' + it.l + ':' + it.fragen.length; },
 
-    next: function () {
+    next: function (again) {
       try { window.speechSynthesis.cancel(); } catch (e) {}
       var pool = this.pool(), prev = this.item;
-      this.item = SRS.weightedPick(pool, this.idOf, prev ? this.idOf(prev) : null);
+      if (!again) this.item = SRS.weightedPick(pool, this.idOf, prev ? this.idOf(prev) : null);
+      /* A retry keeps the text and asks only what was missed. */
+      this.qs = again || this.item.fragen;
+      this.round = GG.Juice.round(this.qs.length, !!again);
       this.qi = 0;
-      this.right = 0;
       this.state = 'ask';
       this.plays = 0;
       this.revealed = !this.spoken;
@@ -698,11 +800,7 @@
       var root = this.root, self = this, it = this.item;
       clear(root);
 
-      var bar = el('div', 'progress');
-      var fill = el('div', 'progress-fill');
-      fill.style.width = (100 * this.qi / it.fragen.length) + '%';
-      bar.appendChild(fill);
-      root.appendChild(bar);
+      this.round.bar();
 
       var head = el('div', 'row gap wrap');
       head.appendChild(el('span', 'chip', it.l));
@@ -747,21 +845,20 @@
 
       /* summary */
       if (this.state === 'sum') {
-        var s = card('center');
-        var n = it.fragen.length;
-        s.appendChild(el('div', 'big', this.right + '/' + n));
-        s.appendChild(el('h2', '', this.right === n ? 'Alles richtig' : 'Durch'));
-        s.appendChild(el('p', 'muted', Math.round(100 * this.right / n) + '% in diesem Text'));
-        s.appendChild(button('Nächster Text', 'btn primary wide', function () { self.next(); }));
-        root.appendChild(s);
+        var r = this.round;
+        GG.Juice.summary(root, r, {
+          title: r.wrong ? 'Durch' : 'Alles richtig',
+          onContinue: function () { self.next(); },
+          onRetry: function () { self.next(r.missed); }
+        });
         return;
       }
 
       /* one question at a time, with the reason shown after answering */
-      var f = it.fragen[this.qi];
+      var f = this.qs[this.qi];
       var c = card('');
       this.cardNode = c;
-      c.appendChild(el('div', 'muted sm', 'Frage ' + (this.qi + 1) + ' von ' + it.fragen.length));
+      c.appendChild(el('div', 'muted sm', 'Frage ' + (this.qi + 1) + ' von ' + this.qs.length));
       c.appendChild(el('div', 'question', f.q));
 
       var opts = el('div', 'opts ' + (f.opts.length === 2 ? 'two' : f.opts.length > 4 ? 'six' : 'four'));
@@ -780,7 +877,7 @@
 
       if (this.state !== 'ask') {
         if (f.why) c.appendChild(el('div', 'why', f.why));
-        var last = this.qi >= it.fragen.length - 1;
+        var last = this.qi >= this.qs.length - 1;
         c.appendChild(button(last ? 'Ergebnis  ↵' : 'Weiter  ↵', 'btn primary wide', function () {
           self.advance();
         }));
@@ -790,21 +887,23 @@
 
     answer: function (o) {
       if (this.state !== 'ask') return;
-      var f = this.item.fragen[this.qi];
+      var f = this.qs[this.qi];
       var ok = o === f.a;
       this.given = o;
       this.state = ok ? 'ok' : 'no';
-      if (ok) { this.right++; SRS.hit(this.idOf(this.item)); Sound.right(); }
+      if (ok) { SRS.hit(this.idOf(this.item)); Sound.right(); }
       else { SRS.miss(this.idOf(this.item)); Sound.wrong(); }
-      Store.record(ok);
+      Store.record(ok, { level: this.item.l, skill: cfg.id });
+      this.round.count(ok, f);
+      this.round.done++;
       this.render();
       flash(this.cardNode, ok);
+      GG.Juice.answer(this.cardNode, ok);
       GG.refreshHeader();
     },
     advance: function () {
-      if (this.qi >= this.item.fragen.length - 1) {
+      if (this.qi >= this.qs.length - 1) {
         this.state = 'sum';
-        Sound.level();
       } else {
         this.qi++;
         this.state = 'ask';
@@ -813,14 +912,13 @@
     },
     onKey: function (e) {
       if (this.state === 'sum') {
-        if (e.key === 'Enter') { e.preventDefault(); this.next(); }
-        else if (e.key === ' ' && this.spoken) { e.preventDefault(); this.play(); }
+        if (e.key === ' ' && this.spoken) { e.preventDefault(); this.play(); }
         return;
       }
       if (this.state === 'ask') {
         if (e.key === ' ' && this.spoken) { e.preventDefault(); this.play(); return; }
         if (e.key === 'h' || e.key === 'H') { Speech.say(this.item.text); return; }
-        var f = this.item.fragen[this.qi];
+        var f = this.qs[this.qi];
         var i = '123456'.indexOf(e.key);
         if (i !== -1 && f.opts[i]) { e.preventDefault(); this.answer(f.opts[i]); }
       } else if (e.key === 'Enter' || e.key === ' ') {

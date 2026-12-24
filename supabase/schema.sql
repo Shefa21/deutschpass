@@ -1,4 +1,4 @@
--- Goethe Gym - database setup.
+-- DeutschPass - database setup.
 -- Paste the whole file into the Supabase SQL editor and press Run. Once.
 --
 -- One row per user holding one JSON blob. The app merges on the client, so the

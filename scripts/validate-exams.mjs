@@ -105,6 +105,16 @@ export function validateSpecs(specs) {
       if (fixed > mod.minutes) err(at, `part minutes add up to ${fixed}, module has ${mod.minutes}`);
     }
 
+    /* Modules that sit on one clock in a mock. Their own minutes are the recommended split. */
+    for (const block of list(exam.shared)) {
+      const at = `${key} shared ${list(block.modules).join('+')}`;
+      const sitting = ['hoeren', 'lesen', 'schreiben', 'sprechen'];
+      const from = sitting.indexOf(list(block.modules)[0]);
+      if (list(block.modules).length < 2 || list(block.modules).some((m, i) => sitting[from + i] !== m)) err(at, 'must name modules that follow each other');
+      const sum = list(block.modules).reduce((n, m) => n + (exam.modules[m]?.minutes ?? 0), 0);
+      if (sum !== block.minutes) err(at, `modules add up to ${sum} minutes, the shared clock has ${block.minutes}`);
+    }
+
     const grouped = exam.groups.flatMap(g => g.modules);
     if (grouped.length !== 4 || MODULES.some(m => !grouped.includes(m))) err(key, 'groups must cover each module exactly once');
     for (const g of exam.groups) {

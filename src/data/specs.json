@@ -82,6 +82,7 @@
       "sources": ["ref-sd1", "goethe-a1-dfb"],
       "dictionary": false, "regionalGerman": false, "unverified": [],
       "groups": [{ "id": "total", "label": "Gesamt", "modules": ["hoeren", "lesen", "schreiben", "sprechen"], "max": 100, "pass": 60, "rounding": "nearest" }],
+      "shared": [{ "modules": ["lesen", "schreiben"], "minutes": 45 }],
       "modules": {
         "hoeren": { "minutes": 20, "rawMax": 15, "factor": 1.66, "min": 0, "parts": [
           { "id": "h1", "type": "multiple_choice", "items": 6, "options": 3, "plays": 2, "score": { "kind": "perItem", "points": 1 } },

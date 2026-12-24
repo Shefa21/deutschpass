@@ -15,7 +15,7 @@ const test = JSON.parse(read('src/data/exams/goethe-a1-01.json'));
 const window = { GG: {} };
 const sandbox = { window, localStorage: { getItem: () => null, setItem() {} } };
 vm.createContext(sandbox);
-for (const f of ['js/core.js', 'src/engine/pacing.js', 'src/engine/session.js', 'src/engine/score.js', 'src/engine/diagnosis.js', 'src/lib/ai.js', 'src/lib/weather.js', 'src/data/guide.js', 'src/ui/drawer.js']) vm.runInContext(read(f), sandbox);
+for (const f of ['js/core.js', 'src/engine/pacing.js', 'src/engine/session.js', 'src/engine/score.js', 'src/engine/diagnosis.js', 'src/engine/predict.js', 'src/ui/juice.js', 'src/ui/path.js', 'src/lib/ai.js', 'src/lib/weather.js', 'src/data/guide.js', 'src/ui/drawer.js']) vm.runInContext(read(f), sandbox);
 const { Session: S, Pacing: P, Score: G } = window.GG;
 
 const ctx = { spec: S.resolveSpec(specs, 'goethe-a1'), rubrics: specs.rubrics, test };
@@ -70,7 +70,7 @@ it('a full mock is offered for Goethe A1 and runs all four modules in order', ()
   const s = S.create(test, { mode: 'mock', timed: false });
   assert.equal(s.timed, true, 'a mock is always timed');
   let now = 0;
-  for (const m of ['hoeren', 'lesen', 'schreiben', 'sprechen']) {
+  for (const m of ['hoeren', 'lesen', 'sprechen']) {
     assert.equal(S.moduleId(s), m);
     S.start(s, ctx, now);
     assert.equal(s.phase, 'run', 'A1 has no preparation time');
@@ -79,6 +79,47 @@ it('a full mock is offered for Goethe A1 and runs all four modules in order', ()
   }
   assert.equal(s.phase, 'finished');
   assert.equal(Object.keys(s.results).length, 4);
+});
+
+it('a Goethe A1 mock runs Lesen and Schreiben on one 45-minute clock', () => {
+  const s = S.create(test, { mode: 'mock', timed: true });
+  s.index = 1;
+  assert.deepEqual([...S.block(s, ctx)], ['lesen', 'schreiben']);
+  S.start(s, ctx, 0);
+  assert.equal(S.remaining(s, 0), 45 * 60);
+  S.answer(s, 'l1-1', 'falsch', 10 * MIN);
+  S.goModule(s, ctx, 'schreiben', 0, 30 * MIN);
+  assert.equal(S.moduleId(s), 'schreiben');
+  assert.equal(S.remaining(s, 30 * MIN), 15 * 60, 'the clock does not restart');
+  S.goModule(s, ctx, 'lesen', 1, 40 * MIN);
+  S.goModule(s, ctx, 'sprechen', 0, 40 * MIN);
+  assert.equal(S.moduleId(s), 'lesen', 'only modules on this clock can be opened');
+  assert.deepEqual([...S.tick(s, ctx, 40 * MIN)], ['warn5']);
+  assert.deepEqual([...S.tick(s, ctx, 45 * MIN)], ['timeout']);
+  assert.equal(s.results.lesen.seconds, 35 * 60);
+  assert.equal(s.results.schreiben.seconds, 10 * 60);
+  assert.equal(s.results.lesen.parts.reduce((n, p) => n + p.budget, 0), 25 * 60, 'recommended pace stays');
+  assert.equal(s.results.schreiben.parts.reduce((n, p) => n + p.budget, 0), 20 * 60);
+  S.next(s);
+  assert.equal(S.moduleId(s), 'sprechen');
+});
+
+it('single-module practice and other exams keep separate clocks', () => {
+  assert.equal(S.remaining(sitting('lesen'), 0), 25 * 60);
+  assert.equal(S.remaining(sitting('schreiben'), 0), 20 * 60);
+  const other = S.create(test, { mode: 'mock' });
+  other.index = 1;
+  assert.deepEqual([...S.block(other, { ...ctx, spec: S.resolveSpec(specs, 'oesd-a1') })], ['lesen']);
+});
+
+it('a mock saved before the shared clock keeps the clock it started with', () => {
+  const s = S.create(test, { mode: 'mock' });
+  Object.assign(s, { index: 1, phase: 'run', startAt: 0, endAt: 25 * MIN, part: 0, enteredAt: 0, markAt: 0, spent: {}, used: 0, warned: [] });
+  assert.deepEqual([...S.block(s, ctx)], ['lesen']);
+  S.tick(s, ctx, 25 * MIN);
+  S.next(s);
+  assert.equal(S.moduleId(s), 'schreiben');
+  assert.equal(S.blockMinutes(s, ctx), 20);
 });
 
 it('warns at 5 and 1 minute once, then submits at the end time', () => {
@@ -366,6 +407,78 @@ it('the drawer is locked during a timed mock and open everywhere else', () => {
   assert.equal(ok(mock('run', 100), false, 200), true, 'an abandoned mock does not lock it forever');
   assert.equal(ok(mock('finished'), true, 50), true);
   assert.equal(ok({ mode: 'practice', phase: 'run', endAt: 100 }, true, 50), true);
+});
+
+const Pr = window.GG.Predict;
+const zeros = n => Array(n).fill(0), ones = n => Array(n).fill(1);
+const sat = (mode, pct, extra = {}) => ({
+  testId: 'goethe-a1-01', mode,
+  modules: Object.fromEntries(S.ORDER.map(m => [m, { points: pct[m] ?? null, max: 100, right: null, total: null }])),
+  ...extra
+});
+const predict = (history, log = {}, level = 'A1') => Pr.predict({ level, body: 'goethe', spec: ctx.spec, history, log });
+const flat = n => ({ hoeren: n, lesen: n, schreiben: n, sprechen: n });
+
+it('grade bands follow the official boundaries', () => {
+  assert.deepEqual([100, 90, 89, 80, 79, 70, 69, 60, 59, 0].map(n => Pr.grade(n).label), [
+    'Sehr gut', 'Sehr gut', 'Gut', 'Gut', 'Befriedigend', 'Befriedigend',
+    'Ausreichend', 'Ausreichend', 'Nicht bestanden', 'Nicht bestanden']);
+  assert.equal(Pr.grade(59.5).pass, true, 'totals are rounded first');
+});
+
+it('no score is made up from nothing or from a handful of answers', () => {
+  assert.equal(predict([]).score, null);
+  assert.equal(predict([]).confidence, 'none');
+  const few = predict([], { lesen: ones(10) });
+  assert.equal(few.score, null);
+  const more = predict([], { lesen: ones(12), verben: ones(10) });
+  assert.equal(more.score, 100);
+  assert.equal(more.confidence, 'low');
+});
+
+it('mocks count most, newer ones more, and confidence grows', () => {
+  const one = predict([sat('mock', flat(80))]);
+  assert.equal(one.score, 80);
+  assert.equal(one.confidence, 'estimated');
+  assert.equal(one.grade.label, 'Gut');
+  assert.equal(predict([sat('mock', flat(90)), sat('mock', flat(60))]).score, 78); // weighted 3 to 2
+  assert.equal(predict([sat('mock', flat(70)), sat('mock', flat(70))]).confidence, 'solid');
+  assert.equal(predict([sat('mock', flat(70)), sat('mock', { hoeren: 70, lesen: 70 })]).confidence, 'estimated',
+    'a mock with unmarked modules does not make it solid');
+});
+
+it('drills and retried mistakes move a mock result a little', () => {
+  const r = predict([sat('mock', flat(80))], { lesen: zeros(10), 'retry-lesen': zeros(10) });
+  const lesen = r.modules.find(m => m.id === 'lesen');
+  assert.equal(Math.round(lesen.pct), 56); // 0.7 of 80, nothing from the other 0.3
+  assert.equal(r.weakest, 'lesen');
+  assert.equal(Math.round(lesen.max), 25);
+  assert.ok(lesen.toPass > 0.9 && lesen.toPass < 1.1);
+});
+
+it('unmarked modules and other levels are left out', () => {
+  const half = predict([sat('mock', { hoeren: 60, lesen: 80 })]);
+  assert.equal(half.score, 70);
+  assert.equal(half.confidence, 'low');
+  assert.equal(predict([sat('mock', flat(80))], {}, 'A2').score, null);
+});
+
+it('the skill path opens one stop at a time and keeps earlier practice open', () => {
+  const states = (counts, seen = {}) => [...window.GG.SkillPath.states(counts, 'A1', seen)].map(x => x.state);
+  assert.deepEqual(states({}).slice(0, 3), ['current', 'locked', 'locked']);
+  assert.deepEqual(states({ A1: { vokabeln: 5 } }).slice(0, 3), ['current', 'open', 'locked']);
+  assert.deepEqual(states({ A1: { vokabeln: 30 } }).slice(0, 3), ['done', 'current', 'locked']);
+  assert.equal(states({}, { kasus: true })[3], 'open', 'progress from before the path still counts');
+  assert.equal(states({ B1: { vokabeln: 30 } })[0], 'current', 'completion is per level');
+});
+
+it('a drill round counts XP like the app and keeps each mistake once', () => {
+  const r = window.GG.Juice.round(3);
+  r.count(true, 'a');
+  r.count(false, 'b');
+  r.count(false, 'b');
+  assert.equal(r.xp, 14);
+  assert.deepEqual([...r.missed], ['b']);
 });
 
 console.log(`\n${count} tests passed`);

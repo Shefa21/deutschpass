@@ -59,7 +59,8 @@ window.GG = window.GG || {};
     stats: 'gg.stats.v2',
     statsV1: 'gg.stats.v1',
     set: 'gg.settings.v1',
-    device: 'gg.device'
+    device: 'gg.device',
+    skill: 'gg.skill.v1'
   };
 
   function load(key, fallback) {
@@ -126,8 +127,22 @@ window.GG = window.GG || {};
     },
     setSetting: function (k, v) { this.settings[k] = v; save(KEY.set, this.settings); },
 
-    /* Every answer anywhere in the app funnels through here. */
-    record: function (correct) {
+    /* Per level and skill: how many answers, and the last 40 right/wrong.
+       Stays on this device; feeds the skill path and the predicted score. */
+    skill: function () { return load(KEY.skill, { n: {}, log: {} }); },
+    note: function (level, skill, correct) {
+      var all = this.skill();
+      var n = all.n[level] || (all.n[level] = {});
+      var log = all.log[level] || (all.log[level] = {});
+      n[skill] = (n[skill] || 0) + 1;
+      log[skill] = (log[skill] || []).concat(correct ? 1 : 0).slice(-40);
+      save(KEY.skill, all);
+    },
+
+    /* Every answer anywhere in the app funnels through here.
+       tag {level, skill} is given by the drills and Retry Mistakes. */
+    record: function (correct, tag) {
+      if (tag) this.note(tag.level, tag.skill, correct);
       var t = today(), s = this.stats;
       if (!s.days[t]) s.days[t] = {};
       if (!s.days[t][DEV]) s.days[t][DEV] = { n: 0, ok: 0 };
@@ -175,6 +190,7 @@ window.GG = window.GG || {};
     reset: function () {
       this.progress = {};
       this.stats = { days: {}, best: {} };
+      save(KEY.skill, { n: {}, log: {} });
       this.saveAll();
     },
 
@@ -252,29 +268,41 @@ window.GG = window.GG || {};
     }
   };
 
-  /* ---------- sound: three short tones, generated, no asset files -------- */
+  /* ---------- sound: synthesised with Web Audio, no asset files ---------- */
   var actx = null;
-  function tone(freq, dur, type, gainv) {
+  /* One note with a soft attack. `to` slides the pitch over its length. */
+  function tone(freq, dur, type, gainv, delay, to) {
     if (!Store.settings.sound) return;
     try {
       if (!actx) actx = new (window.AudioContext || window.webkitAudioContext)();
+      if (actx.state === 'suspended') actx.resume();
       var o = actx.createOscillator(), g = actx.createGain();
+      var t = actx.currentTime + (delay || 0);
       o.type = type || 'sine';
-      o.frequency.value = freq;
-      g.gain.setValueAtTime(gainv || 0.05, actx.currentTime);
-      g.gain.exponentialRampToValueAtTime(0.0001, actx.currentTime + dur);
+      o.frequency.setValueAtTime(freq, t);
+      if (to) o.frequency.exponentialRampToValueAtTime(to, t + dur);
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(gainv || 0.06, t + 0.008);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
       o.connect(g); g.connect(actx.destination);
-      o.start(); o.stop(actx.currentTime + dur);
+      o.start(t); o.stop(t + dur + 0.02);
     } catch (e) {}
   }
   var Sound = {
-    right: function () { tone(660, 0.09); setTimeout(function () { tone(990, 0.11); }, 70); },
-    wrong: function () { tone(180, 0.2, 'square', 0.035); },
+    /* A bright two-note ding with a little shimmer on top. */
+    right: function () {
+      tone(784, 0.12, 'sine', 0.07);
+      tone(1175, 0.22, 'sine', 0.07, 0.08);
+      tone(2350, 0.12, 'sine', 0.015, 0.08);
+    },
+    /* A low, soft thud that falls in pitch: noticeable, not scolding. */
+    wrong: function () { tone(190, 0.22, 'triangle', 0.09, 0, 90); },
     tick:  function () { tone(440, 0.04, 'triangle', 0.03); },
+    click: function () { tone(520, 0.035, 'sine', 0.025, 0, 380); },
+    /* Fanfare for finishing a round, the daily goal or a passed mock. */
     level: function () {
-      [523, 659, 784, 1047].forEach(function (f, i) {
-        setTimeout(function () { tone(f, 0.14); }, i * 80);
-      });
+      [523, 659, 784].forEach(function (f, i) { tone(f, 0.16, 'triangle', 0.07, i * 0.09); });
+      [1047, 1319, 1568].forEach(function (f) { tone(f, 0.45, 'sine', 0.035, 0.28); });
     }
   };
 

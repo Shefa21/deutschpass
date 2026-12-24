@@ -2,7 +2,7 @@
 (function (GG) {
   'use strict';
   var el = GG.el, clear = GG.clear, Store = GG.Store, SRS = GG.SRS;
-  var current = null, stage, ring, ringText, streakNode, xpNode, hintNode;
+  var current = null, stage, ring, ringText, streakNode, xpNode, barStreak, barXp, hintNode;
 
   function modeById(id) {
     for (var i = 0; i < GG.modes.length; i++) if (GG.modes[i].id === id) return GG.modes[i];
@@ -18,6 +18,7 @@
     document.body.classList.toggle('view-drill', m.id !== 'exam');
     hintNode.textContent = m.hint || '';
     clear(stage);
+    if (GG.Juice) GG.Juice.progress(0);
     m.mount(stage);
     refreshHeader();
   }
@@ -43,8 +44,53 @@
     ring.style.strokeDashoffset = C * (1 - pct);
     ring.classList.toggle('complete', pct >= 1);
     ringText.textContent = n >= goal ? '✓' : String(n);
-    streakNode.textContent = Store.streak();
-    xpNode.textContent = Store.xp();
+    streakNode.textContent = barStreak.textContent = Store.streak();
+    xpNode.textContent = barXp.textContent = Store.xp();
+    if (GG.Juice) GG.Juice.goal(n, goal);
+  }
+
+  /* The drill pages' own top bar: way home, session progress, streak and XP. */
+  function drillBar(toggle) {
+    var bar = el('div', 'drillbar');
+    function button(cls, label, name, fn) {
+      var b = el('button', cls, label);
+      b.title = name;
+      b.setAttribute('aria-label', name);
+      b.addEventListener('click', fn);
+      bar.appendChild(b);
+      return b;
+    }
+    var back = button('btn ghost sm drill-back', '← ', 'Back to Home', function () { go('exam'); window.scrollTo(0, 0); });
+    back.appendChild(el('span', 'drill-long', 'Back to Home'));
+    var track = el('div', 'drillbar-track');
+    track.setAttribute('role', 'progressbar');
+    track.setAttribute('aria-label', 'Session progress');
+    track.setAttribute('aria-valuemin', '0');
+    track.setAttribute('aria-valuemax', '100');
+    track.appendChild(el('div', 'drillbar-fill'));
+    bar.appendChild(track);
+    function stat(icon, name) {
+      var s = el('span', 'stat');
+      s.title = name;
+      s.appendChild(el('span', 'stat-icon', icon));
+      var v = el('span', 'stat-val', '0');
+      s.appendChild(v);
+      bar.appendChild(s);
+      return v;
+    }
+    barStreak = stat('🔥', 'Tage in Folge');
+    barXp = stat('★', 'XP');
+    var mute = button('gear', '', 'Sound effects', function () {
+      Store.setSetting('sound', !Store.settings.sound);
+      paintMute();
+    });
+    function paintMute() {
+      mute.textContent = Store.settings.sound ? '🔊' : '🔇';
+      mute.setAttribute('aria-pressed', String(!!Store.settings.sound));
+    }
+    paintMute();
+    button('gear', '⚙', 'Einstellungen', toggle);
+    return bar;
   }
 
   /* ---------- settings panel -------------------------------------------- */
@@ -235,8 +281,11 @@
     /* header */
     var header = el('header', 'header');
     var brand = el('div', 'brand');
-    brand.appendChild(el('span', 'logo', 'GG'));
-    brand.appendChild(el('span', 'brandname', 'Goethe Gym'));
+    brand.appendChild(el('span', 'logo', 'DP'));
+    var names = el('span', 'brandtext');
+    names.appendChild(el('span', 'brandname', 'DeutschPass'));
+    names.appendChild(el('span', 'tagline', 'Goethe & ÖSD Exam Prep · A1–B2'));
+    brand.appendChild(names);
     brand.setAttribute('role', 'button');
     brand.setAttribute('tabindex', '0');
     brand.title = 'Home';
@@ -300,10 +349,7 @@
     panel.id = 'settings';
     app.appendChild(panel);
 
-    /* Drill pages show only the way back; the home page is the menu. */
-    var back = el('button', 'btn ghost sm drill-back', '← Back to Home');
-    back.addEventListener('click', function () { go('exam'); window.scrollTo(0, 0); });
-    app.appendChild(back);
+    app.insertBefore(drillBar(toggleSettings), panel);
 
     stage = el('main', 'stage');
     app.appendChild(stage);
@@ -325,6 +371,8 @@
         go(GG.modes[parseInt(e.code.slice(5), 10) - 1].id);
         return;
       }
+      /* A focused button handles Enter and Space itself. */
+      if (e.target && e.target.tagName === 'BUTTON' && (e.key === 'Enter' || e.key === ' ')) return;
       if (current && current.onKey) {
         if (typing && e.key !== 'Enter' && e.key !== 'Tab') return;
         current.onKey(e);

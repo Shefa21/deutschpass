@@ -1,4 +1,4 @@
-/* home.js - the landing page: seasonal hero, exam picker, progress and drills.
+/* home.js - the landing page: seasonal hero, exam picker, progress and the skill path.
    GG.ExamHome(root, lib, { start(test, cfg), resume(), retry(), roadmap() }) */
 (function (GG) {
   'use strict';
@@ -24,18 +24,6 @@
     schreiben: 'M4 20l1-4L16 5l3 3L8 19zM14 7l3 3',
     sprechen: 'M9 6a3 3 0 0 1 6 0v5a3 3 0 0 1-6 0zM5 11a7 7 0 0 0 14 0M12 18v3'
   };
-  var DRILLS = [
-    ['vokabeln', 'Vokabeln', 'Spaced-repetition cards'], ['artikel', 'Artikel', 'der · die · das against the clock'],
-    ['verben', 'Verben', 'Conjugation and past forms'], ['kasus', 'Kasus', 'Cases and prepositions'],
-    ['lesen', 'Lesen', 'Short reading drills'], ['hoeren', 'Hören', 'Short listening drills'],
-    ['schreiben', 'Schreiben', 'Writing tasks'], ['sprechen', 'Sprechen', 'Speaking prompts']
-  ];
-
-  function icon(id) {
-    var span = el('span', 'tile-icon');
-    span.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + ICONS[id] + '"/></svg>';
-    return span;
-  }
   function button(label, cls, fn) {
     var b = el('button', cls, label);
     b.addEventListener('click', fn);
@@ -171,6 +159,7 @@
       var g = greeting(new Date());
       var copy = el('div', 'hero-copy');
       copy.appendChild(el('div', 'hello', g.hello));
+      copy.appendChild(el('div', 'hero-tag', 'Goethe & ÖSD Exam Prep · A1–B2'));
       copy.appendChild(el('h1', '', 'Walk into your German exam knowing what to expect.'));
       copy.appendChild(el('p', '', 'Goethe and ÖSD practice with real exam timing, pacing feedback and proof for every answer. ' + g.line));
       var cta = el('div', 'cta');
@@ -199,7 +188,7 @@
       LEVELS.forEach(function (lv) {
         var tests = testsFor(lib, cfg.body, lv);
         var kind = mockable(lib, tests).length ? ['Full mock', 'full']
-          : tests.length ? ['Practice test', 'part'] : ['Quick drills', 'drill'];
+          : tests.length ? ['Practice test', 'part'] : ['Skill path', 'drill'];
         var b = button('', 'level' + (cfg.level === lv ? ' on' : ''), function () {
           note = '';
           /* The level picked here is the drill level too; ⚙ can still mix several. */
@@ -220,8 +209,15 @@
       var box = el('div', 'rules');
       box.appendChild(el('b', '', spec.name));
       var times = el('div', 'times');
+      var together = cfg.mode === 'mock' ? spec.shared || [] : [];
       GG.Session.ORDER.forEach(function (m) {
         var mod = spec.modules[m];
+        var block = together.filter(function (b) { return b.modules.indexOf(m) !== -1; })[0];
+        if (block) {
+          if (block.modules[0] === m) times.appendChild(el('span', 'time',
+            block.modules.map(function (x) { return NAMES[x]; }).join(' + ') + ' ' + block.minutes + '′ together'));
+          return;
+        }
         var t = el('span', 'time', NAMES[m] + ' ' + mod.minutes + '′');
         if (mod.prepMinutes) t.title = mod.prepMinutes + ' minutes preparation';
         times.appendChild(t);
@@ -258,7 +254,7 @@
       if (cfg.mode === 'mock' && cfg.body === 'combined') {
         reason = 'Pick Goethe or ÖSD for a full mock: their pass rules differ.';
       } else if (!test) {
-        reason = 'No model test for this choice yet. The quick drills below cover ' + cfg.level + '.';
+        reason = 'No model test for this choice yet. The skill path covers ' + cfg.level + '.';
       } else if (cfg.mode === 'mock' && GG.Session.blockers(specFor(lib, test), test).length) {
         reason = 'Practice only: some official rules for this exam are not confirmed.';
       }
@@ -352,20 +348,6 @@
       return p;
     }
 
-    function drills() {
-      var p = panel('p-drills', 'Quick drills');
-      var grid = el('div', 'tiles');
-      DRILLS.forEach(function (d) {
-        var b = button('', 'tile', function () { GG.go(d[0]); window.scrollTo(0, 0); });
-        b.appendChild(icon(d[0]));
-        b.appendChild(el('b', '', d[1]));
-        b.appendChild(el('span', 'muted xs', d[2]));
-        grid.appendChild(b);
-      });
-      p.appendChild(grid);
-      return p;
-    }
-
     function resumePanel(s) {
       var p = panel('p-resume', 'Exam in progress');
       var live = s.phase === 'run' || s.phase === 'prep';
@@ -385,19 +367,22 @@
     function draw() {
       clear(root);
       root.appendChild(hero());
-      var grid = el('div', 'bento');
+      var top = el('div', 'bento');
       var s = running();
-      if (s) grid.appendChild(resumePanel(s));
-      grid.appendChild(picker());
+      if (s) top.appendChild(resumePanel(s));
+      var ready = GG.Readiness.card(lib, cfg, quickMock);
+      top.appendChild(ready);
+      /* The exam configurator and the skill path side by side. */
+      top.appendChild(picker());
+      top.appendChild(GG.SkillPath.panel(cfg.level, ICONS));
+      root.appendChild(top);
       var side = el('div', 'side');
       side.appendChild(progressPanel());
       side.appendChild(mockPanel());
       var road = roadmapPanel();
       if (road) side.appendChild(road);
       side.appendChild(retryPanel());
-      grid.appendChild(side);
-      grid.appendChild(drills());
-      root.appendChild(grid);
+      root.appendChild(side);
     }
 
     draw();

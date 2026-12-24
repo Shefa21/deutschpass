@@ -1,7 +1,9 @@
-# Goethe Gym
+# DeutschPass
 
-Training for the German exams **Goethe-Zertifikat** and **ÖSD**, A1 to B2: timed mock exams that
-show where you lose points and time, plus short daily drills.
+**Goethe & ÖSD Exam Prep · A1–B2**
+
+DeutschPass trains for the **Goethe-Zertifikat** and the **ÖSD Zertifikat** alike, A1 to B2: timed mock
+exams that show where you lose points and time, a predicted grade, and a path of short daily drills.
 
 No build step, no dependencies, no framework: plain HTML, CSS and JavaScript. Progress is saved in
 your browser. An account and AI grading are both optional.
@@ -11,7 +13,9 @@ your browser. An account and AI grading are both optional.
 ### Exam simulation
 
 - **Timed full mock:** module clocks with automatic submission, 5-minute and 1-minute warnings,
-  limited audio replays, and no help until the end.
+  limited audio replays, and no help until the end. In Goethe A1, Lesen and Schreiben share one
+  45-minute clock: switch between their parts as you like, with 25 and 20 minutes as the
+  recommended pace.
 - **Single-module practice:** timed or untimed, with optional instant feedback when untimed.
 - **Lesen and Hören:** graded on your device, with the proof highlighted in the text or transcript,
   an explanation of the trap, and a **Retry mistakes** queue.
@@ -26,9 +30,34 @@ your browser. An account and AI grading are both optional.
 ÖSD A1–B2, but there is **one model test so far: Goethe A1**. The other choices have the drills only.
 See [`exam-specs.md`](exam-specs.md) for the rules and their sources.
 
-**Where the app differs from the real exam:** Goethe A1 gives Lesen and Schreiben 45 minutes
-together; the app times them separately (25 and 20). The time targets per part are the app's own
-estimate where the exam does not set them. Self and AI ratings are estimates, not exam results.
+The time targets per part are the app's own estimate where the exam does not set them.
+
+### Predicted exam score
+
+The home page and the mock results show an estimated total out of 100 for the chosen level, a bar per
+module with the 60 % line, and the weakest module.
+
+| Score | Grade |
+|---|---|
+| 90–100 | Sehr gut |
+| 80–89 | Gut |
+| 70–79 | Befriedigend |
+| 60–69 | Ausreichend (pass) |
+| under 60 | Nicht bestanden |
+
+Per module it combines your last three exam results (weight 0.7, newer and full mocks count more),
+drill accuracy (0.2) and Retry Mistakes accuracy (0.1), using whichever exist. Drills cannot mark
+writing or speaking, so grammar and vocabulary drills stand in for them there. The badge says how much
+to trust it: **No data yet** (under 20 drill answers and no exam), **Low data** (no full mock, or a
+module missing), **Estimated**, or **solid data** (two full mocks with all four modules). It is the
+app's estimate, not an exam result, and it ignores the per-part minimums some exams have.
+
+### Skill path
+
+The drills sit on a path: Vokabeln → Artikel → Verben → Kasus → Lesen → Hören → Schreiben → Sprechen.
+A few answers on one stop open the next; a stop is complete after enough answers at the chosen level.
+Stops you practised before the path existed stay open. Each drill runs as a round with a progress
+bar, XP, sounds and a summary where you can retry your mistakes.
 
 ### Daily drills
 
@@ -199,7 +228,8 @@ Only Goethe A1 has been run from start to finish. The validator accepts more tha
 - The other drills don't schedule by date — they weight the random pick, so an item you keep
   missing shows up several times more often than one you know.
 
-Progress lives in `localStorage` under the `gg.*` keys. Without an account, clearing your
+Progress lives in `localStorage` under the `gg.*` keys (the prefix is from the app's old name and is
+kept so that nobody loses progress). Without an account, clearing your
 browser data clears your progress — see [Sync across devices](#sync-across-devices).
 
 ## Sync across devices

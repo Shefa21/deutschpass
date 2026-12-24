@@ -54,6 +54,22 @@
     return s.timed && moduleId(s) === 'sprechen' ? (mod.prepMinutes || 0) * 60 : 0;
   }
 
+  /* The modules running on one clock. Only a mock shares a clock; a sitting
+     saved while running keeps whatever it started with. */
+  function block(s, ctx) {
+    if (s.phase === 'run' || s.phase === 'done') return s.block || [moduleId(s)];
+    var shared = s.mode === 'mock' && (ctx.spec.shared || []).filter(function (b) {
+      return b.modules.indexOf(moduleId(s)) !== -1;
+    })[0];
+    if (!shared) return [moduleId(s)];
+    var open = shared.modules.filter(function (m) { return s.modules.indexOf(m) !== -1 && !s.results[m]; });
+    return open.length > 1 ? open : [moduleId(s)];
+  }
+
+  function blockMinutes(s, ctx) {
+    return block(s, ctx).reduce(function (n, m) { return n + ctx.spec.modules[m].minutes; }, 0);
+  }
+
   function start(s, ctx, now) {
     if (s.phase !== 'ready') return;
     var prep = prepSeconds(s, ctx);
@@ -66,10 +82,12 @@
   }
 
   function begin(s, ctx, now) {
-    var mod = ctx.spec.modules[moduleId(s)];
+    var together = block(s, ctx);
+    var minutes = blockMinutes(s, ctx);
     s.phase = 'run';
+    s.block = together;
     s.startAt = now;
-    s.endAt = s.timed ? now + mod.minutes * 60000 : null;
+    s.endAt = s.timed ? now + minutes * 60000 : null;
     s.part = 0;
     s.enteredAt = now;
     s.markAt = now;
@@ -106,6 +124,17 @@
     if (s.phase !== 'run' || i < 0 || i >= testParts(s, ctx).length || i === s.part) return;
     account(s, ctx, now);
     s.part = i;
+    s.markAt = clamp(s, now);
+  }
+
+  /* Switches between modules that share the running clock. */
+  function goModule(s, ctx, m, part, now) {
+    if (s.phase !== 'run' || block(s, ctx).indexOf(m) === -1) return;
+    var parts = ctx.test.modules[m].parts;
+    if (part < 0 || part >= parts.length || (m === moduleId(s) && part === s.part)) return;
+    account(s, ctx, now);
+    s.index = s.modules.indexOf(m);
+    s.part = part;
     s.markAt = clamp(s, now);
   }
 
@@ -165,11 +194,17 @@
   function submit(s, ctx, now, timedOut) {
     if (s.phase !== 'run') return;
     account(s, ctx, now);
-    s.results[moduleId(s)] = {
-      timedOut: !!timedOut,
-      seconds: s.used,
-      parts: summarise(s, ctx, !!timedOut)
-    };
+    var together = block(s, ctx);
+    together.forEach(function (m) {
+      s.index = s.modules.indexOf(m);
+      var parts = summarise(s, ctx, !!timedOut);
+      s.results[m] = {
+        timedOut: !!timedOut,
+        seconds: together.length > 1 ? parts.reduce(function (n, p) { return n + p.seconds; }, 0) : s.used,
+        parts: parts
+      };
+    });
+    /* index now points at the last module of the block, so next() moves past it. */
     s.phase = 'done';
   }
 
@@ -210,7 +245,7 @@
       return events;
     }
     var left = (s.endAt - now) / 1000;
-    var minutes = ctx.spec.modules[moduleId(s)].minutes;
+    var minutes = blockMinutes(s, ctx);
     [['warn5', 300, 10], ['warn1', 60, 1]].forEach(function (w) {
       if (minutes > w[2] && left <= w[1] && s.warned.indexOf(w[0]) === -1) {
         s.warned.push(w[0]);
@@ -224,7 +259,7 @@
 
   GG.Session = {
     ORDER: ORDER, resolveSpec: resolveSpec, blockers: blockers, create: create,
-    moduleId: moduleId, start: start, begin: begin, account: account, pause: pause,
+    moduleId: moduleId, block: block, blockMinutes: blockMinutes, goModule: goModule, start: start, begin: begin, account: account, pause: pause,
     resume: resume, goPart: goPart, answer: answer, submit: submit, next: next,
     remaining: remaining, tick: tick, play: play, refund: refund, prepSeconds: prepSeconds
   };
