@@ -186,7 +186,7 @@ node scripts/validate-exams.mjs
 | Speech to text (Sprechen) | Chrome or Edge | Type what you said |
 | AI grading | The site's grading function, see below | Self-assessment |
 
-⚙ → **Deutsche Stimme** lists the German voices your browser has, natural ones first, or explains how to get
+⚙ → **German voice** lists the German voices your browser has, natural ones first, or explains how to get
 one. On Windows, add one under *Settings → Time & language → Speech*. Edge has natural ones built in. Recordings
 stay in the open tab and are gone after a reload.
 
@@ -332,7 +332,7 @@ It runs on [Supabase](https://supabase.com)'s free tier and still ships **no dep
 5. Optional: under **Authentication → Providers → Email**, turn off *Confirm email* if you
    want sign-up to log you straight in instead of sending a confirmation link first.
 
-An "Konto" section then appears in the settings (⚙) with sign up / sign in.
+The **Account** section in the settings (⚙) then offers **Sign in** and **Create account**.
 
 ### Is it safe to commit the key to a public repo?
 

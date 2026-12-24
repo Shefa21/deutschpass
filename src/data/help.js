@@ -39,9 +39,6 @@
     'Teil': 'Part', 'Zeit': 'Time', 'Ziel': 'Target', 'Offen': 'Unanswered', 'Tempo': 'Pace', 'Roh': 'Raw points',
     'Zu langsam': 'Too slow', 'Zu hastig': 'Rushed', 'Nicht bearbeitet': 'Not attempted', 'Im Rahmen': 'On pace',
     'Bewertungsbogen drucken': 'Print the marking sheet',
-    /* settings */
-    'Niveau': 'Level', 'Tagesziel': 'Daily goal', 'Ton': 'Sound', 'Effekte': 'Effects', 'Vorlesen': 'Read aloud',
-    'Konto': 'Account', 'Fortschritt löschen': 'Delete progress',
     /* keyboard hints */
     'Enter = prüfen / weiter · H = anhören': 'Enter = check / next · H = listen',
     '🎤 Sprechen': 'Say it', 'Karte ansehen': 'See the full card', 'Weiß ich nicht': "I don't know, show me", 'Ich habe es richtig gesagt': 'I said it correctly',
@@ -89,7 +86,7 @@
     'Wähle zuerst ein Bild. Es gilt für Aufgabe 2 und 3.': 'Choose a picture first. It counts for tasks 2 and 3.',
     'Das fragt deine Gesprächspartnerin vielleicht': 'Questions your partner may ask', 'Deine Gesprächspartnerin sagt: höre und antworte': 'Your partner speaks: listen and answer',
     'Bewertung für alle Aufgaben zusammen': 'Marks for all tasks together',
-    'Sprechen: Vorbereitung': 'Speaking: preparation', 'Deutsche Stimme': 'German voice',
+    'Sprechen: Vorbereitung': 'Speaking: preparation',
     'Schreiben und Sprechen sind geschätzt (von dir oder der KI). Prüfer können strenger sein.': 'Writing and speaking are estimates (by you or the AI). Examiners can be stricter.',
 
     /* A1 and A2 speaking and writing tasks */

@@ -1,7 +1,7 @@
 /* config.js - optional cross-device sync.
  *
  * Leave these empty and the app behaves exactly as before: everything local,
- * no account, no network. Fill them in and an "Konto" section appears in the
+ * no account, no network. Fill them in and an "Account" section appears in the
  * settings, letting you sign up and carry your progress between devices.
  *
  * Setup takes about five minutes - see the "Sync across devices" section of

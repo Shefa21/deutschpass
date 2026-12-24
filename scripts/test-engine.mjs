@@ -338,7 +338,7 @@ it('grading goes to our own function; only the plain local server borrows the li
   assert.equal(AI.usable({ score: 5, maxScore: 10, criteria: [] }), true);
 });
 it('no page file talks to Google\'s API or asks for a key', () => {
-  for (const f of ['src/lib/ai.js', 'src/ui/aiui.js', 'src/ui/tasks.js', 'src/ui/roadmap.js', 'src/ui/home.js', 'js/app.js', 'js/modes.js', 'index.html']) {
+  for (const f of ['src/lib/ai.js', 'src/ui/aiui.js', 'src/ui/tasks.js', 'src/ui/roadmap.js', 'src/ui/home.js', 'src/ui/settings.js', 'js/app.js', 'js/modes.js', 'index.html']) {
     assert.ok(!/generativelanguage|x-goog-api-key|AIza|aistudio/i.test(read(f)), f);
   }
 });

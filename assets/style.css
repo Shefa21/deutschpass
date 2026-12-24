@@ -104,25 +104,6 @@ html, body {
 }
 .gear:hover { color: var(--text); }
 
-/* ---------- settings ---------------------------------------------------- */
-.settings { display: none; }
-.settings.open { display: block; }
-.settings-box {
-  background: var(--card);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  padding: 16px;
-  margin-bottom: 14px;
-}
-.settings-box h3 {
-  margin: 14px 0 8px;
-  font-size: 11px; font-weight: 650;
-  text-transform: uppercase; letter-spacing: 0.09em;
-  color: var(--muted);
-}
-.settings-box h3:first-child { margin-top: 0; }
-.backup { display: flex; flex-direction: column; gap: 10px; margin-bottom: 12px; }
-
 /* ---------- nav --------------------------------------------------------- */
 /* Drill pages: same outer width as the home page, content as wide as the exam. */
 body.view-drill #app { max-width: 1400px; padding-left: clamp(16px, 3vw, 40px); padding-right: clamp(16px, 3vw, 40px); }
@@ -352,7 +333,6 @@ body.view-drill .timebar { display: none; }
   line-height: 1.45;
 }
 
-
 /* ---------- lesen / hören ----------------------------------------------- */
 .card.source { gap: 10px; }
 .passage {
@@ -374,13 +354,6 @@ body.view-drill .timebar { display: none; }
 .btn.disabled, .btn:disabled { opacity: 0.4; cursor: not-allowed; }
 .btn.disabled:hover, .btn:disabled:hover { border-color: var(--line); }
 
-
-/* ---------- account ------------------------------------------------------ */
-.authform { display: flex; flex-direction: column; gap: 7px; }
-.input.sm { padding: 8px 11px; font-size: 14px; }
-.syncdot { font-size: 9px; line-height: 1; }
-.syncdot.good { color: var(--ok); }
-.syncdot.bad { color: var(--no); }
 .err { color: var(--no); }
 
 /* ---------- hint bar ---------------------------------------------------- */
@@ -413,7 +386,7 @@ body.view-exam .credit { display: none; }   /* nothing to click away from a runn
 
 /* ---------- light theme: depth ------------------------------------------- */
 /* White cards with a fine edge and a soft shadow; dark mode does not use these. */
-:root[data-theme="light"] .card, :root[data-theme="light"] .settings-box, :root[data-theme="light"] .header, :root[data-theme="light"] .drillbar { border-color: var(--edge); box-shadow: var(--shadow-card); }
+:root[data-theme="light"] .card, :root[data-theme="light"] .header, :root[data-theme="light"] .drillbar { border-color: var(--edge); box-shadow: var(--shadow-card); }
 :root[data-theme="light"] .header, :root[data-theme="light"] .drillbar { background: var(--card); border: 1px solid var(--edge); border-radius: var(--radius); padding: 10px 16px; }
 :root[data-theme="light"] .drillbar { padding: 8px 12px; }
 :root[data-theme="light"] .progress, :root[data-theme="light"] .drillbar-track { background: var(--track); }
@@ -482,7 +455,6 @@ span[data-en]::after, b[data-en]::after { display: inline; content: ' · ' attr(
 .help-intro { text-align: left; }
 .help-intro p { margin: 0 0 6px; }
 
-
 /* ---------- umlaut keys ------------------------------------------------- */
 .umlauts { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
 .umlaut { min-width: 36px; height: 36px; padding: 0; background: var(--card2); border: 1px solid var(--line); border-radius: 9px;
@@ -495,14 +467,6 @@ span[data-en]::after, b[data-en]::after { display: inline; content: ' · ' attr(
 /* ---------- word cards -------------------------------------------------- */
 .vocab-tools { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
 .vocab-tools .chip:disabled { opacity: 0.55; cursor: default; }
-.voice-row { display: flex; gap: 8px; }
-.voice-row select { flex: 1 1 auto; min-width: 0; padding: 9px 10px; font-size: 14px; cursor: pointer; }
-.voice-row .btn { flex: none; white-space: nowrap; }
-.voice-note { margin: 6px 0 14px; }
-.voice-none { display: flex; flex-direction: column; gap: 8px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px;
-  margin-bottom: 14px; background: var(--card2); font-size: 14px; line-height: 1.5; }
-.voice-none p, .voice-none ul { margin: 0; }
-.voice-none ul { padding-left: 18px; }
 .vocab-tools select { flex: 1 1 160px; min-width: 0; padding: 8px 10px; font-size: 14px; cursor: pointer; }
 .word-full { display: flex; flex-direction: column; gap: 14px; width: 100%; }
 .word-head { display: flex; align-items: center; justify-content: center; gap: 10px; }

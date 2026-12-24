@@ -1,8 +1,8 @@
-/* app.js - shell: navigation, header stats, settings, keyboard routing. */
+/* app.js - shell: navigation, header stats, keyboard routing. */
 (function (GG) {
   'use strict';
   var el = GG.el, clear = GG.clear, Store = GG.Store, SRS = GG.SRS;
-  var current = null, stage, ring, ringText, streakNode, xpNode, barStreak, barXp, hintNode;
+  var current = null, stage, ring, ringText, streakNode, xpNode, barStreak, barXp, hintNode, paintMute;
 
   function modeById(id) {
     for (var i = 0; i < GG.modes.length; i++) if (GG.modes[i].id === id) return GG.modes[i];
@@ -50,7 +50,7 @@
   }
 
   /* The drill pages' own top bar: way home, session progress, streak and XP. */
-  function drillBar(toggle) {
+  function drillBar(openSettings) {
     var bar = el('div', 'drillbar');
     function button(cls, label, name, fn) {
       var b = el('button', cls, label);
@@ -84,12 +84,12 @@
       Store.setSetting('sound', !Store.settings.sound);
       paintMute();
     });
-    function paintMute() {
+    paintMute = function () {
       mute.textContent = Store.settings.sound ? '🔊' : '🔇';
       mute.setAttribute('aria-pressed', String(!!Store.settings.sound));
-    }
+    };
     paintMute();
-    button('gear', '⚙', 'Einstellungen', toggle);
+    button('gear', '⚙', 'Settings', openSettings);
     return bar;
   }
 
@@ -98,325 +98,6 @@
   function followLevels() {
     var cfg = GG.ExamStore.config(), levels = GG.activeLevels();
     if (levels.indexOf(cfg.level) === -1) { cfg.level = levels[0]; GG.ExamStore.saveConfig(cfg); }
-  }
-
-  /* ---------- settings panel -------------------------------------------- */
-  function toggleSettings() {
-    var panel = document.getElementById('settings');
-    panel.classList.toggle('open');
-    if (panel.classList.contains('open')) renderSettings(panel);
-  }
-
-  function renderSettings(panel) {
-    clear(panel);
-    var box = el('div', 'settings-box');
-
-    box.appendChild(el('h3', '', 'Niveau'));
-    var lv = el('div', 'row gap');
-    ['A1', 'A2', 'B1', 'B2'].forEach(function (L) {
-      var on = Store.settings.levels.indexOf(L) !== -1;
-      var b = el('button', 'chip toggle' + (on ? ' on' : ''), L);
-      b.addEventListener('click', function () {
-        var arr = Store.settings.levels.slice();
-        var i = arr.indexOf(L);
-        if (i === -1) arr.push(L); else arr.splice(i, 1);
-        if (!arr.length) arr = [L];
-        Store.setSetting('levels', arr);
-        followLevels();
-        renderSettings(panel);
-        if (current) go(current.id);
-      });
-      lv.appendChild(b);
-    });
-    box.appendChild(lv);
-
-    box.appendChild(el('h3', '', 'English help'));
-    var helpChip = el('button', 'chip toggle self-start' + (GG.Help.on() ? ' on' : ''), 'English under German instructions');
-    helpChip.setAttribute('aria-pressed', String(GG.Help.on()));
-    helpChip.addEventListener('click', function () {
-      Store.setSetting('help', !GG.Help.on());
-      renderSettings(panel);
-      GG.Help.refresh();
-    });
-    box.appendChild(helpChip);
-
-    box.appendChild(el('h3', '', 'Tagesziel'));
-    var goalRow = el('div', 'row gap');
-    [20, 30, 50, 80].forEach(function (g) {
-      var b = el('button', 'chip toggle' + (Store.settings.goal === g ? ' on' : ''), String(g));
-      b.addEventListener('click', function () {
-        Store.setSetting('goal', g); renderSettings(panel); refreshHeader();
-      });
-      goalRow.appendChild(b);
-    });
-    box.appendChild(goalRow);
-
-    box.appendChild(el('h3', '', 'Ton'));
-    var sndRow = el('div', 'row gap');
-    [['sound', 'Effekte'], ['speak', 'Vorlesen']].forEach(function (p) {
-      var on = !!Store.settings[p[0]];
-      var b = el('button', 'chip toggle' + (on ? ' on' : ''), p[1]);
-      b.addEventListener('click', function () {
-        Store.setSetting(p[0], !Store.settings[p[0]]); renderSettings(panel);
-      });
-      sndRow.appendChild(b);
-    });
-    box.appendChild(sndRow);
-    renderVoices(box, panel);
-
-    box.appendChild(el('div', 'sep'));
-    var stats = el('div', 'muted sm');
-    var acc = Store.todayAccuracy();
-    stats.textContent = 'Heute: ' + Store.todayCount() + ' Antworten' +
-      (acc !== null ? ' · ' + acc + '% richtig' : '') +
-      ' · ' + dueCount() + ' Karten fällig';
-    box.appendChild(stats);
-
-    renderBackup(box);
-    renderAccount(box, panel);
-
-    var reset = el('button', 'btn ghost sm danger', 'Fortschritt löschen');
-    reset.addEventListener('click', function () {
-      var synced = GG.Sync && GG.Sync.signedIn();
-      var msg = synced
-        ? 'Wirklich den gesamten Fortschritt löschen?\n\nDas löscht ihn auch in deinem Konto und damit auf allen Geräten.'
-        : 'Wirklich den gesamten Fortschritt löschen?';
-      if (!confirm(msg)) return;
-      Store.reset();
-      /* Overwrite rather than merge - a merge would just restore it all. */
-      if (synced) GG.Sync.overwriteRemote().catch(function () {});
-      renderSettings(panel); refreshHeader();
-      if (current) go(current.id);
-    });
-    box.appendChild(reset);
-    panel.appendChild(box);
-  }
-
-  /* Progress as a file: to keep, or to move to another browser. */
-  function renderBackup(box) {
-    box.appendChild(el('div', 'sep'));
-    box.appendChild(el('h3', '', 'Backup'));
-    var part = el('div', 'backup');
-    part.lang = 'en';
-    part.appendChild(el('div', 'muted sm', 'Save your progress as a file, or load it in another browser.'));
-    var note = el('div', 'muted sm');
-    note.setAttribute('role', 'status');
-    var row = el('div', 'row gap wrap');
-    var out = el('button', 'btn ghost sm', 'Export progress');
-    out.addEventListener('click', function () {
-      var data = GG.Backup.make(localStorage, Date.now());
-      var url = URL.createObjectURL(new Blob([JSON.stringify(data)], { type: 'application/json' }));
-      var a = el('a');
-      a.href = url;
-      a.download = 'deutschpass-backup-' + data.at.slice(0, 10) + '.json';
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      setTimeout(function () { URL.revokeObjectURL(url); }, 10000);
-      note.textContent = 'Saved to your downloads.';
-    });
-    var file = el('input');
-    file.type = 'file';
-    file.accept = '.json,application/json';
-    file.hidden = true;
-    file.addEventListener('change', function () {
-      var chosen = file.files[0];
-      file.value = '';
-      if (!chosen) return;
-      chosen.text().then(function (text) {
-        var backup = GG.Backup.read(text);
-        var day = new Date(backup.at).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
-        if (!confirm('Load the backup from ' + day + '?\n\nIt replaces the progress in this browser.')) return;
-        /* Leaving an exam or a sync under way saves what is in memory: do that first, and
-           leave nothing old in memory. */
-        go('exam');
-        GG.Backup.restore(localStorage, backup.data);
-        Store.progress = JSON.parse(backup.data['gg.progress.v1'] || '{}');
-        Store.stats = JSON.parse(backup.data['gg.stats.v2'] || '{"days":{},"best":{}}');
-        location.reload();
-      }).catch(function (e) { note.textContent = e.message; });
-    });
-    var load = el('button', 'btn ghost sm', 'Import progress');
-    load.addEventListener('click', function () { file.click(); });
-    row.appendChild(out);
-    row.appendChild(load);
-    part.appendChild(row);
-    part.appendChild(file);
-    part.appendChild(note);
-    box.appendChild(part);
-  }
-
-  /* Which German voice reads aloud. Everything here comes from the browser. */
-  function renderVoices(box, panel) {
-    var S = GG.Speech, list = S.german();
-    box.appendChild(el('h3', '', 'Deutsche Stimme'));
-
-    if (!list.length) {
-      var none = el('div', 'voice-none');
-      none.setAttribute('role', 'status');
-      none.appendChild(el('b', '', S.ready() ? 'No German voice found in this browser.' : 'This browser cannot read text aloud.'));
-      none.appendChild(el('p', '', 'Listening tasks and 🔊 buttons need one. Everything else works without it, and you can read the transcript in the Hören drill.'));
-      var how = el('ul', 'points');
-      ['Easiest: open the app in Microsoft Edge. It has free, natural German voices.',
-        'Windows: Settings → Time & language → Speech → Add voices → German.',
-        'Mac, iPhone, iPad: Settings → Accessibility → Spoken Content → Voices → German.',
-        'Android: install "Speech Services by Google" and download German.'].forEach(function (t) { how.appendChild(el('li', '', t)); });
-      none.appendChild(how);
-      if (S.ready()) {
-        var again = el('button', 'btn ghost sm self-start', 'Search again');
-        again.addEventListener('click', function () { renderSettings(panel); });
-        none.appendChild(again);
-      }
-      box.appendChild(none);
-      return;
-    }
-
-    var chosen = S.chosen(), row = el('div', 'voice-row');
-    var select = el('select', 'input');
-    select.setAttribute('aria-label', 'Deutsche Stimme');
-    var auto = el('option', '', 'Automatic: ' + list[0].name + ' (' + list[0].region + ')');
-    auto.value = '';
-    select.appendChild(auto);
-    ['Deutschland', 'Österreich', 'Schweiz'].concat(list.map(function (v) { return v.region; })).filter(function (r, i, all) {
-      return all.indexOf(r) === i;
-    }).forEach(function (region) {
-      var here = list.filter(function (v) { return v.region === region; });
-      if (!here.length) return;
-      var group = el('optgroup');
-      group.label = region;
-      here.forEach(function (v) {
-        var o = el('option', '', v.name + (v.gender ? v.gender === 'f' ? ' ♀' : ' ♂' : '') + (v.natural ? ' · natural' : ''));
-        o.value = v.id;
-        o.selected = !!chosen && chosen.id === v.id;
-        group.appendChild(o);
-      });
-      select.appendChild(group);
-    });
-    select.addEventListener('change', function () {
-      Store.setSetting('voice', select.value || null);
-      S.pickVoice();
-      test();
-    });
-    function test() { S.say('Guten Tag! So klingt diese Stimme.'); }
-    row.appendChild(select);
-    var play = el('button', 'btn sm', '▶ Test');
-    play.addEventListener('click', test);
-    row.appendChild(play);
-    box.appendChild(row);
-
-    var natural = list.filter(function (v) { return v.natural; }).length;
-    var note = list.length + (list.length === 1 ? ' German voice' : ' German voices') + ' in this browser' +
-      (natural ? ', ' + natural + ' of them natural.' : '.');
-    if (Store.settings.voice && !chosen) note += ' The voice you chose is not available here, so the best one is used.';
-    else if (!natural) note += ' For more natural voices, open the app in Microsoft Edge.';
-    if (list.length === 1) note += ' Dialogues use this voice at two different pitches.';
-    box.appendChild(el('p', 'muted sm voice-note', note));
-  }
-  GG.voicesChanged = function () {
-    var panel = document.getElementById('settings');
-    /* Do not pull the list away while it is being used. */
-    if (panel && panel.classList.contains('open') && !panel.contains(document.activeElement)) renderSettings(panel);
-  };
-
-  /* ---------- account ---------------------------------------------------- */
-  function renderAccount(box, panel) {
-    var S = GG.Sync;
-    box.appendChild(el('div', 'sep'));
-    box.appendChild(el('h3', '', 'Konto'));
-
-    if (!S || !S.configured()) {
-      box.appendChild(el('div', 'muted sm',
-        'Sync ist nicht eingerichtet. Der Fortschritt bleibt in diesem Browser. ' +
-        'Wie du ein Konto aktivierst, steht in der README unter "Sync across devices".'));
-      return;
-    }
-
-    if (S.signedIn()) {
-      var who = el('div', 'row between');
-      who.appendChild(el('span', 'sm', S.email() || 'angemeldet'));
-      var dot = el('span', 'syncdot' + (S.lastError ? ' bad' : ' good'), '●');
-      who.appendChild(dot);
-      box.appendChild(who);
-
-      var status = S.lastError
-        ? 'Letzter Sync fehlgeschlagen: ' + S.lastError
-        : (S.lastSync ? 'Zuletzt synchronisiert: ' + S.lastSync.toLocaleTimeString()
-                      : 'Noch nicht synchronisiert');
-      box.appendChild(el('div', 'muted sm', status));
-
-      var row = el('div', 'row gap');
-      var syncBtn = el('button', 'btn ghost sm', 'Jetzt synchronisieren');
-      syncBtn.addEventListener('click', function () {
-        syncBtn.disabled = true;
-        syncBtn.textContent = 'Synchronisiere …';
-        S.flushNow().catch(function () {}).then(function () { renderSettings(panel); });
-      });
-      row.appendChild(syncBtn);
-
-      var outBtn = el('button', 'btn ghost sm', 'Abmelden');
-      outBtn.addEventListener('click', function () {
-        outBtn.disabled = true;
-        S.signOut().then(function () { renderSettings(panel); refreshHeader(); });
-      });
-      row.appendChild(outBtn);
-      box.appendChild(row);
-      return;
-    }
-
-    /* signed out: one form, two buttons */
-    box.appendChild(el('div', 'muted sm',
-      'Melde dich an, damit dein Fortschritt auf allen Geräten gleich ist.'));
-
-    var form = el('form', 'authform');
-    var mail = el('input', 'input sm');
-    mail.type = 'email'; mail.placeholder = 'E-Mail';
-    mail.autocomplete = 'username'; mail.required = true;
-    var pw = el('input', 'input sm');
-    pw.type = 'password'; pw.placeholder = 'Passwort (min. 6 Zeichen)';
-    pw.autocomplete = 'current-password'; pw.required = true;
-    form.appendChild(mail); form.appendChild(pw);
-
-    var msg = el('div', 'muted sm', '');
-    var btns = el('div', 'row gap');
-    var inBtn = el('button', 'btn primary sm', 'Anmelden');
-    inBtn.type = 'submit';
-    var upBtn = el('button', 'btn ghost sm', 'Registrieren');
-    upBtn.type = 'button';
-    btns.appendChild(inBtn); btns.appendChild(upBtn);
-
-    function run(p, working) {
-      msg.className = 'muted sm';
-      msg.textContent = working;
-      inBtn.disabled = upBtn.disabled = true;
-      p.then(function (res) {
-        if (res && !res.access_token) {
-          msg.textContent = 'Fast geschafft: bestätige den Link in deiner E-Mail und melde dich dann an.';
-          inBtn.disabled = upBtn.disabled = false;
-        } else {
-          renderSettings(panel); refreshHeader();
-        }
-      }).catch(function (e) {
-        msg.className = 'muted sm err';
-        msg.textContent = e.message || 'Fehlgeschlagen.';
-        inBtn.disabled = upBtn.disabled = false;
-      });
-    }
-    form.addEventListener('submit', function (e) {
-      e.preventDefault();
-      run(S.signIn(mail.value.trim(), pw.value), 'Melde an …');
-    });
-    upBtn.addEventListener('click', function () {
-      if (!mail.value.trim() || pw.value.length < 6) {
-        msg.className = 'muted sm err';
-        msg.textContent = 'E-Mail und mindestens 6 Zeichen Passwort.';
-        return;
-      }
-      run(S.signUp(mail.value.trim(), pw.value), 'Erstelle Konto …');
-    });
-
-    form.appendChild(btns);
-    form.appendChild(msg);
-    box.appendChild(form);
   }
 
   /* The creator line under every page; hidden during an exam (see CSS). */
@@ -498,18 +179,21 @@
     stats.appendChild(themeBtn);
 
     var gear = el('button', 'gear', '⚙');
-    gear.title = 'Einstellungen';
-    gear.addEventListener('click', toggleSettings);
+    gear.title = 'Settings';
+    gear.setAttribute('aria-label', 'Settings');
+    gear.addEventListener('click', GG.Settings.open);
     stats.appendChild(gear);
 
     header.appendChild(stats);
     app.appendChild(header);
 
-    var panel = el('div', 'settings');
-    panel.id = 'settings';
-    app.appendChild(panel);
-
-    app.insertBefore(drillBar(toggleSettings), panel);
+    function remount() { if (current) go(current.id); else refreshHeader(); }
+    app.appendChild(drillBar(GG.Settings.open));
+    app.appendChild(GG.Settings.build({
+      levels: function () { followLevels(); remount(); },
+      sound: paintMute,
+      remount: remount
+    }));
 
     stage = el('main', 'stage');
     app.appendChild(stage);
@@ -520,12 +204,8 @@
 
     /* global keys */
     document.addEventListener('keydown', function (e) {
-      if (e.metaKey || e.ctrlKey || e.altKey) return;
+      if (e.metaKey || e.ctrlKey || e.altKey || GG.Settings.isOpen()) return;
       var typing = e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA');
-      if (!typing && (e.key === 'Escape')) {
-        var p = document.getElementById('settings');
-        if (p.classList.contains('open')) { p.classList.remove('open'); return; }
-      }
       /* Shift + 1-5 switches mode. Use e.code: with Shift held, e.key is "!" not "1". */
       if (!typing && e.shiftKey && /^Digit[1-8]$/.test(e.code || '')) {
         e.preventDefault();
@@ -550,10 +230,7 @@
     GG.dueCount = dueCount;
 
     /* Keep the settings panel honest while a sync runs in the background. */
-    GG.onSyncChange = function () {
-      var p = document.getElementById('settings');
-      if (p && p.classList.contains('open')) renderSettings(p);
-    };
+    GG.onSyncChange = GG.voicesChanged = GG.Settings.refresh;
     if (GG.Sync) GG.Sync.init();
 
     /* Earlier versions could leave the two apart: the home page's choice wins. */
