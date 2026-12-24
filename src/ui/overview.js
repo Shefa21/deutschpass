@@ -38,7 +38,7 @@
           minutes: sum(times, function (b) { return b.minutes + b.prep; })
         };
       }).filter(Boolean),
-      grammar: guide.a1grammar.length,
+      grammar: sum(LEVELS, function (lv) { return guide.grammar[lv].length; }),
       situations: guide.phrases.length,
       phrases: sum(guide.phrases, function (g) { return g.lines.length; }),
       tricks: words.filter(function (v) { return v.a && v.trick; }).length,
@@ -156,7 +156,7 @@
     grid.appendChild(mocks);
 
     var grammar = card('grammar', 'Short notes, always one tap away', 'Grammar & Redemittel');
-    grammar.appendChild(row(String(f.grammar), 'inside-num', 'A1 grammar topics', 'Rules, tables and examples',
+    grammar.appendChild(row(String(f.grammar), 'inside-num', 'Grammar topics, A1 to B2', 'Rules, tables and examples to hear',
       function (b) { on.guide('grammar', b); }));
     grammar.appendChild(row(String(f.situations), 'inside-num', 'Everyday situations', num(f.phrases) + ' phrases, tap to hear',
       function (b) { on.guide('phrases', b); }));

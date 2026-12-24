@@ -1,6 +1,6 @@
 /* guide.js - the text of the Grammar & Strategy drawer. Original notes; add a
-   line to any list and reload. Grammar entries: [topic, rule, examples].
-   The A1 grammar and the useful phrases are in guide-a1.js. */
+   line to any list and reload. The A1 grammar and the useful phrases are in
+   guide-a1.js, the grammar from A2 to B2 in guide-a2b2.js. */
 (function (GG) {
   'use strict';
   GG.guide = {
@@ -65,25 +65,49 @@
         ]
       }
     },
-    grammar: {
-      A2: [
-        ['Perfekt', 'haben or sein + participle at the end. sein for movement or change of state (and sein, bleiben).', ['Ich habe lange gearbeitet.', 'Wir sind nach Wien gefahren.']],
-        ['Dative', 'Always after mit, nach, bei, seit, von, zu, aus. dem (m/n), der (f), den + -n (plural).', ['Ich fahre mit dem Bus.', 'Sie wohnt bei ihren Eltern.']],
-        ['weil, dass, wenn', 'These send the conjugated verb to the end of their clause.', ['Ich komme nicht, weil ich krank bin.', 'Ich hoffe, dass du Zeit hast.']],
-        ['Two-way prepositions', 'in, an, auf …: accusative for direction (wohin?), dative for place (wo?).', ['Ich gehe in die Küche.', 'Ich bin in der Küche.']]
-      ],
-      B1: [
-        ['Konjunktiv II', 'For polite requests, wishes and suggestions: würde + infinitive, könnte, hätte, wäre.', ['Könnten Sie mir bitte helfen?', 'Ich hätte gern mehr Zeit.']],
-        ['Connectors', 'trotzdem and deshalb take position one, so the verb follows directly; obwohl sends the verb to the end.', ['Es regnet, trotzdem gehe ich spazieren.', 'Obwohl es regnet, gehe ich spazieren.']],
-        ['Relative clauses', 'The pronoun takes gender and number from the noun, case from its job in the clause.', ['Der Mann, den ich meine, ist Arzt.', 'Die Frau, der das Auto gehört, ist nicht da.']],
-        ['um … zu and damit', 'um … zu when the subject stays the same; damit when it changes.', ['Ich lerne, um die Prüfung zu bestehen.', 'Ich erkläre es, damit du es verstehst.']]
-      ],
-      B2: [
-        ['Passive', 'werden + participle. In the Perfekt the participle of werden is "worden".', ['Das Haus wird renoviert.', 'Die Stelle ist schon besetzt worden.']],
-        ['Passive alternatives', 'man, sich lassen + infinitive, sein + zu + infinitive.', ['Das lässt sich leicht erklären.', 'Die Frist ist einzuhalten.']],
-        ['Two-part connectors', 'Use them to structure an argument.', ['Einerseits spart es Zeit, andererseits kostet es viel.', 'Je früher man anfängt, desto besser.']],
-        ['Verbs with fixed prepositions', 'Learn verb, preposition and case together.', ['sich interessieren für + Akk.', 'teilnehmen an + Dat.']]
-      ]
+    /* The exam-day tab. Sources: the Goethe and ÖSD rules for running the exams
+       (exam-specs.md) and the Goethe pages for candidates. The order and the times of
+       the modules come from src/data/specs.json. */
+    examDay: {
+      bring: ['What to bring', 'Pack it the evening before', [
+        'Your passport or national ID card: the original, not a copy, and not expired. Without it you cannot take part.',
+        'Your invitation or confirmation from the exam centre, printed if you can.',
+        'Two or three dark ballpoint pens. No pencils and no erasable pens for your answers. Some centres hand out pens.',
+        'A clear bottle of water, and glasses or medicine if you need them.',
+        'A dictionary only for ÖSD B2, where one- and two-language dictionaries are allowed and checked. In the other exams here they stay at home.',
+        'Phones and watches of every kind must be off and are handed in. Notes and course books stay in your bag.'
+      ]],
+      arrive: ['Before you go in', 'Arrive early, start calm', [
+        'The time and the room on your invitation count. Many centres want you there about 30 minutes before the start.',
+        'Look up the way the day before and plan for one late bus or train. If you are late, you may not be let in.',
+        'First your ID is checked and your bag, jacket and phone go away. Go to the toilet before that.',
+        'Fill in your name exactly as it is on your ID.',
+        'Not sure what to do? Ask before the clock starts: "Entschuldigung, ich habe eine Frage."'
+      ]],
+      breaks: ['Breaks and changing over', 'Finished is finished', [
+        'When a module ends, put your pen down and let it go. You cannot go back, and thinking about it costs you the next one.',
+        'In a break: drink, eat something small, move. Do not compare answers.',
+        'Before Hören, sit where you can hear well, and say at once if the volume is wrong.',
+        'The oral exam can be hours later or on another day. Check the time and stay close to the room.',
+        'While you wait, say a few sentences in German quietly to yourself, so that your voice is warm.'
+      ]],
+      time: ['Managing your time', 'Every point counts the same', [
+        'Look at the whole module for half a minute first: how many parts, how many questions.',
+        'Give each part its share of the time and move on when it is over. Mark open questions and come back.',
+        'Copy your answers to the answer sheet in time: only the sheet counts, and there is no extra time for it. Keep about 5 minutes for this in Lesen.',
+        'Never leave a question empty. A guess can be right.',
+        'In Schreiben, keep the last 3 minutes to check: every point answered, verb position, capital letters.'
+      ]],
+      /* What the rules say about breaks, by exam. */
+      pause: {
+        'goethe-a1': 'There is no break between the written parts.',
+        'goethe-b1': 'At least 15 minutes of break between the written modules. You can also take the modules on their own.',
+        'goethe-b2': 'At least 15 minutes of break between the written modules. You can also take the modules on their own.',
+        'oesd-a1': 'A short break after Hören is possible.',
+        'oesd-a2': 'A short break after Hören is possible.',
+        'oesd-b1': 'At least 15 minutes of break after each written module. You can also take the modules on their own.',
+        'oesd-b2': 'At least 15 minutes of break after Hören.'
+      }
     }
   };
 })(window.GG);

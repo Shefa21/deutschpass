@@ -15,7 +15,7 @@ const test = JSON.parse(read('src/data/exams/goethe-a1-01.json'));
 const window = { GG: {} };
 const sandbox = { window, localStorage: { getItem: () => null, setItem() {} } };
 vm.createContext(sandbox);
-for (const f of ['js/core.js', 'src/lib/words.js', 'src/ui/umlaut.js', 'src/ui/wordcard.js', 'src/engine/pacing.js', 'src/engine/session.js', 'src/engine/score.js', 'src/engine/diagnosis.js', 'src/engine/predict.js', 'src/ui/juice.js', 'src/ui/path.js', 'src/data/help.js', 'src/ui/help.js', 'src/lib/ai.js', 'src/lib/backup.js', 'src/lib/weather.js', 'src/data/guide.js', 'src/data/guide-a1.js', 'src/ui/phrases.js', 'src/ui/drawer.js', 'src/ui/overview.js', 'src/ui/herofx.js', 'src/lib/audio.js']) vm.runInContext(read(f), sandbox);
+for (const f of ['js/core.js', 'src/lib/words.js', 'src/ui/umlaut.js', 'src/ui/wordcard.js', 'src/engine/pacing.js', 'src/engine/session.js', 'src/engine/score.js', 'src/engine/diagnosis.js', 'src/engine/predict.js', 'src/engine/studyplan.js', 'src/ui/juice.js', 'src/ui/path.js', 'src/data/help.js', 'src/ui/help.js', 'src/lib/ai.js', 'src/lib/backup.js', 'src/lib/weather.js', 'src/data/guide.js', 'src/data/guide-a1.js', 'src/data/guide-a2b2.js', 'src/ui/phrases.js', 'src/ui/drawer.js', 'src/ui/overview.js', 'src/ui/herofx.js', 'src/lib/audio.js']) vm.runInContext(read(f), sandbox);
 const { Session: S, Pacing: P, Score: G } = window.GG;
 
 const oesd = JSON.parse(read('src/data/exams/oesd-a1-01.json'));
@@ -865,10 +865,13 @@ it('Goethe A2 pictures have a description, answers are spread, and the planning 
 });
 
 // ---- grammar and phrases ----
-it('A1 grammar and phrases are complete, and tasks only name existing groups', () => {
+it('the grammar of all levels and the phrases are complete, and tasks only name existing groups', () => {
   const g = window.GG.guide, ids = [...g.phrases].map(p => p.id);
   assert.equal(new Set(ids).size, ids.length);
-  for (const group of g.a1grammar) for (const t of group.topics) {
+  const seen = new Set();
+  for (const level of ['A1', 'A2', 'B1', 'B2']) for (const group of g.grammar[level]) for (const t of group.topics) {
+    assert.ok(filled(group.icon) && filled(group.title), level);
+    for (const [de] of t[2]) { assert.ok(!seen.has(de), 'twice: ' + de); seen.add(de); }
     assert.ok(filled(t[0]) && filled(t[1]) && t[2].length, t[0]);
     assert.ok([...t[2]].every(e => e.length === 2 && filled(e[0]) && filled(e[1])), t[0]);
     if (t[3]) assert.equal(new Set([...t[3]].map(r => r.length)).size, 1, 'uneven table: ' + t[0]);
@@ -950,7 +953,7 @@ it('a second word with the same meaning is recognised, other words are not', () 
 it('deleting progress also removes texts, mock results and mistakes, but no settings', () => {
   const B = window.GG.Backup, kept = Object.fromEntries(B.KEYS.map(k => [k, '{}']));
   B.forget({ removeItem: k => { delete kept[k]; } });
-  for (const k of ['gg.drafts', 'gg.exam.lastmock.v1', 'gg.exam.mistakes.v1', 'gg.exam.history.v1', 'gg.exam.diagnosis.v1', 'gg.exam.plan.v1', 'gg.exam.session.v1'])
+  for (const k of ['gg.drafts', 'gg.exam.lastmock.v1', 'gg.exam.mistakes.v1', 'gg.exam.history.v1', 'gg.exam.diagnosis.v1', 'gg.exam.plan.v1', 'gg.exam.goal.v1', 'gg.exam.session.v1'])
     assert.equal(k in kept, false, k);
   for (const k of ['gg.settings.v1', 'gg.theme.v1', 'gg.exam.config.v1']) assert.equal(k in kept, true, k);
 });
@@ -960,6 +963,117 @@ it('a verdict knows how much the unmarked modules can still bring', () => {
   const [v] = G.verdicts(ctx.spec, none);
   assert.equal(v.needed, 60);
   assert.ok(v.left > 24 && v.left <= 25, 'only Sprechen is open');
+});
+
+// ---- exam date and study plan ----
+const SP = window.GG.StudyPlan, plain = x => JSON.parse(JSON.stringify(x));
+const planFor = (left, extra = {}, from = '2027-01-01') => {
+  const day = n => new Date(Date.UTC(2027, 0, 1 + n)).toISOString().slice(0, 10);
+  const start = extra.passed ?? 0;
+  return plain(SP.build({
+    goal: { date: day(start + left), body: 'goethe', level: 'A1', from }, today: day(start),
+    words: { total: 800, unseen: 600, open: 700, due: 12, weak: 9 }, weakest: null, mistakes: 0, mock: 80,
+    modules: { lesen: 25, hoeren: 20, schreiben: 20, sprechen: 15 }, grammar: ['Word order', 'Cases'], ...extra
+  }));
+};
+
+it('the countdown: no date, days ahead, exam day, and past', () => {
+  const g = { date: '2027-03-29', body: 'goethe', level: 'A1', from: '2027-01-01' };
+  assert.equal(SP.countdown(null, '2027-01-01').big, 'Set exam date');
+  const c = SP.countdown(g, '2027-02-15');
+  assert.equal(c.big + ' ' + c.text, '42 days until Goethe A1');
+  assert.equal(SP.countdown(g, '2027-03-28').text, 'day until Goethe A1', 'also over the change to summer time');
+  assert.equal(SP.countdown(g, '2027-03-29').big, 'Exam day!');
+  assert.equal(SP.countdown({ ...g, body: 'oesd' }, '2027-03-30').state, 'past');
+});
+
+it('a damaged or impossible exam date is ignored, and a saved plan keeps its start', () => {
+  const g = { date: '2027-03-29', body: 'goethe', level: 'A1', from: '2027-01-01' };
+  for (const bad of [null, {}, 'x', { ...g, date: '2027-02-30' }, { ...g, level: 'C1' }, { ...g, body: 'constructor' }, { ...g, date: 5 }]) assert.equal(SP.clean(bad), null);
+  assert.deepEqual(plain(SP.clean(g)), g);
+  assert.equal(SP.clean({ ...g, from: 'x' }).from, g.date);
+  assert.ok(SP.problem('', '2027-01-01') && SP.problem('2026-12-31', '2027-01-01') && SP.problem('2030-01-01', '2027-01-01'));
+  assert.equal(SP.problem('2027-01-01', '2027-01-01'), '');
+  assert.equal(SP.goal(g, { ...g, body: 'oesd' }, '2027-02-01').from, '2027-01-01');
+  assert.equal(SP.goal(g, { ...g, date: '2027-04-01' }, '2027-02-01').from, '2027-02-01');
+});
+
+it('phases fill exactly the days there are, and the last 13 days are for mocks', () => {
+  for (let n = 1; n <= 730; n++) {
+    const p = plain(SP.phases(n));
+    assert.equal(p.reduce((a, x) => a + x.days, 0), n);
+    assert.ok(p.every(x => x.days > 0) && p.at(-1).id === 'mocks');
+    if (n >= 14) assert.ok(p.at(-1).days >= 13, String(n));
+  }
+  assert.deepEqual(plain(SP.phases(60)).map(p => p.id), ['foundation', 'drills', 'mocks']);
+  assert.equal(SP.phases(0).length, 0);
+});
+
+it('the plan moves through its phases as days pass', () => {
+  const at = passed => planFor(60 - passed, { passed }).phases.find(p => p.current).id;
+  assert.deepEqual([0, 27, 40, 46, 47, 59].map(at), ['foundation', 'foundation', 'drills', 'drills', 'mocks', 'mocks']);
+  assert.deepEqual([90, 46, 45, 14, 13, 2, 1, 0].map(n => planFor(n).mode), ['steady', 'steady', 'balanced', 'balanced', 'intensive', 'intensive', 'light', 'today']);
+  assert.equal(planFor(-1), null);
+});
+
+it('every day has two to four different tasks that the app can open', () => {
+  const ids = ['vokabeln', 'grammar', 'artikel', 'verben', 'kasus', 'lesen', 'hoeren', 'schreiben', 'sprechen', 'mock', 'module', 'retry', 'day', 'phrases'];
+  const none = { mock: 0, modules: null };
+  for (const extra of [{}, { weakest: 'schreiben' }, { weakest: 'lesen', mistakes: 4 }, { weakest: 'hoeren', ...none }, none, { words: { total: 0, unseen: 0, open: 0, due: 0, weak: 0 } }]) {
+    for (let left = 0; left <= 120; left++) {
+      const p = planFor(left, extra), names = p.focus.map(t => t.id + (t.module ?? ''));
+      assert.ok(names.length >= 2 && names.length <= 4, left + ' ' + names);
+      assert.equal(new Set(names).size, names.length, left + ' ' + names);
+      assert.ok(p.focus.every(t => ids.includes(t.id) && t.title && t.sub && t.minutes > 0), left + ' ' + JSON.stringify(p.focus));
+      if (extra.mock === 0) assert.ok(!names.some(n => /^mo/.test(n)), 'no mock where there is none');
+    }
+  }
+});
+
+it('intensive days bring timed practice and weak words, balanced weeks one mock, a steady start none', () => {
+  const range = (a, b) => Array.from({ length: b - a + 1 }, (_, i) => a + i);
+  for (const n of range(2, 13)) {
+    const f = planFor(n).focus;
+    assert.ok(f.some(t => t.id === 'mock' || t.id === 'module'), 'timed ' + n);
+    assert.ok(f.some(t => t.weak), 'weak words ' + n);
+  }
+  const mocks = days => days.filter(n => planFor(n, { passed: 45 - n }).focus.some(t => t.id === 'mock')).length;
+  assert.equal(mocks(range(30, 36)), 1);
+  assert.equal(mocks(range(16, 22)), 1);
+  assert.ok(!planFor(42).focus.some(t => t.id === 'mock'), 'not on the first day');
+  const start = planFor(42, { words: { total: 800, unseen: 800, open: 800, due: 0, weak: 0 } }).focus[0];
+  assert.deepEqual([start.id, start.sub, start.cards], ['vokabeln', '20 new', 20]);
+  for (const n of range(60, 90)) assert.ok(!planFor(n).focus.some(t => t.id === 'mock' || t.id === 'module'));
+  assert.ok(planFor(2).focus.some(t => t.id === 'day') && planFor(1).focus.some(t => t.id === 'day'));
+});
+
+it('the pace follows the words left and stays realistic', () => {
+  const words = { total: 800, unseen: 600, open: 700, due: 12, weak: 9 };
+  const long = SP.pace(100, words), short = SP.pace(20, words), done = SP.pace(20, { ...words, unseen: 0, due: 5 });
+  assert.deepEqual([long.fresh, long.reach], [8, 600]);
+  assert.ok(short.fresh === 20 && short.reach === 300 && short.goal === 50);
+  assert.deepEqual([done.fresh, done.cards, done.goal], [0, 5, 20]);
+  for (let n = 0; n < 200; n++) { const p = SP.pace(n, words); assert.ok([20, 30, 50, 80].includes(p.goal) && p.fresh <= 20 && p.reach <= 600); }
+});
+
+it('new learners see practice first, until a mock or 100 answers', () => {
+  assert.deepEqual([SP.beginner(0, 0), SP.beginner(99, 0), SP.beginner(100, 0), SP.beginner(0, 1)], [true, true, false, false]);
+});
+
+it('a backup carries the exam date over', () => {
+  const B = window.GG.Backup, goal = '{"date":"2027-03-29","body":"goethe","level":"A1","from":"2027-01-01"}';
+  const made = B.make({ getItem: k => (k === 'gg.exam.goal.v1' ? goal : null) }, 0);
+  assert.equal(B.read(JSON.stringify(made)).data['gg.exam.goal.v1'], goal);
+});
+
+it('the exam-day checklist covers every exam, and modules run in the official order', () => {
+  const d = window.GG.guide.examDay;
+  for (const k of ['bring', 'arrive', 'breaks', 'time']) assert.ok(d[k][2].length >= 5 && [...d[k][2]].every(filled), k);
+  for (const id of Object.keys(d.pause)) assert.ok(specs.exams[id], id);
+  for (const id of Object.keys(specs.exams)) {
+    const first = S.timetable(S.resolveSpec(specs, id), true)[0].modules[0];
+    assert.equal(first, id === 'goethe-a1' ? 'hoeren' : 'lesen', id);
+  }
 });
 
 it('a word is weak after a mistake until it is remembered for a week', () => {
@@ -1013,7 +1127,7 @@ it('the overview counts words, mocks, topics and phrases from the data itself', 
     assert.deepEqual([count.A1, count.A2, count.B1, count.B2], lists.map(l => l.length));
     assert.equal(f.total, count.A1 + count.A2 + count.B1 + count.B2, 'the levels add up to the total');
     assert.deepEqual(f.mocks.map(m => [m.name, m.minutes, m.modules]).sort(), [['Goethe A1', 80, 4], ['Goethe A2', 105, 4], ['ÖSD A1', 75, 4]]);
-    assert.equal(f.grammar, guide.a1grammar.length);
+    assert.equal(f.grammar, ['A1', 'A2', 'B1', 'B2'].reduce((n, l) => n + guide.grammar[l].length, 0));
     assert.equal(f.situations, guide.phrases.length);
     assert.ok(f.tricks > 1000 && f.regional > 0);
     GG.data.vokabeln = GG.data.vokabeln.concat({ w: 'Neu', a: '', l: 'B2' });

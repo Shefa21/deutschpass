@@ -137,6 +137,7 @@
     "goethe-a2": {
       "body": "goethe", "level": "A2", "name": "Goethe-Zertifikat A2",
       "sources": ["goethe-a2-ms"],
+      "order": ["lesen", "hoeren", "schreiben", "sprechen"],
       "dictionary": false, "regionalGerman": false,
       "unverified": [],
       "groups": [
@@ -170,6 +171,7 @@
     },
     "goethe-b1": {
       "body": "goethe", "level": "B1", "name": "Goethe-Zertifikat B1", "sharedFormat": "b1",
+      "order": ["lesen", "hoeren", "schreiben", "sprechen"],
       "sources": ["goethe-b-dfb", "oesd-b1-lv", "oesd-b1-sa", "oesd-b1-ma"],
       "dictionary": false, "regionalGerman": true,
       "unverified": ["modules.hoeren.parts", "modules.schreiben.rubrics", "modules.sprechen.rubrics"],
@@ -202,6 +204,7 @@
     },
     "goethe-b2": {
       "body": "goethe", "level": "B2", "name": "Goethe-Zertifikat B2",
+      "order": ["lesen", "hoeren", "schreiben", "sprechen"],
       "sources": ["goethe-b-dfb"],
       "dictionary": null, "regionalGerman": false,
       "unverified": ["dictionary", "modules.lesen.parts", "modules.hoeren.parts", "modules.schreiben.parts", "modules.sprechen.parts"],
@@ -256,6 +259,7 @@
     },
     "oesd-a2": {
       "body": "oesd", "level": "A2", "name": "ÖSD Zertifikat A2",
+      "order": ["lesen", "hoeren", "schreiben", "sprechen"],
       "sources": ["ref-za2", "oesd-a2-gb", "oesd-a2-dfb", "oesd-a2-aws", "oesd-a2-awm"],
       "dictionary": false, "regionalGerman": true, "unverified": [],
       "groups": [
@@ -288,6 +292,7 @@
     },
     "oesd-b2": {
       "body": "oesd", "level": "B2", "name": "ÖSD Zertifikat B2",
+      "order": ["lesen", "hoeren", "schreiben", "sprechen"],
       "sources": ["oesd-b2-gb", "oesd-b2-dfb", "oesd-b2-lv", "oesd-b2-sa", "oesd-b2-ma"],
       "dictionary": true, "regionalGerman": true,
       "unverified": ["modules.hoeren.parts", "modules.schreiben.rubrics", "modules.sprechen.rubrics"],

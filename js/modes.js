@@ -58,7 +58,10 @@
       /* Words you have met come back before new ones. */
       var known = due.filter(function (v) { return Store.progress[self.idOf(v)]; });
       var fresh = due.filter(function (v) { return !Store.progress[self.idOf(v)]; });
-      this.queue = shuffle(known).concat(shuffle(fresh)).slice(0, Math.max(10, Store.settings.goal));
+      /* The study plan can ask for a round of a certain size, once. */
+      var size = GG.roundSize || Math.max(10, Store.settings.goal);
+      GG.roundSize = 0;
+      this.queue = shuffle(known).concat(shuffle(fresh)).slice(0, size);
       this.total = this.queue.length;
       this.round = GG.Juice.round(this.total, !!again);
       this.shown = false;

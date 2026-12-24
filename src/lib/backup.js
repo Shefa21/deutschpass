@@ -4,7 +4,7 @@
   /* The login, this device's id and the weather stay out. */
   var KEYS = ['gg.progress.v1', 'gg.stats.v2', 'gg.settings.v1', 'gg.skill.v1', 'gg.drafts', 'gg.lastDrill', 'gg.theme.v1',
     'gg.exam.session.v1', 'gg.exam.lastmock.v1', 'gg.exam.config.v1', 'gg.exam.mistakes.v1', 'gg.exam.history.v1',
-    'gg.exam.diagnosis.v1', 'gg.exam.plan.v1'];
+    'gg.exam.diagnosis.v1', 'gg.exam.plan.v1', 'gg.exam.goal.v1'];
   var PLAIN = ['gg.lastDrill', 'gg.theme.v1'];   /* words, not JSON */
 
   function make(storage, now) {
@@ -43,7 +43,7 @@
     try { put(data); } catch (e) { put(old); throw new Error('There is not enough space in this browser for the backup.'); }
   }
 
-  /* "Delete progress": everything the learner did. How the app is set up stays, and
+  /* "Delete progress": everything the learner did, and the exam date. How the app is set up stays, and
      answers and cards are emptied by the store itself. */
   var STAYS = ['gg.progress.v1', 'gg.stats.v2', 'gg.skill.v1', 'gg.settings.v1', 'gg.theme.v1', 'gg.exam.config.v1'];
   function forget(storage) {

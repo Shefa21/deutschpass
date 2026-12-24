@@ -270,9 +270,9 @@
     r.appendChild(note);
 
     var synced = GG.Sync && GG.Sync.signedIn();
-    row(card, 'Delete progress', 'Removes your answers, cards, texts and mock results ' + (synced ? 'here and in your account' : 'from this browser'),
+    row(card, 'Delete progress', 'Removes your answers, cards, texts, mock results and exam date ' + (synced ? 'here and in your account' : 'from this browser'),
       actions(button('btn sm danger', 'Delete …', function () {
-        if (!confirm('Delete all your progress, texts and mock results?\n\n' + (synced ? 'It is also deleted in your account, so on all your devices. ' : '') + 'This cannot be undone.')) return;
+        if (!confirm('Delete all your progress, texts, mock results and your exam date?\n\n' + (synced ? 'It is also deleted in your account, so on all your devices. ' : '') + 'This cannot be undone.')) return;
         /* An exam left open would save itself again: go home first. */
         GG.go('exam');
         Store.reset();

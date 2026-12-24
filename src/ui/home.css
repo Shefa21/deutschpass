@@ -46,6 +46,29 @@ body.view-home .stage, body.view-exam .stage { min-height: 0; }
 .float-num { font-size: 30px; font-weight: 750; font-variant-numeric: tabular-nums; }
 @keyframes float { 50% { transform: translateY(-8px); } }
 
+/* ---------- exam date: a card in the hero, a bar below it on phones ------ */
+.hero-cards { display: flex; flex-direction: column; gap: 14px; }
+.count { display: flex; align-items: center; gap: 12px; color: var(--text); font-family: inherit; text-align: left; cursor: pointer;
+  border: 1px solid var(--line); border-radius: 18px; transition: border-color 0.15s; }
+.count:hover { border-color: var(--accent); }
+.count-icon { flex: none; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 12px; color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 14%, transparent); }
+.count-icon svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.count-text { flex: 1; min-width: 0; line-height: 1.35; }
+.count-big { font-size: 16px; font-weight: 700; }
+.count-sub { font-size: 13px; color: var(--muted); }
+.count-ahead .count-big { font-size: 26px; font-weight: 750; line-height: 1; font-variant-numeric: tabular-nums; }
+.count-ahead .count-sub { font-size: 14px; font-weight: 600; color: var(--text); }
+.count-edit { flex: none; font-size: 13px; font-weight: 650; color: var(--accent); }
+.count-today { border-color: var(--ok); }
+.count-today .count-icon { color: var(--ok); background: color-mix(in srgb, var(--ok) 14%, transparent); }
+.count-card { width: 230px; padding: 14px 16px; background: color-mix(in srgb, var(--card) 82%, transparent); backdrop-filter: blur(10px); box-shadow: var(--shadow); }
+.count-card .count-sub { display: block; margin-top: 2px; }
+.count-bar { display: none; width: 100%; margin-top: 12px; padding: 11px 16px; background: var(--card); }
+:root[data-theme="light"] .count { border-color: var(--edge); }
+:root[data-theme="light"] .count-card { background: rgba(255, 255, 255, 0.92); }
+:root[data-theme="light"] .count-bar { box-shadow: var(--shadow-card); }
+
 /* ---------- the canvas with snow, petals, motes, leaves or rain (herofx.js) */
 .fx { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
 
@@ -90,12 +113,40 @@ body.view-home .stage, body.view-exam .stage { min-height: 0; }
 .side { display: flex; flex-direction: column; gap: 16px; }
 /* The last two columns end level: no ragged gap under the shorter one. */
 .bento > .p-exam, .bento > .side { align-self: stretch; }
+.pick-level { display: flex; flex-direction: column; gap: 12px; }
 .side > .panel:last-child { flex: 1; }
 .panel { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 22px; display: flex; flex-direction: column; gap: 12px; }
 .panel h2 { margin: 0; font-size: 17px; letter-spacing: -0.2px; }
 .panel p { margin: 0; line-height: 1.55; }
 .p-resume, .p-ready, .p-path { grid-column: 1 / -1; }
 .p-resume { border-color: var(--accent); }
+
+/* ---------- study plan --------------------------------------------------- */
+.p-plan { grid-column: 1 / -1; gap: 18px; }
+.p-plan h3 { margin: 0; font-size: 14.5px; }
+.phases { list-style: none; margin: 0; padding: 0; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 12px; }
+.phase { display: flex; flex-direction: column; gap: 2px; font-size: 14px; }
+.phase b { font-weight: 650; color: var(--muted); }
+.phase.now b { color: var(--accent); }
+.phase-bar { height: 6px; margin-bottom: 6px; border-radius: 999px; background: var(--card2); overflow: hidden; }
+.phase-bar i { display: block; height: 100%; border-radius: 999px; background: var(--accent); }
+.phase.now .phase-bar { box-shadow: 0 0 0 1.5px var(--accent); }
+.phase.past .phase-bar i { background: var(--ok); }
+:root[data-theme="light"] .phase-bar { background: var(--track); }
+.plan-grid { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 24px; align-items: start; }
+.plan-today, .plan-pace { display: flex; flex-direction: column; gap: 10px; }
+.plan-pace { padding: 16px; border-radius: 14px; background: var(--card2); }
+.focus-row { flex: none; width: 100%; padding: 10px 12px; }
+.focus-row .inside-icon { width: 34px; height: 34px; border-radius: 10px; font-size: 14px; font-weight: 750; }
+.focus-row .inside-icon svg { width: 18px; height: 18px; }
+.focus-min { flex: none; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.pace-row { display: flex; align-items: baseline; gap: 8px; }
+.pace-row b { min-width: 46px; font-size: 19px; font-variant-numeric: tabular-nums; }
+.plan-dialog form { display: flex; flex-direction: column; min-height: 0; }
+.plan-dialog .set-body { gap: 12px; }
+.plan-dialog input[type="date"] { flex: 0 1 200px; min-width: 0; padding: 9px 12px; font-size: 15px; }
+.plan-actions { display: flex; justify-content: flex-end; gap: 10px; }
+.quick-levels { display: none; }
 
 /* ---------- what's inside ---------------------------------------------- */
 .inside { grid-column: 1 / -1; min-width: 0; margin: 10px 0; }
@@ -182,6 +233,7 @@ button:focus-visible, .brand:focus-visible, input:focus-visible { outline: 2px s
 @media (min-width: 1180px) {
   .hero p { font-size: 17px; }
   .float-card { width: 290px; padding: 24px; }
+  .count-card { width: 290px; padding: 16px 18px; }
   .bento { gap: 20px; margin-top: 20px; }
   .panel { padding: 28px; }
 }
@@ -189,9 +241,21 @@ button:focus-visible, .brand:focus-visible, input:focus-visible { outline: 2px s
   .bento { grid-template-columns: minmax(0, 1fr); }
   .hero { grid-template-columns: 1fr; }
   .float-card { width: auto; }
+  .count-card { display: none; }
+  .count-bar { display: flex; }
+  .plan-grid { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+  /* The level choice moves from "Your exam" to the top of the page. */
+  .quick-levels { display: block; margin-bottom: 12px; }
+  .quick-levels .levels { grid-template-columns: repeat(4, 1fr); gap: 6px; }
+  .quick-levels .level { align-items: center; gap: 3px; padding: 8px 4px; background: var(--card); }
+  .quick-levels .level-name { font-size: 17px; line-height: 1.2; }
+  .quick-levels .ready { padding: 0; border: 0; font-size: 11px; }
+  .pick-level { display: none; }
 }
 @media (max-width: 540px) {
-  .levels { grid-template-columns: 1fr 1fr; }
+  .phases { gap: 8px; }
+  .phase { font-size: 13px; }
+  .phase-what { display: none; }
   .panel { padding: 18px; }
 }
 

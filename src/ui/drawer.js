@@ -16,7 +16,7 @@
   /* An open book. Icon: Lucide "book-open" (ISC licence). */
   var BOOK = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" ' +
     'stroke-linejoin="round" aria-hidden="true"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg>';
-  var toggle, panel, scrim, level = null, tab = 'tips', open = false, from = null;
+  var toggle, panel, scrim, level = null, tab = 'tips', at = 0, open = false, from = null;
 
   function onExam() { return document.body.classList.contains('view-exam'); }
 
@@ -102,11 +102,11 @@
     shut.addEventListener('click', function () { leave(); });
     head.appendChild(shut);
     top.appendChild(head);
-    top.appendChild(choices('guide-tabs', 'Section', [['tips', 'Exam tips'], ['grammar', 'Grammar'], ['phrases', 'Phrases']], tab,
-      function (t) { tab = t; }));
+    top.appendChild(choices('guide-tabs', 'Section', [['tips', 'Exam tips'], ['grammar', 'Grammar'], ['phrases', 'Phrases'], ['day', 'Exam day']], tab,
+      function (t) { tab = t; at = 0; }));
     if (tab === 'phrases') top.appendChild(el('p', 'guide-sub', 'Redemittel for A1 and up, by situation. Tap a phrase to hear it.'));
     else top.appendChild(choices('guide-levels', 'Level', LEVELS.map(function (l) { return [l, l]; }), level,
-      function (l) { level = l; }));
+      function (l) { level = l; at = 0; }));
     panel.appendChild(top);
 
     panel.appendChild(el('div', 'guide-list'));
@@ -116,9 +116,7 @@
       Object.keys(GG.guide.strategy).forEach(function (m) {
         var entry = GG.guide.strategy[m], tips = entry[1].concat(extra[m] || []);
         var body = section(MODULES[m][0], entry[0], MODULES[m][1] + ' · ' + tips.length + ' tips', m === where.module);
-        var ul = el('ul', 'points');
-        tips.forEach(function (t) { ul.appendChild(el('li', '', t)); });
-        body.appendChild(ul);
+        body.appendChild(points(tips));
       });
     } else if (tab === 'phrases') {
       GG.guide.phrases.forEach(function (g, i) {
@@ -132,44 +130,68 @@
         });
         body.appendChild(row);
       });
-    } else if (level === 'A1') {
-      GG.guide.a1grammar.forEach(function (g, i) {
-        var body = section(g.icon, g.title, g.topics.length + ' rules', i === 0);
+    } else if (tab === 'day') {
+      day(where.exam.split('-')[0]);
+    } else {
+      GG.guide.grammar[level].forEach(function (g, i) {
+        var body = section(g.icon, g.title, g.topics.length + (g.topics.length === 1 ? ' rule' : ' rules'), i === at);
         g.topics.forEach(function (topic) {
           body.appendChild(el('h3', 'guide-topic', topic[0]));
           body.appendChild(el('p', '', topic[1]));
           if (topic[3]) body.appendChild(forms(topic[3]));
+          /* The same tappable lines as the phrases: German to hear, English below. */
           var examples = el('div', 'guide-examples');
-          topic[2].forEach(function (pair) {
-            var de = el('p', '', pair[0]), en = el('p', 'guide-en', pair[1]);
-            de.lang = 'de';
-            examples.appendChild(de);
-            examples.appendChild(en);
-          });
+          examples.appendChild(GG.Phrases.list({ lines: topic[2] }, true));
           body.appendChild(examples);
         });
-      });
-    } else {
-      GG.guide.grammar[level].forEach(function (topic, i) {
-        var body = section(String(i + 1), topic[0], level + ' grammar', i === 0);
-        body.appendChild(el('p', '', topic[1]));
-        var examples = el('div', 'guide-examples');
-        examples.lang = 'de';
-        topic[2].forEach(function (example) { examples.appendChild(el('p', '', example)); });
-        body.appendChild(examples);
       });
     }
   }
 
-  /* where: { tab, level }, or nothing for the exam tips. */
+  function points(list) {
+    var ul = el('ul', 'points');
+    list.forEach(function (t) { ul.appendChild(el('li', '', t)); });
+    return ul;
+  }
+
+  /* The exam-day checklist. first: the exam the learner has chosen. */
+  function day(first) {
+    var d = GG.guide.examDay, icons = { bring: '🎒', arrive: '🕗', breaks: '☕', time: '⏱' };
+    function add(key, open_) { section(icons[key], d[key][0], d[key][1], open_).appendChild(points(d[key][2])); }
+    add('bring', true);
+    add('arrive');
+    var body = section('🧭', 'Order of the modules', 'Goethe and ÖSD ' + level), asked = level;
+    add('breaks');
+    add('time');
+    var list = panel.querySelector('.guide-list');
+    list.appendChild(el('p', 'guide-sub', 'Exam centres can change the order and have rules of their own. What your invitation says always counts.'));
+    GG.ExamStore.library().then(function (lib) {
+      if (asked !== level) return;
+      (first === 'oesd' ? ['oesd', 'goethe'] : ['goethe', 'oesd']).forEach(function (b) {
+        var id = b + '-' + level.toLowerCase(), spec = GG.Session.resolveSpec(lib.specs, id);
+        if (!spec) return;
+        body.appendChild(el('h3', 'guide-topic', GG.StudyPlan.BODIES[b] + ' ' + level));
+        body.appendChild(forms([['', 'Module', 'Minutes']].concat(GG.Session.timetable(spec, true).map(function (t, i) {
+          return [String(i + 1), t.modules.map(function (m) { return GG.StudyPlan.NAMES[m]; }).join(' + '),
+            t.minutes + (t.prep ? ', plus ' + t.prep + ' to prepare' : '')];
+        }))));
+        body.appendChild(el('p', '', d.pause[id] || 'Ask your exam centre whether there are breaks.'));
+      });
+    }).catch(function () { body.appendChild(el('p', '', 'The times did not load. Check your connection.')); });
+  }
+
+  /* where: { tab, level, at: which grammar topic is open }, or nothing for the exam tips. */
   function show(value, where) {
     open = value;
-    if (open) { level = where ? where.level : null; tab = where ? where.tab : 'tips'; draw(); }
+    if (open) { level = where ? where.level : null; tab = where ? where.tab : 'tips'; at = where && where.at || 0; draw(); }
     panel.hidden = !open;
     scrim.hidden = !open;
     document.body.classList.toggle('guide-open', open);
     toggle.setAttribute('aria-expanded', String(open));
-    if (open) panel.querySelector('.guide-close').focus();
+    if (!open) return;
+    panel.querySelector('.guide-close').focus();
+    var item = at && panel.querySelector('.guide-item[open]');
+    panel.scrollTop = item ? item.offsetTop - panel.querySelector('.guide-top').offsetHeight - 10 : 0;
   }
 
   /* Closes, and puts the focus back on the button that opened the drawer. */
@@ -218,11 +240,11 @@
   }
 
   /* Opens one section directly; button: where the focus returns to. */
-  function openAt(t, lv, button) {
+  function openAt(t, lv, button, index) {
     sync();
     if (toggle.hidden) return;
     from = button || null;
-    show(true, { tab: t, level: lv });
+    show(true, { tab: t, level: lv, at: index });
   }
 
   GG.Drawer = { allowed: allowed, open: openAt };

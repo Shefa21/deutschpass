@@ -5,7 +5,7 @@
   var KEY = {
     session: 'gg.exam.session.v1', lastMock: 'gg.exam.lastmock.v1', config: 'gg.exam.config.v1',
     mistakes: 'gg.exam.mistakes.v1', history: 'gg.exam.history.v1',
-    diagnosis: 'gg.exam.diagnosis.v1', plan: 'gg.exam.plan.v1'
+    diagnosis: 'gg.exam.diagnosis.v1', plan: 'gg.exam.plan.v1', goal: 'gg.exam.goal.v1'
   };
   var cache = {};
 
@@ -65,6 +65,11 @@
     saveDiagnosis: function (p) { GG.saveRaw(KEY.diagnosis, p); },
     plan: function () { return read(KEY.plan, null); },
     savePlan: function (p) { GG.saveRaw(KEY.plan, p); },
+
+    /* The exam date: { date, body, level, from }, or null. */
+    goal: function () { return GG.StudyPlan.clean(read(KEY.goal, null)); },
+    saveGoal: function (g) { GG.saveRaw(KEY.goal, g); },
+    clearGoal: function () { try { localStorage.removeItem(KEY.goal); } catch (e) {} },
 
     /* Questions missed in Lesen and Hören, waiting for another go. */
     mistakes: function () { return read(KEY.mistakes, []); },

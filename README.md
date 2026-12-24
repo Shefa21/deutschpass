@@ -31,9 +31,15 @@ word or test shows up there by itself.
   mock's clock runs. A drill task counts only from 60 % on; below that you correct it and check again.
 - **Diagnosis and study roadmap** after a timed full mock: score, pacing per part, weak areas, and a
   daily plan with tasks you can tick off.
-- **Grammar & Strategy drawer:** exam tips, grammar and useful phrases (Redemittel). A1 grammar is
-  sorted into 11 topics with examples and tables; the phrases are sorted by situation, and a tap reads
-  them aloud. The speaking and writing tasks open the matching ones in practice; a full mock locks them. The drawer is everywhere except while a timed full mock is on screen or its clock
+- **Exam date and study plan:** set a probable date, the exam and the level on the home page. A countdown
+  and a plan appear: phases up to the exam, a realistic daily pace from the words you do not know yet,
+  and "Today's focus" with links into the app. More than 45 days left: vocabulary and grammar first;
+  14 to 45 days: a balanced plan with one mock a week; under 14 days: timed practice and weak words.
+  It is worked out on the device ([`src/engine/studyplan.js`](src/engine/studyplan.js)), is part of the
+  backup, is not synced between devices, and is hidden while a full mock is open.
+- **Grammar & Strategy drawer:** exam tips, grammar from A1 to B2 in 34 topics with English
+  explanations, tables and examples, useful phrases (Redemittel) by situation, and an exam-day
+  checklist. A tap reads phrases and grammar examples aloud. The speaking and writing tasks open the matching ones in practice; a full mock locks them. The drawer is everywhere except while a timed full mock is on screen or its clock
   is running.
 
 - **ÖSD A1** runs by its own rules: 10 minutes to prepare speaking, pictures to choose from, the

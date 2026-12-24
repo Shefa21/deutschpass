@@ -124,7 +124,9 @@
     function quickMock() {
       var test = mockable(lib, testsFor(lib, cfg.body === 'combined' ? 'goethe' : cfg.body, cfg.level))[0];
       if (test) return begin(test, { mode: 'mock', timed: true });
-      note = 'There is no full mock for this choice yet. Goethe A1 and ÖSD A1 have one.';
+      note = 'There is no full mock for this choice yet. These have one: ' + mockable(lib, lib.tests).map(function (t) {
+        return GG.StudyPlan.name(t);
+      }).join(', ') + '.';
       draw();
       showPicker();
     }
@@ -138,8 +140,66 @@
         showPicker();
         root.querySelector('.p-exam .btn.primary').focus({ preventScroll: true });
       },
-      guide: function (tab, from) { GG.Drawer.open(tab, 'A1', from); }
+      guide: function (tab, from) { GG.Drawer.open(tab, cfg.level, from); }
     };
+
+    /* ---------- exam date and study plan ---------------------------------- */
+    function editGoal() {
+      var goal = GG.ExamStore.goal();
+      GG.Plan.edit(goal, { body: cfg.body === 'oesd' ? 'oesd' : 'goethe', level: cfg.level }, {
+        save: function (g) {
+          GG.ExamStore.saveGoal(g);
+          cfg.body = g.body;
+          setLevel(g.level);
+          focusCount();
+        },
+        remove: function () { GG.ExamStore.clearGoal(); draw(); focusCount(); }
+      });
+    }
+
+    /* Back to the countdown that is on screen: the card or the bar. */
+    function focusCount() {
+      Array.prototype.forEach.call(root.querySelectorAll('.count'), function (b) { if (b.offsetParent) b.focus({ preventScroll: true }); });
+    }
+
+    /* Opens one of today's tasks, at the level of the exam. */
+    function openTask(plan, goal, t, from) {
+      if (t.id === 'grammar') return GG.Drawer.open('grammar', goal.level, from, t.index);
+      if (t.id === 'phrases' || t.id === 'day') return GG.Drawer.open(t.id, goal.level, from);
+      if (GG.activeLevels().indexOf(goal.level) === -1) GG.Store.setSetting('levels', [goal.level]);
+      cfg.body = goal.body;
+      cfg.level = goal.level;
+      GG.ExamStore.saveConfig(cfg);
+      if (t.id === 'retry') return on.retry();
+      if (t.id === 'mock') return begin(plan.test, { mode: 'mock', timed: true });
+      if (t.id === 'module') return begin(plan.test, { mode: 'practice', module: t.module, timed: true });
+      if (t.id === 'vokabeln') {
+        GG.roundSize = t.cards || 0;
+        GG.Store.setSetting('vocabWeak', !!t.weak);
+        GG.Store.setSetting('vocabTopic', '');
+        GG.Store.setSetting('vocabType', '');
+      }
+      GG.go(t.id);
+      window.scrollTo(0, 0);
+    }
+
+    function planPanel() {
+      var goal = GG.ExamStore.goal(), plan = GG.Plan.make(lib, goal);
+      return plan && GG.Plan.panel(plan, goal, ICONS, {
+        open: function (t, from) { openTask(plan, goal, t, from); },
+        goal: function (n) { GG.Store.setSetting('goal', n); GG.refreshHeader(); draw(); }
+      });
+    }
+
+    /* No plan next to an open full mock: that is exam time. */
+    function inMock() { var s = running(); return !!s && s.mode === 'mock'; }
+
+    /* New here: practice first. The mock stays, one button further. */
+    function beginner() {
+      var days = GG.Store.stats.days, n = 0;
+      Object.keys(days).forEach(function (d) { n += GG.dayTotals(days[d]).n; });
+      return GG.StudyPlan.beginner(n, GG.ExamStore.history().filter(function (h) { return h.mode === 'mock'; }).length) && n;
+    }
 
     function carryOn() {
       if (running()) return on.resume();
@@ -163,8 +223,11 @@
       copy.appendChild(el('h1', '', 'Walk into your German exam knowing what to expect.'));
       copy.appendChild(el('p', '', 'Goethe and ÖSD practice with real exam timing, pacing feedback and proof for every answer. ' + g.line));
       var cta = el('div', 'cta');
-      cta.appendChild(button('Start Timed Full Mock', 'btn primary big-btn', quickMock));
-      cta.appendChild(button(running() ? 'Resume Exam' : 'Continue Practice', 'btn big-btn glass', carryOn));
+      var fresh = beginner();   /* false, or how many answers there are so far */
+      var mock = button('Start Timed Full Mock', 'btn big-btn ' + (fresh === false ? 'primary' : 'glass'), quickMock);
+      var practise = button(running() ? 'Resume Exam' : fresh === 0 ? 'Start Practising' : 'Continue Practice',
+        'btn big-btn ' + (fresh === false ? 'glass' : 'primary'), carryOn);
+      (fresh === false ? [mock, practise] : [practise, mock]).forEach(function (b) { cta.appendChild(b); });
       copy.appendChild(cta);
       h.appendChild(copy);
 
@@ -178,7 +241,10 @@
       track.appendChild(fill);
       float.appendChild(track);
       float.appendChild(el('div', 'muted sm', n >= goal ? 'Daily goal reached ✓' : (goal - n) + ' answers to your daily goal'));
-      h.appendChild(float);
+      var cards = el('div', 'hero-cards');
+      if (!inMock()) cards.appendChild(GG.Plan.countdown('count-card', GG.ExamStore.goal(), editGoal));
+      cards.appendChild(float);
+      h.appendChild(cards);
       GG.HeroFx.start(h, look);
       return h;
     }
@@ -226,8 +292,10 @@
       var p = panel('p-exam', 'Your exam');
       p.appendChild(label('Exam body'));
       p.appendChild(chips(BODIES, cfg.body, function (v) { note = ''; set('body', v); }));
-      p.appendChild(label('Level'));
-      p.appendChild(levelCards());
+      var levels = el('div', 'pick-level');
+      levels.appendChild(label('Level'));
+      levels.appendChild(levelCards());
+      p.appendChild(levels);
       p.appendChild(label('Mode'));
       p.appendChild(chips([['mock', 'Timed full mock'], ['practice', 'Single module']], cfg.mode,
         function (v) { set('mode', v); }));
@@ -382,10 +450,20 @@
 
     function draw() {
       clear(root);
+      drawn = GG.today();
+      /* Phones: the level on top, and the countdown as a bar. Hidden on wider screens. */
+      var quick = el('div', 'quick-levels');
+      quick.setAttribute('role', 'group');
+      quick.setAttribute('aria-label', 'Level');
+      quick.appendChild(levelCards());
+      root.appendChild(quick);
       root.appendChild(hero());
+      if (!inMock()) root.appendChild(GG.Plan.countdown('count-bar', GG.ExamStore.goal(), editGoal));
       var top = el('div', 'bento');
       var s = running();
       if (s) top.appendChild(resumePanel(s));
+      var plan = !inMock() && planPanel();
+      if (plan) top.appendChild(plan);
       var ready = GG.Readiness.card(lib, cfg, quickMock);
       top.appendChild(ready);
       /* Not while an exam is open: then the page is about getting back to it. */
@@ -407,7 +485,14 @@
       root.appendChild(fine);
     }
 
+    var drawn;
     draw();
+    /* A page left open overnight: the countdown and today's tasks move on by themselves. */
+    var clock = setInterval(function () {
+      if (root.homeClock !== clock || !root.querySelector('.p-exam')) return clearInterval(clock);
+      if (drawn !== GG.today() && !document.querySelector('dialog[open]')) draw();
+    }, 20000);
+    root.homeClock = clock;   /* only the newest home page keeps ticking */
     /* Swap only the hero, so nothing else on the page jumps. */
     GG.Weather.refresh(function () {
       var old = root.querySelector('.hero');

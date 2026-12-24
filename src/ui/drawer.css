@@ -46,7 +46,7 @@ body { padding-bottom: 72px; }
 .guide-body p { margin: 10px 0 0; }
 .guide-body .points { margin: 10px 0 0; padding-left: 18px; }
 .guide-body .points li { margin-top: 6px; }
-.guide-examples { margin-top: 12px; padding: 4px 12px 12px; background: var(--card); border-left: 3px solid var(--accent); border-radius: 8px; }
+.guide-examples { margin-top: 12px; padding: 2px 12px; background: var(--card); border-left: 3px solid var(--accent); border-radius: 8px; }
 @media (max-width: 560px) {
   .guide-label { display: none; }
   .guide-toggle { width: 46px; padding: 0; }
@@ -63,6 +63,11 @@ body { padding-bottom: 72px; }
 .guide-table th { font-size: 12px; color: var(--muted); }
 .guide-table tr:last-child td { border-bottom: 0; }
 .guide-table td:first-child { font-weight: 650; }
+@media (max-width: 560px) {
+  .guide-body { padding-inline: 12px; }
+  .guide-table table { font-size: 13px; }
+  .guide-table th, .guide-table td { padding: 6px 5px 6px 8px; }
+}
 .guide-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
 .phrase-list { display: flex; flex-direction: column; margin-top: 4px; }
 .phrase { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1px 10px; padding: 9px 2px; border: 0; border-bottom: 1px solid var(--line);

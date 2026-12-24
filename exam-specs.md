@@ -161,7 +161,15 @@ Goethe A2 and ÖSD A1 also have a model test.
   brochure and the April 2025 marking sheet [O9] say 4 of 10 on task 2. The app follows the newest one.
 - **ÖSD A1 marking sheets.** The app uses the 2025 sheets [O9] [O10]. Newer versions may exist, but
   could not be downloaded when this was checked.
-- **ÖSD A1 module order.** A full mock runs Lesen, Hören, Schreiben, Sprechen, as in the ÖSD paper.
+- **Module order.** Only Goethe A1 recommends Hören first [G1]. Goethe A2 has Lesen, Hören, Schreiben,
+  Sprechen in its paper [G2]; the rules for Goethe B1 and B2 [G3] and all ÖSD levels [O2, O4, O6, O8]
+  recommend Lesen, Hören, Schreiben. Exam centres may change the order.
+- **Exam day.** The checklist in the drawer uses the same documents: photo ID, phones and watches handed
+  in, non-erasable pens, a dictionary only at ÖSD B2, and the breaks (Goethe A1 none; Goethe B1/B2 and
+  ÖSD B1 at least 15 minutes between modules; ÖSD B2 at least 15 minutes after Hören; ÖSD A1/A2 an
+  optional one after Hören). Goethe A2 breaks are not confirmed, so the app says to ask the centre.
+  Arriving about 30 minutes early, the invitation and the water bottle come from pages of single Goethe
+  exam centres.
 - **ÖSD B2 floors.** Older papers and websites say 7 for Lesen and Hören. The June 2026 score
   sheet says 10.
 - **Goethe A1 Sprechen 2 and 3.** The paper gives full, half or no points for each part. The app

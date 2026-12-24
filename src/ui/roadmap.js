@@ -164,7 +164,8 @@
       var label = el('label', 'sm', 'Exam date (optional) ');
       var date = el('input', 'input sm date');
       date.type = 'date';
-      date.value = (saved && saved.target) || '';
+      var goal = GG.ExamStore.goal();
+      date.value = (saved && saved.at === p.at && saved.target) || (goal && goal.date) || '';
       label.appendChild(date);
       make.appendChild(label);
       var go = button(saved ? 'Generate a New Roadmap' : 'Generate My Improvement Roadmap', 'btn primary', function () {

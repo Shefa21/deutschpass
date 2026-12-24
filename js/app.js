@@ -207,7 +207,7 @@
 
     /* global keys */
     document.addEventListener('keydown', function (e) {
-      if (e.metaKey || e.ctrlKey || e.altKey || GG.Settings.isOpen()) return;
+      if (e.metaKey || e.ctrlKey || e.altKey || document.querySelector('dialog[open]')) return;
       var typing = e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA');
       /* Shift + 1-5 switches mode. Use e.code: with Shift held, e.key is "!" not "1". */
       if (!typing && e.shiftKey && /^Digit[1-8]$/.test(e.code || '')) {
