@@ -564,8 +564,8 @@
           (least ? ' Nötig: ' + least + '.' : '') + ' Bewerte dich unten selbst.';
       }
       c.appendChild(el('p', 'verdict-' + v.status, line));
-      /* A grade band once every module of the group is marked. */
-      if (!v.open.length) c.appendChild(el('p', 'grade-line', 'Note: ' + (v.status === 'fail' ? 'Nicht bestanden'
+      /* A grade band once every module of the group is marked. Goethe A2 has one grade, for the total. */
+      if (!v.open.length && (v.grades || !ctx.spec.overall)) c.appendChild(el('p', 'grade-line', 'Note: ' + (v.status === 'fail' ? 'Nicht bestanden'
         : v.grades ? GG.Score.band(v.grades, v.points).label : GG.Predict.grade(100 * v.points / v.max).label)));
       if (v.status === 'pass' && !s.celebrated) { s.celebrated = true; save(); GG.Juice.celebrate(); }
     });

@@ -40,7 +40,7 @@
     var c = card('Diagnosis');
     c.appendChild(el('p', 'muted sm', p.title + ' · ' + new Date(p.at).toLocaleDateString()));
     p.verdicts.forEach(function (v) {
-      var text = v.label + ': ' + Math.round(v.points) + ' of ' + v.max + ' points (pass: ' + v.pass + ') · ' +
+      var text = v.label + ': ' + Math.round(v.points * 100) / 100 + ' of ' + v.max + ' points (pass: ' + v.pass + ') · ' +
         (v.status === 'pass' ? 'passed' : v.status === 'fail'
           ? (v.floorFailed ? 'failed (subtest minimum missed)' : 'failed')
           : 'open until every module is marked');

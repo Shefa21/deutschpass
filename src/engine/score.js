@@ -127,6 +127,9 @@
     return points === null ? null : { id: key, points: points, max: rubric.max };
   }
 
+  /* To a whole number where the rules say so; a half goes up. */
+  function rounded(n, how) { return how === 'nearest' ? Math.round(n) : n; }
+
   /* A whole module; null when it cannot be scored (yet). `self` and `rubrics`
      are only needed for Schreiben and Sprechen. */
   function module(spec, test, m, answers, self, rubrics) {
@@ -144,12 +147,14 @@
     var sheet = mod.moduleRubric ? selfPart(m, (rubrics || {})[mod.moduleRubric], self || {}) : { points: 0 };
     if (!sheet || parts.some(function (p) { return !p; })) return null;
     function add(k) { return parts.reduce(function (n, p) { return n + (p[k] || 0); }, k === 'points' ? sheet.points : 0); }
+    /* Goethe A2 rounds the raw points of Schreiben and Sprechen before anything else. */
+    var raw = rounded(add('points'), mod.rounding);
     return {
       self: !auto,
       parts: parts, right: auto ? add('right') : null, total: auto ? add('total') : null,
-      raw: add('points'), rawMax: mod.rawMax,
-      points: add('points') * mod.factor, max: mod.rawMax * mod.factor,
-      floorMet: add('points') >= (mod.min || 0), floor: mod.min || 0
+      raw: raw, rawMax: mod.rawMax,
+      points: raw * mod.factor, max: mod.rawMax * mod.factor,
+      floorMet: raw >= (mod.min || 0), floor: mod.min || 0
     };
   }
 
@@ -159,7 +164,7 @@
     return spec.groups.map(function (g) {
       var have = g.modules.filter(function (m) { return scores[m]; });
       var sum = have.reduce(function (n, m) { return n + scores[m].points; }, 0);
-      var points = g.rounding === 'nearest' ? Math.round(sum) : sum;
+      var points = rounded(sum, g.rounding);
       var floorFailed = have.some(function (m) { return !scores[m].floorMet; });
       var open = g.modules.filter(function (m) { return !scores[m]; });
       var status = floorFailed ? 'fail'
@@ -184,7 +189,7 @@
      passed; null until all of them are marked. */
   function overall(spec, list) {
     if (!spec.overall || list.some(function (v) { return v.open.length; })) return null;
-    var points = list.reduce(function (n, v) { return n + v.points; }, 0);
+    var points = rounded(list.reduce(function (n, v) { return n + v.points; }, 0), spec.overall.rounding);
     var pass = points >= spec.overall.pass && list.every(function (v) { return v.status === 'pass'; });
     return { points: points, max: spec.overall.max, pass: pass, grade: pass ? band(spec.overall.grades, points) : null };
   }

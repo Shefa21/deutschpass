@@ -7,6 +7,7 @@
     "ref-za2": { "title": "ÖSD Zertifikat A2, Modellsatz", "file": "references/ZA2_Modellsatz.zip" },
     "goethe-a1-dfb": { "title": "Durchführungsbestimmungen Start Deutsch 1", "date": "2025-09-01", "url": "https://lansad.unistra.fr/websites/lge/LANSAD/CERTIFICATIONS/Cellule_de_certifications_en_langues/Durchfuehrungsbestimmungen_A1_Start_Deutsch_1.pdf" },
     "goethe-a2-ms": { "title": "Goethe-Zertifikat A2, Modellsatz Erwachsene", "date": "2015-2016", "url": "https://goethe.szczecin.pl/wp-content/uploads/2019/01/A2_Modellsatz_Erwachsene.pdf" },
+    "goethe-a2-dfb": { "title": "Durchführungsbestimmungen Goethe-Zertifikat A2", "date": "2025-09-01", "url": "https://www.goethe.de/pro/relaunch/prf/de/Durchfuehrungsbestimmungen_A2.pdf" },
     "goethe-b-dfb": { "title": "Durchführungsbestimmungen Goethe-Zertifikat B1 und B2", "date": "2025-09-01", "url": "https://www.unifr.ch/centredelangues/fr/assets/public/documents/Goethe/DFB_Sept25_DE_FR.pdf" },
     "goethe-b2-ms": { "title": "Goethe-Zertifikat B2, Modellsatz Erwachsene, Vs1.5", "date": "2026-04-16", "url": "https://www.goethe.de/pro/relaunch/prf/materialien/B2/b2_modellsatz_erwachsene.pdf" },
     "goethe-b2-dfb": { "title": "Durchführungsbestimmungen Goethe-Zertifikat B2", "date": "2025-09-01", "url": "https://www.goethe.de/pro/relaunch/prf/de/Durchfuehrungsbestimmungen_B2.pdf" },
@@ -291,7 +292,7 @@
     },
     "goethe-a2": {
       "body": "goethe", "level": "A2", "name": "Goethe-Zertifikat A2",
-      "sources": ["goethe-a2-ms"],
+      "sources": ["goethe-a2-ms", "goethe-a2-dfb"],
       "order": ["lesen", "hoeren", "schreiben", "sprechen"],
       "dictionary": false, "regionalGerman": false,
       "unverified": [],
@@ -299,6 +300,8 @@
         { "id": "written", "label": "Schriftlicher Teil", "modules": ["lesen", "hoeren", "schreiben"], "max": 75, "pass": 45, "rounding": "none" },
         { "id": "oral", "label": "Sprechen", "modules": ["sprechen"], "max": 25, "pass": 15, "rounding": "none" }
       ],
+      "overall": { "max": 100, "pass": 60, "rounding": "nearest",
+        "grades": [{ "min": 90, "label": "Sehr gut" }, { "min": 80, "label": "Gut" }, { "min": 70, "label": "Befriedigend" }, { "min": 60, "label": "Ausreichend" }] },
       "modules": {
         "lesen": { "minutes": 30, "rawMax": 20, "factor": 1.25, "min": 0, "parts": [
           { "id": "l1", "type": "multiple_choice", "items": 5, "options": 3, "score": { "kind": "perItem", "points": 1 } },
@@ -312,11 +315,11 @@
           { "id": "h3", "type": "multiple_choice", "items": 5, "options": 3, "plays": 1, "score": { "kind": "perItem", "points": 1 } },
           { "id": "h4", "type": "yes_no", "items": 5, "plays": 2, "score": { "kind": "perItem", "points": 1 } }
         ] },
-        "schreiben": { "minutes": 30, "rawMax": 20, "factor": 1.25, "min": 0, "parts": [
+        "schreiben": { "minutes": 30, "rawMax": 20, "rounding": "nearest", "factor": 1.25, "min": 0, "parts": [
           { "id": "s1", "type": "writing", "words": { "target": 20, "upTo": 30 }, "score": { "kind": "rubric", "rubric": "goethe-a2-writing" } },
           { "id": "s2", "type": "writing", "words": { "target": 30, "upTo": 40 }, "score": { "kind": "rubric", "rubric": "goethe-a2-writing" } }
         ] },
-        "sprechen": { "minutes": 15, "prepMinutes": 0, "setting": "pair", "rawMax": 25, "factor": 1, "min": 0,
+        "sprechen": { "minutes": 15, "prepMinutes": 0, "setting": "pair", "rawMax": 25, "rounding": "nearest", "factor": 1, "min": 0,
           "moduleRubric": "goethe-a2-pronunciation", "parts": [
           { "id": "p1", "type": "speaking", "score": { "kind": "rubric", "rubric": "goethe-a2-speaking-1" } },
           { "id": "p2", "type": "speaking", "score": { "kind": "rubric", "rubric": "goethe-a2-speaking-23" } },

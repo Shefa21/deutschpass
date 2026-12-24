@@ -361,10 +361,11 @@
     [/^Fehler wiederholen \((\d+)\)$/, function () { return 'Retry your mistakes'; }],
     [/^Restzeit für /, function () { return 'time left'; }],
     [/^Gesamt: ([\d,]+) von (\d+) Punkten · (.+)$/, function (m) {
-      return 'Total: ' + m[1].replace(',', '.') + ' of ' + m[2] + ' points · ' + (/^nicht/.test(m[3]) ? 'not passed' : 'passed');
+      return 'Total: ' + m[1].replace(',', '.') + ' of ' + m[2] + ' points · ' + (/^nicht/.test(m[3]) ? 'not passed'
+        : 'passed' + (/^sehr gut/.test(m[3]) ? ', very good' : /^gut/.test(m[3]) ? ', good' : /^befriedigend/.test(m[3]) ? ', satisfactory' : ''));
     }],
-    [/^(Schriftliche Prüfung|Mündliche Prüfung|Gesamt|Lesen|Hören|Schreiben|Sprechen): ([\d,]+) von (\d+) Punkten(.*)$/, function (m) {
-      var name = { 'Schriftliche Prüfung': 'Written exam', 'Mündliche Prüfung': 'Oral exam', Gesamt: 'Total', Lesen: 'Reading', 'Hören': 'Listening', Schreiben: 'Writing', Sprechen: 'Speaking' }[m[1]];
+    [/^(Schriftliche Prüfung|Schriftlicher Teil|Mündliche Prüfung|Gesamt|Lesen|Hören|Schreiben|Sprechen): ([\d,]+) von (\d+) Punkten(.*)$/, function (m) {
+      var name = { 'Schriftliche Prüfung': 'Written exam', 'Schriftlicher Teil': 'Written part', 'Mündliche Prüfung': 'Oral exam', Gesamt: 'Total', Lesen: 'Reading', 'Hören': 'Listening', Schreiben: 'Writing', Sprechen: 'Speaking' }[m[1]];
       var rest = m[4];
       return name + ': ' + m[2].replace(',', '.') + ' of ' + m[3] + ' points' + (/nicht bestanden \(Mindest/.test(rest) ? ' · not passed: one part is below its minimum'
         : /nicht bestanden/.test(rest) ? ' · not passed' : /bestanden ✓/.test(rest) ? ' · passed ✓'

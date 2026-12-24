@@ -12,7 +12,7 @@ preparation time, and ÖSD's pass mark is **not** 60% at every level.
 | Exam | Passed when | Subtest floors | Sources |
 |---|---|---|---|
 | Goethe A1 | 60 of 100 overall, all parts taken | none | [G1] |
-| Goethe A2 | written 45 of 75 **and** oral 15 of 25 | none | [G2] |
+| Goethe A2 | written 45 of 75 **and** oral 15 of 25 | none | [G2] [G6] |
 | Goethe B1, B2 | 60 of 100 in **each** module, no compensation | n/a | [G3] [G5] |
 | ÖSD A1 | written 38 of 75 **and** oral 12 of 25 | Lesen 6/30, Hören 6/30, Schreiben 4/15 | [O1] [O2] |
 | ÖSD A2 | written 35 of 70 **and** oral 10 of 20 | Lesen 5/25, Hören 6/30, Schreiben 3/15 | [O3] [O4] |
@@ -51,7 +51,7 @@ Goethe A1: the app runs Lesen and Schreiben on one shared 45-minute clock in a f
 | Exam | Recommended order | Breaks in the rules |
 |---|---|---|
 | Goethe A1 | Hören, Lesen, Schreiben, Sprechen | none between the written parts |
-| Goethe A2 | Lesen, Hören, Schreiben, Sprechen | not stated; the app says to ask the centre |
+| Goethe A2 | Lesen, Hören, Schreiben, Sprechen | none between the written parts, 90 minutes in one go [G6] |
 | B1 (both), Goethe B2 | Lesen, Hören, Schreiben, Sprechen | at least 15 minutes between written modules |
 | ÖSD A1, A2 | Lesen, Hören, Schreiben, Sprechen | an optional short one after Hören |
 | ÖSD B1 Österreich | Lesen, Hören, Schreiben, Sprechen | about 15 minutes after Hören, recommended |
@@ -84,6 +84,10 @@ Both exams must be passed. A total above the pass mark does not make up for a fa
 | Sprechen 1 / 2 / 3 | Introduce yourself / ask and answer / make requests | 3 / 6 / 6 points | |
 
 ### Goethe A2 (Lesen, Hören, Schreiben: raw points × 1.25)
+
+Rounding [G6]: Schreiben to a whole number **before** × 1.25; Sprechen to a whole number; then the total. A half
+goes up. The rules round no other subtotal, so 44.75 in the written part is still a fail. Grades are for the
+total only: 90 sehr gut, 80 gut, 70 befriedigend, 60 ausreichend.
 
 | Part | Task | Items | Plays |
 |---|---|---|---|
@@ -248,14 +252,10 @@ Under half the words, or off topic, is E for Erfüllung, and then the text gets 
 
 ## Not confirmed
 
-These are empty in `specs.json`. The app won't offer a timed full mock for an exam while
-anything on this list affects it.
+Nothing at the moment. A missing rule goes on this list and into `unverified` in `specs.json`; the app
+won't offer a timed full mock for that exam until it is confirmed.
 
-| Exam | Missing |
-|---|---|
-| Goethe A2 | Whether there are breaks |
-
-Every exam here has a model test, and apart from the line above complete rules: Goethe A1, A2, B1 and B2,
+Every exam here has a model test and complete rules: Goethe A1, A2, B1 and B2,
 and ÖSD A1, A2, B1, B1 Österreich and B2. Goethe B1 and ÖSD B1 share one test, because it is the same paper.
 
 ## C1 and C2, for later
@@ -279,15 +279,13 @@ sheets, and the Goethe C1 and C2 papers are still missing.
   brochure and the April 2025 marking sheet [O9] say 4 of 10 on task 2. The app follows the newest one.
 - **ÖSD A1 marking sheets.** The app uses the 2025 sheets [O9] [O10]. Newer versions may exist, but
   could not be downloaded when this was checked.
-- **Module order.** Only Goethe A1 recommends Hören first [G1]. Goethe A2 has Lesen, Hören, Schreiben,
-  Sprechen in its paper [G2]; the rules for Goethe B1 and B2 [G3] and all ÖSD levels [O2, O4, O6, O8]
-  recommend Lesen, Hören, Schreiben. Exam centres may change the order.
+- **Module order.** Only Goethe A1 recommends Hören first [G1]. The rules for Goethe A2 [G6], Goethe B1
+  and B2 [G3] and all ÖSD levels [O2, O4, O6, O8] recommend Lesen, Hören, Schreiben. Exam centres may change the order.
 - **Exam day.** The checklist in the drawer uses the same documents: photo ID, phones and watches handed
-  in, non-erasable pens, a dictionary only at ÖSD B2, and the breaks (Goethe A1 none; Goethe B1/B2 and
+  in, non-erasable pens, a dictionary only at ÖSD B2, and the breaks (Goethe A1 and A2 none; Goethe B1/B2 and
   ÖSD B1 at least 15 minutes between modules; ÖSD B2 at least 15 minutes after Hören; ÖSD A1/A2 an
-  optional one after Hören). Goethe A2 breaks are not confirmed, so the app says to ask the centre.
-  Arriving about 30 minutes early, the invitation and the water bottle come from pages of single Goethe
-  exam centres.
+  optional one after Hören). Arriving about 30 minutes early, the invitation and the water bottle come
+  from pages of single Goethe exam centres.
 - **ÖSD B2 floors.** Older papers and websites say 7 for Lesen and Hören. The June 2026 score
   sheet says 10.
 - **Goethe A1 Sprechen 2 and 3.** The paper gives full, half or no points for each part. The app
@@ -309,6 +307,7 @@ C1 and C2. It is git-ignored because the papers are copyrighted. Practice items 
 [G3]: https://www.unifr.ch/centredelangues/fr/assets/public/documents/Goethe/DFB_Sept25_DE_FR.pdf
 [G4]: https://www.goethe.de/pro/relaunch/prf/materialien/B2/b2_modellsatz_erwachsene.pdf
 [G5]: https://www.goethe.de/pro/relaunch/prf/de/Durchfuehrungsbestimmungen_B2.pdf
+[G6]: https://www.goethe.de/pro/relaunch/prf/de/Durchfuehrungsbestimmungen_A2.pdf
 [O1]: https://osd.at/wp-content/uploads/2026/08/ZA1-GB_Ver.3.0_05_06_26.pdf
 [O2]: https://www.osd.at/wp-content/uploads/2023/09/ZA1-Durchfuhrungsbestimmungen_10_2023.pdf
 [O3]: https://osd.at/wp-content/uploads/2026/08/ZA2-GB_Ver.3.0_05_06_26.pdf

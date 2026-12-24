@@ -846,6 +846,28 @@ it('a perfect Goethe A2 paper scores 25 in every module and passes both exams', 
   window.GG.Diagnosis.rulePlan(p, { now: 0, mistakes: 0 });
 });
 
+it('Goethe A2 rounds writing, speaking and the total as the rules say', () => {
+  const at = (m, self, wrong = 0) => {
+    const a = a2answers();
+    for (const k of Object.keys(a).filter(k => (m === 'lesen' ? /^l/ : /^h/).test(k)).slice(0, wrong)) delete a[k];
+    return a2score(m, a, { ...a2best, ...self });
+  };
+  // 14.5 of 25 in speaking is 15, a pass; 14 is not.
+  const half = { 'p1:task': 1.5, 'p1:language': 1, 'p2:task': 2, 'p2:language': 2, 'p3:task': 2, 'p3:language': 2 };
+  const oral = pron => at('sprechen', { ...half, 'sprechen:pronunciation': pron });
+  assert.equal(oral(3.5).points, 14);
+  assert.equal(at('sprechen', { ...half, 'p1:language': 1.5, 'sprechen:pronunciation': 3.5 }).points, 15, '14.5 goes up');
+  assert.equal(G.verdicts(a2spec, { sprechen: at('sprechen', { ...half, 'p1:language': 1.5, 'sprechen:pronunciation': 3.5 }) })[1].status, 'pass');
+  assert.equal(G.verdicts(a2spec, { sprechen: oral(3.5) })[1].status, 'fail');
+  // Writing: 3.5 + 5 + 5 + 5 = 18.5, rounded to 19 before the factor.
+  assert.equal(at('schreiben', { 's1:task': 3.5 }).points, 23.75);
+  // The written part itself is not rounded: 44.75 of 75 fails, whatever the total is.
+  const two = (written, spoken) => [{ points: written, open: [], status: written >= 45 ? 'pass' : 'fail' }, { points: spoken, open: [], status: 'pass' }];
+  assert.equal(G.overall(a2spec, two(44.75, 25)).pass, false);
+  assert.deepEqual([[45, 15], [68.75, 21], [68.25, 21], [54.5, 15]].map(x => { const o = G.overall(a2spec, two(...x)); return [o.points, o.grade.label]; }),
+    [[60, 'Ausreichend'], [90, 'Sehr gut'], [89, 'Gut'], [70, 'Befriedigend']]);
+});
+
 it('Goethe A2 writing: under half the words, or 0 for the task, scores 0', () => {
   const points = (n1, n2, self = a2best) => a2score('schreiben', a2answers(n1, n2), self)?.parts.map(p => p.points);
   assert.deepEqual([...points(10, 15)], [10, 10]);
@@ -1236,7 +1258,8 @@ it('every drill answer is one of its options, and saved keys do not clash', () =
 it('the exam-day checklist covers every exam, and modules run in the official order', () => {
   const d = window.GG.guide.examDay;
   for (const k of ['bring', 'arrive', 'breaks', 'time']) assert.ok(d[k][2].length >= 5 && [...d[k][2]].every(filled), k);
-  for (const id of Object.keys(d.pause)) assert.ok(specs.exams[id], id);
+  assert.deepEqual(Object.keys(d.pause).sort(), Object.keys(specs.exams).sort(), 'every exam says whether there are breaks');
+  assert.match(d.pause['goethe-a2'], /no break/);
   for (const id of Object.keys(specs.exams)) {
     const first = S.timetable(S.resolveSpec(specs, id), true)[0].modules[0];
     assert.equal(first, id === 'goethe-a1' ? 'hoeren' : 'lesen', id);

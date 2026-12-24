@@ -141,6 +141,7 @@
       /* What the rules say about breaks, by exam. */
       pause: {
         'goethe-a1': 'There is no break between the written parts.',
+        'goethe-a2': 'There is no break between the written parts: Lesen, Hören and Schreiben take 90 minutes in one go.',
         'goethe-b1': 'At least 15 minutes of break between the written modules. You can also take the modules on their own.',
         'goethe-b2': 'At least 15 minutes of break between the written modules. You can also take the modules on their own.',
         'oesd-a1': 'A short break after Hören is possible.',

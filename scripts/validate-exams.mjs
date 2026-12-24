@@ -69,10 +69,14 @@ export function validateSpecs(specs) {
     const needGap = (path, why) => { if (!gaps.includes(path)) err(key, `${why}, so "${path}" must be in unverified`); };
     if (exam.dictionary === null) needGap('dictionary', 'dictionary is null');
 
+    const rounding = (at, o) => { if (o && o.rounding !== undefined && !['nearest', 'none'].includes(o.rounding)) err(at, `unknown rounding "${o.rounding}"`); };
+    rounding(`${key} overall`, exam.overall);
+    for (const g of exam.groups) rounding(`${key} group ${g.id}`, g);
     for (const m of MODULES) {
       const mod = exam.modules[m];
       if (!mod) { err(key, `module ${m} is missing`); continue; }
       const at = `${key}.${m}`;
+      rounding(at, mod);
       if (!(mod.minutes > 0)) err(at, 'minutes must be above 0');
       if (mod.min > mod.rawMax) err(at, 'floor is above the maximum');
       if (m === 'sprechen' && mod.prepMinutes === null) needGap('modules.sprechen.prepMinutes', 'prepMinutes is null');
