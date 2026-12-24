@@ -423,11 +423,16 @@ window.GG = window.GG || {};
     var out = list.filter(function (x) { return lv.indexOf(x.l) !== -1; });
     return out.length ? out : list;
   }
+  /* Vocabulary never falls back to another level: an A1 learner only gets A1 words. */
+  function levelWords() {
+    var lv = activeLevels();
+    return GG.data.vokabeln.filter(function (v) { return lv.indexOf(v.l) !== -1; });
+  }
 
   GG.el = el; GG.clear = clear; GG.shuffle = shuffle; GG.pick = pick;
   GG.today = today; GG.ymd = ymd; GG.shiftDay = shiftDay;
   GG.normalize = normalize; GG.answerMatches = answerMatches;
   GG.dayTotals = dayTotals; GG.storageKeys = KEY; GG.saveRaw = save;
   GG.Store = Store; GG.SRS = SRS; GG.Sound = Sound; GG.Speech = Speech;
-  GG.activeLevels = activeLevels; GG.byLevel = byLevel;
+  GG.activeLevels = activeLevels; GG.byLevel = byLevel; GG.levelWords = levelWords;
 })(window.GG);

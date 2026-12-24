@@ -31,6 +31,17 @@
   /* ====================================================================== *
    * 1. VOKABELN - spaced repetition flashcards
    * ====================================================================== */
+  /* No words at the chosen level: only when the word lists did not load. */
+  function noWords(root) {
+    clear(root);
+    var c = card('center');
+    c.appendChild(el('h2', '', 'Keine Wörter geladen'));
+    c.appendChild(el('p', 'muted', 'Die Wortliste für dein Niveau fehlt. Prüfe die Verbindung und lade die Seite neu.'));
+    c.appendChild(button('Neu laden', 'btn primary', function () { location.reload(); }));
+    root.appendChild(c);
+    GG.Juice.progress(0);
+  }
+
   /* The browser's speech recognition, where it has one. */
   function Recognition() { return window.SpeechRecognition || window.webkitSpeechRecognition || null; }
 
@@ -42,6 +53,7 @@
       this.root = root;
       this.browsing = false;
       var all = this.chosen(), self = this;
+      if (!all.length) { this.queue = []; noWords(root); return; }
       this.extra = false;
       /* Weak words are practised whether or not they are due today. */
       var weak = Store.settings.vocabWeak;
@@ -62,7 +74,7 @@
 
     weakWords: function () {
       var self = this;
-      return GG.byLevel(GG.data.vokabeln).filter(function (v) { return GG.Words.weak(Store.progress[self.idOf(v)]); });
+      return GG.levelWords().filter(function (v) { return GG.Words.weak(Store.progress[self.idOf(v)]); });
     },
     /* All words of the levels, or only the weak ones. The switch turns itself
        off when no weak word is left. */
@@ -72,7 +84,7 @@
         if (weak.length) return weak;
         Store.setSetting('vocabWeak', false);
       }
-      return GG.byLevel(GG.data.vokabeln);
+      return GG.levelWords();
     },
 
     /* The words of the chosen topic and type; everything if that leaves none. */
@@ -174,7 +186,7 @@
         var hits = GG.Words.search(words, search.value);
         clear(list);
         info.textContent = hits.length ? hits.length + (hits.length === 1 ? ' word' : ' words') : 'No word found' +
-          (words.length < GG.byLevel(GG.data.vokabeln).length ? ' with these filters. Try "All topics" and "All word types".' : '. Check the spelling, or try the English word.');
+          (words.length < GG.levelWords().length ? ' with these filters. Try "All topics" and "All word types".' : '. Check the spelling, or try the English word.');
         hits.slice(0, shown).forEach(function (h) { list.appendChild(row(h.word, h.note)); });
         if (hits.length > shown) {
           list.appendChild(button('Show more', 'btn ghost', function () { shown += 100; draw(); }));
@@ -405,13 +417,14 @@
 
     mount: function (root) {
       this.root = root;
-      this.nouns = GG.byLevel(GG.data.vokabeln).filter(function (v) { return v.a && v.num !== 'pl'; });
+      this.nouns = GG.levelWords().filter(function (v) { return v.a && v.num !== 'pl'; });
       this.state = 'idle';
+      if (!this.nouns.length) { this.state = 'empty'; noWords(root); return; }
       GG.Juice.progress(0);
       this.renderIdle();
     },
     unmount: function () { clearInterval(this.timer); this.timer = null; clearTimeout(this.wait); },
-    idOf: function (v) { return 'a:' + v.w; },
+    idOf: function (v) { return 'a:' + GG.Words.key(v); },
 
     renderIdle: function () {
       var root = this.root, self = this;

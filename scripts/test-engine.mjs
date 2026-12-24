@@ -498,45 +498,53 @@ it('every model test instruction has English help', () => {
   }
 });
 
-// ---- the A1 word list ----
+// ---- the A1, A2 and B1 word lists ----
 const a1 = JSON.parse(read('src/data/words/a1.json'));
+const a2 = JSON.parse(read('src/data/words/a2.json'));
+const b1 = JSON.parse(read('src/data/words/b1.json'));
+const every = [...a1.words, ...a2.words, ...b1.words];
 const key = v => v.id ?? v.w;
 const list = (words, bad) => assert.deepEqual(words.filter(bad).map(key), []);
-const ofPos = pos => a1.words.filter(v => v.pos === pos);
 const filled = v => typeof v === 'string' && v.trim() !== '';
 
-it('A1 words: every entry has a meaning, an example, a known topic and type', () => {
-  const topics = new Set(a1.topics.map(t => t.id));
-  list(a1.words, v => !filled(v.w) || !filled(v.en) || !filled(v.ex) || !filled(v.exEn) || v.l !== 'A1');
-  list(a1.words, v => !topics.has(v.t) || !['noun', 'verb', 'adjective', 'other'].includes(v.pos));
-  list(a1.words, v => window.GG.Words.kind(v) !== v.pos);
-  for (const t of topics) assert.ok(a1.words.some(v => v.t === t), `empty topic ${t}`);
-});
+for (const { level, words } of [a1, a2, b1]) {
+  const ofPos = pos => words.filter(v => v.pos === pos);
 
-it('A1 nouns: article, plural (or a reason for none), genitive, rule and trick', () => {
-  list(ofPos('noun'), v => !['der', 'die', 'das'].includes(v.a) && !v.noart);
-  list(ofPos('noun'), v => !filled(v.pl) && !['sg', 'pl'].includes(v.num));
-  list(ofPos('noun'), v => v.num !== 'pl' && !filled(v.gen));
-  list(ofPos('noun'), v => !filled(v.rule) || !filled(v.trick));
-  list(ofPos('noun'), v => v.w[0] !== v.w[0].toUpperCase());
-});
+  it(`${level} words: every entry has a meaning, an example, a known topic and type`, () => {
+    const topics = new Set(a1.topics.map(t => t.id));
+    list(words, v => !filled(v.w) || !filled(v.en) || !filled(v.ex) || !filled(v.exEn) || v.l !== level);
+    list(words, v => !topics.has(v.t) || !['noun', 'verb', 'adjective', 'other'].includes(v.pos));
+    list(words, v => window.GG.Words.kind(v) !== v.pos);
+    for (const t of topics) assert.ok(words.some(v => v.t === t), `empty topic ${t}`);
+  });
 
-it('A1 nouns: the ending rules agree with the articles', () => {
-  const must = [[/(ung|heit|keit|schaft|ion)$/, 'die'], [/chen$/, 'das']];
-  for (const [ending, article] of must) list(ofPos('noun'), v => v.num !== 'pl' && ending.test(v.w) && v.a !== article && v.w !== 'Kuchen');
-});
+  it(`${level} nouns: article, plural (or a reason for none), genitive, rule and trick`, () => {
+    list(ofPos('noun'), v => !['der', 'die', 'das'].includes(v.a) && !v.noart);
+    list(ofPos('noun'), v => !filled(v.pl) && !['sg', 'pl'].includes(v.num));
+    list(ofPos('noun'), v => v.num !== 'pl' && !filled(v.gen));
+    list(ofPos('noun'), v => !filled(v.rule) || !filled(v.trick));
+    list(ofPos('noun'), v => v.w[0] !== v.w[0].toUpperCase());
+  });
 
-it('A1 verbs: all three forms, matching helper verb, and a type', () => {
-  list(ofPos('verb'), v => !v.forms || !['er', 'praet', 'perf'].every(k => filled(v.forms[k])));
-  list(ofPos('verb'), v => !v.forms.perf.startsWith(v.aux === 'sein' ? 'ist ' : 'hat '));
-  list(ofPos('verb'), v => !['regular', 'irregular', 'mixed', 'modal'].includes(v.kind));
-  list(ofPos('verb'), v => !!v.refl !== v.w.startsWith('sich '));
-});
+  it(`${level} nouns: the ending rules agree with the articles`, () => {
+    const must = [[/(ung|heit|keit|schaft|ion|tät)$/, 'die'], [/chen$/, 'das']];
+    for (const [ending, article] of must) list(ofPos('noun'), v => v.num !== 'pl' && ending.test(v.w) && v.a !== article && !['Kuchen', 'Knochen', 'Stadion'].includes(v.w));
+    // "Compound nouns take the article of the last part: der Plan."
+    list(ofPos('noun'), v => { const m = /last part: (der|die|das) /.exec(v.rule); return m && m[1] !== v.a; });
+  });
 
-it('A1 verbs agree with the conjugation tables', () => {
+  it(`${level} verbs: all three forms, matching helper verb, and a type`, () => {
+    list(ofPos('verb'), v => !v.forms || !['er', 'praet', 'perf'].every(k => filled(v.forms[k])));
+    list(ofPos('verb'), v => !v.forms.perf.startsWith(v.aux === 'sein' ? 'ist ' : 'hat '));
+    list(ofPos('verb'), v => !['regular', 'irregular', 'mixed', 'modal'].includes(v.kind));
+    list(ofPos('verb'), v => !!v.refl !== v.w.startsWith('sich '));
+  });
+}
+
+it('A1, A2 and B1 verbs agree with the conjugation tables', () => {
   vm.runInContext('window.GG.data = {}; var GG = window.GG;' + read('data/verben.js'), sandbox);
   for (const t of window.GG.data.verben) {
-    const v = ofPos('verb').find(x => x.w === t.inf);
+    const v = every.find(x => x.pos === 'verb' && x.w === t.inf);
     if (!v) continue;
     assert.equal(v.forms.perf, `${t.aux === 'sein' ? 'ist' : 'hat'} ${t.pp}`, v.w);
     assert.equal(v.forms.er, t.pres[2], v.w);
@@ -544,23 +552,45 @@ it('A1 verbs agree with the conjugation tables', () => {
   }
 });
 
-it('A1 words: no duplicate keys, words, meanings or examples', () => {
+it('A1, A2 and B1 words: no duplicate keys, meanings or examples, also across the lists', () => {
   const none = (name, of) => {
     const seen = new Set();
-    list(a1.words, v => seen.size === seen.add(of(v)).size);
+    list(every, v => seen.size === seen.add(of(v)).size);
   };
   none('key', key);
   none('meaning', v => v.en.toLowerCase());
   none('example', v => v.ex);
 });
 
-it('A1 replaces the same word at other levels and keeps progress keys', () => {
+it('the word lists replace the same word at other levels and keep progress keys', () => {
   vm.runInContext(read('data/vokabeln.js'), sandbox);
   const rest = window.GG.data.vokabeln;
-  assert.ok(!rest.some(v => v.l === 'A1'));
-  assert.equal(window.GG.Words.merge(rest, a1.words).length, rest.length + a1.words.length, 'a word is at two levels');
+  assert.ok(rest.every(v => v.l === 'B2'));
+  const all = window.GG.Words.merge(rest, every);
+  assert.equal(all.length, rest.length + every.length, 'a word is at two levels');
+  list([...rest], v => every.some(x => key(x) === key(v)));
   // Keys saved by earlier versions.
   for (const w of ['Haus', 'sein', 'aufstehen', 'gern', 'E-Mail', 'sich freuen', 'Problem']) assert.ok(a1.words.some(v => key(v) === w), w);
+  for (const w of ['Ausbildung', 'Besprechung', 'Umwelt', 'Erlebnis', 'vorschlagen', 'sich interessieren', 'sich erinnern', 'sich bewerben',
+    'entscheiden', 'funktionieren', 'gemütlich', 'ähnlich', 'trotzdem', 'ungefähr', 'sich beschweren', 'kostenlos']) assert.ok(a2.words.some(v => key(v) === w), w);
+  for (const w of ['Voraussetzung', 'Verantwortung', 'Ausbildungsstelle', 'Arbeitgeber', 'Vertrauen', 'sich gewöhnen', 'sich verhalten', 'berücksichtigen',
+    'zusammenfassen', 'zuverlässig', 'umweltfreundlich', 'allerdings', 'jedenfalls', 'Auswahl', 'Gewohnheit', 'hinweisen']) assert.ok(b1.words.some(v => key(v) === w), w);
+});
+
+it('vocabulary stays at the chosen level, even when a list did not load', () => {
+  const setLevels = levels => { window.GG.Store.settings.levels = levels; };
+  const before = window.GG.Store.settings.levels, rest = window.GG.data.vokabeln;
+  window.GG.data.vokabeln = window.GG.Words.merge(rest, every);
+  setLevels(['A1']);
+  assert.equal(window.GG.levelWords().length, a1.words.length);
+  setLevels(['B1']);
+  assert.equal(window.GG.levelWords().length, b1.words.length);
+  setLevels(['A1', 'A2', 'B1']);
+  assert.equal(window.GG.levelWords().length, every.length);
+  window.GG.data.vokabeln = rest;
+  setLevels(['A1']);
+  assert.equal(window.GG.levelWords().length, 0, 'no words of another level');
+  setLevels(before);
 });
 
 it('topic and type filters', () => {

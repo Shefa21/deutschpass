@@ -4,9 +4,9 @@
   'use strict';
   var el = GG.el;
 
-  /* For nouns without their own note (A2 to B2). */
+  /* For nouns without their own note (B2). */
   var ENDINGS = [
-    [/(ung|heit|keit|schaft|ion|tät)$/, 'die', 'are always die'], [/(ik|ur|enz|anz|ei)$/, 'die', 'are nearly always die'],
+    [/(ung|heit|keit|schaft|tät)$/, 'die', 'are always die'], [/(ion|ik|ur|enz|anz|ei)$/, 'die', 'are nearly always die'],
     [/(chen|lein)$/, 'das', 'are always das'], [/(um|ment)$/, 'das', 'are nearly always das'],
     [/(ling|ismus)$/, 'der', 'are always der'], [/(er)$/, 'der', 'for people and tools are der'],
     [/(e)$/, 'die', 'are usually die']

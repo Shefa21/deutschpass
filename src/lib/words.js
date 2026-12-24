@@ -1,4 +1,4 @@
-/* words.js - loads the A1 word list and puts it in front of the other levels.
+/* words.js - loads the A1, A2 and B1 word lists and puts them in front of the B2 words.
    Everything else keeps reading GG.data.vokabeln. */
 (function (GG) {
   'use strict';
@@ -20,12 +20,14 @@
   }
 
   function load() {
-    return fetch('src/data/words/a1.json').then(function (r) {
-      if (!r.ok) throw new Error('words: HTTP ' + r.status);
-      return r.json();
-    }).then(function (d) {
-      topics = d.topics;
-      GG.data.vokabeln = merge(GG.data.vokabeln, d.words);
+    return Promise.all(['a1', 'a2', 'b1'].map(function (level) {
+      return fetch('src/data/words/' + level + '.json').then(function (r) {
+        if (!r.ok) throw new Error('words ' + level + ': HTTP ' + r.status);
+        return r.json();
+      });
+    })).then(function (lists) {
+      topics = lists[0].topics; /* all lists use the same topics */
+      GG.data.vokabeln = merge(GG.data.vokabeln, [].concat.apply([], lists.map(function (l) { return l.words; })));
     });
   }
 

@@ -31,7 +31,7 @@
   }
 
   function dueCount() {
-    var ids = GG.byLevel(GG.data.vokabeln).map(function (v) { return 'v:' + GG.Words.key(v); });
+    var ids = GG.levelWords().map(function (v) { return 'v:' + GG.Words.key(v); });
     return SRS.dueCount(ids);
   }
 
@@ -494,7 +494,7 @@
     if (GG.activeLevels().indexOf(level) === -1) Store.setSetting('levels', [level]);
 
     GG.Words.load().catch(function () {
-      var note = el('div', 'notice', 'The A1 word list did not load. Check your connection and reload the page.');
+      var note = el('div', 'notice', 'The word lists did not load. Check your connection and reload the page.');
       note.setAttribute('role', 'alert');
       document.body.appendChild(note);
     }).then(function () { go(route() || 'exam'); });

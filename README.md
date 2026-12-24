@@ -46,10 +46,16 @@ For A1 and A2, a small English line appears under German instructions, buttons a
 mock module is explained in English before it starts. While a mock's clock is running everything is in
 German, as in the exam. Turn it on or off under ⚙ → English help. Questions and texts are not translated.
 
-### Vocabulary: the complete A1 list
+### Vocabulary: the complete A1, A2 and B1 lists
 
-All headwords of the official Goethe A1 list, 798 cards in 17 topics, plus 12 useful extras. Choose a
-topic or a word type above the card, or open **Word list** to search and browse. The search finds a word by
+All headwords of the official Goethe A1, A2 and B1 lists in 17 topics. A1 has 798 cards plus 12 useful extras.
+A2 adds the 673 words that are new at that level, plus 21 extras. B1 adds another 1,820, plus 10 extras,
+and marks the words used only in Austria or Switzerland.
+
+Levels are never mixed on their own: at A1 you only see A1 words. Each word appears once, at the lowest level
+that has it, so to practise everything the B1 exam expects, turn on A1, A2 and B1 together under ⚙.
+
+Choose a topic or a word type above the card, or open **Word list** to search and browse. The search finds a word by
 its English meaning, its German form, its plural or another form (*Häuser*, *gefahren*, *größer*).
 **Practice only weak words** keeps the words you got wrong until you remember them for a week. The back of a card shows
 the forms (plural and genitive; er/sie/es, Präteritum and Perfekt; comparative and superlative), an
@@ -108,14 +114,14 @@ than one under ⚙.
 
 | | A1 | A2 | B1 | B2 |
 |---|---|---|---|---|
-| Wörter | 810 | 51 | 64 | 49 |
+| Wörter | 810 | 694 | 1,830 | 46 |
 | Verben | 34 | 14 | 4 | 12 |
 | Grammatik | 13 | 26 | 20 | 15 |
 | Lesetexte | 4 | 3 | 5 | 3 |
 | Hörtexte | 3 | 3 | 3 | 2 |
 | Prüfungsaufgaben | 4 | 5 | 9 | 6 |
 
-974 words, 64 verbs, 74 grammar items, 26 reading and listening texts carrying
+3,380 words, 64 verbs, 74 grammar items, 26 reading and listening texts carrying
 104 comprehension questions, 24 speaking and writing tasks.
 
 ## Running it locally
@@ -349,20 +355,21 @@ Use it alongside the real thing: the Goethe-Institut publishes **free official
 Work this app daily; do the official model sets under exam conditions in the weeks before
 your date.
 
-The A1 vocabulary covers every headword of the official A1 list; the translations, example sentences,
-rules and memory tricks were written for this app. A2 to B2 are still **curated high-frequency
-subsets**. Words that belong to A1 were moved there, so they no longer appear at A2 or B1.
+The A1, A2 and B1 vocabulary covers every headword of the official lists; the translations, example
+sentences, rules and memory tricks were written for this app. B2 has no official list and is a **curated
+high-frequency subset**. Each word appears once, at the lowest level whose list has it.
 
 ## Adding drill content
 
-**A1 words** live in [`src/data/words/a1.json`](src/data/words/a1.json), one word per line. Edit it, then run
+**A1, A2 and B1 words** live in [`a1.json`](src/data/words/a1.json), [`a2.json`](src/data/words/a2.json) and
+[`b1.json`](src/data/words/b1.json) in `src/data/words/`, one word per line. Edit them, then run
 `node scripts/test-engine.mjs`, which reports missing articles, plurals, verb forms and duplicates.
 
 | Field | Meaning |
 |---|---|
 | `w`, `a`, `pl`, `gen` | Word, article, plural, genitive |
 | `pos`, `p` | `noun`, `verb`, `adjective` or `other`; `p` is the finer type (`prep`, `num`, …) |
-| `t` | Topic, one of the `topics` at the top of the file |
+| `t` | Topic, one of the `topics` at the top of `a1.json` |
 | `en`, `ex`, `exEn` | Meaning, example, translated example |
 | `rule`, `trick` | Nouns: why it has this article, and a memory trick |
 | `num`, `noart` | Nouns: `sg` or `pl` only; used without an article |
@@ -370,15 +377,15 @@ subsets**. Words that belong to A1 were moved there, so they no longer appear at
 | `comp`, `sup` | Comparative and superlative |
 | `f`, `note`, `alt`, `say` | Female form, usage note, other accepted answers, how to read it aloud |
 | `id` | Only for a word spelled like another one: its own progress key |
-| `src` | `list` (official list), `intro` (named only in its introduction) or `extra` |
+| `src` | `list` (official list), `intro` (named only in its introduction or word groups) or `extra` |
 
 The other data files are plain arrays. Append a line and reload — nothing to rebuild.
 
 **`data/vokabeln.js`**
 
 ```js
-{l:"B2",a:"die",w:"Wirtschaft",pl:"",p:"n",en:"economy",
- ex:"Die Wirtschaft wächst langsam.",exEn:"The economy is growing slowly."},
+{l:"B2",a:"die",w:"Vielfalt",pl:"",p:"n",en:"diversity",
+ ex:"Die Vielfalt der Stadt gefällt mir.",exEn:"I like the diversity of the city."},
 ```
 
 | Field | Meaning |
