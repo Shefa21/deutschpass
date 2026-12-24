@@ -30,7 +30,7 @@
     if (!test) return null;
     return {
       test: test,
-      spec: GG.Session.resolveSpec(lib.specs, test.body + '-' + test.level.toLowerCase()),
+      spec: GG.Session.specFor(lib.specs, test),
       rubrics: lib.specs.rubrics
     };
   }
@@ -56,7 +56,7 @@
     GG.ExamHome(root, lib, {
       start: function (test, cfg) {
         GG.Recorder.reset();
-        s = GG.Session.create(test, { mode: cfg.mode, module: cfg.module, timed: cfg.timed, spec: GG.Session.resolveSpec(lib.specs, test.body + '-' + test.level.toLowerCase()) });
+        s = GG.Session.create(test, { mode: cfg.mode, module: cfg.module, timed: cfg.timed, spec: GG.Session.specFor(lib.specs, test) });
         ctx = context(s);
         save(); draw(); window.scrollTo(0, 0);
       },
@@ -398,11 +398,14 @@
     var instant = !s.timed && s.instant;
     var rule = ((ctx.spec.modules[m].parts || []).filter(function (r) { return r.id === part.id; })[0]) || {};
     var slots = {}, players = [];
+    /* With several boxes to tick, the first tick is not the answer yet. */
+    function at(id) { return part.items.filter(function (x) { return x.id === id; })[0]; }
+    function now(id) { return instant && !!s.answers[id] && !GG.Parts.multiple(part, at(id)); }
 
     function fill(item) {
       var slot = slots[item.id];
       clear(slot);
-      if (instant && s.answers[item.id]) slot.appendChild(GG.Parts.feedback(part, item, value(item.id), false));
+      if (now(item.id)) slot.appendChild(GG.Parts.feedback(part, item, value(item.id), false));
     }
 
     var playing;
@@ -420,14 +423,15 @@
     var opts = {
       offset: GG.Parts.offset(ctx.test.modules[m], part),
       value: value,
-      locked: function (id) { return instant && !!s.answers[id]; },
+      locked: now,
+      /* Right or wrong shows only when the module is over: the boxes belong together. */
+      onTicks: function (id, v) { put(id, v); progress(); },
       onAnswer: function (id, v) {
-        if (instant && s.answers[id]) return;
+        if (now(id)) return;
         put(id, v);
         progress();
-        var item = part.items.filter(function (x) { return x.id === id; })[0];
-        fill(item);
-        if (instant) Array.prototype.forEach.call(slots[id].previousSibling.querySelectorAll('button, input'), function (b) { b.disabled = true; });
+        fill(at(id));
+        if (now(id)) Array.prototype.forEach.call(slots[id].previousSibling.querySelectorAll('button, input'), function (b) { b.disabled = true; });
       },
       after: function (item) {
         slots[item.id] = el('div');

@@ -19,6 +19,23 @@
     return { voice: main ? main.voice : null, pitch: other ? 1.1 : 1.2 };
   }
 
+  /* One voice per speaker. A second woman or man gets the next voice of that kind,
+     or the same voice at another pitch. */
+  function cast(lines, list, chosen) {
+    var parts = [];
+    return lines.map(function (l) {
+      var known = parts.filter(function (p) { return p.kind === l.voice && p.name === l.speaker; })[0];
+      if (known) return known.v;
+      var n = parts.filter(function (p) { return p.kind === l.voice && p.name; }).length, v = pickVoice(l.voice, list, chosen);
+      if (n && l.speaker) {
+        var other = list.filter(function (x) { return x.gender === l.voice && x.voice !== v.voice; })[n - 1];
+        v = other ? { voice: other.voice, pitch: 1 } : { voice: v.voice, pitch: v.pitch + (l.voice === 'm' ? -0.2 : 0.2) * n };
+      }
+      parts.push({ kind: l.voice, name: l.speaker, v: v });
+      return v;
+    });
+  }
+
   /* Short sentences: some browsers cut off long utterances. */
   function sentences(text) { return text.match(/[^.!?…]+[.!?…]*\s*/g) || [text]; }
 
@@ -33,8 +50,9 @@
     if (!synth || !window.SpeechSynthesisUtterance) { done(false); return; }
     stop();
     var mine = ++run, list = voices(), chosen = GG.Speech.chosen(), queue = [], started = false, finished = false;
-    lines.forEach(function (l) {
-      var v = pickVoice(l.voice, list, chosen);
+    var voicesFor = cast(lines, list, chosen);
+    lines.forEach(function (l, i) {
+      var v = voicesFor[i];
       sentences(l.text).forEach(function (s) { queue.push({ text: s.trim(), v: v }); });
     });
     function end(ok) {
@@ -62,7 +80,7 @@
   GG.Audio = {
     supported: function () { return !!synth; },
     hasGerman: function () { return voices().length > 0; },
-    pickVoice: pickVoice,
+    pickVoice: pickVoice, cast: cast,
     play: play,
     stop: stop
   };

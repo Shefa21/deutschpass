@@ -29,11 +29,11 @@
         return { level: lv, count: words.filter(function (v) { return v.l === lv; }).length };
       }),
       mocks: lib.tests.map(function (t) {
-        var spec = GG.Session.resolveSpec(lib.specs, t.body + '-' + t.level.toLowerCase());
+        var spec = GG.Session.specFor(lib.specs, t);
         if (GG.Session.blockers(spec, t).length) return null;
         var times = GG.Session.timetable(spec, true);
         return {
-          test: t, name: BODY[t.body] + ' ' + t.level, times: times,
+          test: t, name: t.name || BODY[t.body] + ' ' + t.level, times: times,
           modules: sum(times, function (b) { return b.modules.length; }),
           minutes: sum(times, function (b) { return b.minutes + b.prep; })
         };

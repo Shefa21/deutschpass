@@ -47,7 +47,8 @@ word or test shows up there by itself.
   and Swiss words after you answer.
 
 **Current coverage:** the exam rules in [`src/data/specs.json`](src/data/specs.json) span Goethe and
-ÖSD A1–B2. There are **three model tests so far: Goethe A1, ÖSD A1 and Goethe A2**. The other choices have the drills only.
+ÖSD A1–B2. There are **model tests for every exam except Goethe B2**: Goethe A1, A2 and B1,
+and ÖSD A1, A2, B1, B1 Österreich and B2. Goethe B1 and ÖSD B1 are the same paper. Goethe B2 has the drills only.
 See [`exam-specs.md`](exam-specs.md) for the rules and their sources.
 
 The time targets per part are the app's own estimate where the exam does not set them.

@@ -6,7 +6,7 @@
   function partPoints(part, rubrics) {
     var s = part.score || {};
     if (s.kind === 'perItem') return part.items * s.points;
-    if (s.kind === 'table') return s.table[s.table.length - 1];
+    if (s.kind === 'table' || s.kind === 'cells') return s.table[s.table.length - 1];
     if (s.kind === 'gridRow') return part.items * s.byErrors[0];
     if (s.kind === 'rubric') return (s.rubric ? (rubrics[s.rubric] || {}).max : s.max) || 0;
     return 0;

@@ -1,0 +1,1768 @@
+{
+  "id": "oesd-b2-01",
+  "title": "ÖSD B2 Model Test 1",
+  "body": "oesd",
+  "level": "B2",
+  "modules": {
+    "lesen": {
+      "parts": [
+        {
+          "id": "l1",
+          "type": "multiple_choice",
+          "instructions": "Lesen, Aufgabe 1: Lesen Sie zuerst den Text und lösen Sie dann die 5 Aufgaben. Für jede Aufgabe gibt es nur eine richtige Lösung (A, B oder C).",
+          "texts": [
+            {
+              "id": "l1-t1",
+              "title": "Warum wir wieder mit der Hand schreiben sollten",
+              "body": "Wann haben Sie zuletzt einen Brief geschrieben, einen richtigen, mit Stift und Papier? Die meisten Menschen müssen über diese Frage lange nachdenken. Einkaufslisten stehen heute im Handy, Notizen landen im Laptop, und sogar Geburtstagswünsche werden getippt. In manchen Ländern lernen Kinder die Schreibschrift gar nicht mehr. Braucht man sie überhaupt noch?\n\nDie Psychologin Verena Holzer von der Universität Graz beschäftigt sich seit Jahren mit dieser Frage. In einem ihrer Versuche hörten 120 Studierende denselben Vortrag. Die eine Hälfte schrieb am Computer mit, die andere auf Papier. Wer tippte, hatte am Ende fast doppelt so viel Text. Eine Woche später mussten alle Teilnehmer Fragen zum Vortrag beantworten. Bei einfachen Fakten wie Namen und Jahreszahlen gab es kaum Unterschiede. Sollten die Studierenden jedoch Zusammenhänge erklären, schnitt die Papiergruppe deutlich besser ab.\n\nHolzer hat dafür eine einfache Erklärung. „Am Computer schreibt man mit, ohne nachzudenken, denn die Finger sind schnell genug“, sagt sie. „Mit dem Stift schafft man das nicht. Man muss also schon beim Zuhören entscheiden, was wichtig ist, und es in eigenen Worten festhalten.“ Gerade das Langsame sei der Vorteil. Wer die Notizen vor der Prüfung noch einmal lese, erinnere sich außerdem oft daran, wo auf der Seite etwas gestanden habe. Auf dem Bildschirm fehle diese Hilfe.\n\nNicht alle Fachleute teilen diese Begeisterung. Der Lehrer und Schulbuchautor Tobias Renner hält es für falsch, die beiden Techniken gegeneinander auszuspielen. In seiner Schule in Wels schreiben die Kinder zuerst mit der Hand, ab der dritten Klasse lernen sie zusätzlich das Tippen mit zehn Fingern. „Manche Kinder haben große Schwierigkeiten mit der Handschrift“, erklärt er. „Früher haben sie deshalb ungern Geschichten geschrieben, obwohl sie wunderbare Ideen hatten. Am Computer blühen sie auf.“ Dass diese Kinder ganz auf den Stift verzichten, will allerdings auch er nicht.\n\nAußerhalb der Schule erlebt die Handschrift unterdessen eine kleine Rückkehr. In Wien und Salzburg sind Kurse für schönes Schreiben oft monatelang ausgebucht. Die Kursleiterin Agnes Thaler hat anfangs vor allem mit älteren Damen gerechnet. Gekommen sind Leute zwischen zwanzig und vierzig, die den ganzen Tag vor dem Bildschirm sitzen. „Sie wollen gar nicht unbedingt eine schönere Schrift“, sagt Thaler. „Sie wollen zwei Stunden lang nur eine einzige Sache tun.“ Eine Teilnehmerin schreibt inzwischen jeden Sonntag einen Brief an ihren Großvater. Er antwortet jedes Mal, allerdings per E-Mail: Seine eigene Schrift, behauptet er, könne nicht einmal er selbst lesen."
+            }
+          ],
+          "items": [
+            {
+              "id": "l1-1",
+              "textId": "l1-t1",
+              "prompt": "In dem Versuch an der Universität Graz …",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "konnten sich beide Gruppen Fakten etwa gleich gut merken."
+                },
+                {
+                  "id": "B",
+                  "text": "schrieb die Papiergruppe mehr mit als die Computergruppe."
+                },
+                {
+                  "id": "C",
+                  "text": "hörte jede Gruppe einen anderen Vortrag."
+                }
+              ],
+              "answer": "A",
+              "evidence": "Bei einfachen Fakten wie Namen und Jahreszahlen gab es kaum Unterschiede.",
+              "trap": "The difference appears only when connections had to be explained. \"Kaum Unterschiede\" = about the same."
+            },
+            {
+              "id": "l1-2",
+              "textId": "l1-t1",
+              "prompt": "Nach Meinung von Verena Holzer lernt man mit dem Stift besser, weil man …",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "schneller schreiben kann."
+                },
+                {
+                  "id": "B",
+                  "text": "den ganzen Vortrag wörtlich notiert."
+                },
+                {
+                  "id": "C",
+                  "text": "beim Schreiben auswählen muss."
+                }
+              ],
+              "answer": "C",
+              "evidence": "Man muss also schon beim Zuhören entscheiden, was wichtig ist",
+              "trap": "Being slow is the advantage. Writing everything down word for word is what people do on a computer."
+            },
+            {
+              "id": "l1-3",
+              "textId": "l1-t1",
+              "prompt": "Tobias Renner ist der Ansicht, dass …",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "Kinder sofort am Computer schreiben sollten."
+                },
+                {
+                  "id": "B",
+                  "text": "beide Arten zu schreiben ihren Platz haben."
+                },
+                {
+                  "id": "C",
+                  "text": "die Handschrift in der Schule überflüssig ist."
+                }
+              ],
+              "answer": "B",
+              "evidence": "hält es für falsch, die beiden Techniken gegeneinander auszuspielen",
+              "trap": "\"Nicht alle Fachleute teilen diese Begeisterung\" sounds as if he were against handwriting. He is not: read to the end of the paragraph."
+            },
+            {
+              "id": "l1-4",
+              "textId": "l1-t1",
+              "prompt": "Manchen Kindern hilft der Computer, weil sie …",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "dadurch mehr Freude am Schreiben von Geschichten haben."
+                },
+                {
+                  "id": "B",
+                  "text": "dadurch bessere Ideen bekommen."
+                },
+                {
+                  "id": "C",
+                  "text": "dann nie mehr mit der Hand schreiben müssen."
+                }
+              ],
+              "answer": "A",
+              "evidence": [
+                "Früher haben sie deshalb ungern Geschichten geschrieben",
+                "Am Computer blühen sie auf."
+              ],
+              "trap": "They already had \"wunderbare Ideen\". And Renner does not want them to give up the pen."
+            },
+            {
+              "id": "l1-5",
+              "textId": "l1-t1",
+              "prompt": "Viele Teilnehmer besuchen die Kurse von Agnes Thaler, weil sie …",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "ihre Schrift verbessern müssen."
+                },
+                {
+                  "id": "B",
+                  "text": "sich auf nur eine Tätigkeit konzentrieren möchten."
+                },
+                {
+                  "id": "C",
+                  "text": "andere Menschen in ihrem Alter kennenlernen wollen."
+                }
+              ],
+              "answer": "B",
+              "evidence": "Sie wollen zwei Stunden lang nur eine einzige Sache tun.",
+              "trap": "A nicer handwriting is the obvious reason, but Thaler says: \"gar nicht unbedingt\"."
+            }
+          ]
+        },
+        {
+          "id": "l2",
+          "type": "matching",
+          "instructions": "Lesen, Aufgabe 2: Lesen Sie zuerst die 10 Überschriften und dann die 5 Texte. Welche Überschrift (A bis K) passt am besten zu welchem Text? Pro Text passt nur eine Überschrift.",
+          "options": [
+            {
+              "id": "A",
+              "text": "Pflanzen im Büro: schöner, aber nicht gesünder"
+            },
+            {
+              "id": "B",
+              "text": "Mehr Pausen bringen bessere Ergebnisse"
+            },
+            {
+              "id": "C",
+              "text": "Fische erkennen ihre Pfleger"
+            },
+            {
+              "id": "D",
+              "text": "Lärm im Meer verändert das Verhalten von Tieren"
+            },
+            {
+              "id": "E",
+              "text": "Wer hilft, lebt zufriedener"
+            },
+            {
+              "id": "F",
+              "text": "Junge Menschen spenden immer weniger"
+            },
+            {
+              "id": "G",
+              "text": "Museen suchen neues Publikum"
+            },
+            {
+              "id": "H",
+              "text": "Kunst auf Rezept: Museumsbesuch vom Arzt"
+            },
+            {
+              "id": "I",
+              "text": "Städte planen mehr Bäume gegen die Hitze"
+            },
+            {
+              "id": "K",
+              "text": "Bäume in der Stadt sterben früher"
+            }
+          ],
+          "texts": [
+            {
+              "id": "l2-t1",
+              "title": "Text 1",
+              "body": "Grünpflanzen auf dem Schreibtisch sollen die Luft reinigen und Kopfschmerzen verhindern. So steht es zumindest in vielen Ratgebern. Ein Forschungsteam aus Innsbruck hat das nun in 40 Büros gemessen. Das Ergebnis dürfte Gärtnereien enttäuschen: Um die Luft in einem Raum merklich zu verbessern, bräuchte man etwa zehn Pflanzen pro Quadratmeter. Regelmäßiges Lüften hilft da wesentlich mehr. Trotzdem wollten fast alle Angestellten ihre Pflanzen behalten. Der Raum wirke dadurch einfach freundlicher."
+            },
+            {
+              "id": "l2-t2",
+              "title": "Text 2",
+              "body": "Schiffe, Bohrungen, Militärübungen: Unter Wasser ist es heute vielerorts lauter als an einer Autobahn. Wale und Delfine, die sich mit Tönen verständigen, müssen gewissermaßen schreien, um einander noch zu hören. Biologen haben beobachtet, dass manche Gruppen seither andere Wege schwimmen und kürzer nach Nahrung suchen. Als während der Pandemie weniger Schiffe unterwegs waren, kehrten einige von ihnen in ihre alten Gebiete zurück."
+            },
+            {
+              "id": "l2-t3",
+              "title": "Text 3",
+              "body": "Seit dem Frühjahr dürfen Hausärztinnen und Hausärzte in einem Bezirk von Graz etwas Ungewöhnliches verschreiben: drei kostenlose Besuche in einer Galerie, auf Wunsch mit Begleitung. Gedacht ist das Angebot für Patienten, die unter Stress oder Einsamkeit leiden. Medikamente soll es nicht ersetzen, wohl aber ergänzen. Erste Rückmeldungen sind gut: Viele kommen nach den drei Terminen freiwillig wieder, dann mit einer normalen Eintrittskarte."
+            },
+            {
+              "id": "l2-t4",
+              "title": "Text 4",
+              "body": "Eine Linde kann im Wald mehrere Hundert Jahre alt werden. Steht sie neben einer Straße, sind es oft nicht einmal sechzig. Der Boden ist hart, die Wurzeln finden zu wenig Wasser, und im Winter schadet ihnen das Salz. Dazu kommen die Sommer, die immer heißer werden. Fachleute raten deshalb, für neue Bäume deutlich größere Gruben anzulegen. Das kostet zunächst mehr, doch müsste man dann seltener nachpflanzen."
+            },
+            {
+              "id": "l2-t5",
+              "title": "Text 5",
+              "body": "Anderen beim Umzug zu helfen oder einer Nachbarin den Einkauf zu bringen kostet Zeit, und davon haben die meisten ohnehin zu wenig. Eine Langzeitstudie mit 9000 Personen kommt dennoch zu einem klaren Schluss: Menschen, die mindestens zwei Stunden pro Woche etwas für andere tun, bewerten ihr eigenes Leben besser. Geldspenden hatten übrigens keinen vergleichbaren Effekt. Entscheidend scheint der persönliche Kontakt zu sein."
+            }
+          ],
+          "items": [
+            {
+              "id": "l2-1",
+              "textId": "l2-t1",
+              "prompt": "Welche Überschrift passt zu Text 1?",
+              "answer": "A",
+              "evidence": [
+                "Um die Luft in einem Raum merklich zu verbessern, bräuchte man etwa zehn Pflanzen pro Quadratmeter.",
+                "Der Raum wirke dadurch einfach freundlicher."
+              ],
+              "trap": "Heading B is about offices too, but breaks are never mentioned. Both halves of A must be in the text."
+            },
+            {
+              "id": "l2-2",
+              "textId": "l2-t2",
+              "prompt": "Welche Überschrift passt zu Text 2?",
+              "answer": "D",
+              "evidence": [
+                "lauter als an einer Autobahn",
+                "manche Gruppen seither andere Wege schwimmen"
+              ],
+              "trap": "C is about animals in water as well, but nobody looks after these animals."
+            },
+            {
+              "id": "l2-3",
+              "textId": "l2-t3",
+              "prompt": "Welche Überschrift passt zu Text 3?",
+              "answer": "H",
+              "evidence": "drei kostenlose Besuche in einer Galerie",
+              "trap": "G sounds close because people come back, but it is the doctors who act here, not a museum looking for visitors."
+            },
+            {
+              "id": "l2-4",
+              "textId": "l2-t4",
+              "prompt": "Welche Überschrift passt zu Text 4?",
+              "answer": "K",
+              "evidence": "sind es oft nicht einmal sechzig",
+              "trap": "I has trees and heat too. But the text explains why they die, not that cities plant more."
+            },
+            {
+              "id": "l2-5",
+              "textId": "l2-t5",
+              "prompt": "Welche Überschrift passt zu Text 5?",
+              "answer": "E",
+              "evidence": "bewerten ihr eigenes Leben besser",
+              "trap": "Donations are only a side remark, and nothing is said about young people (F)."
+            }
+          ]
+        },
+        {
+          "id": "l3",
+          "type": "gap_text",
+          "instructions": "Lesen, Aufgabe 3: Ein Text wurde schlecht kopiert, der rechte Rand fehlt. Ergänzen Sie die Wörter am Ende der Zeilen. Es fehlen immer ein bis drei Buchstaben.",
+          "texts": [
+            {
+              "id": "l3-t1",
+              "title": "Die Rückkehr der Nachtzüge",
+              "body": "Noch vor zehn Jahren glaubte kaum jemand, dass Nachtzüge ei{l3-1}\nZukunft haben. Die Wagen waren alt, die Fahrkarten teu{l3-2}\nund die Billigflieger schienen unschlagbar. Heute sieht d{l3-3}\nSache anders aus: Im Sommer sind die Schlafwagen oft Woch{l3-4}\nim Voraus ausgebucht, und die Bahn hat sogar neue Züge beste{l3-5}.\nAuch Familie Reiter aus Linz fliegt inzwischen nur noch selt{l3-6}.\n„Wir steigen am Abend ein und wachen am Morgen in ein{l3-7}\nanderen Stadt auf“, erzählt Vater Jakob. Seine beiden Kind{l3-8}\nlieben es, im oberen Bett zu liegen und aus dem Fenster z{l3-9}\nschauen. Ganz billig ist das Vergnügen allerdings nic{l3-10}.\nFür vier Personen hat die letzte Fahrt nach Rom mehr gekost{l3-11}\nals der Flug. Dafür spart man sich eine Nacht im Hot{l3-12}\nund den Weg vom Flughafen in die Stadt. Reiter gibt offen z{l3-13},\ndass er nicht immer gut schläft. Einmal hat ein Mitreisend{l3-14}\nso laut geschnarcht, dass die ganze Familie um vier U{l3-15}\nfrüh Karten gespielt hat. Heute lachen alle vier darüb{l3-16}.\nFür die Umwelt lohnt sich die Fahrt auf jeden Fa{l3-17}:\nIm Vergleich zum Flugzeug entsteht nur ein klein{l3-18}\nTeil der schädlichen Gase. Kritiker meinen jedoch, da{l3-19}\nes zu wenige Verbindungen gibt und viele Züge zu spät ankom{l3-20}.\nDie Bahn verspricht, beides in den nächsten Jahren zu verbessern."
+            }
+          ],
+          "items": [
+            {
+              "id": "l3-1",
+              "textId": "l3-t1",
+              "prompt": "Zeile 1: „ei…“",
+              "answer": [
+                "ne"
+              ],
+              "trap": "Dative or accusative? \"Eine Zukunft haben\": accusative, feminine."
+            },
+            {
+              "id": "l3-2",
+              "textId": "l3-t1",
+              "prompt": "Zeile 2: „teu…“",
+              "answer": [
+                "er"
+              ],
+              "trap": "An adjective after \"waren\" has no ending: \"teuer\"."
+            },
+            {
+              "id": "l3-3",
+              "textId": "l3-t1",
+              "prompt": "Zeile 3: „d…“",
+              "answer": [
+                "ie"
+              ],
+              "trap": "\"Sache\" is feminine: \"die Sache\"."
+            },
+            {
+              "id": "l3-4",
+              "textId": "l3-t1",
+              "prompt": "Zeile 4: „Woch…“",
+              "answer": [
+                "en"
+              ],
+              "trap": "Plural: \"Wochen im Voraus\" = weeks ahead."
+            },
+            {
+              "id": "l3-5",
+              "textId": "l3-t1",
+              "prompt": "Zeile 5: „beste…“",
+              "answer": [
+                "llt"
+              ],
+              "trap": "Perfect tense with \"hat\": \"bestellt\"."
+            },
+            {
+              "id": "l3-6",
+              "textId": "l3-t1",
+              "prompt": "Zeile 6: „selt…“",
+              "answer": [
+                "en"
+              ],
+              "trap": "\"Nur noch selten\": almost never now."
+            },
+            {
+              "id": "l3-7",
+              "textId": "l3-t1",
+              "prompt": "Zeile 7: „ein…“",
+              "answer": [
+                "er"
+              ],
+              "trap": "\"In\" + dative (where?), \"Stadt\" is feminine: \"einer\"."
+            },
+            {
+              "id": "l3-8",
+              "textId": "l3-t1",
+              "prompt": "Zeile 8: „Kind…“",
+              "answer": [
+                "er"
+              ],
+              "trap": "\"Seine beiden\" needs the plural \"Kinder\"."
+            },
+            {
+              "id": "l3-9",
+              "textId": "l3-t1",
+              "prompt": "Zeile 9: „z…“",
+              "answer": [
+                "u"
+              ],
+              "trap": "\"Lieben es, … zu schauen\": infinitive with \"zu\"."
+            },
+            {
+              "id": "l3-10",
+              "textId": "l3-t1",
+              "prompt": "Zeile 10: „nic…“",
+              "answer": [
+                "ht"
+              ],
+              "trap": "A negation is needed: \"nicht ganz billig\"."
+            },
+            {
+              "id": "l3-11",
+              "textId": "l3-t1",
+              "prompt": "Zeile 11: „gekost…“",
+              "answer": [
+                "et"
+              ],
+              "trap": "Perfect tense: \"hat … gekostet\"."
+            },
+            {
+              "id": "l3-12",
+              "textId": "l3-t1",
+              "prompt": "Zeile 12: „Hot…“",
+              "answer": [
+                "el"
+              ],
+              "trap": "\"Eine Nacht im Hotel\"."
+            },
+            {
+              "id": "l3-13",
+              "textId": "l3-t1",
+              "prompt": "Zeile 13: „z…“",
+              "answer": [
+                "u"
+              ],
+              "trap": "\"Zugeben\" is separable: \"gibt … zu\" = admits."
+            },
+            {
+              "id": "l3-14",
+              "textId": "l3-t1",
+              "prompt": "Zeile 14: „Mitreisend…“",
+              "answer": [
+                "er"
+              ],
+              "trap": "After \"ein\" a masculine person ends in -er: \"ein Mitreisender\"."
+            },
+            {
+              "id": "l3-15",
+              "textId": "l3-t1",
+              "prompt": "Zeile 15: „U…“",
+              "answer": [
+                "hr"
+              ],
+              "trap": "Time of day: \"um vier Uhr früh\"."
+            },
+            {
+              "id": "l3-16",
+              "textId": "l3-t1",
+              "prompt": "Zeile 16: „darüb…“",
+              "answer": [
+                "er"
+              ],
+              "trap": "\"Lachen über\" + \"da\" = \"darüber lachen\"."
+            },
+            {
+              "id": "l3-17",
+              "textId": "l3-t1",
+              "prompt": "Zeile 17: „Fa…“",
+              "answer": [
+                "ll"
+              ],
+              "trap": "Fixed phrase: \"auf jeden Fall\"."
+            },
+            {
+              "id": "l3-18",
+              "textId": "l3-t1",
+              "prompt": "Zeile 18: „klein…“",
+              "answer": [
+                "er"
+              ],
+              "trap": "\"Teil\" is masculine: \"ein kleiner Teil\"."
+            },
+            {
+              "id": "l3-19",
+              "textId": "l3-t1",
+              "prompt": "Zeile 19: „da…“",
+              "answer": [
+                "ss"
+              ],
+              "trap": "\"Dass\" introduces what the critics think."
+            },
+            {
+              "id": "l3-20",
+              "textId": "l3-t1",
+              "prompt": "Zeile 20: „ankom…“",
+              "answer": [
+                "men"
+              ],
+              "trap": "The subject is \"viele Züge\", so plural: \"ankommen\"."
+            }
+          ]
+        },
+        {
+          "id": "l4",
+          "type": "gap_text",
+          "instructions": "Lesen, Aufgabe 4: Ergänzen Sie den Werbebrief. In jede Lücke passt genau ein Wort.",
+          "texts": [
+            {
+              "id": "l4-t1",
+              "title": "Grünkorb: Frisches vor Ihrer Tür",
+              "body": "Sehr geehrte Damen und Herren,\n\nkennen Sie das auch? Sie kommen müde von der Arbeit nach Hause, der Kühlschrank ist leer, und Sie haben keine Lust, noch einkaufen {l4-1} gehen.\n\nDamit ist jetzt Schluss! {l4-2} über zwanzig Jahren beliefert unsere Firma Haushalte in ganz Niederösterreich mit frischem Obst und Gemüse. Und so einfach funktioniert es: Sie entscheiden auf unserer Internetseite, {l4-3} groß Ihre Kiste sein soll und an {l4-4} Wochentag wir liefern sollen. Wir stellen Ihnen die Ware direkt vor die Haustür, auch {l4-5} Sie gerade nicht daheim sind.\n\nDas Beste daran: Alle Produkte stammen von Bauern aus der Region, {l4-6} wir persönlich kennen. Und falls Sie einmal auf Urlaub fahren, ist das kein Problem. Sie müssen {l4-7} nur drei Tage vorher Bescheid geben.\n\nÜberzeugen Sie sich selbst! Ihre erste Kiste bekommen Sie {l4-8} halben Preis. Sollten Sie nicht zufrieden {l4-9}, erhalten Sie Ihr Geld zurück. Worauf warten Sie also {l4-10}?\n\nMit freundlichen Grüßen\nIhr Grünkorb-Team"
+            }
+          ],
+          "items": [
+            {
+              "id": "l4-1",
+              "textId": "l4-t1",
+              "prompt": "Lücke 1: „keine Lust, noch einkaufen ___ gehen“",
+              "answer": [
+                "zu"
+              ],
+              "trap": "\"Keine Lust haben, … zu …\": infinitive with \"zu\"."
+            },
+            {
+              "id": "l4-2",
+              "textId": "l4-t1",
+              "prompt": "Lücke 2: „___ über zwanzig Jahren beliefert unsere Firma Haushalte“",
+              "answer": [
+                "Seit",
+                "seit"
+              ],
+              "trap": "Present tense for something that began in the past: \"seit\"."
+            },
+            {
+              "id": "l4-3",
+              "textId": "l4-t1",
+              "prompt": "Lücke 3: „Sie entscheiden, ___ groß Ihre Kiste sein soll“",
+              "answer": [
+                "wie"
+              ],
+              "trap": "An indirect question about size: \"wie groß\"."
+            },
+            {
+              "id": "l4-4",
+              "textId": "l4-t1",
+              "prompt": "Lücke 4: „an ___ Wochentag wir liefern sollen“",
+              "answer": [
+                "welchem"
+              ],
+              "trap": "\"An\" + dative for days, masculine: \"an welchem Wochentag\"."
+            },
+            {
+              "id": "l4-5",
+              "textId": "l4-t1",
+              "prompt": "Lücke 5: „auch ___ Sie gerade nicht daheim sind“",
+              "answer": [
+                "wenn",
+                "falls"
+              ],
+              "regional": [
+                {
+                  "term": "daheim",
+                  "standard": "zu Hause",
+                  "region": "AT",
+                  "en": "at home"
+                }
+              ],
+              "trap": "\"Auch wenn\" = even if. The verb stands at the end."
+            },
+            {
+              "id": "l4-6",
+              "textId": "l4-t1",
+              "prompt": "Lücke 6: „Bauern aus der Region, ___ wir persönlich kennen“",
+              "answer": [
+                "die"
+              ],
+              "trap": "Relative pronoun, plural accusative: we know them."
+            },
+            {
+              "id": "l4-7",
+              "textId": "l4-t1",
+              "prompt": "Lücke 7: „Sie müssen ___ nur drei Tage vorher Bescheid geben“",
+              "answer": [
+                "uns"
+              ],
+              "regional": [
+                {
+                  "term": "auf Urlaub",
+                  "standard": "in Urlaub",
+                  "region": "AT",
+                  "en": "on holiday"
+                }
+              ],
+              "trap": "\"Jemandem Bescheid geben\": dative. The letter is written by \"wir\"."
+            },
+            {
+              "id": "l4-8",
+              "textId": "l4-t1",
+              "prompt": "Lücke 8: „bekommen Sie ___ halben Preis“",
+              "answer": [
+                "zum"
+              ],
+              "trap": "Fixed phrase: \"zum halben Preis\"."
+            },
+            {
+              "id": "l4-9",
+              "textId": "l4-t1",
+              "prompt": "Lücke 9: „Sollten Sie nicht zufrieden ___“",
+              "answer": [
+                "sein"
+              ],
+              "trap": "\"Sollten\" stands in for \"wenn\", and the infinitive \"sein\" goes to the end."
+            },
+            {
+              "id": "l4-10",
+              "textId": "l4-t1",
+              "prompt": "Lücke 10: „Worauf warten Sie also ___?“",
+              "answer": [
+                "noch"
+              ],
+              "trap": "Fixed question in advertising: \"Worauf warten Sie noch?\""
+            }
+          ]
+        }
+      ]
+    },
+    "hoeren": {
+      "parts": [
+        {
+          "id": "h1",
+          "type": "true_false",
+          "instructions": "Hören, Aufgabe 1: Sie hören eine Radiosendung in vier Abschnitten. Entscheiden Sie bei jeder Aussage, ob sie richtig oder falsch ist. Sie hören die Sendung zweimal. Achtung: Wenn Sie überall „richtig“ oder überall „falsch“ wählen, bekommen Sie keinen Punkt.",
+          "texts": [
+            {
+              "id": "h1-t1",
+              "title": "Abschnitt 1: Leihen statt kaufen",
+              "lines": [
+                {
+                  "speaker": "Moderatorin",
+                  "voice": "f",
+                  "text": "Willkommen bei „Alltag heute“. Eine Bohrmaschine wird in ihrem ganzen Leben durchschnittlich nur dreizehn Minuten lang benutzt. Danach liegt sie im Keller. Das hat eine Gruppe in Klagenfurt auf eine Idee gebracht: Sie hat vor fünf Jahren eine „Bibliothek der Dinge“ gegründet. Dort kann man fast alles ausleihen, was man selten braucht, von der Leiter bis zum Schokoladenbrunnen. Wir haben mit dem Gründer Matthias Ortner gesprochen. Herr Ortner, woher kommen die Sachen?"
+                },
+                {
+                  "speaker": "Matthias Ortner",
+                  "voice": "m",
+                  "text": "Das meiste wurde uns geschenkt. Am Anfang haben wir befürchtet, dass uns die Leute nur kaputtes Zeug bringen. Das ist zum Glück kaum passiert. Im Gegenteil: Heute müssen wir vieles ablehnen, weil wir einfach keinen Platz mehr haben. Gekauft haben wir nur eine einzige Sache, nämlich eine gute Nähmaschine."
+                }
+              ]
+            },
+            {
+              "id": "h1-t2",
+              "title": "Abschnitt 2: So funktioniert es",
+              "lines": [
+                {
+                  "speaker": "Moderatorin",
+                  "voice": "f",
+                  "text": "Und wie funktioniert das Ausleihen?"
+                },
+                {
+                  "speaker": "Matthias Ortner",
+                  "voice": "m",
+                  "text": "Man wird Mitglied und zahlt im Jahr 35 Euro. Dafür darf man so viel ausleihen, wie man will, jeweils für eine Woche. Wir haben am Anfang überlegt, für jeden Gegenstand einzeln Geld zu verlangen. Aber dann hätten wir ständig rechnen müssen, und das wollte niemand von uns machen."
+                },
+                {
+                  "speaker": "Moderatorin",
+                  "voice": "f",
+                  "text": "Und wenn etwas kaputtgeht?"
+                },
+                {
+                  "speaker": "Matthias Ortner",
+                  "voice": "m",
+                  "text": "Das kommt natürlich vor. Wer ehrlich ist und es uns sagt, muss nichts bezahlen. Bei uns arbeiten drei Pensionisten mit, die früher Elektriker oder Mechaniker waren. Die reparieren fast alles. Unangenehm ist nur, wenn jemand ein Gerät schmutzig zurückbringt. Dafür verlangen wir fünf Euro."
+                }
+              ]
+            },
+            {
+              "id": "h1-t3",
+              "title": "Abschnitt 3: Wer kommt?",
+              "lines": [
+                {
+                  "speaker": "Moderatorin",
+                  "voice": "f",
+                  "text": "Man könnte meinen, dass vor allem Menschen kommen, die sparen müssen. Die Soziologin Elisabeth Wagner hat Leihläden in fünf Städten untersucht. Frau Wagner, stimmt das?"
+                },
+                {
+                  "speaker": "Elisabeth Wagner",
+                  "voice": "f",
+                  "text": "Das hatte ich selbst erwartet. Aber gerade diese Menschen kommen leider selten, oft weil sie von dem Angebot gar nichts wissen. Der typische Kunde ist um die 35, gut ausgebildet und wohnt in der Stadt in einer kleinen Wohnung. Der wichtigste Grund ist nicht das Geld und auch nicht die Umwelt, sondern der fehlende Platz."
+                },
+                {
+                  "speaker": "Moderatorin",
+                  "voice": "f",
+                  "text": "Kaufen diese Leute denn insgesamt weniger?"
+                },
+                {
+                  "speaker": "Elisabeth Wagner",
+                  "voice": "f",
+                  "text": "Das lässt sich schwer sagen. Bei Werkzeug ja. Andere wiederum leihen sich ein Gerät, um es zu testen, und kaufen es danach. Dann hat der Leihladen eigentlich für das Geschäft Werbung gemacht."
+                }
+              ]
+            },
+            {
+              "id": "h1-t4",
+              "title": "Abschnitt 4: Wie geht es weiter?",
+              "lines": [
+                {
+                  "speaker": "Moderatorin",
+                  "voice": "f",
+                  "text": "Zurück nach Klagenfurt. Herr Ortner, können Sie von Ihrer Bibliothek leben?"
+                },
+                {
+                  "speaker": "Matthias Ortner",
+                  "voice": "m",
+                  "text": "Nein, und das war auch nie der Plan. Ich arbeite hauptberuflich als Lehrer. Bei uns bekommt niemand ein Gehalt. Die Stadt überlässt uns die Räume gratis, ohne diese Hilfe müssten wir morgen zusperren."
+                },
+                {
+                  "speaker": "Moderatorin",
+                  "voice": "f",
+                  "text": "Und was wünschen Sie sich für die Zukunft?"
+                },
+                {
+                  "speaker": "Matthias Ortner",
+                  "voice": "m",
+                  "text": "Keine zweite Filiale, auch wenn wir danach oft gefragt werden. Mir wäre lieber, dass die Leute in anderen Orten selbst so etwas gründen. Wir geben ihnen gern Tipps, wie man das macht. Und ich wünsche mir, dass jemand endlich den Schokoladenbrunnen zurückbringt. Der ist nämlich seit Weihnachten verschwunden."
+                },
+                {
+                  "speaker": "Moderatorin",
+                  "voice": "f",
+                  "text": "Sie haben es gehört! Das war „Alltag heute“, auf Wiederhören."
+                }
+              ]
+            }
+          ],
+          "items": [
+            {
+              "id": "h1-1",
+              "textId": "h1-t1",
+              "prompt": "Die Leute haben der Bibliothek vor allem kaputte Dinge gebracht.",
+              "answer": "falsch",
+              "evidence": "Das ist zum Glück kaum passiert.",
+              "trap": "That was only the fear at the beginning: \"Am Anfang haben wir befürchtet\"."
+            },
+            {
+              "id": "h1-2",
+              "textId": "h1-t1",
+              "prompt": "Die Bibliothek nimmt heute nicht mehr alles an, was man ihr schenken möchte.",
+              "answer": "richtig",
+              "evidence": "Heute müssen wir vieles ablehnen",
+              "trap": "\"Ablehnen\" is to say no to something. The reason is the lack of space."
+            },
+            {
+              "id": "h1-3",
+              "textId": "h1-t2",
+              "prompt": "Man bezahlt für jeden Gegenstand extra.",
+              "answer": "falsch",
+              "evidence": "Man wird Mitglied und zahlt im Jahr 35 Euro.",
+              "trap": "They thought about it once (\"überlegt\"), but decided against it."
+            },
+            {
+              "id": "h1-4",
+              "textId": "h1-t2",
+              "prompt": "Wer etwas kaputt macht und das zugibt, bezahlt nichts.",
+              "answer": "richtig",
+              "evidence": "Wer ehrlich ist und es uns sagt, muss nichts bezahlen.",
+              "regional": [
+                {
+                  "term": "Pensionisten",
+                  "standard": "Rentner",
+                  "region": "AT",
+                  "en": "pensioners"
+                }
+              ],
+              "trap": "The five euros are for things that come back dirty."
+            },
+            {
+              "id": "h1-5",
+              "textId": "h1-t2",
+              "prompt": "Ältere Fachleute kümmern sich um die Reparaturen.",
+              "answer": "richtig",
+              "evidence": [
+                "drei Pensionisten mit, die früher Elektriker oder Mechaniker waren",
+                "Die reparieren fast alles."
+              ],
+              "trap": "You hear jobs, you read \"Fachleute\"."
+            },
+            {
+              "id": "h1-6",
+              "textId": "h1-t3",
+              "prompt": "In die Leihläden kommen vor allem Menschen mit wenig Geld.",
+              "answer": "falsch",
+              "evidence": "gerade diese Menschen kommen leider selten",
+              "trap": "It is what everybody expects, the researcher included: \"Das hatte ich selbst erwartet. Aber …\"."
+            },
+            {
+              "id": "h1-7",
+              "textId": "h1-t3",
+              "prompt": "Die meisten Kunden leihen Dinge aus, um die Umwelt zu schützen.",
+              "answer": "falsch",
+              "evidence": "nicht das Geld und auch nicht die Umwelt, sondern der fehlende Platz",
+              "trap": "Three reasons are named, and only the one after \"sondern\" counts."
+            },
+            {
+              "id": "h1-8",
+              "textId": "h1-t3",
+              "prompt": "Manche Leute kaufen ein Gerät, nachdem sie es ausgeliehen haben.",
+              "answer": "richtig",
+              "evidence": "leihen sich ein Gerät, um es zu testen, und kaufen es danach",
+              "trap": "\"Manche\" fits \"Andere wiederum\": it is one group, not everybody."
+            },
+            {
+              "id": "h1-9",
+              "textId": "h1-t4",
+              "prompt": "Die Bibliothek ist auf die Unterstützung der Stadt angewiesen.",
+              "answer": "richtig",
+              "evidence": "ohne diese Hilfe müssten wir morgen zusperren",
+              "trap": "\"Angewiesen sein auf\" means that you cannot do without it."
+            },
+            {
+              "id": "h1-10",
+              "textId": "h1-t4",
+              "prompt": "Matthias Ortner möchte in anderen Orten Filialen eröffnen.",
+              "answer": "falsch",
+              "evidence": "Keine zweite Filiale, auch wenn wir danach oft gefragt werden.",
+              "trap": "He wants others to start their own. He only offers advice."
+            }
+          ]
+        },
+        {
+          "id": "h2",
+          "type": "offers",
+          "instructions": "Hören, Aufgabe 2: Sie hören ein Gespräch, in dem drei Angebote verglichen werden. Ergänzen Sie die Tabelle: Schreiben Sie in den ersten fünf Zeilen die Zahlen und kreuzen Sie in den letzten fünf Zeilen alles an, was zutrifft. Sie hören das Gespräch einmal. Situation: Karin und Thomas suchen für den Sommer eine Ferienwohnung am See. Sie haben mit drei Vermietern telefoniert.",
+          "columns": [
+            {
+              "id": "a",
+              "text": "Haus Seeblick"
+            },
+            {
+              "id": "b",
+              "text": "Ferienhof Lechner"
+            },
+            {
+              "id": "c",
+              "text": "Apartment Alpenrose"
+            }
+          ],
+          "rows": [
+            {
+              "id": "preis",
+              "label": "Preis pro Woche",
+              "unit": "Euro"
+            },
+            {
+              "id": "groesse",
+              "label": "Größe der Wohnung",
+              "unit": "m²"
+            },
+            {
+              "id": "see",
+              "label": "Entfernung zum See",
+              "unit": "m"
+            },
+            {
+              "id": "personen",
+              "label": "Platz für wie viele Personen?"
+            },
+            {
+              "id": "telefon",
+              "label": "Telefon (letzte vier Ziffern)",
+              "before": "…"
+            },
+            {
+              "id": "ausstattung",
+              "label": "Ausstattung"
+            },
+            {
+              "id": "inklusive",
+              "label": "Im Preis inbegriffen"
+            },
+            {
+              "id": "kinder",
+              "label": "Für Kinder"
+            },
+            {
+              "id": "zahlung",
+              "label": "Zahlung"
+            },
+            {
+              "id": "anreise",
+              "label": "Anreise möglich am"
+            }
+          ],
+          "texts": [
+            {
+              "id": "h2-t1",
+              "title": "Gespräch: Welche Ferienwohnung?",
+              "lines": [
+                {
+                  "speaker": "Karin",
+                  "voice": "f",
+                  "text": "So, Thomas, ich habe jetzt mit allen drei Vermietern gesprochen. Hast du etwas zum Schreiben?"
+                },
+                {
+                  "speaker": "Thomas",
+                  "voice": "m",
+                  "text": "Ja, fang an. Zuerst Haus Seeblick, das hat mir auf den Fotos am besten gefallen."
+                },
+                {
+                  "speaker": "Karin",
+                  "voice": "f",
+                  "text": "Gut. Die Woche kostet dort 840 Euro. Voriges Jahr waren es noch 790."
+                },
+                {
+                  "speaker": "Thomas",
+                  "voice": "m",
+                  "text": "Und was kosten die anderen zwei?"
+                },
+                {
+                  "speaker": "Karin",
+                  "voice": "f",
+                  "text": "Am billigsten ist der Ferienhof Lechner mit 690 Euro. Und das Apartment Alpenrose ist am teuersten: elfhundertfünfzig."
+                },
+                {
+                  "speaker": "Thomas",
+                  "voice": "m",
+                  "text": "Puh! Dafür ist es sicher auch am größten, oder?"
+                },
+                {
+                  "speaker": "Karin",
+                  "voice": "f",
+                  "text": "Ja, 72 Quadratmeter. Haus Seeblick hat 58. Beim Lechner sind es nur 45."
+                },
+                {
+                  "speaker": "Thomas",
+                  "voice": "m",
+                  "text": "Das ist schon klein. Und wie weit ist es zum See?"
+                },
+                {
+                  "speaker": "Karin",
+                  "voice": "f",
+                  "text": "Von Haus Seeblick geht man zweihundert Meter. Das Alpenrose liegt fast am Wasser, fünfzig Meter, sagt der Besitzer. Nur vom Ferienhof ist es weit, drei Kilometer."
+                },
+                {
+                  "speaker": "Thomas",
+                  "voice": "m",
+                  "text": "Da bräuchten wir die Räder. Haben wir denn überall genug Betten, wenn meine Mutter mitkommt? Dann sind wir ja vier."
+                },
+                {
+                  "speaker": "Karin",
+                  "voice": "f",
+                  "text": "Im Haus Seeblick ist Platz für vier, aber einer muss auf dem Sofa schlafen. Beim Lechner gibt es fünf Betten in zwei Zimmern. Und im Alpenrose könnten wir sogar zu sechst wohnen."
+                },
+                {
+                  "speaker": "Thomas",
+                  "voice": "m",
+                  "text": "Gib mir bitte auch die Telefonnummern, wenigstens die letzten vier Ziffern. Die Vorwahl habe ich."
+                },
+                {
+                  "speaker": "Karin",
+                  "voice": "f",
+                  "text": "Haus Seeblick: 45 18. Lechner: 73 06. Und Alpenrose: 29 64."
+                },
+                {
+                  "speaker": "Thomas",
+                  "voice": "m",
+                  "text": "Hab ich. Jetzt zur Ausstattung. Ein Balkon wäre schön."
+                },
+                {
+                  "speaker": "Karin",
+                  "voice": "f",
+                  "text": "Den gibt es im Haus Seeblick, und WLAN auch. Zum Waschen müsste man allerdings ins Dorf fahren. Beim Lechner ist es umgekehrt: Da steht eine Waschmaschine in der Wohnung, aber Balkon und Internet gibt es nicht. Zum Glück, sage ich, dann schaust du nicht dauernd ins Handy!"
+                },
+                {
+                  "speaker": "Thomas",
+                  "voice": "m",
+                  "text": "Sehr lustig. Und das Alpenrose?"
+                },
+                {
+                  "speaker": "Karin",
+                  "voice": "f",
+                  "text": "Das hat einen großen Balkon und eine Waschmaschine. Nur das WLAN funktioniert seit Wochen nicht."
+                },
+                {
+                  "speaker": "Thomas",
+                  "voice": "m",
+                  "text": "Und was ist im Preis schon dabei?"
+                },
+                {
+                  "speaker": "Karin",
+                  "voice": "f",
+                  "text": "Im Haus Seeblick die Bettwäsche. Die Endreinigung kostet sechzig Euro extra. Beim Lechner bekommt man auch die Bettwäsche, und jeden Morgen bringt die Bäuerin das Frühstück, frische Eier und Brot. Putzen muss man dort am Ende selbst. Im Alpenrose ist es genau andersherum: Die Reinigung ist inklusive, aber Bettwäsche müssen wir mitnehmen, und Frühstück gibt es keines."
+                },
+                {
+                  "speaker": "Thomas",
+                  "voice": "m",
+                  "text": "Was ist mit Emil? Er braucht noch ein Kinderbett."
+                },
+                {
+                  "speaker": "Karin",
+                  "voice": "f",
+                  "text": "Das haben sie nur im Haus Seeblick. Dafür gibt es dort sonst nichts für Kinder. Der Ferienhof hat einen Spielplatz und natürlich die Tiere: Ziegen, Hasen und ein altes Pony. Beim Alpenrose ist ein Spielplatz direkt vor dem Haus. Tiere sind dort verboten."
+                },
+                {
+                  "speaker": "Thomas",
+                  "voice": "m",
+                  "text": "Und wie bezahlt man?"
+                },
+                {
+                  "speaker": "Karin",
+                  "voice": "f",
+                  "text": "Im Haus Seeblick bar oder mit Überweisung, Karten nehmen sie nicht. Frau Lechner möchte es bar, am letzten Tag. Und beim Alpenrose geht es mit Karte oder Überweisung, Bargeld wollen sie nicht."
+                },
+                {
+                  "speaker": "Thomas",
+                  "voice": "m",
+                  "text": "Gut. Jetzt noch die Anreise. Ich bekomme ja vielleicht erst am Montag frei."
+                },
+                {
+                  "speaker": "Karin",
+                  "voice": "f",
+                  "text": "Das ist ein Problem. Haus Seeblick vermietet nur von Samstag bis Samstag. Beim Lechner kann man am Samstag oder am Sonntag kommen. Nur das Alpenrose ist flexibel: jeden Tag, außer am Samstag, weil da so viel Verkehr ist."
+                },
+                {
+                  "speaker": "Thomas",
+                  "voice": "m",
+                  "text": "Hm. Weißt du was? Ich frage morgen meinen Chef, und dann entscheiden wir."
+                }
+              ]
+            }
+          ],
+          "items": [
+            {
+              "id": "h2-1",
+              "textId": "h2-t1",
+              "row": "preis",
+              "col": "a",
+              "prompt": "Haus Seeblick: Preis pro Woche",
+              "answer": [
+                "840"
+              ],
+              "trap": "\"Achthundertvierzig\". The 790 was last year's price."
+            },
+            {
+              "id": "h2-2",
+              "textId": "h2-t1",
+              "row": "preis",
+              "col": "b",
+              "prompt": "Ferienhof Lechner: Preis pro Woche",
+              "answer": [
+                "690"
+              ],
+              "trap": "She hears \"sechshundertneunzig\" and says that it is the cheapest."
+            },
+            {
+              "id": "h2-3",
+              "textId": "h2-t1",
+              "row": "preis",
+              "col": "c",
+              "prompt": "Apartment Alpenrose: Preis pro Woche",
+              "answer": [
+                "1150",
+                "1.150",
+                "1 150"
+              ],
+              "trap": "\"Elfhundertfünfzig\" is another way to say 1150."
+            },
+            {
+              "id": "h2-4",
+              "textId": "h2-t1",
+              "row": "groesse",
+              "col": "a",
+              "prompt": "Haus Seeblick: Größe der Wohnung",
+              "answer": [
+                "58"
+              ],
+              "trap": "You hear the 8 before the 50: \"achtundfünfzig\"."
+            },
+            {
+              "id": "h2-5",
+              "textId": "h2-t1",
+              "row": "groesse",
+              "col": "b",
+              "prompt": "Ferienhof Lechner: Größe der Wohnung",
+              "answer": [
+                "45"
+              ],
+              "trap": "\"Fünfundvierzig\", not 54."
+            },
+            {
+              "id": "h2-6",
+              "textId": "h2-t1",
+              "row": "groesse",
+              "col": "c",
+              "prompt": "Apartment Alpenrose: Größe der Wohnung",
+              "answer": [
+                "72"
+              ],
+              "trap": "\"Zweiundsiebzig\", not 27."
+            },
+            {
+              "id": "h2-7",
+              "textId": "h2-t1",
+              "row": "see",
+              "col": "a",
+              "prompt": "Haus Seeblick: Entfernung zum See",
+              "answer": [
+                "200"
+              ],
+              "trap": "He says it directly: \"zweihundert Meter\"."
+            },
+            {
+              "id": "h2-8",
+              "textId": "h2-t1",
+              "row": "see",
+              "col": "b",
+              "prompt": "Ferienhof Lechner: Entfernung zum See",
+              "answer": [
+                "3000",
+                "3.000",
+                "3 000"
+              ],
+              "trap": "She says \"drei Kilometer\", but the table asks for metres."
+            },
+            {
+              "id": "h2-9",
+              "textId": "h2-t1",
+              "row": "see",
+              "col": "c",
+              "prompt": "Apartment Alpenrose: Entfernung zum See",
+              "answer": [
+                "50"
+              ],
+              "trap": "\"Fünfzig Meter\". Do not confuse it with 15."
+            },
+            {
+              "id": "h2-10",
+              "textId": "h2-t1",
+              "row": "personen",
+              "col": "a",
+              "prompt": "Haus Seeblick: Platz für wie viele Personen?",
+              "answer": [
+                "4",
+                "vier"
+              ],
+              "trap": "Four, although one of the beds is a sofa."
+            },
+            {
+              "id": "h2-11",
+              "textId": "h2-t1",
+              "row": "personen",
+              "col": "b",
+              "prompt": "Ferienhof Lechner: Platz für wie viele Personen?",
+              "answer": [
+                "5",
+                "fünf"
+              ],
+              "trap": "Five beds in two rooms."
+            },
+            {
+              "id": "h2-12",
+              "textId": "h2-t1",
+              "row": "personen",
+              "col": "c",
+              "prompt": "Apartment Alpenrose: Platz für wie viele Personen?",
+              "answer": [
+                "6",
+                "sechs"
+              ],
+              "trap": "Up to six people, which is more than the family needs."
+            },
+            {
+              "id": "h2-13",
+              "textId": "h2-t1",
+              "row": "telefon",
+              "col": "a",
+              "prompt": "Haus Seeblick: Telefon (letzte vier Ziffern)",
+              "answer": [
+                "4518",
+                "45 18"
+              ],
+              "trap": "The numbers come in pairs: \"fünfundvierzig, achtzehn\"."
+            },
+            {
+              "id": "h2-14",
+              "textId": "h2-t1",
+              "row": "telefon",
+              "col": "b",
+              "prompt": "Ferienhof Lechner: Telefon (letzte vier Ziffern)",
+              "answer": [
+                "7306",
+                "73 06"
+              ],
+              "trap": "\"Dreiundsiebzig, null sechs\": do not lose the zero."
+            },
+            {
+              "id": "h2-15",
+              "textId": "h2-t1",
+              "row": "telefon",
+              "col": "c",
+              "prompt": "Apartment Alpenrose: Telefon (letzte vier Ziffern)",
+              "answer": [
+                "2964",
+                "29 64"
+              ],
+              "trap": "\"Neunundzwanzig, vierundsechzig\". Write the second digit you hear first."
+            },
+            {
+              "id": "h2-16",
+              "textId": "h2-t1",
+              "row": "ausstattung",
+              "col": "a",
+              "prompt": "Haus Seeblick: Ausstattung",
+              "options": [
+                {
+                  "id": "x",
+                  "text": "Balkon"
+                },
+                {
+                  "id": "y",
+                  "text": "Waschmaschine"
+                },
+                {
+                  "id": "z",
+                  "text": "WLAN"
+                }
+              ],
+              "answer": [
+                "x",
+                "z"
+              ],
+              "trap": "There is no washing machine in the flat; you have to go to the village."
+            },
+            {
+              "id": "h2-17",
+              "textId": "h2-t1",
+              "row": "ausstattung",
+              "col": "b",
+              "prompt": "Ferienhof Lechner: Ausstattung",
+              "options": [
+                {
+                  "id": "x",
+                  "text": "Balkon"
+                },
+                {
+                  "id": "y",
+                  "text": "Waschmaschine"
+                },
+                {
+                  "id": "z",
+                  "text": "WLAN"
+                }
+              ],
+              "answer": [
+                "y"
+              ],
+              "trap": "No balcony and no internet, \"zum Glück\", as Karin says."
+            },
+            {
+              "id": "h2-18",
+              "textId": "h2-t1",
+              "row": "ausstattung",
+              "col": "c",
+              "prompt": "Apartment Alpenrose: Ausstattung",
+              "options": [
+                {
+                  "id": "x",
+                  "text": "Balkon"
+                },
+                {
+                  "id": "y",
+                  "text": "Waschmaschine"
+                },
+                {
+                  "id": "z",
+                  "text": "WLAN"
+                }
+              ],
+              "answer": [
+                "x",
+                "y"
+              ],
+              "trap": "The internet does not work there at the moment."
+            },
+            {
+              "id": "h2-19",
+              "textId": "h2-t1",
+              "row": "inklusive",
+              "col": "a",
+              "prompt": "Haus Seeblick: Im Preis inbegriffen",
+              "options": [
+                {
+                  "id": "x",
+                  "text": "Bettwäsche"
+                },
+                {
+                  "id": "y",
+                  "text": "Endreinigung"
+                },
+                {
+                  "id": "z",
+                  "text": "Frühstück"
+                }
+              ],
+              "answer": [
+                "x"
+              ],
+              "trap": "Cleaning costs 60 euros extra, so it is not included."
+            },
+            {
+              "id": "h2-20",
+              "textId": "h2-t1",
+              "row": "inklusive",
+              "col": "b",
+              "prompt": "Ferienhof Lechner: Im Preis inbegriffen",
+              "options": [
+                {
+                  "id": "x",
+                  "text": "Bettwäsche"
+                },
+                {
+                  "id": "y",
+                  "text": "Endreinigung"
+                },
+                {
+                  "id": "z",
+                  "text": "Frühstück"
+                }
+              ],
+              "answer": [
+                "x",
+                "z"
+              ],
+              "trap": "You clean yourself there. Eggs and bread every morning are the breakfast."
+            },
+            {
+              "id": "h2-21",
+              "textId": "h2-t1",
+              "row": "inklusive",
+              "col": "c",
+              "prompt": "Apartment Alpenrose: Im Preis inbegriffen",
+              "options": [
+                {
+                  "id": "x",
+                  "text": "Bettwäsche"
+                },
+                {
+                  "id": "y",
+                  "text": "Endreinigung"
+                },
+                {
+                  "id": "z",
+                  "text": "Frühstück"
+                }
+              ],
+              "answer": [
+                "y"
+              ],
+              "trap": "You bring your own sheets, or rent them."
+            },
+            {
+              "id": "h2-22",
+              "textId": "h2-t1",
+              "row": "kinder",
+              "col": "a",
+              "prompt": "Haus Seeblick: Für Kinder",
+              "options": [
+                {
+                  "id": "x",
+                  "text": "Kinderbett"
+                },
+                {
+                  "id": "y",
+                  "text": "Spielplatz"
+                },
+                {
+                  "id": "z",
+                  "text": "Tiere"
+                }
+              ],
+              "answer": [
+                "x"
+              ],
+              "trap": "A bed for Emil, but no playground."
+            },
+            {
+              "id": "h2-23",
+              "textId": "h2-t1",
+              "row": "kinder",
+              "col": "b",
+              "prompt": "Ferienhof Lechner: Für Kinder",
+              "options": [
+                {
+                  "id": "x",
+                  "text": "Kinderbett"
+                },
+                {
+                  "id": "y",
+                  "text": "Spielplatz"
+                },
+                {
+                  "id": "z",
+                  "text": "Tiere"
+                }
+              ],
+              "answer": [
+                "y",
+                "z"
+              ],
+              "trap": "The playground and the goats. A cot is not available."
+            },
+            {
+              "id": "h2-24",
+              "textId": "h2-t1",
+              "row": "kinder",
+              "col": "c",
+              "prompt": "Apartment Alpenrose: Für Kinder",
+              "options": [
+                {
+                  "id": "x",
+                  "text": "Kinderbett"
+                },
+                {
+                  "id": "y",
+                  "text": "Spielplatz"
+                },
+                {
+                  "id": "z",
+                  "text": "Tiere"
+                }
+              ],
+              "answer": [
+                "y"
+              ],
+              "trap": "Only the playground in front of the house; animals are forbidden."
+            },
+            {
+              "id": "h2-25",
+              "textId": "h2-t1",
+              "row": "zahlung",
+              "col": "a",
+              "prompt": "Haus Seeblick: Zahlung",
+              "options": [
+                {
+                  "id": "x",
+                  "text": "bar"
+                },
+                {
+                  "id": "y",
+                  "text": "Karte"
+                },
+                {
+                  "id": "z",
+                  "text": "Überweisung"
+                }
+              ],
+              "answer": [
+                "x",
+                "z"
+              ],
+              "trap": "Cards are not accepted."
+            },
+            {
+              "id": "h2-26",
+              "textId": "h2-t1",
+              "row": "zahlung",
+              "col": "b",
+              "prompt": "Ferienhof Lechner: Zahlung",
+              "options": [
+                {
+                  "id": "x",
+                  "text": "bar"
+                },
+                {
+                  "id": "y",
+                  "text": "Karte"
+                },
+                {
+                  "id": "z",
+                  "text": "Überweisung"
+                }
+              ],
+              "answer": [
+                "x"
+              ],
+              "trap": "Cash only, on the last day."
+            },
+            {
+              "id": "h2-27",
+              "textId": "h2-t1",
+              "row": "zahlung",
+              "col": "c",
+              "prompt": "Apartment Alpenrose: Zahlung",
+              "options": [
+                {
+                  "id": "x",
+                  "text": "bar"
+                },
+                {
+                  "id": "y",
+                  "text": "Karte"
+                },
+                {
+                  "id": "z",
+                  "text": "Überweisung"
+                }
+              ],
+              "answer": [
+                "y",
+                "z"
+              ],
+              "trap": "Card or transfer, but no cash."
+            },
+            {
+              "id": "h2-28",
+              "textId": "h2-t1",
+              "row": "anreise",
+              "col": "a",
+              "prompt": "Haus Seeblick: Anreise möglich am",
+              "options": [
+                {
+                  "id": "x",
+                  "text": "Samstag"
+                },
+                {
+                  "id": "y",
+                  "text": "Sonntag"
+                },
+                {
+                  "id": "z",
+                  "text": "Montag bis Freitag"
+                }
+              ],
+              "answer": [
+                "x"
+              ],
+              "trap": "\"Nur samstags\"."
+            },
+            {
+              "id": "h2-29",
+              "textId": "h2-t1",
+              "row": "anreise",
+              "col": "b",
+              "prompt": "Ferienhof Lechner: Anreise möglich am",
+              "options": [
+                {
+                  "id": "x",
+                  "text": "Samstag"
+                },
+                {
+                  "id": "y",
+                  "text": "Sonntag"
+                },
+                {
+                  "id": "z",
+                  "text": "Montag bis Freitag"
+                }
+              ],
+              "answer": [
+                "x",
+                "y"
+              ],
+              "trap": "At the weekend, so both days."
+            },
+            {
+              "id": "h2-30",
+              "textId": "h2-t1",
+              "row": "anreise",
+              "col": "c",
+              "prompt": "Apartment Alpenrose: Anreise möglich am",
+              "options": [
+                {
+                  "id": "x",
+                  "text": "Samstag"
+                },
+                {
+                  "id": "y",
+                  "text": "Sonntag"
+                },
+                {
+                  "id": "z",
+                  "text": "Montag bis Freitag"
+                }
+              ],
+              "answer": [
+                "y",
+                "z"
+              ],
+              "trap": "Every day except Saturday: that is Sunday and Monday to Friday."
+            }
+          ]
+        }
+      ]
+    },
+    "schreiben": {
+      "parts": [
+        {
+          "id": "s1",
+          "type": "writing",
+          "situations": [
+            "mail"
+          ],
+          "instructions": "Schreiben, Aufgabe 1: Schreiben Sie einen Beschwerdebrief (circa 120 Wörter). Empfohlene Zeit: circa 45 Minuten.",
+          "prompt": "Sie haben ein Wochenende im Hotel „Bergruhe“ verbracht. Die Anzeige hat Ihnen viel versprochen, aber vieles war anders. Sie haben sich auf der Anzeige Notizen gemacht. Schreiben Sie an das Hotel, beschweren Sie sich und gehen Sie auf alle Notizen ein. Vergessen Sie nicht Anrede, Einleitung und Schluss.",
+          "texts": [
+            {
+              "id": "s1-t1",
+              "title": "Anzeige: Hotel „Bergruhe“, Bad Gastein",
+              "body": "Zwei Tage Erholung für nur 298 Euro pro Person!\n\n• absolut ruhige Lage mitten im Grünen\n• großes Hallenbad, täglich bis 22 Uhr geöffnet\n• reichhaltiges Frühstücksbuffet mit Produkten aus der Region\n• kostenloser Abholdienst vom Bahnhof\n\nHotel Bergruhe, Direktion: Mag. Ulrike Sommer"
+            },
+            {
+              "id": "s1-t2",
+              "title": "Ihre Notizen",
+              "body": "zu „ruhige Lage“: Baustelle nebenan, ab 7 Uhr Lärm!\nzu „Hallenbad“: ganzes Wochenende geschlossen, kein Hinweis bei der Buchung\nzu „Frühstücksbuffet“: ab 9 Uhr fast leer, nichts nachgefüllt\nzu „Abholdienst“: 40 Minuten gewartet, dann Taxi (18 Euro)\n→ Was will ich? Geld zurück!"
+            }
+          ],
+          "points": [
+            "Baustelle und Lärm",
+            "geschlossenes Hallenbad",
+            "Frühstücksbuffet",
+            "Abholdienst und Taxikosten",
+            "Ihre Forderung"
+          ],
+          "sample": "Sehr geehrte Frau Magister Sommer,\n\nvom 6. bis 8. März war ich mit meinem Mann Gast in Ihrem Hotel. Leider entsprach der Aufenthalt in keiner Weise Ihrer Anzeige, weshalb ich mich heute an Sie wende.\n\nSchon die Anreise war ärgerlich. Obwohl Sie einen kostenlosen Abholdienst versprechen, warteten wir 40 Minuten vergeblich am Bahnhof und mussten schließlich ein Taxi für 18 Euro nehmen. Von Ruhe konnte ebenfalls keine Rede sein: Direkt neben dem Hotel befindet sich eine Baustelle, sodass wir an beiden Tagen um sieben Uhr geweckt wurden. Besonders enttäuscht hat uns, dass das Hallenbad geschlossen war. Darauf hätten Sie uns bei der Buchung hinweisen müssen. Außerdem war das Frühstücksbuffet ab neun Uhr fast leer, und niemand füllte es nach.\n\nIch erwarte daher, dass Sie uns die Taxikosten sowie ein Drittel des Preises erstatten. Bitte antworten Sie mir bis Ende des Monats.\n\nMit freundlichen Grüßen\nElena Marković"
+        },
+        {
+          "id": "s2",
+          "type": "writing",
+          "situations": [
+            "mail"
+          ],
+          "instructions": "Schreiben, Aufgabe 2: Wählen Sie Thema A oder Thema B und schreiben Sie einen Text (circa 120 Wörter). Empfohlene Zeit: circa 45 Minuten.",
+          "prompt": "Lesen Sie beide Themen und wählen Sie eines.",
+          "variants": [
+            {
+              "id": "s2-a",
+              "title": "Thema A: Stellung nehmen",
+              "prompt": "In einer Zeitschrift haben Sie drei Meinungen zu der Frage „Sollen Jugendliche neben der Schule arbeiten?“ gelesen. Schreiben Sie einen Text für die Leserseite: Nehmen Sie zu den Meinungen Stellung, begründen Sie Ihre eigene Ansicht und nennen Sie Beispiele.",
+              "texts": [
+                {
+                  "id": "s2-a-t1",
+                  "title": "Drei Meinungen",
+                  "body": "Sandra P., 45, Lehrerin: „Wer bis spät am Abend Pizza ausliefert, schläft am nächsten Morgen in meinem Unterricht ein. Schule ist schon ein Vollzeitjob.“\n\nEmre K., 17, Schüler: „Seit ich im Supermarkt arbeite, weiß ich, was zehn Euro wert sind. Das lernt man in keinem Schulbuch.“\n\nGünter F., 58, Unternehmer: „Im Lebenslauf schaue ich zuerst nach, ob jemand schon einmal gearbeitet hat. Die Noten interessieren mich weniger.“"
+                }
+              ],
+              "points": [
+                "Gehen Sie auf die Meinungen ein.",
+                "Sagen und begründen Sie Ihre eigene Ansicht.",
+                "Nennen Sie Beispiele."
+              ],
+              "sample": "Sollen Jugendliche neben der Schule Geld verdienen? Die drei Meinungen zeigen, dass es darauf keine einfache Antwort gibt.\n\nFrau P. weist zu Recht darauf hin, dass müde Schüler nichts lernen. Wer jeden Abend arbeitet, dem fehlt die Zeit für Hausübungen und Freunde. Andererseits kann ich Emre gut verstehen. Ich selbst habe mit sechzehn samstags in einer Bäckerei geholfen und dabei gelernt, pünktlich zu sein und mit unfreundlichen Kunden umzugehen. Diese Erfahrung hat mir später bei meiner ersten Bewerbung tatsächlich mehr genützt als meine Noten, was die Aussage von Herrn F. bestätigt.\n\nMeiner Ansicht nach kommt es daher auf das richtige Maß an. Ein Job in den Ferien oder an einem Vormittag am Wochenende schadet niemandem. Während der Schulwoche sollte die Ausbildung jedoch an erster Stelle stehen."
+            },
+            {
+              "id": "s2-b",
+              "title": "Thema B: Schlagzeilen",
+              "prompt": "In der Zeitung haben Sie folgende Schlagzeilen gelesen. Wählen Sie eine davon und schreiben Sie dazu einen persönlichen Text für eine Kurszeitung: Was fällt Ihnen dazu ein? Welche Erfahrungen haben Sie gemacht? Was meinen Sie dazu?",
+              "texts": [
+                {
+                  "id": "s2-b-t1",
+                  "title": "Schlagzeilen",
+                  "body": "„Jeder Dritte kennt den Namen seiner Nachbarn nicht“\n\n„Dorf in Kärnten verbietet Rasenmähen am Samstag“\n\n„Studie: Wir werfen pro Jahr 60 Kilo Lebensmittel weg“"
+                }
+              ],
+              "points": [
+                "Beziehen Sie sich auf eine Schlagzeile.",
+                "Erzählen Sie von eigenen Erfahrungen.",
+                "Sagen und begründen Sie Ihre Meinung."
+              ],
+              "sample": "„Jeder Dritte kennt den Namen seiner Nachbarn nicht“: Als ich diese Schlagzeile las, musste ich an meine erste Wohnung in Wien denken. Zwei Jahre lang habe ich dort neben einem Mann gelebt, von dem ich nur wusste, dass er gern laut Opern hört. Erst als mein Schlüssel innen steckte und ich vor der verschlossenen Tür stand, lernten wir uns kennen. Er half mir sofort und kochte sogar Tee.\n\nIn meinem Heimatdorf wäre so etwas undenkbar gewesen, denn dort wusste jeder alles über jeden. Das war manchmal anstrengend, aber niemand war allein.\n\nIch bin überzeugt, dass man keine enge Freundschaft braucht, um ein guter Nachbar zu sein. Es reicht, sich beim Einzug vorzustellen und im Stiegenhaus ein paar Worte zu wechseln. Einer muss nur den Anfang machen."
+            }
+          ]
+        }
+      ]
+    },
+    "sprechen": {
+      "parts": [
+        {
+          "id": "p1",
+          "type": "speaking",
+          "situations": [
+            "greet",
+            "way",
+            "like"
+          ],
+          "instructions": "Sprechen, Aufgabe 1: Jemanden kennenlernen und Tipps geben. Dauer: circa fünf Minuten.",
+          "prompt": "Sie sitzen im Zug und kommen mit einer Mitreisenden ins Gespräch. Lernen Sie einander kennen. Die Mitreisende möchte im Sommer Ihr Heimatland besuchen. Geben Sie ihr Informationen und Ratschläge und gehen Sie auf ihre Fragen und Einwände ein.",
+          "points": [
+            "sich vorstellen, nach der Person und ihrer Reise fragen",
+            "Ihr Heimatland: beste Reisezeit, Orte, Verkehrsmittel",
+            "Essen, Sitten, was man vermeiden sollte",
+            "auf Fragen und Bedenken reagieren"
+          ],
+          "partner": {
+            "lines": [
+              {
+                "question": "Entschuldigung, ist hier noch frei? Danke! Fahren Sie auch bis Villach?",
+                "reply": "Ja, bitte, setzen Sie sich doch. Ich fahre sogar noch weiter, bis nach Udine. Ich besuche dort eine Freundin. Und Sie, sind Sie beruflich unterwegs?"
+              },
+              {
+                "question": "Nein, ich habe Urlaub. Darf ich fragen, woher Sie kommen? Ihr Deutsch ist ausgezeichnet.",
+                "reply": "Danke, das freut mich! Ich komme aus Georgien, lebe aber seit vier Jahren in Leoben, weil ich dort studiert habe."
+              },
+              {
+                "question": "Das ist ja ein Zufall! Mein Mann und ich überlegen, im Sommer nach Georgien zu fahren. Welche Zeit würden Sie uns empfehlen?",
+                "reply": "An Ihrer Stelle würde ich erst im September fahren. Im August ist es in der Hauptstadt sehr heiß, und im Herbst können Sie außerdem die Weinernte miterleben."
+              },
+              {
+                "question": "Das klingt verlockend. Mein Mann macht sich allerdings Sorgen, weil wir die Sprache nicht können.",
+                "reply": "Da kann ich Sie beruhigen. Viele junge Leute sprechen gut Englisch, und die Menschen helfen gern. Es lohnt sich aber, ein paar Wörter zu lernen. Damit gewinnt man sofort Freunde."
+              },
+              {
+                "question": "Und gibt es etwas, was man als Gast unbedingt vermeiden sollte?",
+                "reply": "Lehnen Sie eine Einladung zum Essen nicht gleich ab, das könnte unhöflich wirken. Und essen Sie vorher nichts, denn es kommt immer viel mehr auf den Tisch, als man schafft!"
+              }
+            ]
+          },
+          "phrases": [
+            "Darf ich fragen, was Sie beruflich machen?",
+            "An Ihrer Stelle würde ich ...",
+            "Es lohnt sich auf jeden Fall, ... zu ...",
+            "Ich würde Ihnen davon abraten, ... zu ...",
+            "Da kann ich Sie beruhigen: ...",
+            "Das kommt darauf an, ob ..."
+          ]
+        },
+        {
+          "id": "p2",
+          "type": "speaking",
+          "situations": [
+            "picture"
+          ],
+          "instructions": "Sprechen, Aufgabe 2: Ein Bild beschreiben und interpretieren. Dauer: circa fünf Minuten.",
+          "prompt": "Wählen Sie eines der drei Bilder. Sagen Sie, warum Sie es gewählt haben, beschreiben Sie es genau und erklären Sie, was es Ihrer Meinung nach zeigen will.",
+          "points": [
+            "Warum haben Sie dieses Bild gewählt?",
+            "Was ist zu sehen? (Vordergrund, Hintergrund, Personen)",
+            "Was könnte das Bild bedeuten?",
+            "Was hat das mit Ihrem Leben oder unserer Gesellschaft zu tun?"
+          ],
+          "choose": {
+            "count": 1,
+            "options": [
+              {
+                "id": "p2-tisch",
+                "title": "Bild 1: Am Esstisch",
+                "image": "src/data/exams/img/oesd-b2-01-tisch.svg",
+                "alt": "Vier Personen sitzen an einem gedeckten Tisch. Drei schauen auf ihr Handy, nur ein Kind schaut die anderen an.",
+                "question": "Und wie ist das bei Ihnen zu Hause?",
+                "sample": "Ich habe mich für dieses Bild entschieden, weil ich die Situation aus meiner eigenen Familie kenne.\n\nIm Vordergrund sieht man einen gedeckten Tisch mit Suppe und Brot. Daran sitzen vier Personen, vermutlich eine Familie. Drei von ihnen halten ein Handy in der Hand und schauen auf den Bildschirm. Nur das Kind hat kein Gerät und blickt zu den anderen hinüber. An der Wand im Hintergrund hängt ein Familienfoto, auf dem alle dicht nebeneinander stehen.\n\nMeiner Meinung nach will das Bild zeigen, dass man zusammensitzen und trotzdem allein sein kann. Das Foto an der Wand erinnert daran, wie es früher vielleicht war. Besonders berührt mich das Kind, weil es darauf wartet, dass jemand mit ihm redet. Ich glaube nicht, dass die Technik schuld ist. Es liegt an uns, sie wegzulegen."
+              },
+              {
+                "id": "p2-baum",
+                "title": "Bild 2: Der letzte Baum",
+                "image": "src/data/exams/img/oesd-b2-01-baum.svg",
+                "alt": "Zwischen hohen grauen Häusern und einer Straße voller Autos steht ein einzelner Baum. Eine Frau gießt ihn mit einer Gießkanne.",
+                "question": "Glauben Sie, dass eine einzelne Person etwas ändern kann?",
+                "sample": "Dieses Bild hat mich sofort angesprochen, weil ich selbst in einer großen Stadt lebe.\n\nIn der Mitte steht ein einzelner grüner Baum. Links und rechts davon erheben sich hohe graue Häuser, und dahinter stehen Autos im Stau. Neben dem Baum sieht man eine Frau, die ihn mit einer Gießkanne gießt. Der Rest des Bildes ist grau, nur der Baum und die Frau sind farbig.\n\nIch verstehe das Bild so: Die Natur hat in unseren Städten kaum noch Platz, und sie überlebt nur, wenn sich jemand um sie kümmert. Man könnte sagen, dass die Frau nichts bewirkt, weil es ja nur ein Baum ist. Ich sehe das anders. Wenn jeder so eine kleine Sache täte, sähe die Stadt bald anders aus."
+              },
+              {
+                "id": "p2-lernen",
+                "title": "Bild 3: Lernen kennt kein Alter",
+                "image": "src/data/exams/img/oesd-b2-01-lernen.svg",
+                "alt": "Ein Mädchen sitzt neben einem älteren Mann vor einem Laptop und zeigt auf den Bildschirm. Auf dem Tisch liegt ein Stapel Bücher.",
+                "question": "Was haben Sie zuletzt von einem jüngeren Menschen gelernt?",
+                "sample": "Ich habe das dritte Bild gewählt, weil es mich an meinen Großvater erinnert.\n\nMan sieht zwei Personen an einem Tisch: links ein Mädchen von etwa zehn Jahren, rechts einen älteren Mann mit grauem Haar und Brille. Vor ihnen steht ein Laptop. Das Mädchen zeigt auf den Bildschirm und erklärt offenbar etwas. Auf dem Tisch liegt außerdem ein Stapel Bücher, und an der Wand hängt eine Uhr.\n\nInteressant finde ich, dass hier die Rollen vertauscht sind. Normalerweise lernen die Jungen von den Alten, hier ist es umgekehrt. Die Bücher könnten bedeuten, dass auch der Mann viel weiß. Für mich sagt das Bild, dass beide Generationen einander etwas geben können, wenn sie sich Zeit füreinander nehmen."
+              }
+            ]
+          },
+          "phrases": [
+            "Ich habe mich für dieses Bild entschieden, weil ...",
+            "Im Vordergrund / Im Hintergrund erkennt man ...",
+            "Es sieht so aus, als ob ...",
+            "Vermutlich handelt es sich um ...",
+            "Meiner Meinung nach will das Bild zeigen, dass ...",
+            "Das erinnert mich an ..."
+          ]
+        },
+        {
+          "id": "p3",
+          "type": "speaking",
+          "instructions": "Sprechen, Aufgabe 3: Meinungen austauschen. Dauer: circa fünf Minuten.",
+          "prompt": "In einer Gemeinde soll ein großer Parkplatz im Zentrum in einen Park umgebaut werden. Bei einer Versammlung diskutieren die Bewohner darüber. Sie wohnen im Zentrum und sind für den Park. Ihre Gesprächspartnerin besitzt ein Geschäft neben dem Parkplatz und ist dagegen. Vertreten Sie Ihre Rolle, gehen Sie auf die Argumente ein und suchen Sie am Ende einen Kompromiss.",
+          "points": [
+            "Ihre Position und Ihre Gründe",
+            "Argumente der anderen Seite",
+            "Beispiele",
+            "ein möglicher Kompromiss"
+          ],
+          "partner": {
+            "lines": [
+              {
+                "question": "Ich verstehe wirklich nicht, wozu wir noch einen Park brauchen. Wenn der Parkplatz wegfällt, kommen keine Kunden mehr zu mir!",
+                "reply": "Ich kann Ihre Sorge nachvollziehen. In anderen Städten hat man allerdings festgestellt, dass die Leute länger bleiben und mehr einkaufen, wenn das Zentrum schöner ist."
+              },
+              {
+                "question": "Das mag in großen Städten stimmen. Aber zu uns kommen die Leute aus den Dörfern, und dort fährt kaum ein Bus.",
+                "reply": "Da haben Sie einen wichtigen Punkt angesprochen. Trotzdem steht der Parkplatz die halbe Zeit leer, während die Kinder im Zentrum nirgends spielen können."
+              },
+              {
+                "question": "Und wer soll das alles bezahlen? So ein Park kostet doch jedes Jahr Geld.",
+                "reply": "Das stimmt, aber ein Parkplatz verursacht ebenfalls Kosten. Außerdem könnten Vereine und Bewohner einen Teil der Pflege übernehmen. Ich wäre sofort dabei."
+              },
+              {
+                "question": "Schön und gut. Aber ganz ohne Parkplätze geht es für mich nicht.",
+                "reply": "Dann schlage ich einen Kompromiss vor: Wir behalten zwanzig Plätze, auf denen man höchstens eine Stunde stehen darf, und der Rest wird grün. Könnten Sie damit leben?"
+              }
+            ]
+          },
+          "phrases": [
+            "Ich bin davon überzeugt, dass ...",
+            "Ich kann Ihre Sorge nachvollziehen, aber ...",
+            "Dagegen spricht, dass ...",
+            "Da haben Sie recht, trotzdem ...",
+            "Könnten wir uns darauf einigen, dass ...?",
+            "Wäre es für Sie denkbar, ... zu ...?"
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -40,7 +40,7 @@
     }
     var said = o.texts.some(function (t) { return (t || '').trim(); });
     return {
-      type: o.type, exam: o.test.body, level: o.test.level, part: many ? '' : o.parts[0].id,
+      type: o.type, exam: o.test.body, level: o.test.level, spec: o.test.spec, part: many ? '' : o.parts[0].id,
       prompt: all(o.parts.map(taskText)), userText: said ? all(o.texts, '(nothing said)') : ''
     };
   }

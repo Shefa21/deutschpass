@@ -129,7 +129,7 @@
   function make(lib, goal) {
     if (!goal) return null;
     var spec = GG.Session.resolveSpec(lib.specs, goal.body + '-' + goal.level.toLowerCase());
-    var test = lib.tests.filter(function (t) { return t.body === goal.body && t.level === goal.level; })[0];
+    var test = lib.tests.filter(function (t) { return t.body === goal.body && t.level === goal.level && !t.spec; })[0];
     var full = !!test && !GG.Session.blockers(spec, test).length;
     var modules = null;
     if (test) {

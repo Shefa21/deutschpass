@@ -74,13 +74,50 @@ await it('speaking is graded from text, without pronunciation', async () => {
   assert.ok(!sent.body.input.includes('pronunciation:'));
 });
 await it('every level and exam can be graded; without an official table it says so', async () => {
-  says(answer({ task: 5, coherence: 4, vocabulary: 3, structures: 2, language: 5, form: 1, accuracy: 4, point1: 3, point2: 3, point3: 3, task1: 1, task2: 1, task3: 1 }));
+  says(answer({ task: 5, coherence: 4, vocabulary: 3, structures: 2, language: 5, form: 1, accuracy: 4, interaction: 3, point1: 3, point2: 3, point3: 3, task1: 1, task2: 1, task3: 1 }));
   for (const exam of ['goethe', 'oesd']) for (const level of ['A1', 'A2', 'B1', 'B2']) for (const type of ['schreiben', 'sprechen']) {
     const { statusCode, body } = await call({ ...task, exam, level, type, part: '' });
     assert.equal(statusCode, 200, `${exam} ${level} ${type}`);
     assert.ok(body.score >= 0 && body.score <= body.maxScore);
-    assert.equal(body.official, level < 'B', `${exam} ${level} ${type}`);
+    assert.equal(body.official, exam !== 'goethe' || level !== 'B2', `${exam} ${level} ${type}`);
   }
+});
+const words = n => Array(n).fill('Wort').join(' ');
+const full = { task: 99, coherence: 99, interaction: 99, vocabulary: 99, structures: 99, form: 99, accuracy: 99, task1: 99, task2: 99, task3: 99 };
+await it('B1 uses the official points of each task, for Goethe and ÖSD alike', async () => {
+  says(answer(full));
+  const max = { s1: 40, s2: 40, s3: 20, p1: 28, p2: 40, p3: 16 };
+  for (const exam of ['goethe', 'oesd']) for (const part in max) {
+    const { body } = await call({ ...task, exam, level: 'B1', part, type: part[0] === 's' ? 'schreiben' : 'sprechen', userText: words(80) });
+    assert.deepEqual([body.score, body.maxScore, body.official], [max[part], max[part], true], exam + part);
+  }
+  says(answer({ ...full, task: 0 }));
+  assert.equal((await call({ ...task, level: 'B1', part: 's1', userText: words(80) })).body.score, 0, 'nothing for the task means nothing at all');
+});
+await it('the word counts of the exams are enforced and told to the examiner', async () => {
+  says(answer(full));
+  const score = async (exam, level, part, n) => (await call({ ...task, exam, level, part, userText: words(n) })).body.score;
+  for (const [exam, level, part, min, points] of [['goethe', 'B1', 's1', 40, 40], ['oesd', 'B1', 's2', 40, 40], ['goethe', 'B1', 's3', 20, 20], ['oesd', 'B2', 's2', 60, 15]]) {
+    assert.deepEqual([await score(exam, level, part, min - 1), await score(exam, level, part, min)], [0, points], exam + level + part);
+  }
+  assert.equal(await score('oesd', 'B2', 's1', 59), 15, 'the ÖSD sheet has this rule for the second text only');
+  await score('oesd', 'B2', 's2', 60);
+  assert.match(sent.body.input, /asks for about 120 words; the text has 60/);
+});
+await it('ÖSD B1 Österreich has its own table and no word count', async () => {
+  says(answer(full));
+  const at = { ...task, exam: 'oesd', level: 'B1', spec: 'oesd-b1-at', part: 's1', userText: words(30) };
+  const { body } = await call(at);
+  assert.deepEqual([body.score, body.maxScore, body.criteria.map(c => c.id)], [15, 15, ['task', 'form', 'coherence', 'vocabulary', 'accuracy']]);
+  assert.ok(!/LENGTH:/.test(sent.body.input));
+  assert.equal((await call({ ...at, exam: 'goethe' })).body.maxScore, 40, 'a spec of another exam is ignored');
+  says(answer({ ...full, accuracy: 0 }));
+  assert.equal((await call(at)).body.score, 0);
+});
+await it('one ÖSD speaking task alone is not marked for the other two', async () => {
+  says(answer(full));
+  const { body } = await call({ ...task, type: 'sprechen', exam: 'oesd', level: 'B2', part: 'p2' });
+  assert.deepEqual([body.maxScore, body.criteria.map(c => c.id)], [17, ['task2', 'vocabulary', 'accuracy']]);
 });
 await it('bad requests are refused before anything is sent', async () => {
   sent = null;

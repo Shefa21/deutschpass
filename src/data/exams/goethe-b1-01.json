@@ -1,0 +1,1438 @@
+{
+  "id": "goethe-b1-01",
+  "title": "Goethe B1 Model Test 1",
+  "body": "goethe",
+  "level": "B1",
+  "joint": {
+    "id": "oesd-b1-01",
+    "body": "oesd",
+    "title": "ÖSD B1 Model Test 1 (same paper as Goethe B1)"
+  },
+  "modules": {
+    "lesen": {
+      "parts": [
+        {
+          "id": "l1",
+          "type": "true_false",
+          "instructions": "Hier lesen Sie einen Blogeintrag. Welche der Aussagen 1 bis 6 stimmen, welche nicht? Markieren Sie Richtig oder Falsch. Arbeitszeit: 10 Minuten.",
+          "texts": [
+            {
+              "id": "l1-t1",
+              "title": "Miriams Blog: Eine Tasche auf Reisen",
+              "body": "Hallo ihr Lieben,\n\neigentlich wollte ich heute über mein neues Fahrrad schreiben, aber dann ist mir etwas passiert, das ich euch unbedingt erzählen muss.\n\nAm Freitag bin ich nach der Arbeit mit dem Zug zu meiner Schwester nach Kassel gefahren. Der Zug war so voll, dass ich fast bis Göttingen stehen musste. Dann wurde endlich ein Platz frei. Ich war so müde, dass ich sofort eingeschlafen bin. Als ich aufwachte, waren wir schon in Kassel! Ich bin aufgesprungen, habe meinen Mantel genommen und bin gerade noch rechtzeitig ausgestiegen. Erst auf dem Bahnsteig habe ich gemerkt: Meine Tasche war noch im Zug. Und mit ihr mein Laptop, mein Portemonnaie und das Geburtstagsgeschenk für meine Schwester. Nur mein Handy hatte ich zum Glück im Mantel.\n\nAm Informationsschalter war man sehr freundlich, konnte mir aber nicht helfen: Der Zug fuhr weiter bis nach München, und im Zug ging niemand ans Telefon. Ich sollte im Internet ein Formular ausfüllen und warten. Meine Schwester hat mich getröstet und gesagt, dass ihr das Geschenk nicht wichtig ist. Trotzdem war das Wochenende für mich natürlich nicht besonders lustig.\n\nAm Montagabend klingelte es dann an meiner Wohnungstür. Draußen stand ein älterer Herr mit meiner Tasche! Er hatte im Zug neben mir gesessen und in der Tasche einen alten Brief mit meiner Adresse gefunden. Weil er in derselben Stadt wohnt wie ich, wollte er sie mir lieber selbst bringen, statt sie beim Fundbüro abzugeben. Es fehlte nichts. Geld wollte er nicht annehmen, aber zum Kaffee habe ich ihn überreden können. Dabei hat er mir erzählt, dass er früher selbst Lokführer war. Wir haben fast zwei Stunden geredet, und nächste Woche besucht er mich wieder, dann mit seiner Frau.\n\nSeitdem klebt auf meiner Tasche ein großer Zettel mit meiner Telefonnummer. Habt ihr auch schon einmal so viel Glück gehabt? Schreibt mir!\n\nEure Miriam"
+            }
+          ],
+          "items": [
+            {
+              "id": "l1-1",
+              "textId": "l1-t1",
+              "prompt": "Miriam hatte im Zug von Anfang an einen Sitzplatz.",
+              "answer": "falsch",
+              "evidence": "fast bis Göttingen stehen musste",
+              "trap": "She did sit down in the end (\"Dann wurde endlich ein Platz frei\"), but \"von Anfang an\" is wrong."
+            },
+            {
+              "id": "l1-2",
+              "textId": "l1-t1",
+              "prompt": "Miriam hat schon vor dem Aussteigen gemerkt, dass ihre Tasche fehlte.",
+              "answer": "falsch",
+              "evidence": "Erst auf dem Bahnsteig habe ich gemerkt",
+              "trap": "\"Erst\" means not before that moment: she was already off the train."
+            },
+            {
+              "id": "l1-3",
+              "textId": "l1-t1",
+              "prompt": "Die Mitarbeiter am Schalter haben die Tasche für Miriam gefunden.",
+              "answer": "falsch",
+              "evidence": "war man sehr freundlich, konnte mir aber nicht helfen",
+              "trap": "\"Freundlich\" sounds good, but the important half comes after \"aber\"."
+            },
+            {
+              "id": "l1-4",
+              "textId": "l1-t1",
+              "prompt": "Der Mann hat Miriams Adresse in der Tasche entdeckt.",
+              "answer": "richtig",
+              "evidence": "in der Tasche einen alten Brief mit meiner Adresse gefunden",
+              "trap": "The address was on a letter, not on the bag. \"Entdeckt\" and \"gefunden\" mean the same here."
+            },
+            {
+              "id": "l1-5",
+              "textId": "l1-t1",
+              "prompt": "Miriam hat dem Mann für seine Hilfe Geld gegeben.",
+              "answer": "falsch",
+              "evidence": "Geld wollte er nicht annehmen",
+              "trap": "She offered it, but he did not take it. He only stayed for coffee."
+            },
+            {
+              "id": "l1-6",
+              "textId": "l1-t1",
+              "prompt": "Miriam und der Mann treffen sich noch einmal.",
+              "answer": "richtig",
+              "evidence": "nächste Woche besucht er mich wieder",
+              "trap": "The text says \"besucht\", the task says \"treffen sich\"."
+            }
+          ]
+        },
+        {
+          "id": "l2",
+          "type": "multiple_choice",
+          "instructions": "Zwei Zeitungstexte, zu jedem gehören drei Aufgaben (7 bis 12). Welche Lösung passt: a, b oder c? Arbeitszeit: 20 Minuten.",
+          "texts": [
+            {
+              "id": "l2-t1",
+              "title": "Eine Nacht zwischen Dinosauriern",
+              "body": "Wenn im Naturmuseum die letzten Besucher gegangen sind, fängt für zwanzig Kinder der Abend erst an. Mit Schlafsack, Taschenlampe und Zahnbürste ziehen sie in den großen Saal ein, wo sie unter dem Skelett eines Dinosauriers übernachten dürfen.\n\nDie „Museumsnacht“ gibt es seit drei Jahren. Erfunden hat sie die Biologin Hanna Lorenz, die im Museum eigentlich für die Schulklassen zuständig ist. „Am Vormittag haben die Kinder oft nur eine Stunde Zeit und müssen dann wieder zum Bus“, sagt sie. „In der Nacht ist das anders. Da stellen sie Fragen, auf die sie am Tag nie gekommen wären.“ Einen festen Plan gibt es deshalb nicht: Die Kinder entscheiden selbst, welche Räume sie mit der Taschenlampe untersuchen möchten.\n\nAnfangs fand die Aktion nur zweimal im Jahr statt. Weil die Plätze aber immer schon nach wenigen Minuten vergeben waren, lädt das Museum inzwischen jeden Monat ein. Teurer geworden ist die Nacht nicht: 25 Euro kostet sie, das Frühstück ist dabei. Eltern dürfen übrigens nicht mit. „Die meisten sind darüber enttäuschter als ihre Kinder“, lacht Lorenz. Für sie plant das Museum jetzt einen eigenen Termin im Herbst."
+            },
+            {
+              "id": "l2-t2",
+              "title": "Warum die Post bei Herrn Aebi zu Hause ist",
+              "body": "Vor zwei Jahren schloss in Oberwil, einem Dorf mit 640 Einwohnern, das letzte Geschäft. Kurz danach machte auch die Poststelle zu. Wer ein Paket abschicken wollte, musste nun acht Kilometer in die nächste Stadt fahren. Für viele der älteren Leute im Dorf war das ein echtes Problem.\n\nUrs Aebi, 58, gelernter Schreiner, hatte damals gerade seine Werkstatt aufgegeben. Der Raum neben seiner Küche stand leer. „Zuerst wollte ich dort ein Zimmer für Feriengäste einrichten“, erzählt er. Dann aber fragte ihn die Gemeinde, ob er sich eine kleine Postagentur vorstellen könnte. Aebi machte einen dreitägigen Kurs, baute Regale und eine Theke, und seitdem nimmt er vormittags Briefe und Pakete an und zahlt sogar kleine Beträge Bargeld aus.\n\nReich wird er damit nicht. Die Post überweist ihm im Monat etwa 700 Franken, dazu kommt, was er an Brot und Milch verkauft. „Wegen des Geldes mache ich es nicht“, sagt er. „Früher war ich in der Werkstatt den ganzen Tag allein. Jetzt weiss ich, wie es den Leuten geht.“ Tatsächlich bleiben viele länger, als es für einen Brief nötig wäre: Vor der Theke stehen inzwischen drei Stühle. Auch die Nachbargemeinde hat sich schon bei ihm gemeldet, weil sie von seiner Idee lernen möchte."
+            }
+          ],
+          "items": [
+            {
+              "id": "l2-1",
+              "textId": "l2-t1",
+              "prompt": "In diesem Text geht es um …",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "ein besonderes Angebot für Kinder."
+                },
+                {
+                  "id": "b",
+                  "text": "eine neue Ausstellung über Dinosaurier."
+                },
+                {
+                  "id": "c",
+                  "text": "die Arbeit einer Lehrerin."
+                }
+              ],
+              "answer": "a",
+              "evidence": "wo sie unter dem Skelett eines Dinosauriers übernachten dürfen",
+              "trap": "The dinosaur is only the place where the children sleep. Hanna Lorenz is a biologist, not a teacher."
+            },
+            {
+              "id": "l2-2",
+              "textId": "l2-t1",
+              "prompt": "In der Museumsnacht …",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "folgen die Kinder einem genauen Programm."
+                },
+                {
+                  "id": "b",
+                  "text": "sehen die Kinder das, was sie interessiert."
+                },
+                {
+                  "id": "c",
+                  "text": "beantworten die Kinder Fragen der Biologin."
+                }
+              ],
+              "answer": "b",
+              "evidence": "Die Kinder entscheiden selbst, welche Räume sie mit der Taschenlampe untersuchen möchten.",
+              "trap": "The word \"Fragen\" is in the text, but the children ask them. And there is no fixed plan."
+            },
+            {
+              "id": "l2-3",
+              "textId": "l2-t1",
+              "prompt": "Die Museumsnacht …",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "kostet jetzt mehr als am Anfang."
+                },
+                {
+                  "id": "b",
+                  "text": "ist auch für Eltern offen."
+                },
+                {
+                  "id": "c",
+                  "text": "findet heute öfter statt als früher."
+                }
+              ],
+              "answer": "c",
+              "evidence": [
+                "Anfangs fand die Aktion nur zweimal im Jahr statt.",
+                "lädt das Museum inzwischen jeden Monat ein"
+              ],
+              "trap": "\"Teurer geworden ist die Nacht nicht.\" Parents get a date of their own later."
+            },
+            {
+              "id": "l2-4",
+              "textId": "l2-t2",
+              "prompt": "In diesem Text geht es darum, …",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "warum viele junge Leute aus dem Dorf wegziehen."
+                },
+                {
+                  "id": "b",
+                  "text": "wie ein Dorf wieder zu einer Post gekommen ist."
+                },
+                {
+                  "id": "c",
+                  "text": "wie man eine Schreinerei eröffnet."
+                }
+              ],
+              "answer": "b",
+              "evidence": "Dann aber fragte ihn die Gemeinde, ob er sich eine kleine Postagentur vorstellen könnte.",
+              "trap": "The first question asks for the main topic. The workshop is part of his past."
+            },
+            {
+              "id": "l2-5",
+              "textId": "l2-t2",
+              "prompt": "Urs Aebi hatte zuerst die Idee, …",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "den leeren Raum an Touristen zu vermieten."
+                },
+                {
+                  "id": "b",
+                  "text": "in seiner Werkstatt weiterzuarbeiten."
+                },
+                {
+                  "id": "c",
+                  "text": "in die nächste Stadt zu ziehen."
+                }
+              ],
+              "answer": "a",
+              "evidence": "Zuerst wollte ich dort ein Zimmer für Feriengäste einrichten",
+              "trap": "\"Feriengäste\" in the text are the \"Touristen\" in the answer. \"Zuerst\" tells you it did not happen."
+            },
+            {
+              "id": "l2-6",
+              "textId": "l2-t2",
+              "prompt": "An seiner neuen Arbeit gefällt Herrn Aebi, dass er …",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "gut verdient."
+                },
+                {
+                  "id": "b",
+                  "text": "nur am Vormittag arbeiten muss."
+                },
+                {
+                  "id": "c",
+                  "text": "Kontakt zu anderen Menschen hat."
+                }
+              ],
+              "answer": "c",
+              "evidence": [
+                "Früher war ich in der Werkstatt den ganzen Tag allein.",
+                "Jetzt weiss ich, wie es den Leuten geht."
+              ],
+              "regional": [
+                {
+                  "term": "weiss",
+                  "standard": "weiß",
+                  "region": "CH",
+                  "en": "Swiss spelling has no ß"
+                }
+              ],
+              "trap": "He does work in the mornings, but he never says that this is what he likes."
+            }
+          ]
+        },
+        {
+          "id": "l3",
+          "type": "matching",
+          "noneOption": true,
+          "instructions": "Einige Bekannte möchten in ihrer Freizeit etwas Neues machen. Suchen Sie für jede Person (13 bis 19) das richtige Angebot unter den Anzeigen a bis j. Jede Anzeige passt höchstens einmal. Für eine Person ist nichts dabei: Wählen Sie dort „Keine passt“. (Beispiel: Tarek möchte am Wochenende Klettern ausprobieren. Lösung: d. Diese Anzeige ist damit vergeben.) Arbeitszeit: 10 Minuten.",
+          "options": [
+            {
+              "id": "a",
+              "title": "Chor Klangfarben",
+              "text": "Singen macht glücklich! Wir proben jeden Dienstag von 19.30 bis 21.30 Uhr in der Aula der Goetheschule. Noten lesen müssen Sie nicht können. Wir suchen vor allem Männerstimmen. Kommen Sie einfach zu einer Probe!"
+            },
+            {
+              "id": "b",
+              "title": "Nähatelier Fadenlauf",
+              "text": "Nähen lernen von Anfang an: 5 Abende, höchstens 6 Personen. Nähmaschinen stehen bereit, Stoff bringen Sie bitte mit. Nächster Kurs ab 4. März, immer montags um 18 Uhr. 120 Euro."
+            },
+            {
+              "id": "c",
+              "title": "Theater am Kanal",
+              "text": "Für unser neues Stück suchen wir keine Schauspieler, sondern Menschen, die hinter der Bühne helfen: Kostüme nähen, Möbel bauen, Licht machen. Treffen einmal pro Woche. Erfahrung mit Werkzeug oder Nähmaschine ist erwünscht."
+            },
+            {
+              "id": "d",
+              "title": "Kletterhalle Gipfel",
+              "text": "Schnupperkurs für Anfänger: jeden Samstag und Sonntag, 11 bis 13 Uhr. Seil und Schuhe können Sie bei uns leihen. 18 Euro. Anmeldung bis Freitagabend im Internet."
+            },
+            {
+              "id": "e",
+              "title": "Sprachcafé International",
+              "text": "Sie möchten Ihr Spanisch, Englisch oder Französisch verbessern? Bei uns sitzen Muttersprachler und Lernende an einem Tisch. Jeden Donnerstag ab 18 Uhr im Café Lux. Teilnahme kostenlos, Getränke zahlen Sie selbst."
+            },
+            {
+              "id": "f",
+              "title": "Küche der Welt",
+              "text": "Kochen wie in Mexiko, Indien oder im Libanon: An jedem Samstagabend zeigen wir Ihnen ein komplettes Menü. Natürlich essen wir danach zusammen. 45 Euro mit allen Zutaten. Auch als Gutschein zum Verschenken."
+            },
+            {
+              "id": "g",
+              "title": "Fotoschule Blende 8",
+              "text": "Endlich bessere Bilder! Tageskurs am Sonntag, 14. April: Wir gehen gemeinsam durch die Altstadt und fotografieren. Bringen Sie Ihre eigene Kamera mit, ein Handy reicht nicht. 79 Euro."
+            },
+            {
+              "id": "h",
+              "title": "Lauftreff Parkrunde",
+              "text": "Allein joggen ist langweilig. Wir laufen dreimal pro Woche morgens um 6.30 Uhr vor der Arbeit, in zwei Gruppen: für Anfänger und für Schnelle. Kostenlos und ohne Anmeldung. Treffpunkt: Eingang Stadtpark."
+            },
+            {
+              "id": "i",
+              "title": "Volkshochschule: Tanzen zu zweit",
+              "text": "Walzer, Tango und mehr für Paare ohne Vorkenntnisse. 10 Abende ab 7. März, donnerstags 20 Uhr. 150 Euro pro Paar. Leider können wir Einzelpersonen nicht anmelden."
+            },
+            {
+              "id": "j",
+              "title": "Gärtnerei Blum",
+              "text": "Kräuter und Gemüse auf dem Balkon: Unsere Gärtnerin erklärt Ihnen in zwei Stunden alles, was Sie wissen müssen. Samstag, 6. April, 10 Uhr. 15 Euro, drei kleine Pflanzen zum Mitnehmen inklusive."
+            }
+          ],
+          "items": [
+            {
+              "id": "l3-1",
+              "prompt": "Paula hat früher viel genäht und möchte jetzt zusammen mit anderen ein Projekt machen.",
+              "answer": "c",
+              "evidence": "Erfahrung mit Werkzeug oder Nähmaschine ist erwünscht.",
+              "trap": "Advert b also has sewing, but it is a course for beginners. Paula can already sew and looks for a project."
+            },
+            {
+              "id": "l3-2",
+              "prompt": "Herr Demir möchte seiner Frau etwas zum Geburtstag schenken. Sie interessiert sich für die Küche anderer Länder.",
+              "answer": "f",
+              "evidence": "Auch als Gutschein zum Verschenken.",
+              "trap": "\"Verschenken\" is the key word: he needs a present, not only a course."
+            },
+            {
+              "id": "l3-3",
+              "prompt": "Lena möchte Sport machen, hat aber nur früh am Morgen Zeit.",
+              "answer": "h",
+              "evidence": "Wir laufen dreimal pro Woche morgens um 6.30 Uhr vor der Arbeit",
+              "trap": "Climbing is sport too, but only from 11 at weekends, and that advert is already used in the example."
+            },
+            {
+              "id": "l3-4",
+              "prompt": "Igor singt gern, kann aber keine Noten lesen.",
+              "answer": "a",
+              "evidence": "Noten lesen müssen Sie nicht können.",
+              "trap": "Do not stop at \"Noten lesen\": it says that you do not need to be able to."
+            },
+            {
+              "id": "l3-5",
+              "prompt": "Frau Pham möchte allein einen Tanzkurs besuchen, weil ihr Mann nicht gern tanzt.",
+              "answer": "none",
+              "evidence": "Leider können wir Einzelpersonen nicht anmelden.",
+              "trap": "There is a dance course, but only for couples. This is the situation without an advert."
+            },
+            {
+              "id": "l3-6",
+              "prompt": "Jonas war ein Jahr in Madrid und möchte die Sprache nicht vergessen. Er will aber kein Geld für einen Kurs ausgeben.",
+              "answer": "e",
+              "evidence": "Teilnahme kostenlos",
+              "trap": "Madrid leads you to Spanish. You only pay for your drinks there."
+            },
+            {
+              "id": "l3-7",
+              "prompt": "Aylin ist in eine Wohnung ohne Garten gezogen und möchte trotzdem Tomaten haben.",
+              "answer": "j",
+              "evidence": "Kräuter und Gemüse auf dem Balkon",
+              "trap": "The word \"Tomaten\" is not in the advert. \"Gemüse auf dem Balkon\" tells you it fits."
+            }
+          ]
+        },
+        {
+          "id": "l4",
+          "type": "yes_no",
+          "instructions": "Eine Stadt plant, die Innenstadt an einem Sonntag im Monat für Autos zu sperren. In der Zeitung stehen dazu sieben Kommentare (20 bis 26). Ist die Person für einen autofreien Sonntag im Monat? Antworten Sie mit Ja oder Nein. Arbeitszeit: 15 Minuten.",
+          "texts": [
+            {
+              "id": "l4-t1",
+              "title": "Beate, 47, Köln",
+              "body": "Als ich ein Kind war, gab es ein paar solche Sonntage. Wir sind mit Rollschuhen mitten auf der Hauptstraße gefahren, das habe ich nie vergessen. Meine Kinder kennen so etwas gar nicht. Es wird höchste Zeit, dass sie es auch einmal erleben."
+            },
+            {
+              "id": "l4-t2",
+              "title": "Stefan, 39, Graz",
+              "body": "Saubere Luft wünsche ich mir auch. Aber glaubt wirklich jemand, dass ein einziger Tag im Monat etwas ändert? Die Leute fahren dann eben am Samstag. Man sollte das Geld lieber in billigere Straßenbahnen stecken, statt für so eine Aktion Straßen zu sperren."
+            },
+            {
+              "id": "l4-t3",
+              "title": "Mei, 28, Hamburg",
+              "body": "Mein Freund hat sich zuerst aufgeregt, weil er sonntags gern seine Eltern mit dem Auto besucht. Aber mal ehrlich: Einmal im Monat kann man auch die Bahn nehmen oder den Besuch verschieben. Für einen ruhigen Tag ohne Lärm finde ich das wirklich nicht zu viel verlangt."
+            },
+            {
+              "id": "l4-t4",
+              "title": "Rolf, 66, Bern",
+              "body": "Ich gehe selbst fast immer zu Fuss und besitze seit Jahren kein Auto mehr. Trotzdem denke ich an meine Nachbarin, die kaum noch laufen kann. Wer holt sie sonntags ab, wenn niemand mehr zu ihrem Haus fahren darf? Solange das nicht geklärt ist, kann ich zu dem Plan nur Nein sagen."
+            },
+            {
+              "id": "l4-t5",
+              "title": "Carla, 35, Leipzig",
+              "body": "Ich habe ein kleines Café in der Innenstadt. Manche Kollegen fürchten, dass an diesen Sonntagen keine Gäste kommen. Ich sehe das ganz anders: Wo keine Autos fahren, bleiben die Menschen stehen, setzen sich hin und bestellen etwas. Von mir aus könnte der Plan schon morgen starten."
+            },
+            {
+              "id": "l4-t6",
+              "title": "Dragan, 52, Linz",
+              "body": "Schon wieder eine Regel mehr! Ich arbeite die ganze Woche und habe nur sonntags Zeit, mit der Familie ins Grüne zu fahren. Natürlich, ein Fest auf der Straße ist nett. Aber dafür reicht ein Park. Deshalb muss man nicht gleich eine halbe Stadt sperren."
+            },
+            {
+              "id": "l4-t7",
+              "title": "Johanna, 23, Freiburg",
+              "body": "Am Anfang war ich skeptisch, denn bei uns auf dem Land fährt sonntags kaum ein Bus. Dann habe ich gelesen, dass es kostenlose Parkplätze am Stadtrand und an diesen Tagen mehr Busse geben soll. Damit ist mein einziges Gegenargument weg."
+            }
+          ],
+          "items": [
+            {
+              "id": "l4-1",
+              "textId": "l4-t1",
+              "prompt": "Beate: Ist die Person für einen autofreien Sonntag im Monat?",
+              "answer": "ja",
+              "evidence": "Es wird höchste Zeit, dass sie es auch einmal erleben.",
+              "trap": "\"Es wird höchste Zeit\" means that it should happen soon."
+            },
+            {
+              "id": "l4-2",
+              "textId": "l4-t2",
+              "prompt": "Stefan: Ist die Person für einen autofreien Sonntag im Monat?",
+              "answer": "nein",
+              "evidence": "Man sollte das Geld lieber in billigere Straßenbahnen stecken",
+              "trap": "He wants clean air too, but he does not believe in this plan. \"Lieber\" shows what he prefers."
+            },
+            {
+              "id": "l4-3",
+              "textId": "l4-t3",
+              "prompt": "Mei: Ist die Person für einen autofreien Sonntag im Monat?",
+              "answer": "ja",
+              "evidence": "finde ich das wirklich nicht zu viel verlangt",
+              "trap": "The boyfriend was against it. The question is about Mei. \"Nicht zu viel verlangt\" means it is fine to ask for this."
+            },
+            {
+              "id": "l4-4",
+              "textId": "l4-t4",
+              "prompt": "Rolf: Ist die Person für einen autofreien Sonntag im Monat?",
+              "answer": "nein",
+              "evidence": "kann ich zu dem Plan nur Nein sagen",
+              "regional": [
+                {
+                  "term": "zu Fuss",
+                  "standard": "zu Fuß",
+                  "region": "CH",
+                  "en": "Swiss spelling has no ß"
+                }
+              ],
+              "trap": "He has no car himself, which sounds like a yes. After \"Trotzdem\" comes his real opinion."
+            },
+            {
+              "id": "l4-5",
+              "textId": "l4-t5",
+              "prompt": "Carla: Ist die Person für einen autofreien Sonntag im Monat?",
+              "answer": "ja",
+              "evidence": "Von mir aus könnte der Plan schon morgen starten.",
+              "trap": "It is her colleagues who are worried. She says \"Ich sehe das ganz anders\"."
+            },
+            {
+              "id": "l4-6",
+              "textId": "l4-t6",
+              "prompt": "Dragan: Ist die Person für einen autofreien Sonntag im Monat?",
+              "answer": "nein",
+              "evidence": "Deshalb muss man nicht gleich eine halbe Stadt sperren.",
+              "trap": "\"Natürlich, ein Fest auf der Straße ist nett\" is only a small concession before the \"Aber\"."
+            },
+            {
+              "id": "l4-7",
+              "textId": "l4-t7",
+              "prompt": "Johanna: Ist die Person für einen autofreien Sonntag im Monat?",
+              "answer": "ja",
+              "evidence": "Damit ist mein einziges Gegenargument weg.",
+              "trap": "She was against it at first. Her last sentence shows that she has changed her mind."
+            }
+          ]
+        },
+        {
+          "id": "l5",
+          "type": "multiple_choice",
+          "instructions": "Sie möchten im Gemeinschaftsgarten „Grüne Insel“ mitmachen und lesen vorher die Gartenordnung. Lösen Sie dazu die Aufgaben 27 bis 30: a, b oder c? Arbeitszeit: 10 Minuten.",
+          "texts": [
+            {
+              "id": "l5-t1",
+              "title": "Gartenordnung „Grüne Insel“",
+              "body": "Öffnungszeiten\nMitglieder haben einen Schlüssel und können den Garten täglich von 7 Uhr bis zum Dunkelwerden nutzen. Besucher sind mittwochs und samstags von 15 bis 18 Uhr willkommen, wenn das Tor offen steht.\n\nBeete\nJedes Mitglied bekommt ein eigenes Beet. Bitte kümmern Sie sich regelmäßig darum. Wenn Sie länger als drei Wochen nicht kommen können, suchen Sie bitte selbst jemanden, der für Sie gießt. Beete, um die sich niemand kümmert, geben wir nach einer schriftlichen Erinnerung an andere weiter.\n\nWasser und Werkzeug\nZum Gießen verwenden wir nur Regenwasser aus den blauen Tonnen. Das Wasser aus der Leitung ist zum Trinken und Händewaschen da. Werkzeug finden Sie im Gartenhaus. Machen Sie es nach der Arbeit sauber und stellen Sie es am selben Tag zurück. Mit nach Hause nehmen dürfen Sie es nicht.\n\nGemeinsame Arbeit\nWege, Zaun und Gartenhaus gehören allen. Deshalb hilft jedes Mitglied an zwei Samstagen im Jahr mit. Wer nicht kann, zahlt 20 Euro pro Termin in die Gartenkasse.\n\nFeiern und Grillen\nKleine Feiern sind möglich. Melden Sie diese bitte eine Woche vorher beim Vorstand an. Gegrillt wird nur auf dem Platz neben dem Gartenhaus. Musik mit Lautsprechern ist im ganzen Garten verboten. Ihren Müll nehmen Sie bitte wieder mit."
+            }
+          ],
+          "items": [
+            {
+              "id": "l5-1",
+              "textId": "l5-t1",
+              "prompt": "Mitglieder dürfen den Garten …",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "jeden Tag benutzen."
+                },
+                {
+                  "id": "b",
+                  "text": "nur an zwei Tagen pro Woche betreten."
+                },
+                {
+                  "id": "c",
+                  "text": "auch nachts benutzen."
+                }
+              ],
+              "answer": "a",
+              "evidence": "können den Garten täglich von 7 Uhr bis zum Dunkelwerden nutzen",
+              "trap": "Wednesday and Saturday are for visitors. \"Bis zum Dunkelwerden\" means not at night."
+            },
+            {
+              "id": "l5-2",
+              "textId": "l5-t1",
+              "prompt": "Wer vier Wochen in Urlaub fährt, …",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "verliert sein Beet."
+                },
+                {
+                  "id": "b",
+                  "text": "muss den Vorstand informieren."
+                },
+                {
+                  "id": "c",
+                  "text": "muss selbst eine Vertretung finden."
+                }
+              ],
+              "answer": "c",
+              "evidence": "suchen Sie bitte selbst jemanden, der für Sie gießt",
+              "trap": "You lose the bed only if nobody looks after it, and only after a written reminder."
+            },
+            {
+              "id": "l5-3",
+              "textId": "l5-t1",
+              "prompt": "Das Werkzeug …",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "darf man übers Wochenende ausleihen."
+                },
+                {
+                  "id": "b",
+                  "text": "muss man am gleichen Tag zurückbringen."
+                },
+                {
+                  "id": "c",
+                  "text": "bringt jedes Mitglied selbst mit."
+                }
+              ],
+              "answer": "b",
+              "evidence": "stellen Sie es am selben Tag zurück",
+              "trap": "\"Am selben Tag\" and \"am gleichen Tag\" mean the same. Taking it home is not allowed."
+            },
+            {
+              "id": "l5-4",
+              "textId": "l5-t1",
+              "prompt": "Im Garten ist es erlaubt, …",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "nach Anmeldung ein kleines Fest zu machen."
+                },
+                {
+                  "id": "b",
+                  "text": "neben dem eigenen Beet zu grillen."
+                },
+                {
+                  "id": "c",
+                  "text": "leise Musik über Lautsprecher zu hören."
+                }
+              ],
+              "answer": "a",
+              "evidence": [
+                "Kleine Feiern sind möglich.",
+                "Melden Sie diese bitte eine Woche vorher beim Vorstand an."
+              ],
+              "trap": "Grilling is fine only next to the garden house, and loudspeakers are forbidden everywhere, loud or not."
+            }
+          ]
+        }
+      ]
+    },
+    "hoeren": {
+      "parts": [
+        {
+          "id": "h1",
+          "type": "mixed",
+          "instructions": "Fünf kurze Texte, jeder läuft zweimal. Zu jedem Text gehören zwei Aufgaben: zuerst Richtig oder Falsch, dann a, b oder c.",
+          "texts": [
+            {
+              "id": "h1-t1",
+              "title": "Text 1",
+              "lines": [
+                {
+                  "speaker": "Herr Yilmaz",
+                  "voice": "m",
+                  "text": "Guten Tag, Frau Seidel, hier ist Yilmaz von der Fahrradwerkstatt am Markt. Ihr Rad ist noch nicht fertig, tut mir leid. Die Bremsen habe ich repariert, aber jetzt habe ich gesehen, dass auch das hintere Licht kaputt ist. Ein neues kostet 35 Euro. Soll ich das machen? Rufen Sie mich bitte heute noch bis 18 Uhr an, dann können Sie das Rad morgen Mittag abholen. Danke und auf Wiederhören."
+                }
+              ]
+            },
+            {
+              "id": "h1-t2",
+              "title": "Text 2",
+              "lines": [
+                {
+                  "speaker": "Moderatorin",
+                  "voice": "f",
+                  "text": "Und nun zum Wetter. Heute Vormittag ist es im Norden noch grau, und vor allem an der Küste regnet es. Im Süden scheint dagegen schon jetzt die Sonne. Am Nachmittag wird es dann überall freundlicher, bei Temperaturen zwischen 14 und 19 Grad. Wer einen Ausflug plant, sollte aber nicht zu lange warten: Schon morgen kommt aus dem Westen starker Wind, und es wird deutlich kühler."
+                }
+              ]
+            },
+            {
+              "id": "h1-t3",
+              "title": "Text 3",
+              "lines": [
+                {
+                  "speaker": "Durchsage",
+                  "voice": "f",
+                  "text": "Sehr geehrte Fahrgäste, wegen eines Unfalls auf der Strecke hält dieser Zug heute nicht in Rosenheim. Reisende nach Rosenheim steigen bitte hier in Holzkirchen aus. Vor dem Bahnhof stehen Busse für Sie bereit. Ihre Fahrkarten sind auch in den Bussen gültig. Der Zug fährt in etwa zehn Minuten weiter nach Kufstein. Wir bitten um Ihr Verständnis."
+                }
+              ]
+            },
+            {
+              "id": "h1-t4",
+              "title": "Text 4",
+              "lines": [
+                {
+                  "speaker": "Durchsage",
+                  "voice": "m",
+                  "text": "Liebe Kundinnen und Kunden, unser Möbelhaus feiert Geburtstag, und Sie feiern mit! Nur heute bekommen Sie auf alle Lampen und Teppiche 20 Prozent Rabatt. Und wenn Sie eine Pause brauchen: In unserem Restaurant im dritten Stock gibt es bis 14 Uhr zu jedem Hauptgericht ein Getränk gratis. Für unsere kleinen Gäste haben wir heute auch etwas: Im Erdgeschoss, gleich neben der Kasse, dürfen sie Holztiere bemalen."
+                }
+              ]
+            },
+            {
+              "id": "h1-t5",
+              "title": "Text 5",
+              "lines": [
+                {
+                  "speaker": "Nadine",
+                  "voice": "f",
+                  "text": "Hallo Kerim, hier ist Nadine. Du, wegen Samstag: Das Konzert findet statt, aber nicht im Stadtpark, sondern in der Stadthalle, weil es regnen soll. Beginn ist trotzdem um acht. Ich habe die Karten schon, du musst also nichts mehr kaufen. Vorher wollte ich noch etwas essen. Hast du Lust? Dann treffen wir uns um halb sieben bei mir, die Halle ist ja gleich um die Ecke. Meine Schwester kommt übrigens doch nicht mit, sie muss arbeiten. Schreib mir kurz, ja?"
+                }
+              ]
+            }
+          ],
+          "items": [
+            {
+              "id": "h1-1",
+              "textId": "h1-t1",
+              "prompt": "Frau Seidel kann ihr Fahrrad heute abholen.",
+              "answer": "falsch",
+              "evidence": "dann können Sie das Rad morgen Mittag abholen",
+              "trap": "\"Heute\" is in the text, but that is when she should call."
+            },
+            {
+              "id": "h1-2",
+              "textId": "h1-t1",
+              "prompt": "Frau Seidel soll …",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "ein neues Licht kaufen."
+                },
+                {
+                  "id": "b",
+                  "text": "in der Werkstatt anrufen."
+                },
+                {
+                  "id": "c",
+                  "text": "die Bremsen kontrollieren lassen."
+                }
+              ],
+              "answer": "b",
+              "evidence": "Rufen Sie mich bitte heute noch bis 18 Uhr an",
+              "trap": "The brakes are already done, and the workshop would get the light. He needs her answer first."
+            },
+            {
+              "id": "h1-3",
+              "textId": "h1-t2",
+              "prompt": "Heute Nachmittag wird das Wetter im ganzen Land besser.",
+              "answer": "richtig",
+              "evidence": "Am Nachmittag wird es dann überall freundlicher",
+              "trap": "\"Überall\" means the same as \"im ganzen Land\"; weather that is \"freundlich\" is nice."
+            },
+            {
+              "id": "h1-4",
+              "textId": "h1-t2",
+              "prompt": "Morgen …",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "wird es kälter."
+                },
+                {
+                  "id": "b",
+                  "text": "regnet es an der Küste."
+                },
+                {
+                  "id": "c",
+                  "text": "scheint im Süden die Sonne."
+                }
+              ],
+              "answer": "a",
+              "evidence": "es wird deutlich kühler",
+              "trap": "Rain on the coast and sun in the south belong to this morning."
+            },
+            {
+              "id": "h1-5",
+              "textId": "h1-t3",
+              "prompt": "Fahrgäste nach Rosenheim müssen mit dem Bus weiterfahren.",
+              "answer": "richtig",
+              "evidence": [
+                "Reisende nach Rosenheim steigen bitte hier in Holzkirchen aus.",
+                "Vor dem Bahnhof stehen Busse für Sie bereit."
+              ],
+              "trap": "The train itself goes on, but not for them: it does not stop in Rosenheim."
+            },
+            {
+              "id": "h1-6",
+              "textId": "h1-t3",
+              "prompt": "Für den Bus …",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "braucht man eine neue Fahrkarte."
+                },
+                {
+                  "id": "b",
+                  "text": "kann man die Zugfahrkarte benutzen."
+                },
+                {
+                  "id": "c",
+                  "text": "muss man zehn Minuten warten."
+                }
+              ],
+              "answer": "b",
+              "evidence": "Ihre Fahrkarten sind auch in den Bussen gültig.",
+              "trap": "The ten minutes are about the train. \"Gültig\" is the word to know."
+            },
+            {
+              "id": "h1-7",
+              "textId": "h1-t4",
+              "prompt": "Heute sind alle Möbel billiger.",
+              "answer": "falsch",
+              "evidence": "Nur heute bekommen Sie auf alle Lampen und Teppiche 20 Prozent Rabatt.",
+              "trap": "It is a furniture store, but the discount is only for lamps and carpets."
+            },
+            {
+              "id": "h1-8",
+              "textId": "h1-t4",
+              "prompt": "Kinder können heute …",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "umsonst essen."
+                },
+                {
+                  "id": "b",
+                  "text": "im dritten Stock spielen."
+                },
+                {
+                  "id": "c",
+                  "text": "etwas malen."
+                }
+              ],
+              "answer": "c",
+              "evidence": "dürfen sie Holztiere bemalen",
+              "trap": "The free thing is a drink with a main course, and the third floor is the restaurant."
+            },
+            {
+              "id": "h1-9",
+              "textId": "h1-t5",
+              "prompt": "Das Konzert ist im Stadtpark.",
+              "answer": "falsch",
+              "evidence": "nicht im Stadtpark, sondern in der Stadthalle",
+              "trap": "\"Nicht … sondern …\": the second place is the right one."
+            },
+            {
+              "id": "h1-10",
+              "textId": "h1-t5",
+              "prompt": "Nadine schlägt vor, …",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "die Karten an der Kasse zu kaufen."
+                },
+                {
+                  "id": "b",
+                  "text": "zusammen mit ihrer Schwester zu fahren."
+                },
+                {
+                  "id": "c",
+                  "text": "vor dem Konzert zu essen."
+                }
+              ],
+              "answer": "c",
+              "evidence": "Vorher wollte ich noch etwas essen.",
+              "trap": "She already has the tickets, and her sister is not coming."
+            }
+          ]
+        },
+        {
+          "id": "h2",
+          "type": "multiple_choice",
+          "instructions": "Sie nehmen an einer Führung durch eine alte Schokoladenfabrik teil. Der Text läuft nur einmal. Lösen Sie die fünf Aufgaben: a, b oder c?",
+          "texts": [
+            {
+              "id": "h2-t1",
+              "title": "Führung durch die Schokoladenfabrik",
+              "lines": [
+                {
+                  "speaker": "Herr Falk",
+                  "voice": "m",
+                  "text": "Guten Tag und herzlich willkommen in der alten Schokoladenfabrik! Mein Name ist Peter Falk. Ich habe hier selbst dreißig Jahre gearbeitet, zuerst an den Maschinen und später im Büro. Seit die Fabrik ein Museum ist, zeige ich Gästen wie Ihnen, wie es früher war."
+                },
+                {
+                  "speaker": "Herr Falk",
+                  "voice": "m",
+                  "text": "Bevor wir anfangen, noch ein paar Hinweise. Unsere Führung dauert ungefähr eine Stunde. Fotografieren dürfen Sie überall, nur bitte ohne Blitz. Die Maschinen bitte ich Sie nicht zu berühren, einige sind nämlich noch in Betrieb und werden sehr heiß. Ihre Jacken können Sie gern hier an der Garderobe lassen, denn in den Räumen ist es warm."
+                },
+                {
+                  "speaker": "Herr Falk",
+                  "voice": "m",
+                  "text": "Gebaut wurde die Fabrik 1896 von der Familie Hartwig. Die Familie hatte vorher eine kleine Bäckerei in der Altstadt. Schokolade war damals etwas sehr Teures, das man in der Apotheke kaufte. Die Hartwigs hatten die Idee, kleine, billige Tafeln herzustellen, die sich auch Arbeiter leisten konnten. Damit wurden sie in ganz Deutschland bekannt."
+                },
+                {
+                  "speaker": "Herr Falk",
+                  "voice": "m",
+                  "text": "In den besten Zeiten, um 1960, arbeiteten hier vierhundert Menschen, die meisten davon Frauen. 1998 musste die Fabrik dann schließen. Nicht, weil die Leute keine Schokolade mehr wollten, nein, die Räume waren einfach zu klein geworden, und in der Innenstadt konnte man nicht bauen. Die Firma zog in einen Neubau auf dem Land, und dort wird bis heute produziert."
+                },
+                {
+                  "speaker": "Herr Falk",
+                  "voice": "m",
+                  "text": "Wir gehen gleich zuerst in den zweiten Stock, wo die Kakaobohnen ankamen, und dann Stockwerk für Stockwerk nach unten, genau wie die Schokolade. Am Ende dürfen Sie im Erdgeschoss selbst eine Tafel machen. Die muss allerdings zwei Stunden kalt stehen. Wenn Sie so lange nicht warten möchten, schicken wir sie Ihnen nach Hause. Schreiben Sie dafür einfach Ihre Adresse auf die Liste. So, dann folgen Sie mir bitte, wir nehmen den Aufzug!"
+                }
+              ]
+            }
+          ],
+          "items": [
+            {
+              "id": "h2-1",
+              "textId": "h2-t1",
+              "prompt": "Herr Falk …",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "war früher Mitarbeiter der Fabrik."
+                },
+                {
+                  "id": "b",
+                  "text": "arbeitet im Büro des Museums."
+                },
+                {
+                  "id": "c",
+                  "text": "gehört zur Familie Hartwig."
+                }
+              ],
+              "answer": "a",
+              "evidence": "Ich habe hier selbst dreißig Jahre gearbeitet",
+              "trap": "The office was his job in the old days. Now he guides visitors."
+            },
+            {
+              "id": "h2-2",
+              "textId": "h2-t1",
+              "prompt": "Während der Führung soll man …",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "die Jacke anbehalten."
+                },
+                {
+                  "id": "b",
+                  "text": "nicht fotografieren."
+                },
+                {
+                  "id": "c",
+                  "text": "die Maschinen nicht anfassen."
+                }
+              ],
+              "answer": "c",
+              "evidence": "Die Maschinen bitte ich Sie nicht zu berühren",
+              "trap": "\"Berühren\" is \"anfassen\". Photos are allowed, only the flash is not."
+            },
+            {
+              "id": "h2-3",
+              "textId": "h2-t1",
+              "prompt": "Die Familie Hartwig wurde bekannt, weil sie …",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "die beste Bäckerei der Stadt hatte."
+                },
+                {
+                  "id": "b",
+                  "text": "Schokolade günstig verkaufte."
+                },
+                {
+                  "id": "c",
+                  "text": "Schokolade an Apotheken lieferte."
+                }
+              ],
+              "answer": "b",
+              "evidence": "kleine, billige Tafeln herzustellen, die sich auch Arbeiter leisten konnten",
+              "trap": "Chocolate from the chemist's was the expensive way it had been sold before."
+            },
+            {
+              "id": "h2-4",
+              "textId": "h2-t1",
+              "prompt": "Die Fabrik wurde geschlossen, weil …",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "es nicht genug Platz gab."
+                },
+                {
+                  "id": "b",
+                  "text": "zu wenig Schokolade gekauft wurde."
+                },
+                {
+                  "id": "c",
+                  "text": "keine Arbeiterinnen mehr zu finden waren."
+                }
+              ],
+              "answer": "a",
+              "evidence": "die Räume waren einfach zu klein geworden",
+              "trap": "He names the wrong reason first: \"Nicht, weil … nein, …\". Wait for what comes after \"nein\"."
+            },
+            {
+              "id": "h2-5",
+              "textId": "h2-t1",
+              "prompt": "Die selbst gemachte Schokolade …",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "kann man sofort essen."
+                },
+                {
+                  "id": "b",
+                  "text": "bekommt man mit der Post, wenn man möchte."
+                },
+                {
+                  "id": "c",
+                  "text": "muss man am nächsten Tag abholen."
+                }
+              ],
+              "answer": "b",
+              "evidence": "schicken wir sie Ihnen nach Hause",
+              "trap": "It has to stay cold for two hours first, so not at once, and nobody mentions the next day."
+            }
+          ]
+        },
+        {
+          "id": "h3",
+          "type": "true_false",
+          "instructions": "Sie sitzen im Bus. Neben Ihnen unterhalten sich ein Mann und eine Frau. Das Gespräch läuft nur einmal. Stimmen die sieben Aussagen? Markieren Sie Richtig oder Falsch.",
+          "texts": [
+            {
+              "id": "h3-t1",
+              "title": "Gespräch im Bus",
+              "lines": [
+                {
+                  "speaker": "Tina",
+                  "voice": "f",
+                  "text": "Hallo Marco! Das ist ja eine Überraschung. Ich wusste gar nicht, dass du mit diesem Bus fährst."
+                },
+                {
+                  "speaker": "Marco",
+                  "voice": "m",
+                  "text": "Tina! Schön, dich zu sehen. Normalerweise nehme ich ja das Rad, aber heute Morgen hatte ich einen Platten. Und du? Ich dachte, du bist noch in Portugal."
+                },
+                {
+                  "speaker": "Tina",
+                  "voice": "f",
+                  "text": "Nein, wir sind seit Sonntag wieder da. Es war herrlich! Zwei Wochen nur Sonne und Meer. Na ja, fast: Am zweiten Tag hat jemand unser Mietauto kaputt gemacht. Da haben wir einen halben Tag bei der Polizei gesessen."
+                },
+                {
+                  "speaker": "Marco",
+                  "voice": "m",
+                  "text": "Oh nein! Und musstet ihr das bezahlen?"
+                },
+                {
+                  "speaker": "Tina",
+                  "voice": "f",
+                  "text": "Zum Glück nicht, wir hatten eine gute Versicherung. Und wie war dein Sommer? Du wolltest doch deine Küche neu machen."
+                },
+                {
+                  "speaker": "Marco",
+                  "voice": "m",
+                  "text": "Hör bloß auf! Ich dachte, das dauert ein Wochenende. Jetzt sind es schon sechs Wochen. Die neuen Schränke waren zu breit, und ich musste sie umtauschen. Seitdem koche ich auf dem Balkon."
+                },
+                {
+                  "speaker": "Tina",
+                  "voice": "f",
+                  "text": "Du Armer! Warum hast du denn keine Firma genommen?"
+                },
+                {
+                  "speaker": "Marco",
+                  "voice": "m",
+                  "text": "Viel zu teuer. Außerdem macht mir so etwas eigentlich Spaß. Mein Bruder hilft mir, der ist ja Elektriker. Nächste Woche sind wir fertig, glaube ich."
+                },
+                {
+                  "speaker": "Tina",
+                  "voice": "f",
+                  "text": "Dann musst du mich aber zum Essen einladen!"
+                },
+                {
+                  "speaker": "Marco",
+                  "voice": "m",
+                  "text": "Klar, mache ich. Sag mal, stimmt es, dass du eine neue Stelle hast? Das hat mir Sabine erzählt."
+                },
+                {
+                  "speaker": "Tina",
+                  "voice": "f",
+                  "text": "Fast. Ich bleibe in der gleichen Firma, aber ich wechsle im Oktober die Abteilung. Ich bin dann für die Kunden in Spanien zuständig."
+                },
+                {
+                  "speaker": "Marco",
+                  "voice": "m",
+                  "text": "Super! Dein Spanisch war ja schon immer gut. Verdienst du dann auch mehr?"
+                },
+                {
+                  "speaker": "Tina",
+                  "voice": "f",
+                  "text": "Leider nicht. Aber ich darf ein paarmal im Jahr hinfahren, und ich kann zwei Tage pro Woche zu Hause arbeiten. Das ist mir wichtiger."
+                },
+                {
+                  "speaker": "Marco",
+                  "voice": "m",
+                  "text": "Das glaube ich. Oh, ich muss hier raus! Kommst du am Donnerstag zum Volleyball?"
+                },
+                {
+                  "speaker": "Tina",
+                  "voice": "f",
+                  "text": "Diesen Donnerstag kann ich nicht, da hat meine Tochter Elternabend. Aber nächste Woche bin ich wieder dabei."
+                },
+                {
+                  "speaker": "Marco",
+                  "voice": "m",
+                  "text": "Gut, dann sehen wir uns da. Tschüss, Tina!"
+                }
+              ]
+            }
+          ],
+          "items": [
+            {
+              "id": "h3-1",
+              "textId": "h3-t1",
+              "prompt": "Marco fährt meistens mit dem Fahrrad.",
+              "answer": "richtig",
+              "evidence": "Normalerweise nehme ich ja das Rad",
+              "trap": "\"Normalerweise\" is \"meistens\". The bus is only for today because of a flat tyre."
+            },
+            {
+              "id": "h3-2",
+              "textId": "h3-t1",
+              "prompt": "Tina musste den Schaden am Mietauto selbst bezahlen.",
+              "answer": "falsch",
+              "evidence": [
+                "Zum Glück nicht, wir hatten eine gute Versicherung."
+              ],
+              "trap": "They lost half a day at the police, but no money."
+            },
+            {
+              "id": "h3-3",
+              "textId": "h3-t1",
+              "prompt": "Marcos Küche ist schneller fertig geworden, als er gedacht hat.",
+              "answer": "falsch",
+              "evidence": [
+                "Ich dachte, das dauert ein Wochenende.",
+                "Jetzt sind es schon sechs Wochen."
+              ],
+              "trap": "It is not finished at all yet, and it is taking much longer."
+            },
+            {
+              "id": "h3-4",
+              "textId": "h3-t1",
+              "prompt": "Marco bekommt Hilfe von einem Verwandten.",
+              "answer": "richtig",
+              "evidence": "Mein Bruder hilft mir",
+              "trap": "You hear \"Bruder\", you read \"Verwandten\"."
+            },
+            {
+              "id": "h3-5",
+              "textId": "h3-t1",
+              "prompt": "Tina arbeitet ab Oktober bei einer anderen Firma.",
+              "answer": "falsch",
+              "evidence": "Ich bleibe in der gleichen Firma",
+              "trap": "\"Neue Stelle\" is what Marco has heard. She answers \"Fast\" and corrects it."
+            },
+            {
+              "id": "h3-6",
+              "textId": "h3-t1",
+              "prompt": "Tina findet Geld wichtiger als freie Arbeitstage zu Hause.",
+              "answer": "falsch",
+              "evidence": [
+                "ich kann zwei Tage pro Woche zu Hause arbeiten",
+                "Das ist mir wichtiger."
+              ],
+              "trap": "She earns no more, and she does not mind. \"Das\" is the travelling and the days at home."
+            },
+            {
+              "id": "h3-7",
+              "textId": "h3-t1",
+              "prompt": "Diese Woche geht Tina nicht zum Volleyball.",
+              "answer": "richtig",
+              "evidence": "Diesen Donnerstag kann ich nicht",
+              "trap": "\"Nächste Woche bin ich wieder dabei\" is about the week after."
+            }
+          ]
+        },
+        {
+          "id": "h4",
+          "type": "grid_single",
+          "instructions": "In der Radiosendung „Thema am Mittag“ spricht die Moderatorin mit dem Bäckermeister Anton Brandl und der Krankenpflegerin Lucia Ferrari über die Vier-Tage-Woche. Die Sendung läuft zweimal. Von wem kommen die acht Aussagen?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Moderatorin"
+            },
+            {
+              "id": "b",
+              "text": "Anton Brandl"
+            },
+            {
+              "id": "c",
+              "text": "Lucia Ferrari"
+            }
+          ],
+          "texts": [
+            {
+              "id": "h4-t1",
+              "title": "Diskussion: Vier Tage arbeiten, drei Tage frei?",
+              "lines": [
+                {
+                  "speaker": "Moderatorin",
+                  "voice": "f",
+                  "text": "Guten Tag, liebe Hörerinnen und Hörer. Vier Tage arbeiten, drei Tage frei: Davon träumen viele. Immer mehr Firmen probieren es aus. Ich habe selbst einmal ein Jahr lang nur vier Tage gearbeitet und war damals viel seltener krank. Aber passt das für jeden Beruf? Darüber spreche ich mit Anton Brandl, der eine Bäckerei mit zwölf Mitarbeitern hat, und mit der Krankenpflegerin Lucia Ferrari. Herr Brandl, bei Ihnen gibt es die Vier-Tage-Woche seit einem Jahr. Wie kam es dazu?"
+                },
+                {
+                  "speaker": "Anton Brandl",
+                  "voice": "m",
+                  "text": "Grüß Gott. Ehrlich gesagt: aus Not. Ich habe zwei Jahre lang keinen einzigen Lehrling gefunden. Wer will schon um drei Uhr nachts aufstehen? Dann habe ich in die Anzeige geschrieben: vier Tage Arbeit, voller Lohn. In einer Woche haben sich zwanzig Leute gemeldet."
+                },
+                {
+                  "speaker": "Moderatorin",
+                  "voice": "f",
+                  "text": "Zwanzig! Und Sie, Frau Ferrari? Wäre das im Krankenhaus auch möglich?"
+                },
+                {
+                  "speaker": "Lucia Ferrari",
+                  "voice": "f",
+                  "text": "Bei uns wird es gerade auf zwei Stationen getestet, auf meiner auch. Wir arbeiten vier Tage, aber dafür zehn Stunden am Tag. Und da muss ich sagen: Die letzten zwei Stunden sind wirklich hart. Man ist müde, und dann macht man leichter Fehler. In meinem Beruf kann das gefährlich sein."
+                },
+                {
+                  "speaker": "Anton Brandl",
+                  "voice": "m",
+                  "text": "Das verstehe ich. Bei uns sind es neun Stunden, das geht gerade noch. Wir haben aber auch unsere Arbeit anders organisiert. Früher haben wir vierzig Sorten Brot gebacken, heute sind es fünfundzwanzig. Und wissen Sie was? Kein Kunde hat sich beschwert."
+                },
+                {
+                  "speaker": "Moderatorin",
+                  "voice": "f",
+                  "text": "Weniger Auswahl, damit die Mitarbeiter mehr freie Zeit haben. Da müssen also auch die Kunden mitmachen. Frau Ferrari, was machen Sie denn an Ihrem freien Tag?"
+                },
+                {
+                  "speaker": "Lucia Ferrari",
+                  "voice": "f",
+                  "text": "Am Anfang habe ich nur geschlafen! Inzwischen nutze ich ihn für alles, was sonst liegen bleibt: Arzttermine, Einkaufen, Papiere. So habe ich das Wochenende wirklich für meine Kinder. Das möchte ich nicht mehr hergeben, trotz der langen Tage."
+                },
+                {
+                  "speaker": "Anton Brandl",
+                  "voice": "m",
+                  "text": "Genau das höre ich von meinen Leuten auch. Was viele nicht wissen: Für mich als Chef ist es nicht einfacher geworden. Der Plan für die Woche ist kompliziert. Früher habe ich dafür eine halbe Stunde gebraucht, jetzt sitze ich den halben Sonntag daran."
+                },
+                {
+                  "speaker": "Moderatorin",
+                  "voice": "f",
+                  "text": "Und Sie selbst, arbeiten Sie auch nur vier Tage?"
+                },
+                {
+                  "speaker": "Anton Brandl",
+                  "voice": "m",
+                  "text": "Nein, schön wäre es! Vielleicht, wenn meine Tochter das Geschäft übernimmt."
+                },
+                {
+                  "speaker": "Lucia Ferrari",
+                  "voice": "f",
+                  "text": "Ich finde, man sollte die Leute selbst entscheiden lassen. Eine junge Kollegin von mir möchte lieber fünf kurze Tage, weil ihr Sohn um vier aus dem Kindergarten kommt. Für sie ist unser Modell eine Katastrophe."
+                },
+                {
+                  "speaker": "Anton Brandl",
+                  "voice": "m",
+                  "text": "Da haben Sie recht. Bei mir wollte ein Mitarbeiter auch lieber fünf Tage. Das darf er natürlich."
+                },
+                {
+                  "speaker": "Moderatorin",
+                  "voice": "f",
+                  "text": "Nicht ein Modell für alle also. In einer Umfrage, die wir letzte Woche gemacht haben, waren übrigens zwei von drei Hörern für die Vier-Tage-Woche, aber nur, wenn sie genauso viel verdienen wie vorher. Frau Ferrari, was müsste sich im Krankenhaus ändern?"
+                },
+                {
+                  "speaker": "Lucia Ferrari",
+                  "voice": "f",
+                  "text": "Wir bräuchten einfach mehr Personal. Dann könnte man auch an vier Tagen nur acht Stunden arbeiten. Aber das kostet Geld, und darüber redet die Politik nicht gern."
+                },
+                {
+                  "speaker": "Moderatorin",
+                  "voice": "f",
+                  "text": "Ein gutes Schlusswort. Vielen Dank Ihnen beiden, und Ihnen, liebe Hörer, noch einen schönen Tag!"
+                }
+              ]
+            }
+          ],
+          "items": [
+            {
+              "id": "h4-1",
+              "textId": "h4-t1",
+              "prompt": "Mit weniger Arbeitstagen war ich gesünder.",
+              "answer": "a",
+              "evidence": "war damals viel seltener krank",
+              "trap": "Nobody expects the presenter to talk about herself, but she does right at the start."
+            },
+            {
+              "id": "h4-2",
+              "textId": "h4-t1",
+              "prompt": "Durch die neuen Arbeitszeiten war es leichter, Personal zu finden.",
+              "answer": "b",
+              "evidence": "In einer Woche haben sich zwanzig Leute gemeldet.",
+              "trap": "Lucia Ferrari talks about staff too, but she says there is not enough of it."
+            },
+            {
+              "id": "h4-3",
+              "textId": "h4-t1",
+              "prompt": "Lange Arbeitstage können zu Fehlern führen.",
+              "answer": "c",
+              "evidence": "Man ist müde, und dann macht man leichter Fehler.",
+              "trap": "Brandl also has long days, but for him nine hours are still all right."
+            },
+            {
+              "id": "h4-4",
+              "textId": "h4-t1",
+              "prompt": "Dass es weniger Produkte gibt, stört die Kunden nicht.",
+              "answer": "b",
+              "evidence": "Kein Kunde hat sich beschwert.",
+              "trap": "The presenter repeats the idea (\"Weniger Auswahl\"), but the experience with customers is his."
+            },
+            {
+              "id": "h4-5",
+              "textId": "h4-t1",
+              "prompt": "Am Wochenende habe ich jetzt Zeit für die Familie.",
+              "answer": "c",
+              "evidence": "So habe ich das Wochenende wirklich für meine Kinder.",
+              "trap": "Brandl answers that his staff say the same. The statement itself is hers."
+            },
+            {
+              "id": "h4-6",
+              "textId": "h4-t1",
+              "prompt": "Die Planung macht heute mehr Arbeit als früher.",
+              "answer": "b",
+              "evidence": "jetzt sitze ich den halben Sonntag daran",
+              "trap": "\"Der Plan für die Woche ist kompliziert\": the boss makes the plan."
+            },
+            {
+              "id": "h4-7",
+              "textId": "h4-t1",
+              "prompt": "Jeder sollte seine Arbeitszeiten selbst wählen können.",
+              "answer": "c",
+              "evidence": "man sollte die Leute selbst entscheiden lassen",
+              "trap": "Brandl agrees with her (\"Da haben Sie recht\"), but she says it."
+            },
+            {
+              "id": "h4-8",
+              "textId": "h4-t1",
+              "prompt": "Die meisten Menschen möchten nur dann weniger arbeiten, wenn der Lohn gleich bleibt.",
+              "answer": "a",
+              "evidence": "aber nur, wenn sie genauso viel verdienen wie vorher",
+              "trap": "It comes from a survey of listeners, which the presenter reports."
+            }
+          ]
+        }
+      ]
+    },
+    "schreiben": {
+      "parts": [
+        {
+          "id": "s1",
+          "type": "writing",
+          "situations": [
+            "mail",
+            "home",
+            "plan"
+          ],
+          "instructions": "Aufgabe 1: eine persönliche E-Mail mit circa 80 Wörtern. Alle drei Punkte müssen vorkommen. Dazu gehören eine Anrede, ein kurzer Anfang, eine sinnvolle Reihenfolge und ein Schluss. Arbeitszeit: 20 Minuten.",
+          "prompt": "Vor einem Monat haben Sie eine neue Arbeitsstelle angefangen. Erzählen Sie einem Freund oder einer Freundin in einer anderen Stadt davon.",
+          "points": [
+            "Beschreiben Sie: Wie sieht ein normaler Arbeitstag bei Ihnen aus?",
+            "Begründen Sie: Was gefällt Ihnen an der neuen Stelle besonders und warum?",
+            "Machen Sie einen Vorschlag für ein Treffen."
+          ],
+          "sample": "Liebe Jana,\n\nich habe dir lange nicht geschrieben, denn bei mir ist viel passiert: Seit einem Monat arbeite ich in einem kleinen Hotel am See!\n\nMein Tag beginnt um sieben Uhr. Zuerst begrüße ich die Gäste beim Frühstück, danach sitze ich an der Rezeption und beantworte E-Mails. Um halb vier habe ich schon frei. Am besten gefällt mir, dass ich mit Menschen aus der ganzen Welt spreche, weil ich dabei mein Englisch verbessere. Auch die Kollegen sind sehr nett.\n\nHast du Lust, mich am ersten Wochenende im Mai zu besuchen? Wir könnten eine Bootstour machen.\n\nLiebe Grüße\nSamira"
+        },
+        {
+          "id": "s2",
+          "type": "writing",
+          "situations": [
+            "mail"
+          ],
+          "instructions": "Aufgabe 2: Ihre Meinung in circa 80 Wörtern. Arbeitszeit: 25 Minuten.",
+          "prompt": "Im Fernsehen lief eine Diskussion über die Frage „Kochen Menschen heute zu selten selbst?“. Auf der Internetseite der Sendung steht dieser Kommentar:",
+          "texts": [
+            {
+              "id": "s2-t1",
+              "title": "Gästebuch · Robert, 44",
+              "body": "Bei uns im Haus kommt jeden Abend mindestens dreimal ein Lieferdienst. Ich finde das traurig. Früher haben die Familien zusammen gekocht und dabei miteinander geredet. Heute kann kaum noch jemand eine einfache Suppe machen. Das ist ungesund und kostet auch noch viel Geld!"
+            }
+          ],
+          "points": [
+            "Sagen Sie, was Sie selbst darüber denken.",
+            "Nennen Sie Gründe und Beispiele aus Ihrem Leben.",
+            "Reagieren Sie auch auf Roberts Meinung."
+          ],
+          "sample": "Ich kann Robert gut verstehen, aber ich bin nicht ganz seiner Meinung. Natürlich ist selbst gekochtes Essen meistens gesünder und billiger als eine Pizza vom Lieferdienst. Viele Menschen kommen aber erst um sieben Uhr abends nach Hause und haben dann einfach keine Kraft mehr.\n\nBei mir ist es so: Unter der Woche esse ich oft in der Kantine, dafür koche ich am Sonntag mit meinen Kindern. Das macht uns großen Spaß, und sie lernen etwas dabei.\n\nDeshalb finde ich: Man muss nicht jeden Tag kochen, aber jeder sollte es können."
+        },
+        {
+          "id": "s3",
+          "type": "writing",
+          "situations": [
+            "mail",
+            "sorry",
+            "time"
+          ],
+          "instructions": "Aufgabe 3: eine formelle E-Mail mit circa 40 Wörtern. Denken Sie an Anrede und Gruß. Arbeitszeit: 15 Minuten.",
+          "prompt": "Ihre Vermieterin, Frau Hoffmann, möchte am Mittwochvormittag mit einem Handwerker in Ihre Wohnung kommen, um die Heizung zu kontrollieren. Sie können an diesem Tag aber nicht zu Hause sein. Schreiben Sie an Frau Hoffmann.",
+          "points": [
+            "Entschuldigen Sie sich höflich und sagen Sie, warum Sie nicht zu Hause sein können.",
+            "Machen Sie einen Vorschlag für einen anderen Termin."
+          ],
+          "sample": "Sehr geehrte Frau Hoffmann,\n\nleider kann ich am Mittwochvormittag nicht zu Hause sein, weil ich eine wichtige Prüfung habe. Ich bitte Sie um Entschuldigung. Würde es Ihnen am Donnerstag ab 14 Uhr passen? Dann bin ich sicher da.\n\nMit freundlichen Grüßen\nSamira Haddad"
+        }
+      ]
+    },
+    "sprechen": {
+      "parts": [
+        {
+          "id": "p1",
+          "type": "speaking",
+          "situations": [
+            "plan"
+          ],
+          "instructions": "Teil 1: Gemeinsam etwas planen. Dauer: circa drei Minuten.",
+          "prompt": "Ihre Deutschlehrerin geht in Rente. Der Kurs möchte sich bei ihr bedanken und eine Überraschung für sie organisieren. Planen Sie die Überraschung zu zweit. Sagen Sie Ihre Ideen zu allen vier Punkten, hören Sie auch die Ideen der anderen Person an und entscheiden Sie am Ende zusammen.",
+          "points": [
+            "Was für eine Überraschung?",
+            "Wann und wo?",
+            "Wer hilft mit und macht was?",
+            "Wer bezahlt was?"
+          ],
+          "partner": {
+            "lines": [
+              {
+                "question": "Hallo! Frau Winter geht ja bald in Rente. Hast du schon eine Idee, was wir für sie machen könnten?",
+                "reply": "Ja, ich dachte an ein kleines Fest im Kursraum. Jeder könnte etwas aus seinem Land kochen. Was hältst du davon?"
+              },
+              {
+                "question": "Das klingt gut. Aber wann? Nach dem Kurs haben viele keine Zeit mehr.",
+                "reply": "Stimmt. Dann feiern wir doch in der letzten Kursstunde. Wir müssen nur vorher die Leiterin der Schule fragen."
+              },
+              {
+                "question": "Gut. Ich möchte ihr aber auch etwas schenken. Vielleicht einen Gutschein für ein Restaurant?",
+                "reply": "Das finde ich ein bisschen langweilig. Wie wäre es mit einem Buch, in das jeder ein Foto klebt und ein paar Sätze schreibt?"
+              },
+              {
+                "question": "Oh ja, das ist viel persönlicher! Und wer bezahlt das alles?",
+                "reply": "Wenn jeder fünf Euro gibt, reicht das für das Buch und die Getränke. Ich sammle das Geld ein, und du kaufst das Buch. Einverstanden?"
+              }
+            ]
+          },
+          "phrases": [
+            "Ich habe eine Idee: Wir könnten ...",
+            "Was hältst du davon, wenn ...?",
+            "Das ist ein guter Vorschlag, aber ...",
+            "Ich würde lieber ..., weil ...",
+            "Einverstanden, dann machen wir das so.",
+            "Wer kümmert sich um ...?"
+          ]
+        },
+        {
+          "id": "p2",
+          "type": "speaking",
+          "instructions": "Teil 2: Ein Thema präsentieren. Dauer: circa drei Minuten.",
+          "prompt": "Suchen Sie sich eines der zwei Themen aus und halten Sie dazu einen kurzen Vortrag mit fünf Folien.",
+          "points": [
+            "Folie 1: Worum geht es, und was kommt nacheinander?",
+            "Folie 2: Was haben Sie selbst damit erlebt?",
+            "Folie 3: Wie ist das in Ihrem Heimatland? Nennen Sie ein Beispiel.",
+            "Folie 4: Was spricht dafür, was dagegen? Was meinen Sie selbst?",
+            "Folie 5: Schließen Sie den Vortrag ab und danken Sie fürs Zuhören."
+          ],
+          "choose": {
+            "count": 1,
+            "options": [
+              {
+                "id": "p2-a",
+                "title": "Thema 1: „Second-Hand statt neu?“ Gebrauchte Kleidung kaufen",
+                "question": "Würdest du auch gebrauchte Schuhe kaufen?",
+                "sample": "Guten Tag, mein Thema heißt „Second-Hand statt neu?“. Zuerst erzähle ich von meinen eigenen Erfahrungen, dann von meinem Heimatland, und am Ende spreche ich über Vor- und Nachteile.\n\nIch selbst habe vor zwei Jahren zum ersten Mal einen gebrauchten Mantel gekauft. Er hat nur zwanzig Euro gekostet, und ich trage ihn immer noch.\n\nIn meinem Heimatland Marokko sind Märkte mit gebrauchter Kleidung ganz normal. Viele junge Leute finden dort Sachen, die sonst niemand hat.\n\nEin großer Vorteil ist der Preis, und es ist gut für die Umwelt. Ein Nachteil ist, dass man lange suchen muss, bis die Größe passt. Meiner Meinung nach lohnt es sich trotzdem.\n\nDamit bin ich am Ende. Vielen Dank fürs Zuhören. Haben Sie Fragen?"
+              },
+              {
+                "id": "p2-b",
+                "title": "Thema 2: „Ohne Handy am Esstisch?“ Regeln für das Handy in der Familie",
+                "question": "Und was machst du, wenn deine Kinder die Regel nicht akzeptieren?",
+                "sample": "Hallo, ich möchte heute über die Frage sprechen, ob Handys am Esstisch verboten sein sollten. Ich beginne mit meiner Familie, danach komme ich zur Situation in meinem Land und zu den Vor- und Nachteilen.\n\nBei uns zu Hause liegen alle Handys beim Essen in einer Schachtel. Am Anfang war mein Sohn wütend, heute erzählt er viel mehr von der Schule.\n\nIn meiner Heimat Vietnam essen die Familien gern zusammen, aber viele junge Leute schauen dabei auf das Handy, auch im Restaurant.\n\nDer Vorteil einer Regel ist, dass man wieder miteinander redet. Ein Nachteil ist, dass man einen wichtigen Anruf verpassen kann. Ich finde: Eine halbe Stunde ohne Handy schafft jeder.\n\nDas war meine Präsentation. Danke für Ihre Aufmerksamkeit!"
+              }
+            ]
+          },
+          "phrases": [
+            "Ich möchte heute über das Thema ... sprechen.",
+            "Zuerst ..., danach ..., zum Schluss ...",
+            "Ich selbst habe die Erfahrung gemacht, dass ...",
+            "In meinem Heimatland ist es üblich, dass ...",
+            "Ein Vorteil ist ..., ein Nachteil dagegen ...",
+            "Ich komme jetzt zum Schluss. Vielen Dank für Ihre Aufmerksamkeit."
+          ]
+        },
+        {
+          "id": "p3",
+          "type": "speaking",
+          "instructions": "Teil 3: Über ein Thema sprechen. Dauer: circa zwei Minuten.",
+          "prompt": "Sagen Sie der anderen Person etwas zu ihrem Vortrag und fragen Sie nach. Danach bekommen auch Sie eine Frage zu Ihrem Vortrag und antworten. Hören Sie: Zuerst kommt ein kurzer Vortrag, dann eine Frage an Sie.",
+          "points": [
+            "Was hat Ihnen am Vortrag gefallen? Was war neu für Sie?",
+            "Stellen Sie eine Frage zum Vortrag.",
+            "Beantworten Sie die Frage zu Ihrem eigenen Vortrag."
+          ],
+          "partner": {
+            "lines": [
+              {
+                "question": "Mein Thema war: Soll man im Urlaub arbeiten? Letztes Jahr habe ich im Urlaub drei Wochen auf einem Bauernhof geholfen. Ich musste früh aufstehen, aber ich habe kein Geld für das Zimmer bezahlt und viele nette Leute kennengelernt. In meinem Land Polen machen das vor allem Studenten. Ein Nachteil ist natürlich, dass man sich nicht richtig ausruht. Ich würde es trotzdem wieder machen. Danke fürs Zuhören!",
+                "reply": "Vielen Dank für deine Präsentation, sie hat mir sehr gut gefallen. Besonders interessant fand ich, dass du kein Geld für das Zimmer bezahlt hast. Das wusste ich nicht. Ich habe noch eine Frage: Wie viele Stunden musstest du am Tag arbeiten?"
+              },
+              {
+                "question": "Danke für deine Präsentation, das war sehr interessant! Mich würde noch interessieren: Wie denken denn deine Freunde darüber?",
+                "reply": "Das ist eine gute Frage. Die meisten meiner Freunde sehen es genauso wie ich. Nur meine beste Freundin ist anderer Meinung, und wir diskutieren oft darüber."
+              }
+            ]
+          },
+          "phrases": [
+            "Deine Präsentation hat mir gut gefallen, weil ...",
+            "Besonders interessant fand ich, dass ...",
+            "Eine Sache habe ich nicht ganz verstanden: ...",
+            "Ich würde gern noch wissen, ob ...",
+            "Das ist eine gute Frage. Ich glaube, dass ..."
+          ]
+        }
+      ]
+    }
+  }
+}

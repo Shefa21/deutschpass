@@ -79,7 +79,24 @@
     card.appendChild(split);
   }
 
+  /* Two tasks to choose from: the text stays when the learner changes their mind. */
   function writing(card, part, o) {
+    if (!part.variants) return sheet(card, part, o);
+    var inner = el('div', 'stack');
+    var pick = chooser({ id: part.id, choose: { count: 1, options: part.variants } }, o, paint);
+    pick.firstChild.remove();
+    card.appendChild(pick);
+    card.appendChild(inner);
+    function paint() {
+      clear(inner);
+      var chosen = GG.Session.variant(part, o.session);
+      if (chosen) sheet(inner, chosen, o);
+      else inner.appendChild(el('p', 'muted sm', part.prompt || 'Wählen Sie zuerst eine Aufgabe.'));
+    }
+    paint();
+  }
+
+  function sheet(card, part, o) {
     var split = el('div', 'split');
     var left = el('div', 'stack');
     var task = el('div', 'source');
@@ -438,6 +455,20 @@
   /* id: the part, or the module where one sheet covers every task. */
   function criteria(box, id, rubric, o) {
     var self = o.session.self || {};
+    /* What the points stand for, in English like the other help. */
+    if (rubric.criteria.some(function (c) { return c.note; })) {
+      var what = el('details', 'phrases');
+      what.lang = 'en';
+      what.appendChild(el('summary', '', 'What the points mean'));
+      rubric.criteria.forEach(function (c) {
+        if (!c.note) return;
+        var p = el('p', '');
+        p.appendChild(el('b', '', c.label + ': '));
+        p.appendChild(document.createTextNode(c.note));
+        what.appendChild(p);
+      });
+      box.appendChild(what);
+    }
     rubric.criteria.forEach(function (c) {
       var key = id + ':' + c.id;
       var row = el('div', 'criterion');
@@ -453,6 +484,12 @@
       row.appendChild(steps);
       box.appendChild(row);
     });
+  }
+
+  function zeroNote(box, rubric) {
+    if (rubric.zeroIfZero) box.appendChild(el('p', 'muted sm', Array.isArray(rubric.zeroIfZero)
+      ? '0 Punkte bei ' + rubric.criteria.filter(function (c) { return rubric.zeroIfZero.indexOf(c.id) !== -1; }).map(function (c) { return c.label; }).join(', ') + ' heißt: insgesamt 0 Punkte.'
+      : '0 Punkte für die Aufgabenerfüllung heißt: Die ganze Aufgabe bekommt 0 Punkte.'));
   }
 
   /* tasks: one part, or every part of a module marked on one sheet. */
@@ -513,7 +550,8 @@
     card.appendChild(el('h2', '', 'Selbstbewertung: ' + GG.ExamNames[m]));
     card.appendChild(el('p', 'muted sm', 'Sei streng mit dir. Erst wenn alle Kriterien bewertet sind, zählt das Modul.'));
     var answers = o.session.answers;
-    o.test.modules[m].parts.forEach(function (part, n) {
+    o.test.modules[m].parts.forEach(function (whole, n) {
+      var part = GG.Session.variant(whole, o.session) || whole;
       var box = el('div', 'question-box');
       box.appendChild(el('div', 'question', 'Teil ' + (n + 1)));
       var rule = o.spec.modules[m].parts.filter(function (r) { return r.id === part.id; })[0] || { score: {} };
@@ -536,14 +574,14 @@
         mine.appendChild(el('div', 'source-body', value || 'Kein Text: 0 Punkte.'));
         var sample = el('div', 'source');
         sample.appendChild(el('div', 'source-title', 'Beispiel'));
-        sample.appendChild(el('div', 'source-body', part.sample));
+        sample.appendChild(el('div', 'source-body', part.sample || part.variants[0].sample));
         split.appendChild(mine);
         split.appendChild(sample);
         box.appendChild(split);
         if (rubric && value) {
           if (countsWords(rubric)) box.appendChild(el('p', 'length-note', lengthNote(rubric, value, target)));
           if (!GG.Score.length(rubric, value, target).fail) {
-            if (rubric.zeroIfZero) box.appendChild(el('p', 'muted sm', '0 Punkte für die Aufgabenerfüllung heißt: Der ganze Text bekommt 0 Punkte.'));
+            zeroNote(box, rubric);
             criteria(box, part.id, rubric, o);
             box.appendChild(aiPanel(o, part.id, [part], value));
           }
@@ -556,6 +594,7 @@
         box.appendChild(player(clipKey(o.session, part.id)));
         box.appendChild(model(part, o));
         if (rubric) {
+          zeroNote(box, rubric);
           criteria(box, part.id, rubric, o);
           box.appendChild(aiPanel(o, part.id, [part]));
         }
@@ -566,6 +605,7 @@
     if (sheet) {
       var all = el('div', 'question-box');
       all.appendChild(el('div', 'question', 'Bewertung für alle Aufgaben zusammen'));
+      zeroNote(all, sheet);
       criteria(all, m, sheet, o);
       /* Only text is sent, so a sheet for pronunciation alone stays with the learner. */
       if (sheet.criteria.some(function (c) { return c.id !== 'pronunciation'; })) all.appendChild(aiPanel(o, m, o.test.modules[m].parts));

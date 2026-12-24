@@ -167,10 +167,13 @@
     list.appendChild(el('p', 'guide-sub', 'Exam centres can change the order and have rules of their own. What your invitation says always counts.'));
     GG.ExamStore.library().then(function (lib) {
       if (asked !== level) return;
-      (first === 'oesd' ? ['oesd', 'goethe'] : ['goethe', 'oesd']).forEach(function (b) {
-        var id = b + '-' + level.toLowerCase(), spec = GG.Session.resolveSpec(lib.specs, id);
+      var at = '-' + level.toLowerCase(), ids = ['goethe' + at, 'oesd' + at];
+      if (first === 'oesd') ids.reverse();
+      /* A second ÖSD exam at the same level. */
+      ids.concat('oesd' + at + '-at').forEach(function (id) {
+        var spec = GG.Session.resolveSpec(lib.specs, id);
         if (!spec) return;
-        body.appendChild(el('h3', 'guide-topic', GG.StudyPlan.BODIES[b] + ' ' + level));
+        body.appendChild(el('h3', 'guide-topic', GG.StudyPlan.BODIES[id.split('-')[0]] + ' ' + level + (/-at$/.test(id) ? ' Österreich' : '')));
         body.appendChild(forms([['', 'Module', 'Minutes']].concat(GG.Session.timetable(spec, true).map(function (t, i) {
           return [String(i + 1), t.modules.map(function (m) { return GG.StudyPlan.NAMES[m]; }).join(' + '),
             t.minutes + (t.prep ? ', plus ' + t.prep + ' to prepare' : '')];

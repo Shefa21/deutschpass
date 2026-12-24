@@ -46,7 +46,7 @@
   function label(text) { return el('div', 'label', text); }
 
   function specFor(lib, test) {
-    return GG.Session.resolveSpec(lib.specs, test.body + '-' + test.level.toLowerCase());
+    return GG.Session.specFor(lib.specs, test);
   }
   function testsFor(lib, body, level) {
     return lib.tests.filter(function (t) {
@@ -122,10 +122,11 @@
     }
 
     function quickMock() {
-      var test = mockable(lib, testsFor(lib, cfg.body === 'combined' ? 'goethe' : cfg.body, cfg.level))[0];
+      var ready = mockable(lib, testsFor(lib, cfg.body === 'combined' ? 'goethe' : cfg.body, cfg.level));
+      var test = ready.filter(function (t) { return t.id === cfg.testId; })[0] || ready[0];
       if (test) return begin(test, { mode: 'mock', timed: true });
       note = 'There is no full mock for this choice yet. These have one: ' + mockable(lib, lib.tests).map(function (t) {
-        return GG.StudyPlan.name(t);
+        return t.name || GG.StudyPlan.name(t);
       }).join(', ') + '.';
       draw();
       showPicker();
@@ -265,8 +266,8 @@
       return grid;
     }
 
-    function rules() {
-      var spec = GG.Session.resolveSpec(lib.specs, cfg.body + '-' + cfg.level.toLowerCase());
+    function rules(test) {
+      var spec = test ? specFor(lib, test) : GG.Session.resolveSpec(lib.specs, cfg.body + '-' + cfg.level.toLowerCase());
       if (!spec) return null;
       var box = el('div', 'rules');
       box.appendChild(el('b', '', spec.name));
@@ -305,16 +306,17 @@
           function (v) { set('module', v); }));
         p.appendChild(chips([[true, 'Timed'], [false, 'Untimed']], cfg.timed, function (v) { set('timed', v); }));
       }
-      var box = cfg.body !== 'combined' && rules();
-      if (box) p.appendChild(box);
-
       var tests = testsFor(lib, cfg.body, cfg.level);
       var test = tests.filter(function (t) { return t.id === cfg.testId; })[0] || tests[0];
+      var box = cfg.body !== 'combined' && rules(test);
+      if (box) p.appendChild(box);
       var reason = '';
       if (cfg.mode === 'mock' && cfg.body === 'combined') {
         reason = 'Pick Goethe or ÖSD for a full mock: their pass rules differ.';
       } else if (!test) {
         reason = 'No model test for this choice yet. The skill path covers ' + cfg.level + '.';
+        var other = cfg.body === 'goethe' ? 'oesd' : 'goethe';
+        if (testsFor(lib, other, cfg.level).length) reason += ' ' + GG.StudyPlan.BODIES[other] + ' ' + cfg.level + ' has one: pick it above.';
       } else if (cfg.mode === 'mock' && GG.Session.blockers(specFor(lib, test), test).length) {
         reason = 'Practice only: some official rules for this exam are not confirmed.';
       }

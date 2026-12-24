@@ -66,6 +66,46 @@ GG.data.lesen = [
   {q:"Frau Kaya bekommt ihr Geld zurück.",opts:["Richtig","Falsch"],a:"Falsch",why:"Der Kurs wird nachgeholt, \"eine Rückzahlung ist nicht nötig\"."}
  ]},
 
+{l:"A2",id:"a2-eismann",teil:"Teil 1",typ:"Multiple Choice",quelle:"Zeitungstext",
+ text:"Der Eismann mit dem Fahrrad\n\nPaolo Ricci ist 29 und kommt aus Bologna. Vor vier Jahren ist er nach Bremen gezogen, weil seine Freundin dort studiert. Zuerst hat er in einem Hotel gearbeitet. \"Die Arbeit war in Ordnung, aber ich war immer drinnen\", sagt er.\n\nDann hatte er eine Idee: Er hat ein altes Lastenrad gekauft und selbst umgebaut. Jetzt fährt er damit von April bis Oktober durch die Parks und verkauft Eis. Das Eis macht er jeden Morgen selbst, nach einem Rezept von seinem Großvater. Es gibt immer nur vier Sorten, aber jeden Tag andere.\n\nBei Regen bleibt Paolo zu Hause. Und im Winter? \"Da verkaufe ich nichts\", lacht er. \"Da arbeite ich in einer Skischule in Österreich.\"",
+ fragen:[
+  {q:"Warum ist Paolo nach Bremen gekommen?",opts:["Er wollte dort studieren.", "Seine Freundin lebt dort.", "Er hat dort eine Stelle in einem Hotel gesucht."],a:"Seine Freundin lebt dort.",why:"\"weil seine Freundin dort studiert\". Er selbst studiert nicht."},
+  {q:"Was hat ihm an der Arbeit im Hotel nicht gefallen?",opts:["Er war nie draußen.", "Er hat zu wenig verdient.", "Die Kollegen waren unfreundlich."],a:"Er war nie draußen.",why:"\"ich war immer drinnen\", also nie draußen."},
+  {q:"Was ist an Paolos Eis besonders?",opts:["Es gibt sehr viele Sorten.", "Es kommt aus Italien.", "Die Sorten sind jeden Tag anders."],a:"Die Sorten sind jeden Tag anders.",why:"\"immer nur vier Sorten, aber jeden Tag andere\"."},
+  {q:"Wann verkauft Paolo kein Eis?",opts:["am Wochenende", "wenn es regnet", "am Vormittag"],a:"wenn es regnet",why:"\"Bei Regen bleibt Paolo zu Hause.\""},
+  {q:"Was macht Paolo im Winter?",opts:["Er arbeitet an einem anderen Ort.", "Er macht Urlaub.", "Er baut Fahrräder."],a:"Er arbeitet an einem anderen Ort.",why:"Er arbeitet in einer Skischule in Österreich."}
+ ]},
+
+{l:"A2",id:"a2-kaufhaus",teil:"Teil 2",typ:"Multiple Choice",quelle:"Informationstafel",
+ text:"KAUFHAUS LINDEN: Wo finden Sie was?\n\n4. Stock: Restaurant mit Dachterrasse, Kundentoiletten, Friseur\n3. Stock: Möbel, Lampen, Teppiche, Bettwäsche\n2. Stock: Herrenkleidung, Sportkleidung, Schuhe, Koffer und Taschen\n1. Stock: Damenkleidung, Kinderkleidung, Spielzeug\nErdgeschoss: Uhren und Schmuck, Parfüm, Zeitungen, Schreibwaren, Information\nUntergeschoss: Lebensmittel, Geschirr und Töpfe, Schlüsseldienst",
+ fragen:[
+  {q:"Sie brauchen eine neue Pfanne. Wohin gehen Sie?",opts:["3. Stock", "Untergeschoss", "anderer Stock"],a:"Untergeschoss",why:"Eine Pfanne gehört zu \"Geschirr und Töpfe\"."},
+  {q:"Ihre Nichte wird fünf. Sie möchten ihr eine Puppe kaufen.",opts:["1. Stock", "Erdgeschoss", "anderer Stock"],a:"1. Stock",why:"Eine Puppe ist ein Spielzeug."},
+  {q:"Sie fahren in Urlaub, und Ihr Koffer ist kaputt.",opts:["1. Stock", "3. Stock", "anderer Stock"],a:"anderer Stock",why:"Koffer gibt es im 2. Stock."},
+  {q:"Sie möchten sich die Haare schneiden lassen.",opts:["4. Stock", "Untergeschoss", "anderer Stock"],a:"4. Stock",why:"Der Friseur ist im 4. Stock."},
+  {q:"Sie suchen eine Glückwunschkarte und einen Stift.",opts:["1. Stock", "Erdgeschoss", "anderer Stock"],a:"Erdgeschoss",why:"Karten und Stifte sind \"Schreibwaren\"."}
+ ]},
+
+{l:"A2",id:"a2-ausbildung",teil:"Teil 3",typ:"Multiple Choice",quelle:"E-Mail",
+ text:"Liebe Irina,\n\nentschuldige, dass ich so lange nicht geschrieben habe! Vor drei Wochen habe ich meine Ausbildung zur Krankenpflegerin angefangen, und ich bin jeden Abend furchtbar müde. Aber ich bin auch glücklich, denn genau das wollte ich machen.\n\nAm Montag und Dienstag habe ich Unterricht in der Schule. An den anderen Tagen arbeite ich im Krankenhaus. Die Kolleginnen helfen mir viel. Nur das frühe Aufstehen ist schlimm: Um sechs Uhr muss ich schon da sein!\n\nIn deiner Mail hast du gefragt, ob ich zu deiner Hochzeit komme. Natürlich! Ich habe mir den Freitag schon freigenommen und fahre mit dem Zug. Kannst du mir ein günstiges Hotel empfehlen? Dein Sofa ist sicher schon voll mit Verwandten.\n\nIch freue mich sehr!\nDeine Olga",
+ fragen:[
+  {q:"Warum hat Olga lange nicht geschrieben?",opts:["Sie war krank.", "Sie hat eine Ausbildung begonnen.", "Sie war im Urlaub."],a:"Sie hat eine Ausbildung begonnen.",why:"\"Vor drei Wochen habe ich meine Ausbildung ... angefangen, und ich bin jeden Abend furchtbar müde.\""},
+  {q:"Wie oft ist Olga in der Schule?",opts:["jeden Vormittag", "an zwei Tagen pro Woche", "an drei Tagen pro Woche"],a:"an zwei Tagen pro Woche",why:"Montag und Dienstag, das sind zwei Tage."},
+  {q:"Was findet Olga schwierig?",opts:["Die Arbeit beginnt sehr früh.", "Die Kolleginnen sind nicht nett.", "Der Unterricht ist langweilig."],a:"Die Arbeit beginnt sehr früh.",why:"\"Nur das frühe Aufstehen ist schlimm\"."},
+  {q:"Olga fährt zu Irina, weil Irina …",opts:["Geburtstag hat.", "umzieht.", "heiratet."],a:"heiratet.",why:"\"ob ich zu deiner Hochzeit komme\". Bei einer Hochzeit heiratet jemand."},
+  {q:"Olga bittet Irina um …",opts:["einen Tipp für ein Hotel.", "einen Platz auf dem Sofa.", "Hilfe bei der Fahrkarte."],a:"einen Tipp für ein Hotel.",why:"\"Kannst du mir ein günstiges Hotel empfehlen?\""}
+ ]},
+
+{l:"A2",id:"a2-anzeigen",teil:"Teil 4",typ:"Zuordnung",quelle:"Anzeigen im Internet",
+ text:"— A —\nwww.rad-und-see.example\nFahrräder für Groß und Klein ausleihen, 12 Euro pro Tag. Auch Kindersitze.\n\n— B —\nwww.kochen-mit-ida.example\nItalienisch kochen an einem Abend. Kurse immer freitags, 18 bis 22 Uhr.\n\n— C —\nwww.umzug-billig.example\nTransporter mieten: ab 29 Euro am Tag. Sie fahren selbst!\n\n— D —\nwww.tierfreunde-nord.example\nKatzen und Hunde suchen ein Zuhause. Besuch nach Anmeldung.\n\n— E —\nwww.sprachtandem.example\nDu sprichst Spanisch und lernst Deutsch? Finde kostenlos einen Partner!",
+ fragen:[
+  {q:"Mario möchte mit Deutschen sprechen, hat aber kein Geld für einen Kurs.",opts:["A", "B", "C", "D", "E", "keine"],a:"E",why:"\"Finde kostenlos einen Partner!\""},
+  {q:"Familie Schulz braucht für den Ausflug am Sonntag vier Fahrräder.",opts:["A", "B", "C", "D", "E", "keine"],a:"A",why:"Fahrräder \"für Groß und Klein\" zum Ausleihen."},
+  {q:"Tanja zieht um. Sie hat keinen Führerschein und sucht eine Firma, die alles macht.",opts:["A", "B", "C", "D", "E", "keine"],a:"keine",why:"Anzeige C passt nicht: Dort muss man selbst fahren."},
+  {q:"Ben möchte eine Katze haben.",opts:["A", "B", "C", "D", "E", "keine"],a:"D",why:"Katzen und Hunde \"suchen ein Zuhause\"."},
+  {q:"Frau Yildiz arbeitet bis 17 Uhr und möchte neue Rezepte lernen.",opts:["A", "B", "C", "D", "E", "keine"],a:"B",why:"Der Kochkurs beginnt um 18 Uhr."}
+ ]},
+
 /* ========================= B1 ========================================== */
 {l:"B1",teil:"Teil 1",typ:"Richtig / Falsch",quelle:"Blogeintrag",
  text:"Seit einem Jahr lebe ich ohne Auto — und ehrlich gesagt vermisse ich es kaum.\n\nAngefangen hat alles mit einer Reparatur, die teurer gewesen wäre als der Wert des Wagens. Ich habe ihn also verkauft und mir gesagt: Ich probiere drei Monate lang das Fahrrad aus. Aus den drei Monaten ist inzwischen ein Jahr geworden.\n\nNatürlich gibt es Tage, an denen ich im Regen stehe und schlecht gelaunt bin. Der größte Vorteil war für mich aber nicht das gesparte Geld, sondern die Zeit: Ich bewege mich täglich eine Stunde, ohne extra ins Fitnessstudio zu gehen.\n\nWas ich niemandem empfehlen würde: den Umstieg mitten im Winter zu starten. Fangt im Frühling an, dann gewöhnt ihr euch leichter daran.",
@@ -112,6 +152,47 @@ GG.data.lesen = [
   {q:"Wann muss man eine Feier ankündigen?",opts:["am selben Tag","spätestens drei Tage vorher","eine Woche vorher"],a:"spätestens drei Tage vorher",why:"\"spätestens drei Tage vorher anzuzeigen\"."},
   {q:"Was gilt für die Waschküche?",opts:["Sie ist auch sonntags nutzbar.","Man muss sich in einen Plan eintragen.","Die Reinigung übernimmt die Hausverwaltung."],a:"Man muss sich in einen Plan eintragen.",why:"\"Jede Partei trägt sich in den ausliegenden Plan ein.\" Werktags heißt: nicht sonntags."},
   {q:"Was passiert mit Fahrrädern im Treppenhaus?",opts:["Sie werden sofort entfernt.","Sie werden nach Ankündigung kostenpflichtig entfernt.","Sie dürfen dort eine Woche stehen."],a:"Sie werden nach Ankündigung kostenpflichtig entfernt.",why:"\"nach schriftlicher Ankündigung kostenpflichtig entfernt\"."}
+ ]},
+
+{l:"B1",id:"b1-ohne-auto",teil:"Teil 1",typ:"Richtig / Falsch",quelle:"Forumsbeitrag",
+ text:"Hallo zusammen,\n\nvor einem Jahr habe ich hier gefragt, ob jemand Erfahrungen mit einem Leben ohne Auto hat. Heute kann ich selbst berichten.\n\nVerkauft habe ich mein Auto nicht wegen der Umwelt, das gebe ich offen zu. Es war einfach ständig in der Werkstatt, und die letzte Rechnung war höher als der Wert des Autos. Meine Kollegen meinten, dass ich spätestens im Winter ein neues kaufen würde. Das Gegenteil ist passiert: Gerade bei Schnee bin ich froh, dass ich morgens keine Scheiben mehr freikratzen muss.\n\nIch fahre jetzt meistens mit der Straßenbahn zur Arbeit. Das dauert zwar zehn Minuten länger, dafür habe ich in einem Jahr mehr Bücher gelesen als in den fünf Jahren davor. Für große Einkäufe leihe ich mir ein- oder zweimal im Monat ein Auto.\n\nEines vermisse ich allerdings: Früher bin ich sonntags oft spontan zu meinen Eltern aufs Land gefahren. Dort fährt am Wochenende kein Bus. Jetzt holt mich mein Vater am Bahnhof ab, und wir müssen das vorher genau planen.\n\nWürde ich es wieder tun? Ja, sofort. Aber ich verstehe jeden, der auf dem Land wohnt und das anders sieht.\n\nViele Grüße\nHenning",
+ fragen:[
+  {q:"Henning hat sein Auto verkauft, um die Umwelt zu schützen.",opts:["Richtig", "Falsch"],a:"Falsch",why:"\"nicht wegen der Umwelt\": Die Reparaturen waren zu teuer."},
+  {q:"Hennings Kollegen haben geglaubt, dass er bald wieder ein Auto kauft.",opts:["Richtig", "Falsch"],a:"Richtig",why:"Sie meinten, \"dass ich spätestens im Winter ein neues kaufen würde\"."},
+  {q:"Mit der Straßenbahn ist Henning schneller im Büro.",opts:["Richtig", "Falsch"],a:"Falsch",why:"\"Das dauert zwar zehn Minuten länger\"."},
+  {q:"Henning liest heute mehr als früher.",opts:["Richtig", "Falsch"],a:"Richtig",why:"\"in einem Jahr mehr Bücher gelesen als in den fünf Jahren davor\"."},
+  {q:"Henning fährt nie mehr mit dem Auto.",opts:["Richtig", "Falsch"],a:"Falsch",why:"Für große Einkäufe leiht er sich eines."},
+  {q:"Die Besuche bei den Eltern sind komplizierter geworden.",opts:["Richtig", "Falsch"],a:"Richtig",why:"\"wir müssen das vorher genau planen\"."}
+ ]},
+
+{l:"B1",id:"b1-licht",teil:"Teil 2",typ:"Multiple Choice",quelle:"Zeitungstext",
+ text:"Ein Dorf dreht das Licht ab\n\nWer nachts durch Fuldatal-Neudorf geht, braucht eine Taschenlampe. Seit einem Jahr schaltet die Gemeinde zwischen Mitternacht und fünf Uhr alle Straßenlampen aus. Bürgermeisterin Heike Sander wollte damit eigentlich nur Strom sparen. Rund 9000 Euro hat das Dorf im ersten Jahr weniger ausgegeben.\n\nDoch dann passierte etwas, womit niemand gerechnet hatte. Der Lehrer Jan Petersen, der sich in seiner Freizeit mit Sternen beschäftigt, stellte im Sommer sein Fernrohr auf den Sportplatz und lud die Nachbarn ein. Zwanzig Leute kamen. Beim nächsten Mal waren es schon hundert, darunter viele aus der Stadt. Inzwischen gibt es jeden Monat eine \"Nacht der Sterne\", und das Gasthaus hat an diesen Abenden länger geöffnet.\n\nEinige Bewohner hatten am Anfang Angst, dass es mehr Einbrüche geben könnte. Die Polizei hat das geprüft: Die Zahl ist gleich geblieben. Beschwerden gibt es trotzdem noch, vor allem von Leuten, die sehr früh zur Arbeit müssen. Für sie sucht die Gemeinde nun eine Lösung: Ab Herbst sollen die Lampen schon um halb fünf wieder angehen.",
+ fragen:[
+  {q:"In diesem Text geht es darum, …",opts:["wie man im Haushalt Strom spart.", "welche Folgen eine Maßnahme für ein Dorf hatte.", "warum immer mehr Menschen aufs Land ziehen."],a:"welche Folgen eine Maßnahme für ein Dorf hatte.",why:"Der ganze Text erzählt, was passiert ist, seit nachts die Lampen aus sind."},
+  {q:"Die Gemeinde schaltet die Lampen aus, weil …",opts:["man die Sterne besser sehen soll.", "die Bewohner es sich gewünscht haben.", "sie Geld sparen wollte."],a:"sie Geld sparen wollte.",why:"\"wollte damit eigentlich nur Strom sparen\". Die Sterne kamen erst später dazu."},
+  {q:"Die Nächte auf dem Sportplatz …",opts:["ziehen auch Gäste von außerhalb an.", "finden nur im Sommer statt.", "werden vom Gasthaus organisiert."],a:"ziehen auch Gäste von außerhalb an.",why:"\"darunter viele aus der Stadt\". Es gibt sie jeden Monat."},
+  {q:"Seit die Lampen ausgehen, …",opts:["gibt es mehr Einbrüche.", "hat sich bei den Einbrüchen nichts geändert.", "ist die Polizei öfter im Dorf."],a:"hat sich bei den Einbrüchen nichts geändert.",why:"\"Die Zahl ist gleich geblieben.\""},
+  {q:"Ab Herbst …",opts:["bleibt das Licht die ganze Nacht an.", "geht das Licht später aus.", "geht das Licht morgens früher an."],a:"geht das Licht morgens früher an.",why:"Schon um halb fünf statt um fünf Uhr, wegen der Leute, die früh arbeiten."}
+ ]},
+
+{l:"B1",id:"b1-reisen",teil:"Teil 3",typ:"Zuordnung",quelle:"Anzeigen",
+ text:"Einige Bekannte suchen eine passende Reise.\n\n— A —\nWANDERN MIT ESEL: Drei Tage durch die Eifel, der Esel trägt das Gepäck. Für Familien mit Kindern ab 6 Jahren.\n\n— B —\nSPRACHREISE MALTA: Zwei Wochen Englisch am Meer, vormittags Unterricht. Unterkunft bei Gastfamilien. Ab 18 Jahren.\n\n— C —\nRUHE IM KLOSTER: Eine Woche ohne Telefon und Internet. Einzelzimmer, einfache Küche, auf Wunsch Gespräche.\n\n— D —\nSTÄDTEREISEN 60 PLUS: Mit dem Bus nach Prag, Krakau und Budapest. Reiseleitung und Arzt immer dabei.\n\n— E —\nHELFEN IM NATIONALPARK: Eine Woche Bäume pflanzen. Übernachtung und Essen gratis, Anreise zahlen Sie selbst.",
+ fragen:[
+  {q:"Dariusz hat zurzeit viel Stress und möchte ein paar Tage nicht erreichbar sein.",opts:["A", "B", "C", "D", "E", "keine"],a:"C",why:"\"ohne Telefon und Internet\": Er ist nicht erreichbar."},
+  {q:"Frau Lorenz, 71, reist gern, macht sich aber Sorgen um ihre Gesundheit.",opts:["A", "B", "C", "D", "E", "keine"],a:"D",why:"Es ist immer ein Arzt dabei, und die Reise ist für Menschen über 60."},
+  {q:"Nele, 16, will in den Ferien ihr Englisch verbessern.",opts:["A", "B", "C", "D", "E", "keine"],a:"keine",why:"Anzeige B passt nicht: Man muss mindestens 18 sein."},
+  {q:"Tom ist Student. Er hat wenig Geld und arbeitet gern in der Natur.",opts:["A", "B", "C", "D", "E", "keine"],a:"E",why:"Übernachtung und Essen sind gratis, gearbeitet wird im Nationalpark."},
+  {q:"Die Brauns wollen mit ihren Kindern (7 und 9) zu Fuß unterwegs sein, aber nichts Schweres tragen.",opts:["A", "B", "C", "D", "E", "keine"],a:"A",why:"\"der Esel trägt das Gepäck\", ab 6 Jahren."}
+ ]},
+
+{l:"B1",id:"b1-sonntag",teil:"Teil 4",typ:"Dafür / Dagegen",quelle:"Leserkommentare",
+ text:"Thema: Sollen Geschäfte auch am Sonntag öffnen?\n\nKATRIN, 38: \"Ich bin Verkäuferin. Der Sonntag ist der einzige Tag, an dem wir alle zusammen frühstücken. Den lasse ich mir nicht nehmen.\"\n\nPHILIPP, 26: \"Bei meinen Freunden in Polen und Spanien geht das doch auch. Wer nicht einkaufen will, kann ja zu Hause bleiben.\"\n\nGÜLAY, 45: \"Zuerst dachte ich: praktisch! Aber dann habe ich mich gefragt, wer dafür arbeiten muss. Nein, sechs Tage reichen wirklich.\"\n\nBERND, 61: \"Mein kleiner Buchladen kämpft gegen das Internet, das immer offen hat. Ein paar Stunden am Sonntag würden mir sehr helfen.\"\n\nLISA, 31: \"Natürlich braucht das Personal freie Tage. Die kann man aber auch unter der Woche geben. Ich arbeite im Krankenhaus, bei uns klappt das seit Jahren.\"",
+ fragen:[
+  {q:"Katrin ist …",opts:["dafür", "dagegen"],a:"dagegen",why:"Sie will den Sonntag mit der Familie behalten: \"Den lasse ich mir nicht nehmen.\""},
+  {q:"Philipp ist …",opts:["dafür", "dagegen"],a:"dafür",why:"In anderen Ländern funktioniert es, und niemand muss einkaufen."},
+  {q:"Gülay ist …",opts:["dafür", "dagegen"],a:"dagegen",why:"Sie hat ihre Meinung geändert: \"Nein, sechs Tage reichen wirklich.\""},
+  {q:"Bernd ist …",opts:["dafür", "dagegen"],a:"dafür",why:"Es würde seinem Buchladen helfen."},
+  {q:"Lisa ist …",opts:["dafür", "dagegen"],a:"dafür",why:"Freie Tage kann man auch unter der Woche geben. Das \"Natürlich\" am Anfang ist nur ein Zugeständnis."}
  ]},
 
 /* ========================= B2 ========================================== */

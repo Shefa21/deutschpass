@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "checked": "2026-12-24",
+  "checked": "2026-12-25",
   "sources": {
     "ref-sd1": { "title": "Goethe-Zertifikat A1 Start Deutsch 1, Modellsatz, 9. Auflage", "date": "2026-10", "file": "references/sd_1_modellsatz.pdf" },
     "ref-za1": { "title": "ÖSD Zertifikat A1, Modellsatz", "file": "references/ZA1_Modellsatz-1.zip" },
@@ -26,7 +26,17 @@
     "oesd-b2-dfb": { "title": "Durchführungsbestimmungen ÖSD Zertifikat B2", "date": "2023-10", "url": "https://www.osd.at/wp-content/uploads/2023/09/ZB2-Durchfuhrungsbestimmungen_10_2023.pdf" },
     "oesd-b2-lv": { "title": "ÖSD Zertifikat B2, Modellsatz Lesen", "date": "2026-12", "url": "https://osd.at/wp-content/uploads/2026/12/ZB2-Modellsatz-Homepage-LV.pdf" },
     "oesd-b2-sa": { "title": "ÖSD Zertifikat B2, Modellsatz Schreiben", "date": "2026-12", "url": "https://osd.at/wp-content/uploads/2026/12/ZB2-Modellsatz-Homepage-SA.pdf" },
-    "oesd-b2-ma": { "title": "ÖSD Zertifikat B2, Modellsatz Sprechen", "date": "2026-12", "url": "https://osd.at/wp-content/uploads/2026/12/ZB2-Modellsatz-Homepage-MA.pdf" }
+    "oesd-b2-ma": { "title": "ÖSD Zertifikat B2, Modellsatz Sprechen", "date": "2026-12", "url": "https://osd.at/wp-content/uploads/2026/12/ZB2-Modellsatz-Homepage-MA.pdf" },
+    "ref-ga2": { "title": "Goethe-Zertifikat A2, Modellsatz und Übungssatz Erwachsene", "file": "references/A2_Modellsatz_Erwachsene.pdf, references/A2_Uebungssatz_Erwachsene.pdf" },
+    "ref-b1": { "title": "Goethe-Zertifikat B1 / ÖSD Zertifikat B1, Modellsatz Erwachsene", "file": "references/b1_modellsatz_erwachsene.pdf" },
+    "ref-zdoe-b1": { "title": "ÖSD Zertifikat Deutsch Österreich B1, Modellsatz", "file": "references/ZDOe-B1_Modellsatz.zip" },
+    "ref-zb2": { "title": "ÖSD Zertifikat B2, Modellsatz", "file": "references/ZB2_Modellsatz.zip" },
+    "oesd-b1-at-aws": { "title": "ÖSD Zertifikat Deutsch Österreich B1, Auswertungsbogen Schreiben Vers. 4.0", "date": "2025-08-13", "url": "https://www.osd.at/wp-content/uploads/2025/09/ZDO-B1-AW_s_Ver.4.0_WEB_13_08_25.pdf" },
+    "oesd-b1-at-awm": { "title": "ÖSD Zertifikat Deutsch Österreich B1, Auswertungsbogen Sprechen Vers. 4.0", "date": "2025-08-13", "url": "https://www.osd.at/wp-content/uploads/2025/09/ZDO-B1-AW_m_Ver.4.0_WEB_13_08_25.pdf" },
+    "oesd-b1-at-gb": { "title": "ÖSD Zertifikat Deutsch Österreich B1, Gesamtbogen Vers. 2.0", "date": "2026-06-05", "url": "https://osd.at/wp-content/uploads/2026/08/ZDOe-B1-GB_Ver.2.0_05_06_26.pdf" },
+    "oesd-b1-at-dfb": { "title": "Durchführungsbestimmungen ÖSD Zertifikat Deutsch Österreich B1", "date": "2023-10", "url": "https://www.osd.at/wp-content/uploads/2023/09/ZDO-B1-Durchfuhrungsbestimmungen_10_2023.pdf" },
+    "oesd-b2-aws": { "title": "ÖSD Zertifikat B2, Auswertungsbogen Schriftliche Prüfung Vers. 2.0", "date": "2017", "url": "https://osd.at/wp-content/uploads/2018/10/zb2_eq_fq_auswertungsbogen_schriftlich.pdf" },
+    "oesd-b2-awm": { "title": "ÖSD Zertifikat B2, Auswertungsbogen Mündliche Prüfung Vers. 2.0", "date": "2017-06-26", "url": "https://osd.at/wp-content/uploads/2018/10/zb2_eq_fq_auswertungsbogen_muendlich.pdf" }
   },
   "rubrics": {
     "goethe-a1-writing": {
@@ -103,6 +113,106 @@
         { "id": "pronunciation", "label": "Verständlichkeit, Aussprache und Intonation, Flüssigkeit", "steps": [4, 3, 2, 1, 0] },
         { "id": "accuracy", "label": "Formale Richtigkeit", "steps": [5, 4, 3, 2, 1, 0] }
       ]
+    },
+    "b1-writing-12": {
+      "max": 40, "source": "ref-b1", "zeroIfZero": "task", "failBelowWordShare": 0.5,
+      "criteria": [
+        { "id": "task", "label": "Erfüllung", "steps": [10, 7.5, 5, 2.5, 0], "note": "Content, length and the right tone for the reader. 10: all three points covered well. 7.5: two well and one in part, or all three with small gaps. 5: one well and one or two in part. 2.5: only one point, or all of them very thin. 0: off topic, or under half of the words." },
+        { "id": "coherence", "label": "Kohärenz", "steps": [10, 7.5, 5, 2.5, 0], "note": "Highest: the text is built clearly and its sentences are linked well. Middle: linked in part. Lowest: single sentences without links." },
+        { "id": "vocabulary", "label": "Wortschatz", "steps": [10, 7.5, 5, 2.5, 0], "note": "Highest: varied words that fit the situation. Middle: a limited choice, some wrong words. Lowest: the words do not get the message across." },
+        { "id": "structures", "label": "Strukturen", "steps": [10, 7.5, 5, 2.5, 0], "note": "Highest: a few mistakes that never get in the way. Middle: mistakes make the reader stop. Lowest: mistakes make the text hard to understand." }
+      ]
+    },
+    "b1-writing-3": {
+      "max": 20, "source": "ref-b1", "zeroIfZero": "task", "failBelowWordShare": 0.5,
+      "criteria": [
+        { "id": "task", "label": "Erfüllung", "steps": [4, 3, 2, 1, 0], "note": "Apology or request, reason, polite form, greeting and closing. 4: everything is there and the tone is right. 2: part of it is missing or the tone does not fit. 0: off topic, or under half of the words." },
+        { "id": "coherence", "label": "Kohärenz", "steps": [4, 3, 2, 1, 0], "note": "Highest: the text is built clearly and its sentences are linked well. Middle: linked in part. Lowest: single sentences without links." },
+        { "id": "vocabulary", "label": "Wortschatz", "steps": [6, 4.5, 3, 1.5, 0], "note": "Highest: varied words that fit the situation. Middle: a limited choice, some wrong words. Lowest: the words do not get the message across." },
+        { "id": "structures", "label": "Strukturen", "steps": [6, 4.5, 3, 1.5, 0], "note": "Highest: a few mistakes that never get in the way. Middle: mistakes make the reader stop. Lowest: mistakes make the text hard to understand." }
+      ]
+    },
+    "b1-speaking-1": {
+      "max": 28, "source": "ref-b1", "zeroIfZero": "task",
+      "criteria": [
+        { "id": "task", "label": "Erfüllung", "steps": [8, 6, 4, 2, 0], "note": "Making suggestions, reacting, deciding together. 8: all four points are discussed and decided. 4: about half of it. 0: hardly takes part." },
+        { "id": "interaction", "label": "Interaktion", "steps": [4, 3, 2, 1, 0], "note": "Starting, keeping up and ending the conversation, and reacting to the partner." },
+        { "id": "vocabulary", "label": "Wortschatz, Register", "steps": [8, 6, 4, 2, 0], "note": "Highest: varied words, and du or Sie fits. Middle: a limited choice with some wrong words. Lowest: hardly understandable." },
+        { "id": "structures", "label": "Strukturen", "steps": [8, 6, 4, 2, 0], "note": "Highest: a few mistakes that do not get in the way. Middle: mistakes make the listener stop. Lowest: hardly understandable." }
+      ]
+    },
+    "b1-speaking-2": {
+      "max": 40, "source": "ref-b1", "zeroIfZero": "task",
+      "criteria": [
+        { "id": "task", "label": "Erfüllung", "steps": [12, 9, 6, 3, 0], "note": "12: all five slides, with enough content. 9: three or four slides, or all of them too short. 6: two slides. 3: one slide. 0: no presentation of the topic." },
+        { "id": "coherence", "label": "Kohärenz", "steps": [4, 3, 2, 1, 0], "note": "The parts of the talk are announced and linked." },
+        { "id": "vocabulary", "label": "Wortschatz", "steps": [12, 9, 6, 3, 0], "note": "Highest: varied words, and du or Sie fits. Middle: a limited choice with some wrong words. Lowest: hardly understandable." },
+        { "id": "structures", "label": "Strukturen", "steps": [12, 9, 6, 3, 0], "note": "Highest: a few mistakes that do not get in the way. Middle: mistakes make the listener stop. Lowest: hardly understandable." }
+      ]
+    },
+    "b1-speaking-3": {
+      "max": 16, "source": "ref-b1",
+      "criteria": [
+        { "id": "task", "label": "Erfüllung", "steps": [16, 12, 8, 4, 0], "note": "Feedback to the partner, a question about the talk, and an answer to a question. 16: all of it fits. 8: only part of it. 0: no reaction that fits." }
+      ]
+    },
+    "b1-pronunciation": {
+      "max": 16, "source": "ref-b1",
+      "criteria": [
+        { "id": "pronunciation", "label": "Aussprache", "steps": [16, 12, 8, 4, 0], "note": "16: sounds, word stress and melody are clear, an accent is fine. 8: the listener has to concentrate. 0: hardly understandable." }
+      ]
+    },
+    "oesd-b1-at-writing": {
+      "max": 15, "source": "oesd-b1-at-aws", "zeroIfZero": ["form", "coherence", "vocabulary", "accuracy"],
+      "criteria": [
+        { "id": "task", "label": "Aufgabe", "steps": [0, -1, -2, -3, -4], "canFail": true, "note": "Points are only taken off. 0: all four points covered well. -1: all four but brief, or one point missing, or much copied. -2: three points, but brief. -3: only two points covered well. -4: only one covered well, or two briefly." },
+        { "id": "form", "label": "Kommunikative Angemessenheit / Textsorte", "steps": [3, 2, 1, 0], "note": "Greeting and closing, and a tone that fits the reader." },
+        { "id": "coherence", "label": "Textaufbau / Textkohärenz", "steps": [2, 1, 0], "note": "A sensible order of the four points and linking words." },
+        { "id": "vocabulary", "label": "Lexik", "steps": [5, 4, 3, 2, 1, 0], "note": "Words that fit and are easy to understand." },
+        { "id": "accuracy", "label": "Formale Richtigkeit", "steps": [5, 4, 3, 2, 1, 0], "note": "Forms, word order, spelling and punctuation. Mistakes may happen as long as the text stays clear." }
+      ]
+    },
+    "oesd-b1-at-speaking": {
+      "max": 30, "source": "oesd-b1-at-awm",
+      "criteria": [
+        { "id": "task1", "label": "Aufgabe 1: Kontaktaufnahme", "steps": [3, 2, 1, 0], "note": "Making contact, asking and answering." },
+        { "id": "task2", "label": "Aufgabe 2: Gespräch über ein Thema", "steps": [4, 3, 2, 1, 0], "note": "Reporting on the statements, giving an opinion and reacting." },
+        { "id": "task3", "label": "Aufgabe 3: gemeinsam eine Aufgabe lösen", "steps": [4, 3, 2, 1, 0], "note": "Suggestions with reasons, weighing them up, and a decision." },
+        { "id": "vocabulary", "label": "Ausdruck, Wortschatz", "steps": [7, 6, 5, 4, 3, 2, 1, 0] },
+        { "id": "pronunciation", "label": "Verständlichkeit, Aussprache, Flüssigkeit", "steps": [5, 4, 3, 2, 1, 0] },
+        { "id": "accuracy", "label": "Formale Richtigkeit", "steps": [7, 6, 5, 4, 3, 2, 1, 0] }
+      ]
+    },
+    "oesd-b2-writing-1": {
+      "max": 15, "source": "oesd-b2-aws", "zeroIfZero": ["form", "coherence", "vocabulary", "accuracy"],
+      "criteria": [
+        { "id": "task", "label": "Aufgabe", "steps": [0, -1, -2, -3], "canFail": true, "note": "Points are only taken off, up to 3, when points of the task are missing or too brief, or much is copied. All the notes must be used, in your own words." },
+        { "id": "form", "label": "Kommunikative Angemessenheit / Textsorte", "steps": [3, 2, 1, 0], "note": "A formal letter of complaint: greeting, reason for writing, polite but clear demand, closing." },
+        { "id": "coherence", "label": "Textaufbau / Textkohärenz", "steps": [2, 1, 0], "note": "A clear order and linked sentences." },
+        { "id": "vocabulary", "label": "Lexik / Ausdruck", "steps": [5, 4, 3, 2, 1, 0], "note": "Choice of words sure, precise and varied." },
+        { "id": "accuracy", "label": "Formale Richtigkeit", "steps": [5, 4, 3, 2, 1, 0], "note": "Forms, sentence structure and spelling largely correct." }
+      ]
+    },
+    "oesd-b2-writing-2": {
+      "max": 15, "source": "oesd-b2-aws", "failBelowWordShare": 0.5, "zeroIfZero": ["form", "coherence", "vocabulary", "accuracy"],
+      "criteria": [
+        { "id": "task", "label": "Aufgabe", "steps": [0, -1, -2, -3], "canFail": true, "note": "Points are only taken off, up to 3, when points of the task are missing or too brief, or much is copied." },
+        { "id": "form", "label": "Kommunikative Angemessenheit / Textsorte", "steps": [2, 1, 0], "note": "A text that gives an opinion, in a neutral or formal style." },
+        { "id": "coherence", "label": "Textaufbau / Textkohärenz", "steps": [3, 2, 1, 0], "note": "Introduction, reasoned main part and ending; the arguments are linked." },
+        { "id": "vocabulary", "label": "Lexik / Ausdruck", "steps": [5, 4, 3, 2, 1, 0], "note": "Choice of words sure, precise and varied." },
+        { "id": "accuracy", "label": "Formale Richtigkeit", "steps": [5, 4, 3, 2, 1, 0], "note": "Forms, sentence structure and spelling largely correct." }
+      ]
+    },
+    "oesd-b2-speaking": {
+      "max": 30, "source": "oesd-b2-awm", "zeroIfZero": ["vocabulary", "pronunciation", "accuracy"],
+      "criteria": [
+        { "id": "task1", "label": "Aufgabe 1: kennenlernen und beraten", "steps": [3, 2, 1, 0], "note": "Information and advice on the topic, reacting to questions and objections." },
+        { "id": "task2", "label": "Aufgabe 2: ein Bild beschreiben und interpretieren", "steps": [3, 2, 1, 0], "note": "Reasons for the choice, a detailed description in a clear order, and a reasoned interpretation." },
+        { "id": "task3", "label": "Aufgabe 3: Meinungsaustausch", "steps": [3, 2, 1, 0], "note": "A clear position, arguments for and against, reacting to the partner." },
+        { "id": "vocabulary", "label": "Ausdruck, Redemittel", "steps": [7, 6, 5, 4, 3, 2, 1, 0], "note": "7-6: sure, precise, varied. 5-4: mostly. 3-2: in part. 1-0: hardly." },
+        { "id": "pronunciation", "label": "Verständlichkeit, Aussprache und Intonation, Flüssigkeit", "steps": [7, 6, 5, 4, 3, 2, 1, 0] },
+        { "id": "accuracy", "label": "Formale Richtigkeit", "steps": [7, 6, 5, 4, 3, 2, 1, 0], "note": "7-6: a wide range of structures, few mistakes. 5-4: mostly. 3-2: in part. 1-0: hardly." }
+      ]
     }
   },
   "exams": {
@@ -172,9 +282,9 @@
     "goethe-b1": {
       "body": "goethe", "level": "B1", "name": "Goethe-Zertifikat B1", "sharedFormat": "b1",
       "order": ["lesen", "hoeren", "schreiben", "sprechen"],
-      "sources": ["goethe-b-dfb", "oesd-b1-lv", "oesd-b1-sa", "oesd-b1-ma"],
+      "sources": ["ref-b1", "goethe-b-dfb", "oesd-b1-lv", "oesd-b1-sa", "oesd-b1-ma"],
       "dictionary": false, "regionalGerman": true,
-      "unverified": ["modules.hoeren.parts", "modules.schreiben.rubrics", "modules.sprechen.rubrics"],
+      "unverified": [],
       "groups": [
         { "id": "lesen", "label": "Modul Lesen", "modules": ["lesen"], "max": 100, "pass": 60, "rounding": "nearest" },
         { "id": "hoeren", "label": "Modul Hören", "modules": ["hoeren"], "max": 100, "pass": 60, "rounding": "nearest" },
@@ -189,16 +299,21 @@
           { "id": "l4", "type": "yes_no", "items": 7, "minutes": 15, "score": { "kind": "perItem", "points": 1 } },
           { "id": "l5", "type": "multiple_choice", "items": 4, "options": 3, "minutes": 10, "score": { "kind": "perItem", "points": 1 } }
         ] },
-        "hoeren": { "minutes": 40, "rawMax": 30, "factor": 3.33, "min": 0, "partCount": 4, "parts": null },
-        "schreiben": { "minutes": 60, "rawMax": 100, "factor": 1, "min": 0, "parts": [
-          { "id": "s1", "type": "writing", "words": { "target": 80 }, "minutes": 20, "score": { "kind": "rubric", "rubric": null, "max": 40 } },
-          { "id": "s2", "type": "writing", "words": { "target": 80 }, "minutes": 25, "score": { "kind": "rubric", "rubric": null, "max": 40 } },
-          { "id": "s3", "type": "writing", "words": { "target": 40 }, "minutes": 15, "score": { "kind": "rubric", "rubric": null, "max": 20 } }
+        "hoeren": { "minutes": 40, "transferMinutes": 5, "rawMax": 30, "factor": 3.33, "min": 0, "parts": [
+          { "id": "h1", "type": "mixed", "items": 10, "options": 3, "plays": 2, "readSeconds": 10, "score": { "kind": "perItem", "points": 1 } },
+          { "id": "h2", "type": "multiple_choice", "items": 5, "options": 3, "plays": 1, "readSeconds": 60, "score": { "kind": "perItem", "points": 1 } },
+          { "id": "h3", "type": "true_false", "items": 7, "plays": 1, "readSeconds": 60, "score": { "kind": "perItem", "points": 1 } },
+          { "id": "h4", "type": "grid_single", "items": 8, "options": 3, "plays": 2, "readSeconds": 60, "score": { "kind": "perItem", "points": 1 } }
         ] },
-        "sprechen": { "minutes": 15, "prepMinutes": 15, "setting": "pair", "rawMax": 100, "factor": 1, "min": 0, "pronunciationMax": 16, "parts": [
-          { "id": "p1", "type": "speaking", "minutes": 3, "score": { "kind": "rubric", "rubric": null, "max": 28 } },
-          { "id": "p2", "type": "speaking", "minutes": 3, "score": { "kind": "rubric", "rubric": null, "max": 40 } },
-          { "id": "p3", "type": "speaking", "minutes": 2, "score": { "kind": "rubric", "rubric": null, "max": 16 } }
+        "schreiben": { "minutes": 60, "rawMax": 100, "factor": 1, "min": 0, "parts": [
+          { "id": "s1", "type": "writing", "words": { "target": 80 }, "minutes": 20, "score": { "kind": "rubric", "rubric": "b1-writing-12" } },
+          { "id": "s2", "type": "writing", "words": { "target": 80 }, "minutes": 25, "score": { "kind": "rubric", "rubric": "b1-writing-12" } },
+          { "id": "s3", "type": "writing", "words": { "target": 40 }, "minutes": 15, "score": { "kind": "rubric", "rubric": "b1-writing-3" } }
+        ] },
+        "sprechen": { "minutes": 15, "prepMinutes": 15, "setting": "pair", "rawMax": 100, "factor": 1, "min": 0, "moduleRubric": "b1-pronunciation", "parts": [
+          { "id": "p1", "type": "speaking", "minutes": 3, "score": { "kind": "rubric", "rubric": "b1-speaking-1" } },
+          { "id": "p2", "type": "speaking", "minutes": 3, "score": { "kind": "rubric", "rubric": "b1-speaking-2" } },
+          { "id": "p3", "type": "speaking", "minutes": 2, "score": { "kind": "rubric", "rubric": "b1-speaking-3" } }
         ] }
       }
     },
@@ -263,9 +378,13 @@
       "sources": ["ref-za2", "oesd-a2-gb", "oesd-a2-dfb", "oesd-a2-aws", "oesd-a2-awm"],
       "dictionary": false, "regionalGerman": true, "unverified": [],
       "groups": [
-        { "id": "written", "label": "Schriftliche Prüfung", "modules": ["lesen", "hoeren", "schreiben"], "max": 70, "pass": 35, "rounding": "none" },
-        { "id": "oral", "label": "Mündliche Prüfung", "modules": ["sprechen"], "max": 20, "pass": 10, "rounding": "none" }
+        { "id": "written", "label": "Schriftliche Prüfung", "modules": ["lesen", "hoeren", "schreiben"], "max": 70, "pass": 35, "rounding": "none",
+          "grades": [{ "min": 62, "label": "Sehr gut bestanden" }, { "min": 50, "label": "Gut bestanden" }, { "min": 35, "label": "Bestanden" }] },
+        { "id": "oral", "label": "Mündliche Prüfung", "modules": ["sprechen"], "max": 20, "pass": 10, "rounding": "none",
+          "grades": [{ "min": 18, "label": "Sehr gut bestanden" }, { "min": 15, "label": "Gut bestanden" }, { "min": 10, "label": "Bestanden" }] }
       ],
+      "overall": { "max": 90, "pass": 45,
+        "grades": [{ "min": 80, "label": "Sehr gut bestanden" }, { "min": 64, "label": "Gut bestanden" }, { "min": 45, "label": "Bestanden" }] },
       "modules": {
         "lesen": { "minutes": 30, "rawMax": 25, "factor": 1, "min": 5, "parts": [
           { "id": "l1", "type": "matching", "items": 5, "options": 10, "score": { "kind": "table", "table": [0, 3, 6, 9, 12, 15] } },
@@ -288,18 +407,59 @@
     "oesd-b1": {
       "body": "oesd", "level": "B1", "name": "ÖSD Zertifikat B1", "sharedFormat": "b1",
       "sameAs": "goethe-b1",
-      "sources": ["oesd-b1-gb", "oesd-b1-dfb", "oesd-b1-lv", "oesd-b1-sa", "oesd-b1-ma"]
+      "sources": ["ref-b1", "oesd-b1-gb", "oesd-b1-dfb", "oesd-b1-lv", "oesd-b1-sa", "oesd-b1-ma"]
+    },
+    "oesd-b1-at": {
+      "body": "oesd", "level": "B1", "name": "ÖSD Zertifikat Deutsch Österreich B1",
+      "order": ["lesen", "hoeren", "schreiben", "sprechen"],
+      "sources": ["ref-zdoe-b1", "oesd-b1-at-gb", "oesd-b1-at-dfb", "oesd-b1-at-aws", "oesd-b1-at-awm"],
+      "dictionary": false, "regionalGerman": true,
+      "unverified": [],
+      "groups": [
+        { "id": "written", "label": "Schriftliche Prüfung", "modules": ["lesen", "hoeren", "schreiben"], "max": 225, "pass": 135, "rounding": "none",
+          "grades": [{ "min": 203, "label": "Sehr gut bestanden" }, { "min": 180, "label": "Gut bestanden" }, { "min": 158, "label": "Befriedigend" }, { "min": 135, "label": "Ausreichend" }] },
+        { "id": "oral", "label": "Mündliche Prüfung", "modules": ["sprechen"], "max": 75, "pass": 45, "rounding": "none",
+          "grades": [{ "min": 67.5, "label": "Sehr gut bestanden" }, { "min": 60, "label": "Gut bestanden" }, { "min": 52.5, "label": "Befriedigend" }, { "min": 45, "label": "Ausreichend" }] }
+      ],
+      "overall": { "max": 300, "pass": 180,
+        "grades": [{ "min": 270, "label": "Sehr gut bestanden" }, { "min": 240, "label": "Gut bestanden" }, { "min": 210, "label": "Befriedigend" }, { "min": 180, "label": "Ausreichend" }] },
+      "modules": {
+        "lesen": { "minutes": 90, "rawMax": 105, "factor": 1, "min": 0, "parts": [
+          { "id": "l1", "type": "matching", "items": 5, "options": 10, "minutes": 20, "score": { "kind": "table", "table": [0, 5, 10, 15, 20, 25] } },
+          { "id": "l2", "type": "multiple_choice", "items": 5, "options": 3, "minutes": 35, "score": { "kind": "table", "table": [0, 5, 10, 15, 20, 25] } },
+          { "id": "l3", "type": "matching", "items": 10, "options": 12, "noneOption": true, "reuse": true, "minutes": 15, "score": { "kind": "perItem", "points": 2.5 } },
+          { "id": "l4", "type": "multiple_choice", "items": 10, "options": 3, "minutes": 10, "score": { "kind": "perItem", "points": 1.5 } },
+          { "id": "l5", "type": "matching", "items": 10, "options": 15, "minutes": 10, "score": { "kind": "perItem", "points": 1.5 } }
+        ] },
+        "hoeren": { "minutes": 30, "rawMax": 75, "factor": 1, "min": 0, "parts": [
+          { "id": "h1", "type": "true_false", "items": 5, "plays": 1, "readSeconds": 30, "score": { "kind": "perItem", "points": 5 } },
+          { "id": "h2", "type": "true_false", "items": 10, "plays": 2, "readSeconds": 60, "score": { "kind": "perItem", "points": 2.5 } },
+          { "id": "h3", "type": "true_false", "items": 5, "plays": 2, "readSeconds": 30, "score": { "kind": "perItem", "points": 5 } }
+        ] },
+        "schreiben": { "minutes": 40, "rawMax": 15, "factor": 3, "min": 0, "parts": [
+          { "id": "s1", "type": "writing", "variants": 2, "score": { "kind": "rubric", "rubric": "oesd-b1-at-writing" } }
+        ] },
+        "sprechen": { "minutes": 15, "prepMinutes": 10, "setting": "single or pair", "rawMax": 30, "factor": 2.5, "min": 18, "moduleRubric": "oesd-b1-at-speaking", "parts": [
+          { "id": "p1", "type": "speaking", "score": { "kind": "module" } },
+          { "id": "p2", "type": "speaking", "score": { "kind": "module" } },
+          { "id": "p3", "type": "speaking", "score": { "kind": "module" } }
+        ] }
+      }
     },
     "oesd-b2": {
       "body": "oesd", "level": "B2", "name": "ÖSD Zertifikat B2",
       "order": ["lesen", "hoeren", "schreiben", "sprechen"],
-      "sources": ["oesd-b2-gb", "oesd-b2-dfb", "oesd-b2-lv", "oesd-b2-sa", "oesd-b2-ma"],
+      "sources": ["ref-zb2", "oesd-b2-gb", "oesd-b2-dfb", "oesd-b2-lv", "oesd-b2-sa", "oesd-b2-ma", "oesd-b2-aws", "oesd-b2-awm"],
       "dictionary": true, "regionalGerman": true,
-      "unverified": ["modules.hoeren.parts", "modules.schreiben.rubrics", "modules.sprechen.rubrics"],
+      "unverified": [],
       "groups": [
-        { "id": "written", "label": "Schriftliche Prüfung", "modules": ["lesen", "hoeren", "schreiben"], "max": 70, "pass": 42, "rounding": "none" },
-        { "id": "oral", "label": "Mündliche Prüfung", "modules": ["sprechen"], "max": 30, "pass": 18, "rounding": "none" }
+        { "id": "written", "label": "Schriftliche Prüfung", "modules": ["lesen", "hoeren", "schreiben"], "max": 70, "pass": 42, "rounding": "none",
+          "grades": [{ "min": 62, "label": "Sehr gut bestanden" }, { "min": 53, "label": "Gut bestanden" }, { "min": 42, "label": "Bestanden" }] },
+        { "id": "oral", "label": "Mündliche Prüfung", "modules": ["sprechen"], "max": 30, "pass": 18, "rounding": "none",
+          "grades": [{ "min": 27, "label": "Sehr gut bestanden" }, { "min": 23, "label": "Gut bestanden" }, { "min": 18, "label": "Bestanden" }] }
       ],
+      "overall": { "max": 100, "pass": 60,
+        "grades": [{ "min": 88, "label": "Sehr gut bestanden" }, { "min": 75, "label": "Gut bestanden" }, { "min": 60, "label": "Bestanden" }] },
       "modules": {
         "lesen": { "minutes": 90, "rawMax": 20, "factor": 1, "min": 10, "parts": [
           { "id": "l1", "type": "multiple_choice", "items": 5, "options": 3, "score": { "kind": "table", "table": [0, 1, 2, 3, 4, 5] } },
@@ -307,12 +467,15 @@
           { "id": "l3", "type": "gap_text", "items": 20, "score": { "kind": "table", "table": [0, 0, 0, 0, 1, 1, 1, 2, 2, 2, 2, 3, 3, 3, 3, 4, 4, 4, 5, 5, 5] } },
           { "id": "l4", "type": "gap_text", "items": 10, "score": { "kind": "table", "table": [0, 1, 1, 2, 2, 3, 3, 4, 4, 5, 5] } }
         ] },
-        "hoeren": { "minutes": 30, "rawMax": 20, "factor": 1, "min": 10, "partCount": 2, "parts": null },
-        "schreiben": { "minutes": 90, "rawMax": 30, "factor": 1, "min": 15, "parts": [
-          { "id": "s1", "type": "writing", "words": { "target": 120 }, "score": { "kind": "rubric", "rubric": null, "max": 15 } },
-          { "id": "s2", "type": "writing", "words": { "target": 120 }, "score": { "kind": "rubric", "rubric": null, "max": 15 } }
+        "hoeren": { "minutes": 30, "rawMax": 20, "factor": 1, "min": 10, "parts": [
+          { "id": "h1", "type": "true_false", "items": 10, "plays": 2, "readSeconds": 90, "score": { "kind": "perItem", "points": 1, "zeroIfUniform": true } },
+          { "id": "h2", "type": "offers", "items": 30, "ticks": 15, "options": 3, "plays": 1, "readSeconds": 90, "score": { "kind": "cells", "table": [0, 0, 0, 0, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 4, 4, 4, 4, 4, 5, 5, 5, 5, 5, 6, 6, 6, 6, 7, 7, 7, 7, 8, 8, 8, 9, 9, 9, 10, 10, 10] } }
         ] },
-        "sprechen": { "minutes": 20, "prepMinutes": 15, "setting": "pair", "rawMax": 30, "factor": 1, "min": 18, "moduleRubricMax": 30, "parts": [
+        "schreiben": { "minutes": 90, "rawMax": 30, "factor": 1, "min": 15, "parts": [
+          { "id": "s1", "type": "writing", "words": { "target": 120 }, "score": { "kind": "rubric", "rubric": "oesd-b2-writing-1" } },
+          { "id": "s2", "type": "writing", "variants": 2, "words": { "target": 120 }, "score": { "kind": "rubric", "rubric": "oesd-b2-writing-2" } }
+        ] },
+        "sprechen": { "minutes": 20, "prepMinutes": 15, "setting": "pair", "rawMax": 30, "factor": 1, "min": 18, "moduleRubric": "oesd-b2-speaking", "parts": [
           { "id": "p1", "type": "speaking", "minutes": 5, "score": { "kind": "module" } },
           { "id": "p2", "type": "speaking", "minutes": 5, "score": { "kind": "module" } },
           { "id": "p3", "type": "speaking", "minutes": 5, "score": { "kind": "module" } }

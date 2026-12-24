@@ -15,13 +15,14 @@ const test = JSON.parse(read('src/data/exams/goethe-a1-01.json'));
 const window = { GG: {} };
 const sandbox = { window, localStorage: { getItem: () => null, setItem() {} } };
 vm.createContext(sandbox);
-for (const f of ['js/core.js', 'src/lib/words.js', 'src/ui/umlaut.js', 'src/ui/wordcard.js', 'src/engine/pacing.js', 'src/engine/session.js', 'src/engine/score.js', 'src/engine/diagnosis.js', 'src/engine/predict.js', 'src/engine/studyplan.js', 'src/ui/juice.js', 'src/ui/path.js', 'src/data/help.js', 'src/ui/help.js', 'src/lib/ai.js', 'src/lib/backup.js', 'src/lib/weather.js', 'src/data/guide.js', 'src/data/guide-a1.js', 'src/data/guide-a2b2.js', 'src/ui/phrases.js', 'src/ui/drawer.js', 'src/ui/overview.js', 'src/ui/herofx.js', 'src/lib/audio.js']) vm.runInContext(read(f), sandbox);
+for (const f of ['js/core.js', 'src/lib/words.js', 'src/ui/umlaut.js', 'src/ui/wordcard.js', 'src/engine/pacing.js', 'src/engine/session.js', 'src/engine/score.js', 'src/engine/diagnosis.js', 'src/engine/predict.js', 'src/engine/studyplan.js', 'src/ui/juice.js', 'src/ui/path.js', 'src/data/help.js', 'src/ui/help.js', 'src/lib/ai.js', 'src/lib/backup.js', 'src/lib/weather.js', 'src/data/guide.js', 'src/data/guide-a1.js', 'src/data/guide-a2b2.js', 'src/ui/phrases.js', 'src/ui/drawer.js', 'src/ui/overview.js', 'src/ui/herofx.js', 'src/lib/audio.js', 'src/lib/examstore.js']) vm.runInContext(read(f), sandbox);
 const { Session: S, Pacing: P, Score: G } = window.GG;
 
 const oesd = JSON.parse(read('src/data/exams/oesd-a1-01.json'));
 const oesdSpec = specs.exams['oesd-a1'];
 const a2test = JSON.parse(read('src/data/exams/goethe-a2-01.json'));
 const a2spec = specs.exams['goethe-a2'];
+const newTests = Object.fromEntries(['goethe-b1-01', 'oesd-b1-at-01', 'oesd-a2-01', 'oesd-b2-01'].map(id => [id, JSON.parse(read(`src/data/exams/${id}.json`))]));
 const ctx = { spec: S.resolveSpec(specs, 'goethe-a1'), rubrics: specs.rubrics, test };
 const MIN = 60000;
 let count = 0;
@@ -70,7 +71,7 @@ it('flags too slow, rushing and on pace', () => {
 
 it('a full mock is offered for Goethe A1 and runs all four modules in order', () => {
   assert.equal(S.blockers(ctx.spec, test).length, 0);
-  assert.ok(S.blockers(S.resolveSpec(specs, 'oesd-b2'), test).length > 0);
+  assert.ok(S.blockers(S.resolveSpec(specs, 'goethe-b2'), test).length > 0);
   const s = S.create(test, { mode: 'mock', timed: false });
   assert.equal(s.timed, true, 'a mock is always timed');
   let now = 0;
@@ -325,7 +326,7 @@ it('a grading request names the task, never a key, and fits the server limits', 
       const all = t.modules[type].parts.filter(p => p.type !== 'form');
       for (const parts of t === oesd && spec.modules[type].moduleRubric ? [all] : all.map(p => [p])) {
         const body = AI.request({ type, test: t, parts, texts: parts.map(() => 'Hallo') });
-        assert.deepEqual(Object.keys(body).sort(), ['exam', 'level', 'part', 'prompt', 'type', 'userText']);
+        assert.deepEqual(Object.keys(body).sort(), ['exam', 'level', 'part', 'prompt', 'spec', 'type', 'userText']);
         assert.ok(body.prompt.length > 40 && body.prompt.length <= 6000, `${t.id} ${type}: ${body.prompt.length}`);
         assert.ok(body.userText.includes('Hallo'));
         assert.equal(AI.request({ type, test: t, parts, texts: parts.map(() => '') }).userText, '', 'nothing said is empty');
@@ -541,7 +542,7 @@ it('English help is on for A1 and A2 unless the learner chose otherwise', () => 
 });
 
 it('every model test instruction has English help', () => {
-  for (const t of [test, oesd, a2test]) for (const mod of Object.values(t.modules)) {
+  for (const t of [test, oesd, a2test, newTests['oesd-a2-01']]) for (const mod of Object.values(t.modules)) {
     for (const part of mod.parts) assert.ok(window.GG.help.translate(part.instructions), part.instructions);
   }
 });
@@ -615,7 +616,7 @@ it('the verb drill asks only forms that exist and are used', () => {
   vm.runInContext('window.GG.data = {}; var GG = window.GG;' + read('data/verben.js'), sandbox);
   const verbs = [...window.GG.data.verben], find = inf => verbs.find(v => v.inf === inf);
   assert.equal(new Set(verbs.map(v => v.inf)).size, verbs.length, 'no verb twice');
-  assert.equal(verbs.filter(v => v.l === 'B1').length, 30);
+  assert.equal(verbs.filter(v => v.l === 'B1').length, 55);
   const asks = inf => [...window.GG.verbQuestions(find(inf))].map(q => `${q.tense} ${q.p} ${q.answer}`);
   assert.ok(asks('sich durchsetzen').includes('Perfekt 0 habe mich durchgesetzt'));
   assert.ok(asks('sich durchsetzen').includes('Perfekt 4 habt euch durchgesetzt'));
@@ -629,7 +630,7 @@ it('every A1 and A2 writing task has English help and enough choice', () => {
   vm.runInContext(read('data/pruefung.js'), sandbox);
   const tasks = [...window.GG.data.pruefung].filter(t => t.skill === 'Schreiben');
   assert.equal(new Set(tasks.map(t => t.task)).size, tasks.length);
-  assert.equal(tasks.filter(t => t.l === 'A1').length, 6);
+  assert.equal(tasks.filter(t => t.l === 'A1').length, 12);
   for (const t of tasks.filter(t => /A[12]/.test(t.l))) for (const s of [t.teil, t.task, ...t.bullets]) assert.ok(window.GG.help.translate(s), s);
 });
 
@@ -1066,6 +1067,137 @@ it('a backup carries the exam date over', () => {
   assert.equal(B.read(JSON.stringify(made)).data['gg.exam.goal.v1'], goal);
 });
 
+// ---- the B1, B2 and ÖSD A2 mocks ----
+/* Every answer right, texts long enough, and the first of two writing tasks chosen. */
+const paper = (t, words = 130) => {
+  const answers = {}, picks = {}, self = {}, spec = S.specFor(specs, t);
+  for (const [m, mod] of Object.entries(t.modules)) for (const p of mod.parts) {
+    const rule = spec.modules[m].parts.find(r => r.id === p.id);
+    if (p.type === 'writing') answers[p.id] = { value: wordsOf(words) };
+    if (p.variants) picks[p.id] = [p.variants[0].id];
+    if (rule.score.kind === 'rubric') Object.assign(self, rate(p.id, rule.score.rubric, best));
+    if (p.type === 'multi_select') answers[p.id] = { value: p.items.map(i => i.answer) };
+    for (const i of p.items ?? []) answers[i.id] = { value: Array.isArray(i.answer) && !(i.options || /grid_multi/.test(p.type)) ? i.answer[0] : i.answer };
+  }
+  const sheet = spec.modules.sprechen.moduleRubric;
+  if (sheet) Object.assign(self, rate('sprechen', sheet, best));
+  const score = m => G.module(spec, t, m, answers, self, specs.rubrics);
+  return { spec, answers, picks, self, score, scores: () => Object.fromEntries(S.ORDER.map(m => [m, score(m)])) };
+};
+
+it('perfect new mocks reach every point, pass, and give a diagnosis', () => {
+  const totals = { 'goethe-b1-01': [100, 100, 100, 100], 'oesd-b1-at-01': [225, 75], 'oesd-a2-01': [70, 20], 'oesd-b2-01': [70, 30] };
+  for (const [id, t] of Object.entries(newTests)) {
+    const x = paper(t), scores = x.scores();
+    assert.equal(S.blockers(x.spec, t).length, 0, id);
+    const list = G.verdicts(x.spec, scores);
+    assert.deepEqual([...list].map(v => v.status), totals[id].map(() => 'pass'), id);
+    assert.deepEqual([...list].map(v => Math.round(v.points)), totals[id], id);
+    if (x.spec.overall) assert.equal(G.overall(x.spec, list).grade.label, 'Sehr gut bestanden', id);
+    const s = S.create(t, { mode: 'mock', timed: true, spec: x.spec });
+    Object.assign(s, { answers: x.answers, self: x.self, picks: x.picks });
+    s.results = Object.fromEntries(S.ORDER.map(m => [m, { seconds: 60, parts: t.modules[m].parts.map(p => ({ id: p.id, seconds: 20, budget: 60, total: 1, answered: 1, flag: 'ok' })) }]));
+    window.GG.Diagnosis.rulePlan(window.GG.Diagnosis.profile(s, x.spec, t, scores, specs.rubrics, 0), { now: 0, mistakes: 0 });
+    // Nothing answered: 0 points in reading and listening.
+    for (const m of ['lesen', 'hoeren']) assert.equal(G.module(x.spec, t, m, {}, {}, specs.rubrics).points, 0, id + ' ' + m);
+  }
+});
+
+it('B1 is one paper for Goethe and ÖSD, and ÖSD B1 Österreich has rules of its own', () => {
+  const all = [...window.GG.ExamStore.twins([newTests['goethe-b1-01'], newTests['oesd-b1-at-01']])];
+  assert.deepEqual(all.map(t => [t.id, S.specKey(t)]), [['goethe-b1-01', 'goethe-b1'], ['oesd-b1-01', 'oesd-b1'], ['oesd-b1-at-01', 'oesd-b1-at']]);
+  assert.equal(all[1].modules, all[0].modules);
+  assert.equal(S.specFor(specs, all[1]).modules.lesen.minutes, 65);
+  assert.equal(S.specFor(specs, all[2]).modules.lesen.minutes, 90);
+});
+
+it('B1 writing: 0 for the task or under half the words gives 0 for that text only', () => {
+  const x = paper(newTests['goethe-b1-01'], 80), points = () => x.score('schreiben').parts.map(p => p.points);
+  assert.deepEqual([...points()], [40, 40, 20]);
+  x.answers.s1.value = wordsOf(39); x.answers.s3.value = wordsOf(20);
+  assert.deepEqual([...points()], [0, 40, 20]);
+  x.self['s2:task'] = 0;
+  assert.deepEqual([...points()], [0, 0, 20]);
+});
+
+it('ÖSD A2 Hören 1: five ticks cost 3 points, more bring none', () => {
+  const x = paper(newTests['oesd-a2-01']), h1 = () => x.score('hoeren').parts[0].points;
+  const options = newTests['oesd-a2-01'].modules.hoeren.parts[0].options.map(o => o.id), right = x.answers.h1.value;
+  const wrong = options.filter(o => !right.includes(o));
+  assert.equal(h1(), 10);
+  x.answers.h1.value = [...right, wrong[0]];
+  assert.equal(h1(), 7);
+  x.answers.h1.value = [...right, ...wrong.slice(0, 2)];
+  assert.equal(h1(), 0);
+});
+
+it('ÖSD B2 Hören: one answer everywhere scores 0, and the table of offers follows the official steps', () => {
+  const t = newTests['oesd-b2-01'], x = paper(t), [h1, h2] = t.modules.hoeren.parts;
+  const all = v => { for (const i of h1.items) x.answers[i.id] = { value: v }; return x.score('hoeren').parts[0].points; };
+  assert.equal(x.score('hoeren').parts[0].points, 10);
+  assert.deepEqual([all('richtig'), all('falsch')], [0, 0]);
+  assert.equal(G.cells(h2, x.answers), 45);
+  const row = h2.rows.find(r => h2.items.some(i => i.row === r.id && i.options)), line = h2.items.filter(i => i.row === row.id);
+  for (const i of line) x.answers[i.id] = { value: [...i.options].map(o => o.id) };
+  assert.equal(G.cells(h2, x.answers), 39, 'everything ticked brings nothing in that row');
+  for (const i of h2.items.filter(i => !i.options)) delete x.answers[i.id];
+  assert.equal(G.cells(h2, x.answers), 24);
+  assert.equal(x.score('hoeren').parts[1].points, 5);
+});
+
+it('ÖSD B1 Österreich and B2 writing: 0 in one criterion or off topic gives 0', () => {
+  for (const [id, max] of [['oesd-b1-at-01', 15], ['oesd-b2-01', 15]]) {
+    const x = paper(newTests[id]), s1 = () => x.score('schreiben').parts[0].points;
+    assert.equal(s1(), max, id);
+    x.self['s1:task'] = -2;
+    assert.equal(s1(), max - 2, id);
+    x.self['s1:vocabulary'] = 0;
+    assert.equal(s1(), 0, id);
+    x.self['s1:vocabulary'] = 5; x.self['s1:task'] = 'fail';
+    assert.equal(s1(), 0, id);
+  }
+  const b2 = paper(newTests['oesd-b2-01'], 59);
+  assert.deepEqual([...b2.score('schreiben').parts].map(p => p.points), [15, 0], 'under half of 120 words, second text only');
+  const oral = paper(newTests['oesd-b2-01']);
+  oral.self['sprechen:accuracy'] = 0;
+  assert.equal(G.verdicts(oral.spec, oral.scores())[1].status, 'fail');
+});
+
+it('the chosen writing task is filled in, and nothing is shown before the choice', () => {
+  const part = newTests['oesd-b2-01'].modules.schreiben.parts[1], [a, b] = part.variants;
+  assert.equal(S.variant(part, {}), null);
+  assert.deepEqual([...S.variant(part, { picks: { s2: [b.id] } }).points], [...b.points]);
+  assert.notDeepEqual([...a.points], [...b.points]);
+  const plainPart = newTests['oesd-b2-01'].modules.schreiben.parts[0];
+  assert.equal(S.variant(plainPart, {}), plainPart);
+});
+
+it('the new mocks: answers are spread, pictures exist, and partners have lines', () => {
+  for (const [id, t] of Object.entries(newTests)) {
+    for (const m of ['lesen', 'hoeren']) for (const p of t.modules[m].parts) {
+      if (!/multiple_choice|true_false|yes_no|grid_single|matching/.test(p.type)) continue;
+      const tally = {};
+      for (const i of p.items) tally[i.answer] = (tally[i.answer] || 0) + 1;
+      assert.ok(Math.max(...Object.values(tally)) <= Math.ceil(p.items.length * 0.7), `${id} ${p.id} ${JSON.stringify(tally)}`);
+    }
+  }
+  for (const img of ['tisch', 'baum', 'lernen']) assert.match(read(`src/data/exams/img/oesd-b2-01-${img}.svg`), /^<svg/);
+});
+
+it('every drill answer is one of its options, and saved keys do not clash', () => {
+  for (const f of ['kasus', 'lesen', 'hoeren', 'pruefung']) vm.runInContext(read(`data/${f}.js`), sandbox);
+  const D = window.GG.data, ids = [];
+  const ok = x => { assert.ok(x.opts.includes(x.a) && new Set(x.opts).size === x.opts.length, x.q); if (/A[12]/.test(x.l)) assert.ok(window.GG.help.translate(x.why), x.why); };
+  D.kasus.forEach(ok);
+  for (const f of ['lesen', 'hoeren']) for (const t of D[f]) {
+    if (t.id) ids.push(t.id);
+    for (const l of ['A2', 'B1']) assert.ok(D[f].filter(x => x.l === l).length >= 7, f + l);
+    for (const q of t.fragen) ok({ ...q, l: t.l });
+  }
+  for (const t of D.pruefung) if (t.id) ids.push(t.id);
+  assert.equal(new Set(ids).size, ids.length);
+});
+
 it('the exam-day checklist covers every exam, and modules run in the official order', () => {
   const d = window.GG.guide.examDay;
   for (const k of ['bring', 'arrive', 'breaks', 'time']) assert.ok(d[k][2].length >= 5 && [...d[k][2]].every(filled), k);
@@ -1073,6 +1205,7 @@ it('the exam-day checklist covers every exam, and modules run in the official or
   for (const id of Object.keys(specs.exams)) {
     const first = S.timetable(S.resolveSpec(specs, id), true)[0].modules[0];
     assert.equal(first, id === 'goethe-a1' ? 'hoeren' : 'lesen', id);
+    if (id !== 'goethe-b2') for (const m of S.ORDER) assert.ok(window.GG.guide.exam[id][m].every(filled), id);
   }
 });
 
@@ -1120,13 +1253,13 @@ it('the overview counts words, mocks, topics and phrases from the data itself', 
   vm.runInContext(read('data/vokabeln.js'), sandbox);
   const lists = ['a1', 'a2', 'b1', 'b2'].map(l => JSON.parse(read(`src/data/words/${l}.json`)).words);
   GG.data.vokabeln = GG.Words.merge(GG.data.vokabeln, lists.flat());
-  const lib = { specs, tests: JSON.parse(read('src/data/exams/index.json')).tests.map(f => JSON.parse(read('src/data/exams/' + f))) };
+  const lib = { specs, tests: GG.ExamStore.twins(JSON.parse(read('src/data/exams/index.json')).tests.map(f => JSON.parse(read('src/data/exams/' + f)))) };
   try {
     const f = GG.Overview.facts(lib);
     const count = Object.fromEntries(f.levels.map(l => [l.level, l.count]));
     assert.deepEqual([count.A1, count.A2, count.B1, count.B2], lists.map(l => l.length));
     assert.equal(f.total, count.A1 + count.A2 + count.B1 + count.B2, 'the levels add up to the total');
-    assert.deepEqual(f.mocks.map(m => [m.name, m.minutes, m.modules]).sort(), [['Goethe A1', 80, 4], ['Goethe A2', 105, 4], ['ÖSD A1', 75, 4]]);
+    assert.deepEqual(plain(f.mocks.map(m => [m.name, m.minutes, m.modules])).sort(), [['Goethe A1', 80, 4], ['Goethe A2', 105, 4], ['Goethe B1', 195, 4], ['ÖSD A1', 75, 4], ['ÖSD A2', 95, 4], ['ÖSD B1 Österreich', 185, 4], ['ÖSD B1', 195, 4], ['ÖSD B2', 245, 4]]);
     assert.equal(f.grammar, ['A1', 'A2', 'B1', 'B2'].reduce((n, l) => n + guide.grammar[l].length, 0));
     assert.equal(f.situations, guide.phrases.length);
     assert.ok(f.tricks > 1000 && f.regional > 0);

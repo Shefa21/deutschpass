@@ -19,12 +19,24 @@
     return cache[path];
   }
 
+  /* Goethe and ÖSD share one B1 paper: the same test, offered under both names. */
+  function twins(tests) {
+    return tests.reduce(function (out, t) {
+      out.push(t);
+      if (!t.joint) return out;
+      var twin = {}, k;
+      for (k in t) if (k !== 'joint') twin[k] = t[k];
+      for (k in t.joint) twin[k] = t.joint[k];
+      return out.concat(twin);
+    }, []);
+  }
+
   /* { specs, tests: [test, ...] } */
   function library() {
     return Promise.all([json('src/data/specs.json'), json('src/data/exams/index.json')])
       .then(function (r) {
         return Promise.all(r[1].tests.map(function (f) { return json('src/data/exams/' + f); }))
-          .then(function (tests) { return { specs: r[0], tests: tests }; });
+          .then(function (tests) { return { specs: r[0], tests: twins(tests) }; });
       });
   }
 
@@ -34,7 +46,7 @@
   }
 
   GG.ExamStore = {
-    library: library,
+    library: library, twins: twins,
     session: function () { var s = read(KEY.session, null); return s && s.v === 1 ? s : null; },
     saveSession: function (s) { GG.saveRaw(KEY.session, s); },
     clearSession: function () { try { localStorage.removeItem(KEY.session); } catch (e) {} },

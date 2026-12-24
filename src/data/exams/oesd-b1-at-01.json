@@ -1,0 +1,1471 @@
+{
+  "id": "oesd-b1-at-01",
+  "title": "ÖSD B1 Österreich Model Test 1 (ZDÖ)",
+  "name": "ÖSD B1 Österreich",
+  "body": "oesd",
+  "level": "B1",
+  "spec": "oesd-b1-at",
+  "modules": {
+    "lesen": {
+      "parts": [
+        {
+          "id": "l1",
+          "type": "matching",
+          "instructions": "Lesen, Aufgabe 1: Lesen Sie zuerst die 10 Überschriften und dann die 5 Texte. Welche Überschrift (A bis K) passt zu welchem Text? Pro Text gibt es nur eine richtige Lösung. Empfohlene Zeit: circa 20 Minuten.",
+          "options": [
+            {
+              "id": "A",
+              "text": "Wiener Bäder werden ab Mai teurer"
+            },
+            {
+              "id": "B",
+              "text": "Schwimmen lernen: Zu viele Kinder können es nicht"
+            },
+            {
+              "id": "C",
+              "text": "Neue Radwege für die Wiener Innenstadt"
+            },
+            {
+              "id": "D",
+              "text": "Mit dem Rad zur Arbeit: Firmen sammeln Kilometer"
+            },
+            {
+              "id": "E",
+              "text": "Alte Handys bringen Geld für einen guten Zweck"
+            },
+            {
+              "id": "F",
+              "text": "Schüler reparieren alte Computer"
+            },
+            {
+              "id": "G",
+              "text": "Immer mehr Hunde in der Stadt"
+            },
+            {
+              "id": "H",
+              "text": "Tierheim sucht Menschen mit Zeit zum Spazierengehen"
+            },
+            {
+              "id": "I",
+              "text": "Kochkurse für Senioren sind sehr beliebt"
+            },
+            {
+              "id": "K",
+              "text": "Gemeinsam essen statt allein: Mittagstisch im Gasthaus"
+            }
+          ],
+          "texts": [
+            {
+              "id": "l1-t1",
+              "title": "Text 1",
+              "body": "Jedes fünfte Kind in Österreich, das die Volksschule verlässt, fühlt sich im tiefen Wasser nicht sicher. Das zeigt eine neue Untersuchung. Weil in vielen Gemeinden Hallenbäder fehlen, fällt der Unterricht oft aus. Nun sollen Busse die Klassen einmal pro Woche in das nächste Bad bringen. Die Fahrt ist für die Eltern gratis."
+            },
+            {
+              "id": "l1-t2",
+              "title": "Text 2",
+              "body": "Im Mai geht es wieder los: 340 Betriebe aus Oberösterreich haben sich für die Aktion angemeldet. Wer in diesem Monat das Auto stehen lässt und in die Pedale tritt, trägt die Strecke auf einer Internetseite ein. Das Team, das am Ende am weitesten gekommen ist, gewinnt ein Frühstück für die ganze Abteilung."
+            },
+            {
+              "id": "l1-t3",
+              "title": "Text 3",
+              "body": "Sie liegen in fast jeder Lade und werden nicht mehr gebraucht. Eine Grazer Schule hat deshalb in Supermärkten bunte Boxen aufgestellt, in die man seine alten Geräte werfen kann. Eine Firma holt daraus wertvolle Metalle und zahlt pro Stück zwei Euro. Mit dem Geld wird ein Kinderspital unterstützt."
+            },
+            {
+              "id": "l1-t4",
+              "title": "Text 4",
+              "body": "Rund 90 Vierbeiner warten zurzeit am Stadtrand von Salzburg auf ein neues Zuhause. Die Mitarbeiter kümmern sich um Futter und Gesundheit, doch für lange Runden im Wald bleibt keine Zeit. Wer zweimal pro Woche eine Stunde schenken kann, ist willkommen. Vorher gibt es einen kurzen Kurs, denn nicht jeder Hund ist einfach."
+            },
+            {
+              "id": "l1-t5",
+              "title": "Text 5",
+              "body": "In Hartberg treffen sich jeden Mittwoch rund dreißig ältere Menschen, die sonst meist ohne Gesellschaft am Tisch sitzen würden. Der Wirt vom „Goldenen Hirschen“ kocht für sie ein einfaches Menü um sieben Euro. „Das Essen ist gut“, sagt eine Besucherin, „aber wegen der Suppe allein würde ich nicht kommen.“"
+            }
+          ],
+          "items": [
+            {
+              "id": "l1-1",
+              "textId": "l1-t1",
+              "prompt": "Welche Überschrift passt zu Text 1?",
+              "answer": "B",
+              "evidence": "fühlt sich im tiefen Wasser nicht sicher",
+              "regional": [
+                {
+                  "term": "gratis",
+                  "standard": "kostenlos",
+                  "region": "AT",
+                  "en": "free of charge"
+                }
+              ],
+              "trap": "Heading A also belongs to swimming, but no price goes up. The bus ride is even free."
+            },
+            {
+              "id": "l1-2",
+              "textId": "l1-t2",
+              "prompt": "Welche Überschrift passt zu Text 2?",
+              "answer": "D",
+              "evidence": [
+                "trägt die Strecke auf einer Internetseite ein",
+                "in die Pedale tritt"
+              ],
+              "trap": "New cycle paths (C) are not mentioned. The firms compete for the longest distance."
+            },
+            {
+              "id": "l1-3",
+              "textId": "l1-t3",
+              "prompt": "Welche Überschrift passt zu Text 3?",
+              "answer": "E",
+              "evidence": "Mit dem Geld wird ein Kinderspital unterstützt.",
+              "regional": [
+                {
+                  "term": "Lade",
+                  "standard": "die Schublade",
+                  "region": "AT",
+                  "en": "drawer"
+                },
+                {
+                  "term": "Kinderspital",
+                  "standard": "das Kinderkrankenhaus",
+                  "region": "AT",
+                  "en": "children's hospital"
+                }
+              ],
+              "trap": "There is a school and there is old technology, but nobody repairs anything. The word \"Handy\" is not in the text."
+            },
+            {
+              "id": "l1-4",
+              "textId": "l1-t4",
+              "prompt": "Welche Überschrift passt zu Text 4?",
+              "answer": "H",
+              "evidence": "für lange Runden im Wald bleibt keine Zeit",
+              "trap": "Heading G is also about dogs, but the text does not say that there are more of them."
+            },
+            {
+              "id": "l1-5",
+              "textId": "l1-t5",
+              "prompt": "Welche Überschrift passt zu Text 5?",
+              "answer": "K",
+              "evidence": "die sonst meist ohne Gesellschaft am Tisch sitzen würden",
+              "trap": "Older people and cooking fit heading I too, but here the landlord cooks; nobody takes a course."
+            }
+          ]
+        },
+        {
+          "id": "l2",
+          "type": "multiple_choice",
+          "instructions": "Lesen, Aufgabe 2: Lesen Sie zuerst den Text und lösen Sie dann die 5 Aufgaben. Für jede Aufgabe gibt es nur eine richtige Lösung (A, B oder C). Empfohlene Zeit: circa 35 Minuten.",
+          "texts": [
+            {
+              "id": "l2-t1",
+              "title": "Die Frau, die nachts die Stadt zum Klingen bringt",
+              "body": "Wenn in Wien die letzten Konzertbesucher nach Hause gehen, fängt für Marlene Steiner die Arbeit an. Die 34-Jährige ist Klavierstimmerin. Mehr als hundert Klaviere stehen allein in den großen Konzerthäusern der Stadt, und fast alle müssen vor jedem Auftritt neu gestimmt werden. Weil es dafür vollkommen still sein muss, sitzt Steiner oft um Mitternacht ganz allein auf der leeren Bühne.\n\nDass sie einmal diesen Beruf haben würde, war lange nicht klar. Ihre Eltern hatten in Villach ein Sportgeschäft und hofften, dass die Tochter es übernehmen würde. Musik machte sie nur in der Freizeit. Mit 19 ging sie nach Wien, um Mathematik zu studieren. Dort wohnte sie in einem alten Haus, in dem im Stiegenhaus ein verstimmtes Klavier stand. „Es hat mich jeden Tag geärgert“, erzählt sie. „Irgendwann habe ich mir Werkzeug ausgeborgt und es selbst versucht.“ Das Ergebnis war, wie sie heute lachend zugibt, schrecklich. Aber sie wollte wissen, wie man es richtig macht, und fand eine Lehrstelle bei einer Klavierfirma. Das Studium beendete sie nicht.\n\nFast vier Jahre dauerte die Ausbildung. Sie war dort die einzige Frau, was für manche Kunden ungewohnt war. „Am Anfang haben viele gefragt, wann denn der Meister kommt“, sagt Steiner. Heute passiert ihr das kaum noch, denn in der Musikszene kennt man sie. Bekannte Pianisten rufen sie sogar an, wenn sie in Salzburg oder München spielen, und nehmen sie auf Reisen mit.\n\nEin gutes Gehör ist wichtig, aber es ist nicht das Wichtigste. „Man lernt hinzuhören, das kann fast jeder“, meint sie. „Viel schwieriger ist es, die Musiker zu verstehen.“ Der eine wünscht sich einen „warmen“ Klang, die andere möchte, dass das Klavier „mehr nach Herbst“ klingt. Was damit gemeint ist, muss Steiner erraten, und zwar schnell, denn oft bleiben ihr nur zwei Stunden.\n\nEin Computerprogramm könnte die Töne genauer messen als jedes Ohr. Hat sie Angst, dass sie bald niemand mehr braucht? „Nein“, sagt sie. „Das Programm benutze ich selbst, es spart mir Zeit. Aber es weiß nicht, wie der Herbst klingt.“ Sorgen macht ihr etwas anderes: Es gibt kaum Jugendliche, die den Beruf lernen wollen. Darum besucht sie seit letztem Jahr Schulen und lässt die Kinder in ein offenes Klavier schauen. Zwei von ihnen haben sich schon für ein Praktikum gemeldet."
+            }
+          ],
+          "items": [
+            {
+              "id": "l2-1",
+              "textId": "l2-t1",
+              "prompt": "Marlene Steiner arbeitet oft nachts, weil …",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "sie am Tag noch studiert."
+                },
+                {
+                  "id": "B",
+                  "text": "es dann im Konzerthaus ruhig ist."
+                },
+                {
+                  "id": "C",
+                  "text": "die Konzerte erst um Mitternacht beginnen."
+                }
+              ],
+              "answer": "B",
+              "evidence": "Weil es dafür vollkommen still sein muss",
+              "trap": "She gave up her studies long ago. Midnight is when she works, not when the concert starts."
+            },
+            {
+              "id": "l2-2",
+              "textId": "l2-t1",
+              "prompt": "Marlene Steiner hat ihren Beruf gefunden, weil …",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "ein schlecht klingendes Klavier sie gestört hat."
+                },
+                {
+                  "id": "B",
+                  "text": "ihre Eltern ein Musikgeschäft hatten."
+                },
+                {
+                  "id": "C",
+                  "text": "sie als Kind Pianistin werden wollte."
+                }
+              ],
+              "answer": "A",
+              "evidence": [
+                "ein verstimmtes Klavier stand",
+                "Es hat mich jeden Tag geärgert"
+              ],
+              "regional": [
+                {
+                  "term": "Stiegenhaus",
+                  "standard": "das Treppenhaus",
+                  "region": "AT",
+                  "en": "staircase"
+                },
+                {
+                  "term": "ausgeborgt",
+                  "standard": "ausgeliehen",
+                  "region": "AT",
+                  "en": "borrowed"
+                }
+              ],
+              "trap": "The parents did have a shop, but for sports."
+            },
+            {
+              "id": "l2-3",
+              "textId": "l2-t1",
+              "prompt": "In der ersten Zeit im Beruf …",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "hat sie viele Fehler gemacht."
+                },
+                {
+                  "id": "B",
+                  "text": "ist sie viel gereist."
+                },
+                {
+                  "id": "C",
+                  "text": "haben Kunden an ihr gezweifelt."
+                }
+              ],
+              "answer": "C",
+              "evidence": "Am Anfang haben viele gefragt, wann denn der Meister kommt",
+              "trap": "Customers expected a man, the \"Meister\". Travelling with musicians is what happens today."
+            },
+            {
+              "id": "l2-4",
+              "textId": "l2-t1",
+              "prompt": "Am schwierigsten findet sie es, …",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "jeden Ton genau zu hören."
+                },
+                {
+                  "id": "B",
+                  "text": "zu erkennen, was die Musiker wollen."
+                },
+                {
+                  "id": "C",
+                  "text": "in zwei Stunden fertig zu werden."
+                }
+              ],
+              "answer": "B",
+              "evidence": "Viel schwieriger ist es, die Musiker zu verstehen.",
+              "trap": "Hearing is something \"fast jeder\" can learn. The two hours are mentioned, but only as a detail."
+            },
+            {
+              "id": "l2-5",
+              "textId": "l2-t1",
+              "prompt": "Marlene Steiner macht sich Sorgen, dass …",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "Computer ihre Arbeit übernehmen."
+                },
+                {
+                  "id": "B",
+                  "text": "sie bald nicht mehr gut hört."
+                },
+                {
+                  "id": "C",
+                  "text": "zu wenige junge Leute ihren Beruf lernen."
+                }
+              ],
+              "answer": "C",
+              "evidence": "Es gibt kaum Jugendliche, die den Beruf lernen wollen.",
+              "trap": "The question about computers gets a clear \"Nein\". \"Sorgen macht ihr etwas anderes\" announces the answer."
+            }
+          ]
+        },
+        {
+          "id": "l3",
+          "type": "matching",
+          "noneOption": true,
+          "instructions": "Lesen, Aufgabe 3: Lesen Sie zuerst die 10 Situationen und dann die 12 Anzeigen. Welche Anzeige passt zu welcher Situation? Pro Situation passt nur eine Anzeige. Es kann sein, dass es für eine Situation keine passende Anzeige gibt. In diesem Fall wählen Sie „Keine passt“. Empfohlene Zeit: circa 15 Minuten.",
+          "options": [
+            {
+              "id": "A",
+              "title": "Zimmer frei",
+              "text": "Studenten-WG, Wien 9, hat ab 1. Februar ein Zimmer (14 m²) frei. 410 Euro inkl. Strom und Heizung. Haustiere leider nicht möglich."
+            },
+            {
+              "id": "B",
+              "title": "Ferien am Bauernhof",
+              "text": "Familie Huber im Ausseerland: Ponys, Katzen, großer Garten. Ideal für Familien mit Kindern. Eigener Hund auf Anfrage erlaubt."
+            },
+            {
+              "id": "C",
+              "title": "Umzüge Blitz",
+              "text": "Wir tragen alles, auch in den 5. Stock ohne Lift! Transport in ganz Österreich, auch am Wochenende. Kostenlose Beratung bei Ihnen daheim."
+            },
+            {
+              "id": "D",
+              "title": "Nachhilfe Mathematik",
+              "text": "Lehrerin in Pension hilft Schülern von 10 bis 14 Jahren vor der Schularbeit. Ich komme auch zu Ihnen nach Hause. 25 Euro pro Stunde."
+            },
+            {
+              "id": "E",
+              "title": "Gasthaus Zur Linde",
+              "text": "Unser Saal für Ihre Feier: Hochzeit, Geburtstag oder Taufe mit bis zu 120 Gästen. Menü nach Ihren Wünschen. Montag Ruhetag."
+            },
+            {
+              "id": "F",
+              "title": "Lehrling gesucht",
+              "text": "Tischlerei Moser in Wels sucht ab September einen Lehrling (m/w/d). Du bist genau und arbeitest gern mit Holz? Dann schick uns deine Bewerbung!"
+            },
+            {
+              "id": "G",
+              "title": "Kaffeehaus Central-Eck",
+              "text": "Für Samstag und Sonntag suchen wir Studierende für den Service. Erfahrung nicht notwendig, gutes Deutsch schon. Bitte persönlich vorbeikommen."
+            },
+            {
+              "id": "H",
+              "title": "Alles fürs Baby",
+              "text": "Flohmarkt in der Volksschule Mödling: Kinderwägen, Kleidung und Spielzeug aus zweiter Hand. Samstag, 9 bis 13 Uhr. Eintritt frei."
+            },
+            {
+              "id": "I",
+              "title": "Deutsch für den Beruf",
+              "text": "Abendkurs B2 für Pflegekräfte: Dienstag und Donnerstag, 18.30 bis 21 Uhr. Auch online möglich. Start: 12. Jänner. Institut Donau, Linz."
+            },
+            {
+              "id": "K",
+              "title": "Blumen Rosmarie",
+              "text": "Sträuße für jeden Anlass. Bei Bestellung bis 12 Uhr liefern wir noch am selben Tag in ganz Graz. Auch am Sonntag geöffnet."
+            },
+            {
+              "id": "L",
+              "title": "Tierarztpraxis Dr. Egger",
+              "text": "Ordination Montag bis Freitag 8 bis 12 Uhr. Im Notfall sind wir auch nachts und am Wochenende telefonisch für Sie da."
+            },
+            {
+              "id": "M",
+              "title": "Skiverleih Alpin",
+              "text": "Ski, Schuhe und Helme direkt bei der Talstation in Flachau. Kinder unter 10 Jahren fahren gratis, wenn beide Eltern ausleihen. Täglich ab 8 Uhr."
+            }
+          ],
+          "items": [
+            {
+              "id": "l3-1",
+              "prompt": "Ihre Freundin studiert und möchte am Wochenende ein bisschen Geld verdienen.",
+              "answer": "G",
+              "evidence": "Für Samstag und Sonntag suchen wir Studierende für den Service.",
+              "trap": "Advert F is a job too, but a full apprenticeship."
+            },
+            {
+              "id": "l3-2",
+              "prompt": "Ihr Kollege möchte mit seiner Frau und dem Hund Urlaub machen.",
+              "answer": "B",
+              "evidence": "Eigener Hund auf Anfrage erlaubt.",
+              "trap": "The advert speaks of families with children, but nothing says that couples cannot come. The dog decides."
+            },
+            {
+              "id": "l3-3",
+              "prompt": "Eine Bekannte sucht für sich und ihren kleinen Sohn eine Wohnung mit zwei Zimmern in Wien.",
+              "answer": "none",
+              "evidence": "hat ab 1. Februar ein Zimmer (14 m²) frei",
+              "trap": "Advert A is in Vienna, but it is one room in a student flat. So no advert fits."
+            },
+            {
+              "id": "l3-4",
+              "prompt": "Ihre Mutter hat heute Geburtstag. Sie sind krank und möchten ihr trotzdem eine Freude machen. Es ist zehn Uhr am Vormittag, und Ihre Mutter lebt in Graz.",
+              "answer": "K",
+              "evidence": "Bei Bestellung bis 12 Uhr liefern wir noch am selben Tag in ganz Graz.",
+              "trap": "Check the time and the city: 10 is before 12, and she lives in Graz."
+            },
+            {
+              "id": "l3-5",
+              "prompt": "Sie möchten im Juni mit 80 Personen Ihre Hochzeit feiern.",
+              "answer": "E",
+              "evidence": "Unser Saal für Ihre Feier",
+              "trap": "\"Bis zu 120 Gästen\" means 80 is no problem."
+            },
+            {
+              "id": "l3-6",
+              "prompt": "Ihre Tochter ist zwölf und hat Probleme beim Rechnen. Sie soll Unterricht bei Ihnen zu Hause bekommen.",
+              "answer": "D",
+              "evidence": "Ich komme auch zu Ihnen nach Hause.",
+              "regional": [
+                {
+                  "term": "Schularbeit",
+                  "standard": "die Klassenarbeit",
+                  "region": "AT",
+                  "en": "class test"
+                }
+              ],
+              "trap": "\"Rechnen\" leads you to \"Mathematik\". Her age fits as well."
+            },
+            {
+              "id": "l3-7",
+              "prompt": "Es ist Samstagabend, und die Katze Ihrer Nachbarin hat sich schwer verletzt.",
+              "answer": "L",
+              "evidence": "Im Notfall sind wir auch nachts und am Wochenende telefonisch für Sie da.",
+              "regional": [
+                {
+                  "term": "Ordination",
+                  "standard": "die Sprechstunde",
+                  "region": "AT",
+                  "en": "surgery hours"
+                }
+              ],
+              "trap": "The normal opening hours are only on weekday mornings. Read on to \"Notfall\"."
+            },
+            {
+              "id": "l3-8",
+              "prompt": "Ein Freund ist Krankenpfleger und möchte seine Sprachkenntnisse verbessern. Er arbeitet jeden Tag bis 17 Uhr.",
+              "answer": "I",
+              "evidence": "Abendkurs B2 für Pflegekräfte",
+              "regional": [
+                {
+                  "term": "Jänner",
+                  "standard": "der Januar",
+                  "region": "AT",
+                  "en": "January"
+                }
+              ],
+              "trap": "\"Pflegekräfte\" are people who work in care, like a \"Krankenpfleger\". The evening time suits him."
+            },
+            {
+              "id": "l3-9",
+              "prompt": "Ihr Bruder erwartet sein erstes Kind und möchte nicht so viel Geld für einen Kinderwagen ausgeben.",
+              "answer": "H",
+              "evidence": "Kleidung und Spielzeug aus zweiter Hand",
+              "trap": "\"Aus zweiter Hand\" means used, so cheaper."
+            },
+            {
+              "id": "l3-10",
+              "prompt": "Sie ziehen am Samstag um und suchen jemanden, der Ihre Möbel in die neue Wohnung bringt.",
+              "answer": "C",
+              "evidence": "Transport in ganz Österreich, auch am Wochenende",
+              "trap": "The word \"Möbel\" is missing in the advert. \"Wir tragen alles\" covers it."
+            }
+          ]
+        },
+        {
+          "id": "l4",
+          "type": "multiple_choice",
+          "instructions": "Sprachbausteine, Aufgabe 1: Lesen Sie das E-Mail und wählen Sie für jede Lücke das Wort, das passt (A, B oder C). Es gibt jeweils nur eine richtige Lösung. Empfohlene Zeit: circa 10 Minuten.",
+          "texts": [
+            {
+              "id": "l4-t1",
+              "title": "Betreff: Unser Treffen in Innsbruck",
+              "body": "Liebe Katharina,\n\nvielen Dank für {l4-1} langes E-Mail! Ich habe mich sehr {l4-2} gefreut. Entschuldige bitte, dass ich erst heute antworte, aber ich {l4-3} in den letzten Wochen sehr viel zu tun.\n\nStell dir vor, ich habe endlich eine Wohnung gefunden! Sie liegt nicht weit {l4-4} Zentrum und hat sogar einen kleinen Balkon, {l4-5} man die Berge sehen kann. {l4-6} die Miete ziemlich hoch ist, bin ich sehr zufrieden.\n\nDu hast gefragt, ob du mich im März besuchen {l4-7}. Natürlich! Am besten kommst du am zweiten Wochenende, {l4-8} da habe ich frei. Wenn das Wetter schön ist, könnten wir mit der Seilbahn auf {l4-9} Berg fahren. Schreib mir bitte, wann dein Zug ankommt, damit ich dich {l4-10} kann.\n\nIch freue mich schon auf dich!\n\nLiebe Grüße\nMagdalena"
+            }
+          ],
+          "items": [
+            {
+              "id": "l4-1",
+              "textId": "l4-t1",
+              "prompt": "Lücke 1: „vielen Dank für ___ langes E-Mail“",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "dein"
+                },
+                {
+                  "id": "B",
+                  "text": "deine"
+                },
+                {
+                  "id": "C",
+                  "text": "deinen"
+                }
+              ],
+              "answer": "A",
+              "trap": "\"Für\" takes the accusative. In Austria it is usually \"das E-Mail\", so \"dein\"; the ending \"langes\" shows it as well."
+            },
+            {
+              "id": "l4-2",
+              "textId": "l4-t1",
+              "prompt": "Lücke 2: „Ich habe mich sehr ___ gefreut“",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "darauf"
+                },
+                {
+                  "id": "B",
+                  "text": "darüber"
+                },
+                {
+                  "id": "C",
+                  "text": "daran"
+                }
+              ],
+              "answer": "B",
+              "trap": "\"Sich freuen über\" is for something that is here; \"sich freuen auf\" is for the future."
+            },
+            {
+              "id": "l4-3",
+              "textId": "l4-t1",
+              "prompt": "Lücke 3: „ich ___ in den letzten Wochen sehr viel zu tun“",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "war"
+                },
+                {
+                  "id": "B",
+                  "text": "habe"
+                },
+                {
+                  "id": "C",
+                  "text": "hatte"
+                }
+              ],
+              "answer": "C",
+              "trap": "\"Zu tun haben\" needs \"haben\", and \"in den letzten Wochen\" together with the late answer points to the past."
+            },
+            {
+              "id": "l4-4",
+              "textId": "l4-t1",
+              "prompt": "Lücke 4: „nicht weit ___ Zentrum“",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "vom"
+                },
+                {
+                  "id": "B",
+                  "text": "zum"
+                },
+                {
+                  "id": "C",
+                  "text": "am"
+                }
+              ],
+              "answer": "A",
+              "trap": "\"Weit von\" + dative: von dem = vom."
+            },
+            {
+              "id": "l4-5",
+              "textId": "l4-t1",
+              "prompt": "Lücke 5: „einen kleinen Balkon, ___ man die Berge sehen kann“",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "wo"
+                },
+                {
+                  "id": "B",
+                  "text": "von dem"
+                },
+                {
+                  "id": "C",
+                  "text": "den"
+                }
+              ],
+              "answer": "B",
+              "trap": "You see the mountains from the balcony: \"von dem\". \"Wo\" would mean that the mountains are on it."
+            },
+            {
+              "id": "l4-6",
+              "textId": "l4-t1",
+              "prompt": "Lücke 6: „___ die Miete ziemlich hoch ist, bin ich sehr zufrieden“",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "Weil"
+                },
+                {
+                  "id": "B",
+                  "text": "Wenn"
+                },
+                {
+                  "id": "C",
+                  "text": "Obwohl"
+                }
+              ],
+              "answer": "C",
+              "trap": "A high rent and being happy do not go together: \"obwohl\"."
+            },
+            {
+              "id": "l4-7",
+              "textId": "l4-t1",
+              "prompt": "Lücke 7: „ob du mich im März besuchen ___“",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "kannst"
+                },
+                {
+                  "id": "B",
+                  "text": "kann"
+                },
+                {
+                  "id": "C",
+                  "text": "könnt"
+                }
+              ],
+              "answer": "A",
+              "trap": "The subject is \"du\", and the verb stands at the end after \"ob\"."
+            },
+            {
+              "id": "l4-8",
+              "textId": "l4-t1",
+              "prompt": "Lücke 8: „___ da habe ich frei“",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "weil"
+                },
+                {
+                  "id": "B",
+                  "text": "denn"
+                },
+                {
+                  "id": "C",
+                  "text": "deshalb"
+                }
+              ],
+              "answer": "B",
+              "trap": "After the gap the word order is that of a main clause (\"da habe ich\"). \"Weil\" would send the verb to the end."
+            },
+            {
+              "id": "l4-9",
+              "textId": "l4-t1",
+              "prompt": "Lücke 9: „mit der Seilbahn auf ___ Berg fahren“",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "einem"
+                },
+                {
+                  "id": "B",
+                  "text": "ein"
+                },
+                {
+                  "id": "C",
+                  "text": "einen"
+                }
+              ],
+              "answer": "C",
+              "trap": "Movement towards a place: \"auf\" + accusative, masculine \"einen\"."
+            },
+            {
+              "id": "l4-10",
+              "textId": "l4-t1",
+              "prompt": "Lücke 10: „damit ich dich ___ kann“",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "abholen"
+                },
+                {
+                  "id": "B",
+                  "text": "abgeholt"
+                },
+                {
+                  "id": "C",
+                  "text": "abzuholen"
+                }
+              ],
+              "answer": "A",
+              "trap": "After a modal verb comes the plain infinitive, without \"zu\"."
+            }
+          ]
+        },
+        {
+          "id": "l5",
+          "type": "matching",
+          "instructions": "Sprachbausteine, Aufgabe 2: Lesen Sie den Brief und setzen Sie in jede Lücke ein Wort aus der Liste ein. Sie können jedes Wort nur einmal verwenden. Nicht alle Wörter passen. Empfohlene Zeit: circa 10 Minuten.",
+          "options": [
+            {
+              "id": "A",
+              "text": "ALS"
+            },
+            {
+              "id": "B",
+              "text": "AN"
+            },
+            {
+              "id": "C",
+              "text": "AUF"
+            },
+            {
+              "id": "D",
+              "text": "DAMIT"
+            },
+            {
+              "id": "E",
+              "text": "DASS"
+            },
+            {
+              "id": "F",
+              "text": "FALLS"
+            },
+            {
+              "id": "G",
+              "text": "IHNEN"
+            },
+            {
+              "id": "H",
+              "text": "OB"
+            },
+            {
+              "id": "I",
+              "text": "SEIT"
+            },
+            {
+              "id": "K",
+              "text": "SICH"
+            },
+            {
+              "id": "L",
+              "text": "TROTZDEM"
+            },
+            {
+              "id": "M",
+              "text": "UM"
+            },
+            {
+              "id": "N",
+              "text": "WEGEN"
+            },
+            {
+              "id": "O",
+              "text": "WERDEN"
+            },
+            {
+              "id": "P",
+              "text": "WÜRDE"
+            }
+          ],
+          "texts": [
+            {
+              "id": "l5-t1",
+              "title": "Bewerbung als Kursleiterin",
+              "body": "Sehr geehrte Frau Magister Lang,\n\nmit großem Interesse habe ich im Internet gelesen, {l5-1} Sie für den Sommer eine Leiterin für Ihre Kinderkurse suchen. Ich antworte sehr gern {l5-2} Ihre Anzeige.\n\n{l5-3} drei Jahren arbeite ich in einem Kindergarten in Klagenfurt. {l5-4} ich noch in der Ausbildung war, habe ich außerdem jeden Sommer Schwimmkurse geleitet. Die Arbeit mit Kindern macht mir großen Spaß, und ich interessiere mich besonders für Sport und Musik.\n\nLeider steht nirgends, {l5-5} die Kurse auch am Wochenende stattfinden. Das wäre für mich kein Problem. Meine Unterlagen schicke ich {l5-6} mit diesem Brief. {l5-7} Sie noch Fragen haben, können Sie mich jederzeit anrufen. Am Vormittag bin ich im Dienst, {l5-8} können Sie mir gern auf die Mobilbox sprechen.\n\nIch {l5-9} mich sehr freuen, wenn Sie mich zu einem Gespräch einladen. Es geht mir auch {l5-10} die Möglichkeit, Ihr Team kennenzulernen.\n\nMit freundlichen Grüßen\nTheresa Koller"
+            }
+          ],
+          "items": [
+            {
+              "id": "l5-1",
+              "textId": "l5-t1",
+              "prompt": "Lücke 1: „habe ich im Internet gelesen, ___ Sie … eine Leiterin … suchen“",
+              "answer": "E",
+              "trap": "DASS: what she has read is a fact. OB would be an open question."
+            },
+            {
+              "id": "l5-2",
+              "textId": "l5-t1",
+              "prompt": "Lücke 2: „Ich antworte sehr gern ___ Ihre Anzeige“",
+              "answer": "C",
+              "trap": "AUF: \"antworten auf\" + accusative."
+            },
+            {
+              "id": "l5-3",
+              "textId": "l5-t1",
+              "prompt": "Lücke 3: „___ drei Jahren arbeite ich in einem Kindergarten“",
+              "answer": "I",
+              "trap": "SEIT with the present tense: it started in the past and still goes on."
+            },
+            {
+              "id": "l5-4",
+              "textId": "l5-t1",
+              "prompt": "Lücke 4: „___ ich noch in der Ausbildung war, habe ich …“",
+              "answer": "A",
+              "trap": "ALS: one period in the past."
+            },
+            {
+              "id": "l5-5",
+              "textId": "l5-t1",
+              "prompt": "Lücke 5: „Leider steht nirgends, ___ die Kurse auch am Wochenende stattfinden“",
+              "answer": "H",
+              "trap": "OB: she does not know the answer, yes or no."
+            },
+            {
+              "id": "l5-6",
+              "textId": "l5-t1",
+              "prompt": "Lücke 6: „Meine Unterlagen schicke ich ___ mit diesem Brief“",
+              "answer": "G",
+              "trap": "IHNEN: you send something to someone, dative."
+            },
+            {
+              "id": "l5-7",
+              "textId": "l5-t1",
+              "prompt": "Lücke 7: „___ Sie noch Fragen haben, können Sie mich jederzeit anrufen“",
+              "answer": "F",
+              "trap": "FALLS: a condition, like \"wenn\"."
+            },
+            {
+              "id": "l5-8",
+              "textId": "l5-t1",
+              "prompt": "Lücke 8: „Am Vormittag bin ich im Dienst, ___ können Sie mir gern auf die Mobilbox sprechen“",
+              "answer": "L",
+              "regional": [
+                {
+                  "term": "Mobilbox",
+                  "standard": "die Mailbox",
+                  "region": "AT",
+                  "en": "voicemail"
+                }
+              ],
+              "trap": "TROTZDEM: she cannot answer the phone, but calling is still possible. It takes first place, so the verb follows at once."
+            },
+            {
+              "id": "l5-9",
+              "textId": "l5-t1",
+              "prompt": "Lücke 9: „Ich ___ mich sehr freuen, wenn Sie mich … einladen“",
+              "answer": "P",
+              "trap": "WÜRDE + infinitive (\"freuen\"): the polite form. WERDEN does not go with \"ich\"."
+            },
+            {
+              "id": "l5-10",
+              "textId": "l5-t1",
+              "prompt": "Lücke 10: „Es geht mir auch ___ die Möglichkeit, …“",
+              "answer": "M",
+              "trap": "UM: \"es geht um\" + accusative."
+            }
+          ]
+        }
+      ]
+    },
+    "hoeren": {
+      "parts": [
+        {
+          "id": "h1",
+          "type": "true_false",
+          "instructions": "Hören, Aufgabe 1: Sie hören fünf Personen, die über dasselbe Thema sprechen. Zu jeder Person gibt es eine Aussage. Entscheiden Sie: Ist die Aussage richtig oder falsch? Sie hören die Texte einmal. Thema: „Leben Sie lieber in der Stadt oder auf dem Land?“",
+          "texts": [
+            {
+              "id": "h1-t1",
+              "title": "Person 1",
+              "lines": [
+                {
+                  "speaker": "Person 1",
+                  "voice": "f",
+                  "text": "Ich bin am Land aufgewachsen und mit achtzehn sofort weggezogen, weil mir alles zu eng war. Jetzt habe ich selbst zwei Kinder, und plötzlich sehe ich das ganz anders. Nächstes Jahr bauen wir neben dem Haus meiner Eltern."
+                }
+              ]
+            },
+            {
+              "id": "h1-t2",
+              "title": "Person 2",
+              "lines": [
+                {
+                  "speaker": "Person 2",
+                  "voice": "m",
+                  "text": "In der Stadt brauche ich kein Auto, das ist für mich das Wichtigste. In zehn Minuten bin ich mit der Straßenbahn in der Arbeit. Meine Schwester im Waldviertel sitzt jeden Tag zwei Stunden im Auto. Das wäre nichts für mich."
+                }
+              ]
+            },
+            {
+              "id": "h1-t3",
+              "title": "Person 3",
+              "lines": [
+                {
+                  "speaker": "Person 3",
+                  "voice": "f",
+                  "text": "Alle sagen immer, am Land kennt jeder jeden. Bei uns war das am Anfang nicht so. Wir haben ein ganzes Jahr gebraucht, bis uns jemand eingeladen hat. Erst als ich beim Musikverein angefangen habe, wurde es besser. Heute möchte ich nicht mehr weg."
+                }
+              ]
+            },
+            {
+              "id": "h1-t4",
+              "title": "Person 4",
+              "lines": [
+                {
+                  "speaker": "Person 4",
+                  "voice": "m",
+                  "text": "Ich habe beides: Unter der Woche wohne ich in Linz, in einem Zimmer, und am Freitag fahre ich heim in mein Dorf. Viele finden das ideal. Ehrlich gesagt, ich bin müde vom vielen Packen. Lieber heute als morgen würde ich mich für einen Ort entscheiden."
+                }
+              ]
+            },
+            {
+              "id": "h1-t5",
+              "title": "Person 5",
+              "lines": [
+                {
+                  "speaker": "Person 5",
+                  "voice": "f",
+                  "text": "Mit 72 bin ich vom Dorf in die Stadt gezogen, und meine Freundinnen haben den Kopf geschüttelt. Aber hier habe ich den Arzt im Haus, das Geschäft gegenüber und das Theater ums Eck. Im Dorf hat zuletzt sogar das Gasthaus zugesperrt."
+                }
+              ]
+            }
+          ],
+          "items": [
+            {
+              "id": "h1-1",
+              "textId": "h1-t1",
+              "prompt": "Person 1 möchte wieder auf dem Land leben.",
+              "answer": "richtig",
+              "evidence": "Nächstes Jahr bauen wir neben dem Haus meiner Eltern.",
+              "regional": [
+                {
+                  "term": "am Land",
+                  "standard": "auf dem Land",
+                  "region": "AT",
+                  "en": "in the country"
+                }
+              ],
+              "trap": "At eighteen she wanted to leave. \"Plötzlich sehe ich das ganz anders\" turns it around."
+            },
+            {
+              "id": "h1-2",
+              "textId": "h1-t2",
+              "prompt": "Person 2 fährt jeden Tag zwei Stunden mit dem Auto.",
+              "answer": "falsch",
+              "evidence": "Meine Schwester im Waldviertel sitzt jeden Tag zwei Stunden im Auto.",
+              "trap": "The two hours are his sister's. He takes the tram."
+            },
+            {
+              "id": "h1-3",
+              "textId": "h1-t3",
+              "prompt": "Person 3 hat im Dorf schnell Freunde gefunden.",
+              "answer": "falsch",
+              "evidence": "Wir haben ein ganzes Jahr gebraucht, bis uns jemand eingeladen hat.",
+              "trap": "She is happy there today, but it took a long time."
+            },
+            {
+              "id": "h1-4",
+              "textId": "h1-t4",
+              "prompt": "Person 4 ist mit den zwei Wohnorten zufrieden.",
+              "answer": "falsch",
+              "evidence": "Lieber heute als morgen würde ich mich für einen Ort entscheiden.",
+              "trap": "\"Viele finden das ideal\" is what others think. \"Ehrlich gesagt\" introduces his own view."
+            },
+            {
+              "id": "h1-5",
+              "textId": "h1-t5",
+              "prompt": "Person 5 findet es praktisch, in der Stadt zu wohnen.",
+              "answer": "richtig",
+              "evidence": "hier habe ich den Arzt im Haus, das Geschäft gegenüber",
+              "regional": [
+                {
+                  "term": "ums Eck",
+                  "standard": "um die Ecke",
+                  "region": "AT",
+                  "en": "round the corner"
+                },
+                {
+                  "term": "zugesperrt",
+                  "standard": "zugemacht, geschlossen",
+                  "region": "AT",
+                  "en": "closed"
+                }
+              ],
+              "trap": "Her friends did not understand it, but she lists only advantages."
+            }
+          ]
+        },
+        {
+          "id": "h2",
+          "type": "true_false",
+          "instructions": "Hören, Aufgabe 2: Sie hören ein Radiointerview. Entscheiden Sie bei jeder Aussage: richtig oder falsch? Sie hören das Interview zweimal.",
+          "texts": [
+            {
+              "id": "h2-t1",
+              "title": "Radiointerview: Der Hüttenwirt",
+              "lines": [
+                {
+                  "speaker": "Moderatorin",
+                  "voice": "f",
+                  "text": "Grüß Gott und willkommen bei „Menschen am Vormittag“. Bei mir im Studio ist heute Florian Rainer. Er hat etwas gemacht, wovon viele nur träumen: Er hat seinen Beruf in Wien aufgegeben und führt seit vier Jahren eine Berghütte in Tirol, auf 2100 Metern. Herr Rainer, was waren Sie denn vorher?"
+                },
+                {
+                  "speaker": "Florian Rainer",
+                  "voice": "m",
+                  "text": "Grüß Gott! Ich war Steuerberater. Fünfzehn Jahre lang, in einem sehr schönen Büro. Aber der einzige Berg, den ich jeden Tag gesehen habe, war der Papierberg auf meinem Schreibtisch."
+                },
+                {
+                  "speaker": "Moderatorin",
+                  "voice": "f",
+                  "text": "Und dann haben Sie von einem Tag auf den anderen aufgehört?"
+                },
+                {
+                  "speaker": "Florian Rainer",
+                  "voice": "m",
+                  "text": "Nein, nein, ganz so mutig war ich nicht. Zuerst habe ich zwei Sommer lang im Urlaub auf einer Hütte mitgeholfen, abgewaschen und Betten gemacht. Ich wollte wissen, ob mir die Arbeit auch dann noch gefällt, wenn es regnet und hundert Leute hungrig sind."
+                },
+                {
+                  "speaker": "Moderatorin",
+                  "voice": "f",
+                  "text": "Und offenbar hat sie Ihnen gefallen. Was hat denn Ihre Frau dazu gesagt?"
+                },
+                {
+                  "speaker": "Florian Rainer",
+                  "voice": "m",
+                  "text": "Die Idee war eigentlich ihre! Sie ist Köchin und hatte die Anzeige in der Zeitung entdeckt: „Alpenverein sucht Hüttenwirte“. Sie hat sie mir neben den Kaffee gelegt und nichts gesagt."
+                },
+                {
+                  "speaker": "Moderatorin",
+                  "voice": "f",
+                  "text": "Wie sieht so ein Tag auf der Hütte aus?"
+                },
+                {
+                  "speaker": "Florian Rainer",
+                  "voice": "m",
+                  "text": "Um fünf Uhr stehe ich auf, denn die ersten Gäste wollen um sechs frühstücken. Am Vormittag wird geputzt, und zu Mittag kommen dann die Tagesgäste. Am Abend erzähle ich den Leuten, wie das Wetter wird und welcher Weg sicher ist. Das ist fast der wichtigste Teil meiner Arbeit. Um zehn ist Ruhe, da wird das Licht ausgemacht."
+                },
+                {
+                  "speaker": "Moderatorin",
+                  "voice": "f",
+                  "text": "Wie kommen denn die Lebensmittel zu Ihnen hinauf? Eine Straße gibt es ja nicht."
+                },
+                {
+                  "speaker": "Florian Rainer",
+                  "voice": "m",
+                  "text": "Einmal am Anfang der Saison kommt der Hubschrauber und bringt alles, was schwer ist: Mehl, Getränke, Holz. Das frische Gemüse und die Milch tragen wir selbst hinauf, zweimal pro Woche. Von unten sind das zweieinhalb Stunden."
+                },
+                {
+                  "speaker": "Moderatorin",
+                  "voice": "f",
+                  "text": "Das hält fit! Und im Winter?"
+                },
+                {
+                  "speaker": "Florian Rainer",
+                  "voice": "m",
+                  "text": "Von Oktober bis Mai ist die Hütte zu. Da wohnen wir im Tal, meine Frau arbeitet in einem Hotel, und ich mache, Sie werden lachen, wieder Steuererklärungen. Aber nur für ein paar Freunde."
+                },
+                {
+                  "speaker": "Moderatorin",
+                  "voice": "f",
+                  "text": "Verdienen Sie heute weniger als früher?"
+                },
+                {
+                  "speaker": "Florian Rainer",
+                  "voice": "m",
+                  "text": "Ungefähr die Hälfte. Aber oben gebe ich ja auch fast nichts aus. Was mir wirklich fehlt, ist etwas anderes: Meine Mutter ist alt und lebt in Wien. Im Sommer sehe ich sie kaum."
+                },
+                {
+                  "speaker": "Moderatorin",
+                  "voice": "f",
+                  "text": "Zum Schluss: Was ärgert Sie an den Gästen?"
+                },
+                {
+                  "speaker": "Florian Rainer",
+                  "voice": "m",
+                  "text": "Die meisten sind sehr nett. Aber manche kommen mit Turnschuhen und ohne Jacke, weil unten die Sonne scheint. Voriges Jahr mussten wir dreimal die Bergrettung rufen. Bitte, liebe Hörer: Nehmen Sie gute Schuhe mit. Und reservieren Sie, wenn Sie bei uns schlafen wollen!"
+                },
+                {
+                  "speaker": "Moderatorin",
+                  "voice": "f",
+                  "text": "Vielen Dank, Herr Rainer, und eine gute Saison!"
+                }
+              ]
+            }
+          ],
+          "items": [
+            {
+              "id": "h2-1",
+              "textId": "h2-t1",
+              "prompt": "Florian Rainer hat früher in einem Büro gearbeitet.",
+              "answer": "richtig",
+              "evidence": "Fünfzehn Jahre lang, in einem sehr schönen Büro.",
+              "trap": "The \"Papierberg\" is a joke about office work."
+            },
+            {
+              "id": "h2-2",
+              "textId": "h2-t1",
+              "prompt": "Er hat seinen Beruf ganz plötzlich aufgegeben.",
+              "answer": "falsch",
+              "evidence": "Nein, nein, ganz so mutig war ich nicht.",
+              "trap": "He first tried it for two summers during his holidays."
+            },
+            {
+              "id": "h2-3",
+              "textId": "h2-t1",
+              "prompt": "Seine Frau war zuerst gegen den Plan.",
+              "answer": "falsch",
+              "evidence": "Die Idee war eigentlich ihre!",
+              "trap": "She even found the advert. That she \"said nothing\" does not mean she was against it."
+            },
+            {
+              "id": "h2-4",
+              "textId": "h2-t1",
+              "prompt": "Er findet es wichtig, die Gäste über Wetter und Wege zu informieren.",
+              "answer": "richtig",
+              "evidence": "Das ist fast der wichtigste Teil meiner Arbeit.",
+              "trap": "\"Das\" refers to what he has just told: the weather and the safe path."
+            },
+            {
+              "id": "h2-5",
+              "textId": "h2-t1",
+              "prompt": "Alle Lebensmittel kommen mit dem Hubschrauber.",
+              "answer": "falsch",
+              "evidence": "Das frische Gemüse und die Milch tragen wir selbst hinauf",
+              "trap": "Only heavy things arrive by helicopter. Be careful with \"alle\"."
+            },
+            {
+              "id": "h2-6",
+              "textId": "h2-t1",
+              "prompt": "Im Winter ist die Hütte geschlossen.",
+              "answer": "richtig",
+              "evidence": "Von Oktober bis Mai ist die Hütte zu.",
+              "trap": "\"Zu\" is short for \"geschlossen\"."
+            },
+            {
+              "id": "h2-7",
+              "textId": "h2-t1",
+              "prompt": "Er macht im Winter gar nichts mehr mit Steuern.",
+              "answer": "falsch",
+              "evidence": "ich mache, Sie werden lachen, wieder Steuererklärungen",
+              "trap": "Only for a few friends, but he does it."
+            },
+            {
+              "id": "h2-8",
+              "textId": "h2-t1",
+              "prompt": "Heute verdient er so viel wie in Wien.",
+              "answer": "falsch",
+              "evidence": "Ungefähr die Hälfte.",
+              "trap": "He spends little, but he earns only half."
+            },
+            {
+              "id": "h2-9",
+              "textId": "h2-t1",
+              "prompt": "Er bedauert, dass er seine Mutter selten besuchen kann.",
+              "answer": "richtig",
+              "evidence": [
+                "Was mir wirklich fehlt, ist etwas anderes",
+                "Im Sommer sehe ich sie kaum."
+              ],
+              "trap": "\"Fehlen\" means that he misses it. \"Kaum\" is \"almost never\"."
+            },
+            {
+              "id": "h2-10",
+              "textId": "h2-t1",
+              "prompt": "Manche Gäste sind für die Berge nicht richtig angezogen.",
+              "answer": "richtig",
+              "evidence": "manche kommen mit Turnschuhen und ohne Jacke",
+              "regional": [
+                {
+                  "term": "Voriges Jahr",
+                  "standard": "letztes Jahr",
+                  "region": "AT",
+                  "en": "last year"
+                }
+              ],
+              "trap": "Most guests are nice, he says, but the question is about \"manche\"."
+            }
+          ]
+        },
+        {
+          "id": "h3",
+          "type": "true_false",
+          "instructions": "Hören, Aufgabe 3: Sie hören fünf kurze Texte. Zu jedem Text gibt es eine Aussage. Entscheiden Sie: richtig oder falsch? Sie hören jeden Text zweimal.",
+          "texts": [
+            {
+              "id": "h3-t1",
+              "title": "Verkehrsmeldung",
+              "lines": [
+                {
+                  "speaker": "Radio",
+                  "voice": "f",
+                  "text": "Auf der Westautobahn in Richtung Salzburg gibt es nach einem Unfall bei Amstetten einen Stau von acht Kilometern. Zwei von drei Spuren sind gesperrt. Bitte fahren Sie schon in Ybbs ab und nehmen Sie die Bundesstraße. In der Gegenrichtung gibt es keine Probleme."
+                }
+              ]
+            },
+            {
+              "id": "h3-t2",
+              "title": "Nachricht auf der Mobilbox",
+              "lines": [
+                {
+                  "speaker": "Herr Pichler",
+                  "voice": "m",
+                  "text": "Guten Tag, Frau Novak, Pichler von der Hausverwaltung. Es geht um den Lift. Die neue Technik ist da, und der Monteur kommt am Dienstag statt am Donnerstag. Von acht bis circa vierzehn Uhr müssen Sie also leider über die Stiege gehen. Danach sollte wieder alles funktionieren. Auf Wiederhören."
+                }
+              ]
+            },
+            {
+              "id": "h3-t3",
+              "title": "Durchsage im Hallenbad",
+              "lines": [
+                {
+                  "speaker": "Durchsage",
+                  "voice": "f",
+                  "text": "Liebe Badegäste, in einer halben Stunde, um zwanzig Uhr, beginnt im großen Becken das Training des Schwimmvereins. Ab dann steht Ihnen nur noch das kleine Becken zur Verfügung. Sauna und Buffet bleiben wie gewohnt bis zweiundzwanzig Uhr geöffnet. Wir wünschen noch einen schönen Abend."
+                }
+              ]
+            },
+            {
+              "id": "h3-t4",
+              "title": "Telefonansage im Museum",
+              "lines": [
+                {
+                  "speaker": "Ansage",
+                  "voice": "m",
+                  "text": "Danke für Ihren Anruf im Museum für Technik. Wir haben Dienstag bis Sonntag von zehn bis achtzehn Uhr für Sie offen, am Mittwoch sogar bis einundzwanzig Uhr. Der Eintritt kostet zwölf Euro, für alle unter neunzehn Jahren ist er frei. Führungen gibt es an jedem Sonntag um elf, eine Anmeldung ist dafür nicht notwendig."
+                }
+              ]
+            },
+            {
+              "id": "h3-t5",
+              "title": "Nachricht von der Volkshochschule",
+              "lines": [
+                {
+                  "speaker": "Frau Berger",
+                  "voice": "f",
+                  "text": "Hallo, hier ist die Volkshochschule Baden, Berger. Sie haben sich für unseren Italienischkurs am Montag angemeldet. Dieser Kurs ist leider schon voll. Wir haben aber noch zwei Plätze am Mittwoch, zur gleichen Uhrzeit und mit derselben Lehrerin. Bitte geben Sie uns bis Freitag Bescheid, ob Ihnen dieser Tag auch passt."
+                }
+              ]
+            }
+          ],
+          "items": [
+            {
+              "id": "h3-1",
+              "textId": "h3-t1",
+              "prompt": "Auf der Autobahn nach Salzburg soll man früher abfahren.",
+              "answer": "richtig",
+              "evidence": "Bitte fahren Sie schon in Ybbs ab",
+              "trap": "\"Schon in Ybbs\" means before you reach the traffic jam near Amstetten."
+            },
+            {
+              "id": "h3-2",
+              "textId": "h3-t2",
+              "prompt": "Am Donnerstag kann Frau Novak den Lift nicht benutzen.",
+              "answer": "falsch",
+              "evidence": "der Monteur kommt am Dienstag statt am Donnerstag",
+              "regional": [
+                {
+                  "term": "Lift",
+                  "standard": "der Aufzug",
+                  "region": "AT",
+                  "en": "lift"
+                },
+                {
+                  "term": "Stiege",
+                  "standard": "die Treppe",
+                  "region": "AT",
+                  "en": "stairs"
+                }
+              ],
+              "trap": "\"Statt\" means \"instead of\": Thursday was the old plan."
+            },
+            {
+              "id": "h3-3",
+              "textId": "h3-t3",
+              "prompt": "Das Hallenbad schließt um 20 Uhr.",
+              "answer": "falsch",
+              "evidence": "Sauna und Buffet bleiben wie gewohnt bis zweiundzwanzig Uhr geöffnet.",
+              "trap": "At eight only the big pool is taken. The small one stays open."
+            },
+            {
+              "id": "h3-4",
+              "textId": "h3-t4",
+              "prompt": "Ein 17-Jähriger kann das Museum gratis besuchen.",
+              "answer": "richtig",
+              "evidence": "für alle unter neunzehn Jahren ist er frei",
+              "trap": "17 is under 19. \"Frei\", \"gratis\" and \"kostenlos\" mean the same."
+            },
+            {
+              "id": "h3-5",
+              "textId": "h3-t5",
+              "prompt": "Der Kurs am Mittwoch hat eine andere Lehrerin.",
+              "answer": "falsch",
+              "evidence": "zur gleichen Uhrzeit und mit derselben Lehrerin",
+              "trap": "\"Dieselbe\" is the very same person. Only the day is different."
+            }
+          ]
+        }
+      ]
+    },
+    "schreiben": {
+      "parts": [
+        {
+          "id": "s1",
+          "type": "writing",
+          "situations": [
+            "mail"
+          ],
+          "instructions": "Schreiben: Lesen Sie zuerst beide Varianten. Schreiben Sie dann zu Variante A oder Variante B nur ein E-Mail. Sie haben 40 Minuten Zeit.",
+          "prompt": "Lesen Sie beide Varianten und wählen Sie eine. Bearbeiten Sie alle vier Punkte. Schreiben Sie auch eine Anrede, eine passende Einleitung und einen passenden Schluss.",
+          "variants": [
+            {
+              "id": "s1-a",
+              "title": "Variante A: persönliches E-Mail",
+              "situations": [
+                "mail",
+                "plan"
+              ],
+              "prompt": "Ihre Freundin Lisa schreibt Ihnen ein E-Mail. Antworten Sie ihr. Bearbeiten Sie alle vier Punkte und schreiben Sie auch eine Anrede, eine passende Einleitung und einen passenden Schluss.",
+              "texts": [
+                {
+                  "id": "s1-a-t1",
+                  "title": "Betreff: Ich komme nach Österreich!",
+                  "body": "Hallo!\n\nStell dir vor, ich habe eine Praktikumsstelle bekommen, und zwar in deiner Stadt! Ab Mai bin ich für drei Monate da. Ich freue mich schon so, aber ich habe auch tausend Fragen. Ich kenne dort ja niemanden außer dir.\n\nWo könnte ich wohnen? Ich habe nicht viel Geld. Und was kann man bei euch am Wochenende machen? Ich fahre übrigens mit dem Zug und habe zwei große Koffer dabei.\n\nSchreib mir bald!\nLisa"
+                }
+              ],
+              "points": [
+                "Ihre Reaktion auf Lisas Neuigkeit",
+                "ein Tipp, wo oder wie Lisa günstig wohnen kann",
+                "was man am Wochenende unternehmen kann",
+                "ein Vorschlag, wie Sie Lisa bei der Ankunft helfen"
+              ],
+              "sample": "Liebe Lisa,\n\nvielen Dank für dein E-Mail! Das ist ja eine tolle Nachricht. Ich freue mich sehr, dass wir uns bald öfter sehen können, und gratuliere dir zu deinem Praktikum.\n\nWegen der Wohnung musst du dir keine Sorgen machen. Im Sommer fahren viele Studenten nach Hause und vermieten ihr Zimmer für ein paar Monate. Das ist viel billiger als eine eigene Wohnung. Ich schicke dir gern ein paar Internetseiten.\n\nAm Wochenende ist hier immer etwas los. Wenn es warm ist, gehe ich meistens an den See schwimmen, und am Abend gibt es oft Konzerte im Park, die nichts kosten.\n\nSchreib mir bitte, wann dein Zug ankommt. Dann hole ich dich mit dem Auto am Bahnhof ab, denn mit zwei Koffern ist die Straßenbahn wirklich unbequem. In den ersten Tagen kannst du auch bei mir schlafen.\n\nBis bald und liebe Grüße\nAmira"
+            },
+            {
+              "id": "s1-b",
+              "title": "Variante B: halbformelles E-Mail",
+              "situations": [
+                "mail",
+                "ask",
+                "sorry"
+              ],
+              "prompt": "Sie besuchen einen Kurs in einem Fitnessstudio und bekommen folgendes E-Mail von der Leiterin. Antworten Sie ihr. Bearbeiten Sie alle vier Punkte und schreiben Sie auch eine Anrede, eine passende Einleitung und einen passenden Schluss.",
+              "texts": [
+                {
+                  "id": "s1-b-t1",
+                  "title": "Betreff: Ihr Yogakurs am Montag",
+                  "body": "Liebe Kursteilnehmerin, lieber Kursteilnehmer,\n\nleider hat unsere Trainerin Frau Weiss einen Unfall gehabt und kann in den nächsten Wochen nicht unterrichten. Der Yogakurs am Montagabend muss deshalb bis Ende März entfallen.\n\nWir bieten Ihnen dafür einen Platz im Kurs am Donnerstag um 9 Uhr an. Bitte schreiben Sie uns, ob Sie diesen Termin nehmen möchten.\n\nMit freundlichen Grüßen\nGerda Haas\nStudio Balance"
+                }
+              ],
+              "points": [
+                "Ihre Reaktion auf den Unfall der Trainerin",
+                "warum Ihnen der neue Termin nicht passt",
+                "ein eigener Vorschlag",
+                "eine Frage zur Bezahlung des Kurses"
+              ],
+              "sample": "Sehr geehrte Frau Haas,\n\nvielen Dank für Ihre Nachricht. Es tut mir sehr leid, dass Frau Weiss einen Unfall gehabt hat. Bitte richten Sie ihr liebe Grüße und gute Besserung von mir aus.\n\nLeider kann ich den Kurs am Donnerstag um 9 Uhr nicht besuchen, weil ich an diesem Tag bis 17 Uhr arbeite. Meinen Kolleginnen aus dem Kurs geht es sicher ähnlich.\n\nVielleicht könnten Sie uns einen anderen Kurs am Abend anbieten. Pilates am Dienstag würde mich zum Beispiel auch interessieren. Oder gibt es eine andere Trainerin, die den Montag übernehmen kann?\n\nAußerdem habe ich noch eine Frage: Ich habe den Kurs schon bis Juni bezahlt. Bekomme ich das Geld für die Stunden im Februar und März zurück?\n\nIch freue mich auf Ihre Antwort.\n\nMit freundlichen Grüßen\nAmira Saleh"
+            }
+          ]
+        }
+      ]
+    },
+    "sprechen": {
+      "parts": [
+        {
+          "id": "p1",
+          "type": "speaking",
+          "situations": [
+            "greet",
+            "work",
+            "like"
+          ],
+          "instructions": "Sprechen, Aufgabe 1: Kontaktaufnahme.",
+          "prompt": "Unterhalten Sie sich mit Ihrer Gesprächspartnerin oder Ihrem Gesprächspartner und lernen Sie einander kennen. Die Stichwörter helfen Ihnen. Stellen Sie auch selbst Fragen.",
+          "points": [
+            "Name und Herkunft",
+            "Wohnen: wo und wie?",
+            "Familie",
+            "Arbeit, Schule oder Studium",
+            "Deutsch: seit wann und warum?",
+            "Freizeit und Reisen"
+          ],
+          "partner": {
+            "lines": [
+              {
+                "question": "Grüß Gott! Ich heiße Martina und komme aus der Slowakei. Und wer bist du?",
+                "reply": "Hallo Martina, freut mich! Ich bin Karim und komme aus Tunesien. Seit zwei Jahren lebe ich in Graz."
+              },
+              {
+                "question": "Oh, ich war noch nie in Graz. Gefällt es dir dort?",
+                "reply": "Ja, sehr. Die Stadt ist nicht zu groß, und man kann überall mit dem Rad hinfahren. Wohnst du auch in einer Stadt?"
+              },
+              {
+                "question": "Nein, in einem kleinen Dorf im Burgenland. Und was machst du beruflich?",
+                "reply": "Ich mache gerade eine Ausbildung zum Koch. Das ist anstrengend, aber es macht mir Spaß. Und du?"
+              },
+              {
+                "question": "Ich arbeite in einer Apotheke. Sag, warum lernst du eigentlich Deutsch?",
+                "reply": "Ich brauche es für die Berufsschule. Außerdem möchte ich mit den Leuten hier reden können und nicht immer Englisch sprechen."
+              }
+            ]
+          },
+          "phrases": [
+            "Freut mich, dich kennenzulernen.",
+            "Ich komme ursprünglich aus ..., lebe aber seit ... in ...",
+            "Und wie ist das bei dir?",
+            "In meiner Freizeit beschäftige ich mich am liebsten mit ...",
+            "Das klingt interessant! Erzähl doch mal ..."
+          ]
+        },
+        {
+          "id": "p2",
+          "type": "speaking",
+          "instructions": "Sprechen, Aufgabe 2: Gespräch über ein Thema.",
+          "prompt": "Wählen Sie ein Thema. Sie lesen dazu drei Aussagen aus einer Zeitschrift. Berichten Sie zuerst kurz, welche Informationen Sie haben. Sagen Sie danach Ihre Meinung und erzählen Sie von Ihren eigenen Erfahrungen. Ihre Gesprächspartnerin erzählt auch etwas. Reagieren Sie darauf.",
+          "points": [
+            "Was sagen die Personen?",
+            "Was denken Sie darüber? Warum?",
+            "Welche Erfahrungen haben Sie selbst gemacht?",
+            "Wie ist das in Ihrem Heimatland?"
+          ],
+          "choose": {
+            "count": 1,
+            "options": [
+              {
+                "id": "p2-a",
+                "title": "Thema 1: Pünktlichkeit. Petra, 41: „Wer zu spät kommt, hat keinen Respekt.“ · Omar, 29: „Zehn Minuten sind doch kein Problem.“ · Ilse, 67: „Früher ohne Handy musste man pünktlich sein.“",
+                "question": "Warst du schon einmal bei etwas Wichtigem zu spät?",
+                "sample": "Mein Thema ist Pünktlichkeit. Petra ist da sehr streng. Sie meint, dass es respektlos ist, wenn jemand zu spät kommt. Omar sieht das lockerer: Für ihn sind zehn Minuten kein Problem. Und Ilse sagt, dass man früher pünktlich sein musste, weil niemand ein Handy hatte.\n\nIch persönlich finde, es kommt auf die Situation an. Bei der Arbeit bin ich immer pünktlich. Wenn ich aber Freunde besuche, dann ist es nicht so schlimm, wenn man ein bisschen später kommt.\n\nIn meinem Heimatland ist es sogar unhöflich, bei einer Einladung genau zur richtigen Zeit zu kommen, weil die Gastgeber dann oft noch nicht fertig sind."
+              },
+              {
+                "id": "p2-b",
+                "title": "Thema 2: Geschenke. Jürgen, 38: „Ich schenke nur noch Zeit, zum Beispiel einen Ausflug.“ · Sofia, 24: „Geld ist am praktischsten.“ · Walter, 59: „Wir haben alles. Geschenke sind unnötig.“",
+                "question": "Und was war dein schönstes Geschenk?",
+                "sample": "Ich spreche über Geschenke. In der Zeitschrift gibt es drei verschiedene Meinungen. Jürgen schenkt am liebsten Zeit, zum Beispiel einen gemeinsamen Ausflug. Sofia findet Geld am praktischsten. Walter meint, dass man gar keine Geschenke braucht.\n\nAm besten gefällt mir die Idee von Jürgen. An einen schönen Tag erinnert man sich länger als an einen Pullover. Letztes Jahr hat mir meine Schwester einen Kochkurs geschenkt, den wir zusammen gemacht haben. Das war sehr lustig.\n\nGeld finde ich ein bisschen unpersönlich. In meinem Heimatland ist es aber bei Hochzeiten ganz normal."
+              }
+            ]
+          },
+          "phrases": [
+            "In der Zeitschrift gibt es drei verschiedene Meinungen.",
+            "... meint, dass ...",
+            "Ich bin derselben Meinung wie ..., weil ...",
+            "Da bin ich anderer Meinung: ...",
+            "Ich habe einmal erlebt, dass ...",
+            "Bei uns ist es üblich, ... zu ..."
+          ]
+        },
+        {
+          "id": "p3",
+          "type": "speaking",
+          "situations": [
+            "plan"
+          ],
+          "instructions": "Sprechen, Aufgabe 3: Gemeinsam eine Aufgabe lösen.",
+          "prompt": "Sie und Ihre Gesprächspartnerin möchten in Ihrem Wohnhaus ein Fest für alle Nachbarn organisieren. Sie haben sich dazu schon Notizen gemacht. Überlegen Sie gemeinsam, was zu tun ist, begründen Sie Ihre Vorschläge und treffen Sie eine Entscheidung.",
+          "points": [
+            "Wann? (Tag, Uhrzeit)",
+            "Wo? (Hof, Garten, Keller)",
+            "Essen und Getränke?",
+            "Einladung: wie?",
+            "Musik oder Spiele für Kinder?",
+            "Was tun bei Regen?"
+          ],
+          "partner": {
+            "lines": [
+              {
+                "question": "Also, ich finde, wir sollten das Fest an einem Samstag machen. Was meinst du?",
+                "reply": "Samstag ist gut, weil am Sonntag alle ausschlafen können. Ich schlage den ersten Samstag im Juni vor, ab 16 Uhr."
+              },
+              {
+                "question": "Einverstanden. Wir könnten im Hof feiern. Aber was machen wir, wenn es regnet?",
+                "reply": "Da hast du recht. Vielleicht dürfen wir dann in den Fahrradkeller gehen. Ich frage die Hausverwaltung."
+              },
+              {
+                "question": "Und das Essen? Ich könnte Würstel für alle kaufen.",
+                "reply": "Einige Nachbarn essen kein Fleisch. Wäre es nicht besser, wenn jede Familie etwas mitbringt? Dann ist für alle etwas dabei."
+              },
+              {
+                "question": "Stimmt, das ist auch billiger. Wie laden wir die Leute ein?",
+                "reply": "Wir hängen einen Zettel neben den Lift. Und bei den älteren Nachbarn läuten wir an der Tür, das ist persönlicher. Dann machen wir das so, oder?"
+              }
+            ]
+          },
+          "phrases": [
+            "Ich würde vorschlagen, dass wir ...",
+            "Das spricht dafür / dagegen: ...",
+            "Wäre es nicht besser, wenn ...?",
+            "Was machen wir, falls ...?",
+            "Dann halten wir fest: ...",
+            "Könntest du dich um ... kümmern?"
+          ]
+        }
+      ]
+    }
+  }
+}

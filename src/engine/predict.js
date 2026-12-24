@@ -20,7 +20,7 @@
   function grade(score, overall) {
     var n = Math.round(score);
     if (overall) {
-      var band = GG.Score.band(overall.grades, n);
+      var band = GG.Score.band(overall.grades, n * overall.max / 100);
       return { label: band ? band.label : 'Nicht bestanden', pass: !!band };
     }
     if (n >= 90) return { label: 'Sehr gut', pass: true };
@@ -61,7 +61,7 @@
   function predict(input) {
     var log = input.log || {};
     var overall = input.body !== 'combined' && input.spec ? input.spec.overall : null;
-    var pass = overall ? overall.pass : PASS;
+    var pass = overall ? Math.round(100 * overall.pass / overall.max) : PASS;
     var history = (input.history || []).filter(function (e) {
       return levelOf(e) === input.level && (input.body === 'combined' || !input.body || bodyOf(e) === input.body);
     });

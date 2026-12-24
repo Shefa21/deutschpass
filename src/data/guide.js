@@ -63,6 +63,40 @@
           'The picture you choose in task 2 is also the scene for the role play in task 3, so pick one with words you know.',
           'You need 12 of 25 points. A good written exam cannot make up for the oral exam.'
         ]
+      },
+      'goethe-a2': {
+        lesen: ['Four parts of 5 points. In part 4 one person has no matching advert, so mark that one with X.'],
+        hoeren: ['Parts 1 and 4 play twice, parts 2 and 3 only once.'],
+        schreiben: ['The text message needs 20 to 30 words, the email 30 to 40.', 'Under half the words, or off topic, means 0 points for that text.'],
+        sprechen: ['There is no time to prepare. You see your card and start.', 'Written and oral exam count separately: 45 of 75 and 15 of 25.']
+      },
+      'oesd-a2': {
+        lesen: ['In task 1 five of the ten headings are left over.', 'You need at least 5 of 25 points here and 6 of 30 in Hören, or the whole written exam is failed.'],
+        hoeren: [
+          'Task 1 plays once: tick exactly 4 of 8 statements. Five ticks cost 3 points, and six or more score 0.',
+          'Task 2, the phone message, plays twice. Write numbers, times and spelled names completely.',
+          'Task 3 plays once. A person can give more than one answer.'
+        ],
+        schreiben: ['Answer all four questions in about 50 words. Under 40 words you lose points, and under 26 you get 0.'],
+        sprechen: ['You get 10 minutes to prepare both tasks.', 'Task 1: choose five of six topics. Task 2: agree on where, when, how and what to take.', 'You need 10 of 20 points here, whatever you scored in the written exam.']
+      },
+      'goethe-b1': {
+        lesen: ['Official times for parts 1 to 5: 10, 20, 10, 15 and 10 minutes.', 'In part 3 one situation has no advert. In part 4 ask only one thing: is this person for it or against it?'],
+        hoeren: ['Parts 1 and 4 play twice, parts 2 and 3 only once.', 'In part 4 you match statements to the presenter or one of two guests.'],
+        schreiben: ['Three tasks: about 80, 80 and 40 words, in 20, 25 and 15 minutes.', '0 points for the task itself means 0 for the whole text, so cover every point.'],
+        sprechen: ['You have 15 minutes to prepare alone, and you may use your notes but not read them out.', 'Your talk needs all five slides: introduction, own experience, home country, pros and cons with your opinion, ending.']
+      },
+      'oesd-b1-at': {
+        lesen: ['90 minutes for three reading tasks and two gap texts. Official times: 20, 35, 15, 10 and 10 minutes.', 'In task 3 an advert can fit more than one situation, and some situations have none.'],
+        hoeren: ['Task 1 plays once, tasks 2 and 3 twice. Everything is true or false.'],
+        schreiben: ['Read both options and write only one email. All four points, a greeting, an introduction and an ending count.'],
+        sprechen: ['You get 10 minutes to prepare all three tasks.', 'You need 45 of 75 points here and 135 of 225 in the written exam.']
+      },
+      'oesd-b2': {
+        lesen: ['Task 3 is a badly copied text: write only the missing letters at the end of each line.', 'You need at least 10 of 20 points here and in Hören, and 15 of 30 in Schreiben.'],
+        hoeren: ['Task 1 plays twice. Never answer everything the same way: that scores 0.', 'Task 2 plays once. Fill in the table while you listen, row by row.'],
+        schreiben: ['Two texts of about 120 words in 90 minutes. In the letter of complaint use every note on the advert.', 'A general one- or two-language dictionary is allowed.'],
+        sprechen: ['You get 15 minutes to prepare three tasks of about 5 minutes each.', 'Describe your picture first, then say what you think it means.', '0 points for vocabulary, clarity or accuracy fails the whole oral exam.']
       }
     },
     /* The exam-day tab. Sources: the Goethe and ÖSD rules for running the exams
@@ -106,8 +140,11 @@
         'oesd-a1': 'A short break after Hören is possible.',
         'oesd-a2': 'A short break after Hören is possible.',
         'oesd-b1': 'At least 15 minutes of break after each written module. You can also take the modules on their own.',
+        'oesd-b1-at': 'A break of about 15 minutes after Hören is recommended.',
         'oesd-b2': 'At least 15 minutes of break after Hören.'
       }
     }
   };
+  /* Goethe B1 and ÖSD B1 are the same paper. */
+  GG.guide.exam['oesd-b1'] = GG.guide.exam['goethe-b1'];
 })(window.GG);

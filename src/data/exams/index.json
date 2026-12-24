@@ -1,3 +1,6 @@
 {
-  "tests": ["goethe-a1-01.json", "oesd-a1-01.json", "goethe-a2-01.json"]
+  "tests": [
+    "goethe-a1-01.json", "oesd-a1-01.json", "goethe-a2-01.json", "oesd-a2-01.json",
+    "goethe-b1-01.json", "oesd-b1-at-01.json", "oesd-b2-01.json"
+  ]
 }

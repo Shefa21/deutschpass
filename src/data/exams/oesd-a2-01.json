@@ -1,0 +1,829 @@
+{
+  "id": "oesd-a2-01",
+  "title": "ÖSD A2 Model Test 1",
+  "body": "oesd",
+  "level": "A2",
+  "modules": {
+    "lesen": {
+      "parts": [
+        {
+          "id": "l1",
+          "type": "matching",
+          "instructions": "Lesen, Aufgabe 1: Lesen Sie zuerst die 10 Überschriften und dann die 5 Texte. Welche Überschrift (A bis K) passt zu welchem Text? Pro Text passt nur eine Überschrift.",
+          "options": [
+            {
+              "id": "A",
+              "text": "Neuer Spielplatz im Stadtpark"
+            },
+            {
+              "id": "B",
+              "text": "Zu wenig Wasser im See"
+            },
+            {
+              "id": "C",
+              "text": "Mit dem Schiff zur Arbeit"
+            },
+            {
+              "id": "D",
+              "text": "Bibliothek auf vier Rädern"
+            },
+            {
+              "id": "E",
+              "text": "Schule beginnt später"
+            },
+            {
+              "id": "F",
+              "text": "Bäckerin gewinnt Preis"
+            },
+            {
+              "id": "G",
+              "text": "Altes Brot hilft Tieren"
+            },
+            {
+              "id": "H",
+              "text": "Kinderbuch-Autor besucht Schule"
+            },
+            {
+              "id": "I",
+              "text": "Bus ab sofort gratis"
+            },
+            {
+              "id": "K",
+              "text": "Katze fährt allein mit dem Zug"
+            }
+          ],
+          "texts": [
+            {
+              "id": "l1-t1",
+              "title": "Text 1",
+              "body": "In den kleinen Dörfern rund um Zwettl gibt es keine Bücherei. Darum kommt jetzt jeden zweiten Dienstag ein roter Bus. In dem Bus stehen 3000 Bücher und Spiele. Man kann sie vier Wochen behalten. Für Kinder kostet das nichts."
+            },
+            {
+              "id": "l1-t2",
+              "title": "Text 2",
+              "body": "Am Montag hat Frau Aigner aus Bludenz ihre Mimi gesucht. Am Abend hat dann ein Mann aus Bregenz angerufen: Das Tier hat dort im Zug auf einem Sitz geschlafen! Mimi ist sechzig Kilometer gefahren, und niemand war bei ihr. Jetzt ist sie wieder zu Hause."
+            },
+            {
+              "id": "l1-t3",
+              "title": "Text 3",
+              "body": "Viele Jugendliche sind am Morgen noch müde. Ein Gymnasium in Graz macht deshalb etwas Neues: Der Unterricht fängt nicht mehr um acht, sondern erst um neun Uhr an. Die Schüler finden das super. Einige Eltern haben aber Probleme, weil sie früh zur Arbeit müssen."
+            },
+            {
+              "id": "l1-t4",
+              "title": "Text 4",
+              "body": "Die Brücke in Hallstein ist kaputt und bleibt bis August zu. Mit dem Auto brauchen die Leute jetzt eine Stunde länger. Aber es gibt eine schöne Lösung: Jeden Morgen um halb sieben fährt ein Boot über den See. Viele sitzen dort mit ihrem Kaffee und fahren ins Büro."
+            },
+            {
+              "id": "l1-t5",
+              "title": "Text 5",
+              "body": "Julia Pichler hat ihr Geschäft erst seit zwei Jahren. Trotzdem kennt sie jetzt das ganze Land: Ihr Nussbrot ist das beste in Österreich! Das haben zwölf Experten am Sonntag in Wels gesagt. Frau Pichler bekommt 2000 Euro und möchte damit einen neuen Ofen kaufen."
+            }
+          ],
+          "items": [
+            {
+              "id": "l1-1",
+              "textId": "l1-t1",
+              "prompt": "Welche Überschrift passt zu Text 1?",
+              "answer": "D",
+              "evidence": [
+                "kommt jetzt jeden zweiten Dienstag ein roter Bus",
+                "In dem Bus stehen 3000 Bücher und Spiele."
+              ],
+              "trap": "Heading I has the word \"Bus\", and something is free for children. But it is the books, not the bus ride."
+            },
+            {
+              "id": "l1-2",
+              "textId": "l1-t2",
+              "prompt": "Welche Überschrift passt zu Text 2?",
+              "answer": "K",
+              "evidence": [
+                "Das Tier hat dort im Zug auf einem Sitz geschlafen!",
+                "niemand war bei ihr"
+              ],
+              "trap": "The word \"Katze\" is not in the text. \"Mimi\", \"das Tier\" and \"niemand war bei ihr\" tell you."
+            },
+            {
+              "id": "l1-3",
+              "textId": "l1-t3",
+              "prompt": "Welche Überschrift passt zu Text 3?",
+              "answer": "E",
+              "evidence": "nicht mehr um acht, sondern erst um neun Uhr",
+              "trap": "\"Erst um neun\" means later than before. Heading H is also about a school, but there is no author here."
+            },
+            {
+              "id": "l1-4",
+              "textId": "l1-t4",
+              "prompt": "Welche Überschrift passt zu Text 4?",
+              "answer": "C",
+              "evidence": [
+                "fährt ein Boot über den See",
+                "fahren ins Büro"
+              ],
+              "trap": "Heading B has the word \"See\" too, but there is enough water. A \"Boot\" is a small ship."
+            },
+            {
+              "id": "l1-5",
+              "textId": "l1-t5",
+              "prompt": "Welche Überschrift passt zu Text 5?",
+              "answer": "F",
+              "evidence": "Ihr Nussbrot ist das beste in Österreich!",
+              "trap": "Heading G has the word \"Brot\", but there are no animals. The money is her prize."
+            }
+          ]
+        },
+        {
+          "id": "l2",
+          "type": "multiple_choice",
+          "instructions": "Lesen, Aufgabe 2: Lesen Sie den Text und die 5 Aufgaben. Für jede Aufgabe gibt es nur eine richtige Lösung (A, B oder C).",
+          "texts": [
+            {
+              "id": "l2-t1",
+              "title": "Mit 63 noch einmal in die Schule",
+              "body": "Jeden Morgen um halb acht nimmt Renate Fuchs ihre Tasche und geht zur Schule. Das ist nichts Besonderes. Aber Frau Fuchs ist keine Lehrerin, sondern Schülerin, und sie ist 63 Jahre alt.\n\nAls Kind hat sie mit ihren Eltern und fünf Geschwistern auf einem Bauernhof in der Steiermark gelebt. Dort hat es immer viel Arbeit gegeben. Mit vierzehn hat sie deshalb mit der Schule aufgehört und zu Hause geholfen. Später hat sie geheiratet und drei Kinder bekommen. 25 Jahre lang war sie Verkäuferin in einem Schuhgeschäft.\n\n„Ich war nicht unglücklich“, sagt sie. „Aber wenn meine Kinder ihre Hausübung gemacht haben, war ich immer ein bisschen neidisch.“ Vor zwei Jahren hat das Schuhgeschäft zugesperrt. Ihr Mann wollte mit ihr eine lange Reise machen, aber Renate Fuchs hatte einen anderen Plan: Sie hat sich in der Abendschule angemeldet. Weil dort zu wenige Schüler waren, hat es den Kurs dann nicht gegeben. Die Direktorin hat ihr einen Platz in einer normalen Klasse angeboten.\n\nAm ersten Tag hatte sie Angst. „Alle anderen waren siebzehn!“ Aber die Jugendlichen waren sehr nett. Sie erklären ihr den Computer, und Frau Fuchs hilft ihnen in Deutsch. Nur Mathematik findet sie schwer. Da lernt sie am Wochenende mit ihrer Enkelin.\n\nIm Juni macht Renate Fuchs die Matura. Und dann? „Dann fahre ich endlich mit meinem Mann nach Portugal“, lacht sie. „Und im Herbst möchte ich an der Universität Geschichte studieren.“"
+            }
+          ],
+          "items": [
+            {
+              "id": "l2-1",
+              "textId": "l2-t1",
+              "prompt": "Mit 14 Jahren hat Renate Fuchs …",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "auf dem Bauernhof ihrer Familie gearbeitet."
+                },
+                {
+                  "id": "B",
+                  "text": "in einem Geschäft gearbeitet."
+                },
+                {
+                  "id": "C",
+                  "text": "geheiratet."
+                }
+              ],
+              "answer": "A",
+              "evidence": "Mit vierzehn hat sie deshalb mit der Schule aufgehört und zu Hause geholfen.",
+              "trap": "\"Zu Hause\" was the farm. The wedding and the shop came later."
+            },
+            {
+              "id": "l2-2",
+              "textId": "l2-t1",
+              "prompt": "Renate Fuchs hatte wieder Zeit für die Schule, weil …",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "ihre Kinder ausgezogen sind."
+                },
+                {
+                  "id": "B",
+                  "text": "ihr Mann eine Reise gemacht hat."
+                },
+                {
+                  "id": "C",
+                  "text": "es ihre alte Arbeit nicht mehr gibt."
+                }
+              ],
+              "answer": "C",
+              "evidence": "Vor zwei Jahren hat das Schuhgeschäft zugesperrt.",
+              "regional": [
+                {
+                  "term": "zugesperrt",
+                  "standard": "zugemacht, geschlossen",
+                  "region": "AT",
+                  "en": "closed"
+                },
+                {
+                  "term": "Hausübung",
+                  "standard": "die Hausaufgabe",
+                  "region": "AT",
+                  "en": "homework"
+                }
+              ],
+              "trap": "\"Zugesperrt\" means closed for good here. The trip was only her husband's plan."
+            },
+            {
+              "id": "l2-3",
+              "textId": "l2-t1",
+              "prompt": "Renate Fuchs geht …",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "am Abend in die Schule."
+                },
+                {
+                  "id": "B",
+                  "text": "mit Jugendlichen in eine Klasse."
+                },
+                {
+                  "id": "C",
+                  "text": "in eine Schule für ältere Menschen."
+                }
+              ],
+              "answer": "B",
+              "evidence": [
+                "einen Platz in einer normalen Klasse",
+                "Alle anderen waren siebzehn!"
+              ],
+              "trap": "She did want to go to evening school, but that course never took place."
+            },
+            {
+              "id": "l2-4",
+              "textId": "l2-t1",
+              "prompt": "Beim Lernen für Mathematik hilft ihr …",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "ihre Enkelin."
+                },
+                {
+                  "id": "B",
+                  "text": "eine Mitschülerin."
+                },
+                {
+                  "id": "C",
+                  "text": "ihr Mann."
+                }
+              ],
+              "answer": "A",
+              "evidence": "Da lernt sie am Wochenende mit ihrer Enkelin.",
+              "trap": "The young people in class help her with the computer, not with maths."
+            },
+            {
+              "id": "l2-5",
+              "textId": "l2-t1",
+              "prompt": "Im Herbst möchte Renate Fuchs …",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "die Matura machen."
+                },
+                {
+                  "id": "B",
+                  "text": "mit ihrem Mann reisen."
+                },
+                {
+                  "id": "C",
+                  "text": "mit einem Studium anfangen."
+                }
+              ],
+              "answer": "C",
+              "evidence": "im Herbst möchte ich an der Universität Geschichte studieren",
+              "regional": [
+                {
+                  "term": "Matura",
+                  "standard": "das Abitur",
+                  "region": "AT",
+                  "en": "school-leaving exam"
+                }
+              ],
+              "trap": "All three are plans, but in order: exam in June, then Portugal, then in autumn the university."
+            }
+          ]
+        }
+      ]
+    },
+    "hoeren": {
+      "parts": [
+        {
+          "id": "h1",
+          "type": "multi_select",
+          "instructions": "Hören, Aufgabe 1: Sie hören zwei kurze Texte aus dem Radio über das Wetter. Welche Aussagen sind richtig? Von den 8 Aussagen sind 4 richtig. Wählen Sie genau 4 Aussagen. Sie hören die Texte einmal.",
+          "options": [
+            {
+              "id": "a",
+              "text": "In Wien regnet es heute den ganzen Tag."
+            },
+            {
+              "id": "b",
+              "text": "In Tirol gibt es am Nachmittag Schnee."
+            },
+            {
+              "id": "c",
+              "text": "Im Burgenland ist es heute am wärmsten."
+            },
+            {
+              "id": "d",
+              "text": "In der Nacht wird es sehr windig."
+            },
+            {
+              "id": "e",
+              "text": "Am Samstag scheint in ganz Österreich die Sonne."
+            },
+            {
+              "id": "f",
+              "text": "Am Samstag soll man nicht in die Berge gehen."
+            },
+            {
+              "id": "g",
+              "text": "Am Sonntag ist es kälter als am Samstag."
+            },
+            {
+              "id": "h",
+              "text": "Am Montag ist es warm."
+            }
+          ],
+          "texts": [
+            {
+              "id": "h1-t1",
+              "title": "Text 1: Das Wetter heute",
+              "lines": [
+                {
+                  "speaker": "Radio",
+                  "voice": "f",
+                  "text": "Guten Morgen, hier ist das Wetter. In Wien beginnt der Tag mit Regen, aber schon zu Mittag kommt die Sonne. Im Westen bleibt es kalt: In Tirol und Vorarlberg schneit es am Nachmittag. Am schönsten ist es heute im Burgenland, dort haben wir bis zu 16 Grad. So warm ist es sonst nirgends. In der Nacht ist es überall ruhig, ohne Wind."
+                }
+              ]
+            },
+            {
+              "id": "h1-t2",
+              "title": "Text 2: Das Wetter am Wochenende",
+              "lines": [
+                {
+                  "speaker": "Radio",
+                  "voice": "m",
+                  "text": "Und so wird das Wochenende: Am Samstag ist es im Osten sonnig. In den Bergen gibt es aber Gewitter und starken Wind. Bitte bleiben Sie dort zu Hause und machen Sie keine Wanderungen! Am Sonntag wird es dann in ganz Österreich kühler, wir haben nur noch 9 Grad. Auch der Montag bleibt kalt und grau. Erst am Mittwoch kommt der Frühling zurück."
+                }
+              ]
+            }
+          ],
+          "items": [
+            {
+              "id": "h1-1",
+              "textId": "h1-t1",
+              "prompt": "Text 1, erste richtige Aussage",
+              "answer": "b",
+              "evidence": "In Tirol und Vorarlberg schneit es am Nachmittag.",
+              "trap": "\"Schneit\" is the verb for \"Schnee\". In Vienna (a) the rain stops at midday."
+            },
+            {
+              "id": "h1-2",
+              "textId": "h1-t1",
+              "prompt": "Text 1, zweite richtige Aussage",
+              "answer": "c",
+              "evidence": "So warm ist es sonst nirgends.",
+              "trap": "\"Nirgends\" means nowhere else. The night (d) is calm: \"ohne Wind\"."
+            },
+            {
+              "id": "h1-3",
+              "textId": "h1-t2",
+              "prompt": "Text 2, erste richtige Aussage",
+              "answer": "f",
+              "evidence": "Bitte bleiben Sie dort zu Hause und machen Sie keine Wanderungen!",
+              "trap": "The sun shines only in the east, so statement e is wrong."
+            },
+            {
+              "id": "h1-4",
+              "textId": "h1-t2",
+              "prompt": "Text 2, zweite richtige Aussage",
+              "answer": "g",
+              "evidence": "Am Sonntag wird es dann in ganz Österreich kühler",
+              "trap": "\"Kühler\" is close to \"kälter\". Monday (h) \"bleibt kalt\"."
+            }
+          ]
+        },
+        {
+          "id": "h2",
+          "type": "notes",
+          "instructions": "Hören, Aufgabe 2: Sie hören eine Nachricht am Telefon. Schreiben Sie die Informationen auf den Notizzettel. Sie hören den Text zweimal.",
+          "texts": [
+            {
+              "id": "h2-t1",
+              "title": "Nachricht: Der Tanzkurs",
+              "lines": [
+                {
+                  "speaker": "Frau Berger",
+                  "voice": "f",
+                  "text": "Guten Tag, hier spricht Sabine Berger von der Tanzschule Walzer."
+                },
+                {
+                  "speaker": "Frau Berger",
+                  "voice": "f",
+                  "text": "Sie möchten gern unseren Tanzkurs für Anfänger besuchen. Wir haben noch einen Platz für Sie!"
+                },
+                {
+                  "speaker": "Frau Berger",
+                  "voice": "f",
+                  "text": "Der Kurs ist immer am Mittwoch. Er beginnt um Viertel nach sieben am Abend und dauert neunzig Minuten."
+                },
+                {
+                  "speaker": "Frau Berger",
+                  "voice": "f",
+                  "text": "Wir tanzen nicht in der Schule, sondern im Hotel Krone, im zweiten Stock."
+                },
+                {
+                  "speaker": "Frau Berger",
+                  "voice": "f",
+                  "text": "Der ganze Kurs kostet hundertfünfunddreißig Euro. Bitte bezahlen Sie am ersten Abend."
+                },
+                {
+                  "speaker": "Frau Berger",
+                  "voice": "f",
+                  "text": "Ihr Lehrer heißt Thomas Kreml. Ich buchstabiere: K, R, E, M, L."
+                },
+                {
+                  "speaker": "Frau Berger",
+                  "voice": "f",
+                  "text": "Und bitte vergessen Sie Ihre Schuhe nicht: Sie brauchen saubere Schuhe für den Saal. Wir freuen uns auf Sie. Auf Wiederhören!"
+                }
+              ]
+            }
+          ],
+          "items": [
+            {
+              "id": "h2-1",
+              "textId": "h2-t1",
+              "prompt": "Tag: am …",
+              "answer": [
+                "Mittwoch",
+                "Mi",
+                "am Mittwoch",
+                "mittwochs"
+              ],
+              "evidence": "Der Kurs ist immer am Mittwoch.",
+              "trap": "\"Immer am Mittwoch\" means every week."
+            },
+            {
+              "id": "h2-2",
+              "textId": "h2-t1",
+              "prompt": "Beginn: um … Uhr",
+              "answer": [
+                "19:15",
+                "19.15",
+                "19:15 Uhr",
+                "7:15",
+                "7:15 Uhr",
+                "Viertel nach sieben",
+                "Viertel nach 7"
+              ],
+              "evidence": "um Viertel nach sieben am Abend",
+              "trap": "\"Viertel nach sieben\" is 15 minutes after seven. In the evening you can write 19:15."
+            },
+            {
+              "id": "h2-3",
+              "textId": "h2-t1",
+              "prompt": "Ort: Hotel …",
+              "answer": [
+                "Krone",
+                "Hotel Krone",
+                "im Hotel Krone",
+                "Krone, 2. Stock"
+              ],
+              "evidence": "nicht in der Schule, sondern im Hotel Krone",
+              "trap": "\"Nicht … sondern …\": the second place is the right one."
+            },
+            {
+              "id": "h2-4",
+              "textId": "h2-t1",
+              "prompt": "Preis: … Euro",
+              "answer": [
+                "135",
+                "135 Euro",
+                "135 €",
+                "€ 135",
+                "135,-",
+                "hundertfünfunddreißig",
+                "einhundertfünfunddreißig"
+              ],
+              "evidence": "Der ganze Kurs kostet hundertfünfunddreißig Euro.",
+              "trap": "You hear the 5 before the 30: fünf-und-dreißig is 35, not 53."
+            },
+            {
+              "id": "h2-5",
+              "textId": "h2-t1",
+              "prompt": "Lehrer: Thomas …",
+              "answer": [
+                "Kreml",
+                "Thomas Kreml",
+                "Herr Kreml"
+              ],
+              "evidence": "K, R, E, M, L.",
+              "trap": "In German E sounds like the start of \"Esel\". Write each letter while you listen."
+            }
+          ]
+        },
+        {
+          "id": "h3",
+          "type": "grid_multi",
+          "instructions": "Hören, Aufgabe 3: Sie hören fünf Personen. Alle beantworten dieselbe Frage. Welche Antworten geben die Personen? Es können auch mehrere Antworten richtig sein. Sie hören die Texte einmal. Frage: Was machen Sie in Ihrem Garten oder auf Ihrem Balkon?",
+          "options": [
+            {
+              "id": "essen",
+              "text": "essen"
+            },
+            {
+              "id": "lesen",
+              "text": "lesen"
+            },
+            {
+              "id": "pflanzen",
+              "text": "Pflanzen haben"
+            },
+            {
+              "id": "sport",
+              "text": "Sport machen"
+            },
+            {
+              "id": "schlafen",
+              "text": "schlafen"
+            }
+          ],
+          "texts": [
+            {
+              "id": "h3-t1",
+              "title": "Person 1",
+              "lines": [
+                {
+                  "speaker": "Reporter",
+                  "voice": "m",
+                  "text": "Was machen Sie in Ihrem Garten oder auf Ihrem Balkon?"
+                },
+                {
+                  "speaker": "Person 1",
+                  "voice": "f",
+                  "text": "Wir frühstücken dort im Sommer jeden Tag, das finde ich herrlich. Und wenn die Kinder in der Schule sind, setze ich mich in die Sonne und nehme mir ein gutes Buch."
+                }
+              ]
+            },
+            {
+              "id": "h3-t2",
+              "title": "Person 2",
+              "lines": [
+                {
+                  "speaker": "Reporter",
+                  "voice": "m",
+                  "text": "Was machen Sie in Ihrem Garten oder auf Ihrem Balkon?"
+                },
+                {
+                  "speaker": "Person 2",
+                  "voice": "m",
+                  "text": "Mein Balkon ist sehr klein, da ist kein Platz für einen Tisch. Aber ich habe Tomaten, Kräuter und viele Blumen. Das ist mein Hobby."
+                }
+              ]
+            },
+            {
+              "id": "h3-t3",
+              "title": "Person 3",
+              "lines": [
+                {
+                  "speaker": "Reporter",
+                  "voice": "m",
+                  "text": "Was machen Sie in Ihrem Garten oder auf Ihrem Balkon?"
+                },
+                {
+                  "speaker": "Person 3",
+                  "voice": "f",
+                  "text": "Im Garten? Ich mache dort am Morgen Yoga, immer zwanzig Minuten. Mein Mann schläft um diese Zeit noch, natürlich im Bett! Am Abend grillen wir dann oft und essen draußen."
+                }
+              ]
+            },
+            {
+              "id": "h3-t4",
+              "title": "Person 4",
+              "lines": [
+                {
+                  "speaker": "Reporter",
+                  "voice": "m",
+                  "text": "Was machen Sie in Ihrem Garten oder auf Ihrem Balkon?"
+                },
+                {
+                  "speaker": "Person 4",
+                  "voice": "m",
+                  "text": "Ehrlich gesagt: nicht viel. Nach der Arbeit lege ich mich in den Liegestuhl, mache die Augen zu, und nach fünf Minuten bin ich weg. Die Zeitung nehme ich zwar mit, aber die liest dann meine Frau."
+                }
+              ]
+            },
+            {
+              "id": "h3-t5",
+              "title": "Person 5",
+              "lines": [
+                {
+                  "speaker": "Reporter",
+                  "voice": "m",
+                  "text": "Was machen Sie in Ihrem Garten oder auf Ihrem Balkon?"
+                },
+                {
+                  "speaker": "Person 5",
+                  "voice": "f",
+                  "text": "Ich habe Rosen, Salat und zwei Apfelbäume, das ist viel Arbeit. Und mit meinem Sohn spiele ich dort fast jeden Tag Fußball. Er gewinnt leider immer."
+                }
+              ]
+            }
+          ],
+          "items": [
+            {
+              "id": "h3-1",
+              "textId": "h3-t1",
+              "prompt": "Person 1",
+              "answer": [
+                "essen",
+                "lesen"
+              ],
+              "evidence": [
+                "Wir frühstücken dort im Sommer jeden Tag",
+                "nehme mir ein gutes Buch"
+              ],
+              "trap": "\"Frühstücken\" is eating, \"ein Buch nehmen\" is reading. The answers never use the words from the table."
+            },
+            {
+              "id": "h3-2",
+              "textId": "h3-t2",
+              "prompt": "Person 2",
+              "answer": [
+                "pflanzen"
+              ],
+              "evidence": "ich habe Tomaten, Kräuter und viele Blumen",
+              "trap": "Tomatoes sound like food, but there is no table: this person only grows them."
+            },
+            {
+              "id": "h3-3",
+              "textId": "h3-t3",
+              "prompt": "Person 3",
+              "answer": [
+                "sport",
+                "essen"
+              ],
+              "evidence": [
+                "Ich mache dort am Morgen Yoga",
+                "Am Abend grillen wir dann oft und essen draußen."
+              ],
+              "trap": "It is her husband who sleeps, and he does so in bed."
+            },
+            {
+              "id": "h3-4",
+              "textId": "h3-t4",
+              "prompt": "Person 4",
+              "answer": [
+                "schlafen"
+              ],
+              "evidence": "mache die Augen zu, und nach fünf Minuten bin ich weg",
+              "trap": "\"Ich bin weg\" means \"I am asleep\" here. He takes the newspaper along, but his wife reads it."
+            },
+            {
+              "id": "h3-5",
+              "textId": "h3-t5",
+              "prompt": "Person 5",
+              "answer": [
+                "pflanzen",
+                "sport"
+              ],
+              "evidence": [
+                "Ich habe Rosen, Salat und zwei Apfelbäume",
+                "spiele ich dort fast jeden Tag Fußball"
+              ],
+              "trap": "Salad and apples are plants here. She does not say that she eats in the garden."
+            }
+          ]
+        }
+      ]
+    },
+    "schreiben": {
+      "parts": [
+        {
+          "id": "s1",
+          "type": "writing",
+          "situations": [
+            "mail",
+            "plan",
+            "time",
+            "like"
+          ],
+          "instructions": "Schreiben: Antworten Sie auf das E-Mail und beantworten Sie alle vier Fragen. Schreiben Sie circa 50 Wörter. Vergessen Sie nicht die Anrede und den Gruß.",
+          "prompt": "Ihre Freundin Nina schreibt Ihnen dieses E-Mail:",
+          "texts": [
+            {
+              "id": "s1-t1",
+              "title": "Betreff: Mein neuer Hund!",
+              "body": "Hallo!\n\nIch habe seit letzter Woche einen kleinen Hund! Er heißt Bobo und ist sehr lieb. Möchtest du ihn kennenlernen? Dann komm mich doch besuchen!\n\nMagst du Hunde? Hast du auch ein Tier, oder hast du früher eines gehabt? Wann kannst du kommen? Und was möchtest du dann mit Bobo und mir machen?\n\nLiebe Grüße\nNina"
+            }
+          ],
+          "points": [
+            "Mögen Sie Hunde?",
+            "Haben Sie ein Tier, oder haben Sie früher eines gehabt?",
+            "Wann können Sie kommen?",
+            "Was möchten Sie zusammen machen?"
+          ],
+          "sample": "Liebe Nina,\n\ndanke für dein E-Mail! Ich mag Hunde sehr und möchte Bobo gern kennenlernen. Ich habe leider kein Tier, weil meine Wohnung zu klein ist. Aber als Kind habe ich eine Katze gehabt.\n\nIch kann am Samstag um 14 Uhr kommen. Wir können mit Bobo im Wald spazieren gehen und danach Kuchen essen. Passt das?\n\nLiebe Grüße\nLeyla"
+        }
+      ]
+    },
+    "sprechen": {
+      "parts": [
+        {
+          "id": "p1",
+          "type": "speaking",
+          "situations": [
+            "greet",
+            "work",
+            "home",
+            "like"
+          ],
+          "instructions": "Sprechen, Aufgabe 1: Über sich sprechen.",
+          "prompt": "Ihre Gesprächspartnerin möchte Sie kennenlernen. Wählen Sie fünf von den sechs Themen. Sprechen Sie zu jedem Thema ein paar Sätze und antworten Sie auf ihre Fragen.",
+          "points": [
+            "drei bis vier Sätze zu jedem Thema",
+            "Erzählen Sie auch von früher.",
+            "Antworten Sie auf die Fragen."
+          ],
+          "choose": {
+            "count": 5,
+            "options": [
+              {
+                "id": "p1-familie",
+                "title": "Familie und Freunde",
+                "question": "Was machen Sie gern zusammen?",
+                "sample": "Ich bin verheiratet und habe eine Tochter. Sie ist sieben Jahre alt. Meine Eltern leben in der Türkei, und wir telefonieren jeden Sonntag. Letztes Jahr haben sie uns in Linz besucht."
+              },
+              {
+                "id": "p1-wohnen",
+                "title": "Wohnen",
+                "question": "Was gefällt Ihnen in Ihrer Wohnung nicht so gut?",
+                "sample": "Ich wohne seit drei Jahren in einer kleinen Wohnung im vierten Stock. Sie hat zwei Zimmer und einen Balkon. Früher habe ich in einem Studentenheim gewohnt, aber das war mir zu laut."
+              },
+              {
+                "id": "p1-arbeit",
+                "title": "Arbeit oder Schule",
+                "question": "Was ist an Ihrer Arbeit schwierig?",
+                "sample": "Ich arbeite in einem Restaurant als Kellnerin. Ich fange um elf Uhr an und bin oft erst am Abend fertig. Die Arbeit ist anstrengend, aber meine Kollegen sind sehr nett."
+              },
+              {
+                "id": "p1-essen",
+                "title": "Essen und Trinken",
+                "question": "Was haben Sie gestern gekocht?",
+                "sample": "Ich koche sehr gern, weil das für mich Erholung ist. Am liebsten mache ich Gemüsesuppe. Fleisch esse ich nur am Wochenende. Kaffee trinke ich viel, aber Alkohol trinke ich nicht."
+              },
+              {
+                "id": "p1-reisen",
+                "title": "Urlaub und Reisen",
+                "question": "Wohin möchten Sie als Nächstes fahren?",
+                "sample": "Im letzten Sommer war ich mit meiner Schwester am Meer in Kroatien. Wir sind jeden Tag geschwommen und haben viel Fisch gegessen. Das Wetter war wunderbar. Ich möchte bald wieder hinfahren."
+              },
+              {
+                "id": "p1-deutsch",
+                "title": "Deutsch lernen",
+                "question": "Was ist für Sie beim Deutschlernen schwer?",
+                "sample": "Ich lerne seit eineinhalb Jahren Deutsch. Zweimal pro Woche besuche ich einen Kurs. Zu Hause höre ich Radio und spreche mit meiner Nachbarin. Die Grammatik ist nicht leicht, aber es macht mir Spaß."
+              }
+            ]
+          },
+          "phrases": [
+            "Ich komme aus ... und wohne seit ... in ...",
+            "Früher habe ich ...",
+            "Am liebsten ..., weil ...",
+            "Das gefällt mir, aber ...",
+            "Können Sie die Frage bitte wiederholen?"
+          ]
+        },
+        {
+          "id": "p2",
+          "type": "speaking",
+          "situations": [
+            "plan",
+            "time",
+            "way"
+          ],
+          "instructions": "Sprechen, Aufgabe 2: Gemeinsam etwas planen.",
+          "prompt": "Sie möchten am Wochenende mit Ihrer Gesprächspartnerin einen Ausflug machen. Planen Sie den Ausflug zusammen. Machen Sie Vorschläge und antworten Sie auf ihre Vorschläge.",
+          "points": [
+            "Wohin?",
+            "Wann?",
+            "Wie reisen?",
+            "Was mitnehmen?",
+            "Noch etwas?"
+          ],
+          "partner": {
+            "lines": [
+              {
+                "question": "Am Wochenende haben wir beide frei. Machen wir einen Ausflug? Wohin möchtest du fahren?",
+                "reply": "Gute Idee! Ich möchte gern an den Neusiedler See fahren. Dort können wir schwimmen. Und du?"
+              },
+              {
+                "question": "Oh ja, das gefällt mir. Fahren wir am Samstag oder am Sonntag?",
+                "reply": "Am Samstag muss ich leider arbeiten. Geht es bei dir am Sonntag um neun Uhr?"
+              },
+              {
+                "question": "Ja, das passt gut. Nehmen wir den Zug? Ich habe kein Auto.",
+                "reply": "Der Zug ist gut, aber dann möchte ich mein Fahrrad mitnehmen. Vom Bahnhof ist es ein bisschen weit zum See."
+              },
+              {
+                "question": "Dann nehme ich mein Rad auch mit. Und was sollen wir zum Essen einpacken?",
+                "reply": "Ich mache einen Nudelsalat. Kannst du bitte Obst und etwas zum Trinken mitbringen?"
+              },
+              {
+                "question": "Mache ich gern. Brauchen wir noch etwas?",
+                "reply": "Ja, Sonnencreme und Handtücher. Und wenn es regnet, gehen wir ins Museum. Dann treffen wir uns am Sonntag um neun am Bahnhof!"
+              }
+            ]
+          },
+          "phrases": [
+            "Wollen wir ...?",
+            "Ich schlage vor, wir fahren nach ...",
+            "Das ist eine gute Idee.",
+            "Das finde ich nicht so gut, weil ...",
+            "Geht es bei dir am ...?",
+            "Und wenn es regnet?"
+          ]
+        }
+      ]
+    }
+  }
+}

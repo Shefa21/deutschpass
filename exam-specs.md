@@ -1,6 +1,6 @@
 # Exam specifications: Goethe and ÖSD, A1 to B2
 
-Checked 24 December 2026. This page is for people; the app reads the same rules from
+Checked 25 December 2026. This page is for people; the app reads the same rules from
 [`src/data/specs.json`](src/data/specs.json). If you change a rule, change both and run
 `node scripts/validate-exams.mjs`.
 
@@ -17,11 +17,14 @@ preparation time, and ÖSD's pass mark is **not** 60% at every level.
 | ÖSD A1 | written 38 of 75 **and** oral 12 of 25 | Lesen 6/30, Hören 6/30, Schreiben 4/15 | [O1] [O2] |
 | ÖSD A2 | written 35 of 70 **and** oral 10 of 20 | Lesen 5/25, Hören 6/30, Schreiben 3/15 | [O3] [O4] |
 | ÖSD B1 | 60 of 100 in **each** module | n/a | [O5] [O6] |
+| ÖSD B1 Österreich (ZDÖ B1) | written 135 of 225 **and** oral 45 of 75 | none | [O11] [O12] |
 | ÖSD B2 | written 42 of 70 **and** oral 18 of 30 | Lesen 10/20, Hören 10/20, Schreiben 15/30 | [O7] [O8] |
 
 - **Goethe A1 and A2 are not modular.** Only B1 and above have independent modules.
 - **ÖSD A1, A2 and B2 have two modules**, written and oral. Within the written module, parts
   compensate for each other, but missing any floor fails the whole written module.
+- **ÖSD B1 Österreich is a different exam.** "ÖSD Zertifikat Deutsch Österreich B1" (ZDÖ B1) is not the
+  joint B1: other tasks, other points, and two modules (written, oral) instead of four. Age 16 and over.
 - **B1 is a joint exam** by Goethe-Institut, ÖSD and the University of Fribourg, so both
   bodies share one format.
 
@@ -34,6 +37,7 @@ Minutes. Hören and Sprechen times are approximate in the regulations.
 | Goethe A1 | 25 | 20 | 20 | 15, group | **0** | no |
 | Goethe A2 | 30 | 30 | 30 | 15, pair | 0 | no |
 | B1 (both) | 65 | 40 | 60 | 15, pair | 15 | no |
+| ÖSD B1 Österreich | 90 (with Sprachbausteine) | 30 | 40 | 15, pair or individual | 10 | no |
 | Goethe B2 | 65 | 40 | 75 | 15, pair | 15 | not confirmed |
 | ÖSD A1 | 25 | 10 | 20 | 10, individual | 10 | no |
 | ÖSD A2 | 30 | 15 | 30 | 10, pair or individual | 10 | no |
@@ -41,6 +45,29 @@ Minutes. Hören and Sprechen times are approximate in the regulations.
 
 Goethe A1: the app runs Lesen and Schreiben on one shared 45-minute clock in a full mock (`shared` in
 `specs.json`); the 25 and 20 minutes above are the recommended split and the single-module limits.
+
+### Order and breaks
+
+| Exam | Recommended order | Breaks in the rules |
+|---|---|---|
+| Goethe A1 | Hören, Lesen, Schreiben, Sprechen | none between the written parts |
+| Goethe A2 | Lesen, Hören, Schreiben, Sprechen | not stated; the app says to ask the centre |
+| B1 (both), Goethe B2 | Lesen, Hören, Schreiben, Sprechen | at least 15 minutes between written modules |
+| ÖSD A1, A2 | Lesen, Hören, Schreiben, Sprechen | an optional short one after Hören |
+| ÖSD B1 Österreich | Lesen, Hören, Schreiben, Sprechen | about 15 minutes after Hören, recommended |
+| ÖSD B2 | Lesen, Hören, Schreiben, Sprechen | at least 15 minutes after Hören |
+
+### Grades (ÖSD)
+
+Points from which each grade starts: written / oral / total.
+
+| Exam | Sehr gut | Gut | Befriedigend | Bestanden |
+|---|---|---|---|---|
+| ÖSD A2 | 62 / 18 / 80 | 50 / 15 / 64 | n/a | 35 / 10 / 45 |
+| ÖSD B1 Österreich | 203 / 67.5 / 270 | 180 / 60 / 240 | 158 / 52.5 / 210 | 135 / 45 / 180 ("Ausreichend") |
+| ÖSD B2 | 62 / 27 / 88 | 53 / 23 / 75 | n/a | 42 / 18 / 60 |
+
+Both exams must be passed. A total above the pass mark does not make up for a failed one.
 
 ## Part by part
 
@@ -66,6 +93,9 @@ Goethe A1: the app runs Lesen and Schreiben on one shared 45-minute clock in a f
 | Schreiben 1 / 2 | Text message, 20–30 words / semi-formal email, 30–40 words | 10 points each | |
 | Sprechen 1 / 2 / 3 | Questions / talk about yourself / plan together | 4 / 8 / 8 points, plus 5 for pronunciation | |
 
+The two official practice papers in `references/` agree on every line above. Speaking has no
+preparation time. In Lesen 4 one person has no advert.
+
 ### B1, both bodies (Lesen and Hören: 30 items × 3.33)
 
 | Part | Task | Items | Official minutes |
@@ -75,9 +105,32 @@ Goethe A1: the app runs Lesen and Schreiben on one shared 45-minute clock in a f
 | Lesen 3 | Match 10 ads; one situation has no match | 7 | 10 |
 | Lesen 4 | Ja-Nein: is this person for it? | 7 | 15 |
 | Lesen 5 | a-b-c on house rules or similar | 4 | 10 |
-| Hören 1–4 | 30 items in total; split and plays not confirmed | 30 | |
-| Schreiben 1 / 2 / 3 | Email, 80 words / opinion, 80 / formal email, 40 | 40 / 40 / 20 points | 20 / 25 / 15 |
-| Sprechen 1 / 2 / 3 | Plan together / present a topic / feedback and questions | 28 / 40 / 16 points, plus 16 for pronunciation | 3 / 3 / 2 |
+| Hören 1 | Five short texts, each one Richtig-Falsch and one a-b-c. Played **twice** | 10 | |
+| Hören 2 | a-b-c on a guided tour or talk. Played once, 60 seconds to read | 5 | |
+| Hören 3 | Richtig-Falsch on an informal conversation. Played once, 60 seconds to read | 7 | |
+| Hören 4 | Radio discussion, "Wer sagt was?": presenter and two guests. Played **twice**, 60 seconds to read | 8 | |
+| Schreiben 1 / 2 / 3 | Email to a friend with 3 points, about 80 words / opinion in an online guestbook, about 80 / formal email, about 40 | 40 / 40 / 20 points | 20 / 25 / 15 |
+| Sprechen 1 / 2 / 3 | Plan something together (4 points) / present one of two topics on 5 slides / give feedback, ask and answer a question | 28 / 40 / 16 points, plus 16 for pronunciation | 3 / 3 / 2 |
+
+Hören takes about 40 minutes, 5 of them for copying the answers. The 15 minutes of preparation are
+done alone, with notes; the notes may be used but not read out.
+
+### ÖSD B1 Österreich (ZDÖ B1)
+
+| Part | Task | Items | Plays | Points |
+|---|---|---|---|---|
+| Lesen 1 | Match 5 texts to 10 headings (20 min) | 5 | | 25 |
+| Lesen 2 | a-b-c on an article (35 min) | 5 | | 25 |
+| Lesen 3 | Match 10 situations to 12 adverts; some have none (15 min) | 10 | | 25 |
+| Sprachbausteine 1 | Email with gaps, a-b-c (10 min) | 10 | | 15 |
+| Sprachbausteine 2 | Letter with gaps, 15 words to choose from (10 min) | 10 | | 15 |
+| Hören 1 | Five people on one topic, Richtig-Falsch | 5 | 1 | 25 |
+| Hören 2 | Radio interview, Richtig-Falsch | 10 | 2 | 25 |
+| Hören 3 | Five short announcements, Richtig-Falsch | 5 | 2 | 25 |
+| Schreiben | One email: choose A (personal) or B (semi-formal). Four points, greeting, introduction, ending. No word count is given | | | 45 (15 × 3) |
+| Sprechen 1–3 | Get to know each other / talk about a topic from three short statements / solve a task together | | | 75 (30 × 2.5) |
+
+Written: 105 + 75 + 45 = 225. The two modules can be taken and repeated separately.
 
 ### Goethe B2 (Lesen and Hören: 30 items × 3.33)
 
@@ -118,9 +171,15 @@ discussion). The split of items is **not confirmed** and is left empty.
 | Lesen 2 | Match 5 texts to 10 headings | 5 | 5 |
 | Lesen 3 | Restore the cut-off right margin, up to 3 letters each | 20 | 5, table |
 | Lesen 4 | One missing word per gap | 10 | 5, table |
-| Hören 1–2 | 40 items in total; split, plays and table not confirmed | 40 | 20 |
-| Schreiben 1 / 2 | Complaint email / opinion, about 120 words each | | 15 each |
-| Sprechen 1–3 | Get to know someone / picture / exchange of views | | 30 in total |
+| Hören 1 | Radio programme in 4 sections, Richtig-Falsch. Played **twice**, 90 seconds to read. All answers the same scores 0 | 10 | 10 |
+| Hören 2 | Conversation comparing three offers. Played once, 90 seconds to read. A table of 10 rows: 5 to write, 5 to tick | 30 cells | 10, table |
+| Schreiben 1 | Letter of complaint that uses all the notes on an advert, about 120 words | | 15 |
+| Schreiben 2 | Choose A (react to three opinions) or B (a text on a headline), about 120 words | | 15 |
+| Sprechen 1–3 | Get to know someone and give advice / choose 1 of 3 pictures, describe and interpret it / exchange of views in a role; about 5 minutes each | | 30 in total |
+
+Hören 2 is first counted in measuring points: a written cell is worth 1, a ticked cell 2 (no error),
+1 (one error) or 0. The most is 45, and the official table turns that into 0 to 10 points
+(43–45 = 10, 24–28 = 5; the whole table is in `specs.json`).
 
 ## Marking criteria
 
@@ -130,7 +189,24 @@ discussion). The split of items is **not confirmed** and is left empty.
 | Goethe A2 | Aufgabenerfüllung and Sprache, 5 each per task. Under 50% of the word count, or 0 for the task, scores 0 | Aufgabenerfüllung and Sprache per part, plus Aussprache |
 | ÖSD A1 [O9] [O10] | Task (0, −1, −2, or off topic: everything 0), text type 1, coherence 1, vocabulary 4, accuracy 4. 20–24 words lose 1 point, 15–19 lose 2, under 15 scores 0 | One sheet for all tasks: tasks 1–3 4 each, vocabulary 5, pronunciation and fluency 4, accuracy 4 |
 | ÖSD A2 | Task (+1 to −2), text type 2, coherence 2, vocabulary 5, accuracy 5. Under 40 words loses 1 to 3 points; under 26 scores 0 | Task 1: 3, task 2: 3, vocabulary 5, pronunciation and fluency 4, accuracy 5 |
-| All others | point totals known, criteria not confirmed | point totals known, criteria not confirmed |
+| B1 (both) | Tables below. 0 for Erfüllung makes the whole task 0 | Tables below, plus Aussprache 16 for the module |
+| ÖSD B1 Österreich [O13] [O14] | Task (0 to −4), text type 3, coherence 2, vocabulary 5, accuracy 5; total × 3. Off topic, or 0 in one of the last four: everything 0 | One sheet: task 1 3, task 2 4, task 3 4, vocabulary 7, clarity 5, accuracy 7; total × 2.5 |
+| ÖSD B2 [O15] [O16] | Task (0 to −3), then for text 1 / 2: text type 3 / 2, coherence 2 / 3, vocabulary 5, accuracy 5. Off topic, or 0 in one of the last four: 0. Under half the words scores 0 for text 2 only | One sheet: tasks 1–3 3 each, vocabulary 7, clarity 7, accuracy 7. 0 in one of the last three fails the oral exam |
+| Goethe B2 | point totals known, criteria not confirmed | point totals known, criteria not confirmed |
+
+### B1 (Goethe and ÖSD), points per criterion
+
+| Task | Erfüllung | Kohärenz / Interaktion | Wortschatz | Strukturen | Total |
+|---|---|---|---|---|---|
+| Schreiben 1 and 2 | 10 / 7.5 / 5 / 2.5 / 0 | 10 / 7.5 / 5 / 2.5 / 0 | 10 / 7.5 / 5 / 2.5 / 0 | 10 / 7.5 / 5 / 2.5 / 0 | 40 each |
+| Schreiben 3 | 4 / 3 / 2 / 1 / 0 | 4 / 3 / 2 / 1 / 0 | 6 / 4.5 / 3 / 1.5 / 0 | 6 / 4.5 / 3 / 1.5 / 0 | 20 |
+| Sprechen 1 | 8 / 6 / 4 / 2 / 0 | 4 / 3 / 2 / 1 / 0 | 8 / 6 / 4 / 2 / 0 | 8 / 6 / 4 / 2 / 0 | 28 |
+| Sprechen 2 | 12 / 9 / 6 / 3 / 0 | 4 / 3 / 2 / 1 / 0 | 12 / 9 / 6 / 3 / 0 | 12 / 9 / 6 / 3 / 0 | 40 |
+| Sprechen 3 | 16 / 12 / 8 / 4 / 0 | | | | 16 |
+| Aussprache, whole module | 16 / 12 / 8 / 4 / 0 | | | | 16 |
+
+Each step stands for A to E. For Erfüllung in Schreiben, A means all content points done well in content
+and length, and E means under half the words or off topic.
 
 ## Language
 
@@ -148,12 +224,26 @@ anything on this list affects it.
 
 | Exam | Missing |
 |---|---|
-| B1 (both) | Hören split and plays; Schreiben and Sprechen criteria |
-| Goethe B2 | Item split in all modules; dictionary rule |
-| ÖSD B2 | Hören tasks; Schreiben and Sprechen criteria |
+| Goethe B2 | Item split in all modules; marking criteria; dictionary rule |
+| Goethe A2 | Whether there are breaks |
 
-Rules complete for a full mock: **Goethe A1**, **Goethe A2**, **ÖSD A1** and **ÖSD A2**. Goethe A1,
-Goethe A2 and ÖSD A1 also have a model test.
+Every other exam here has complete rules **and** a model test: Goethe A1, A2 and B1, and ÖSD A1, A2,
+B1, B1 Österreich and B2. Goethe B1 and ÖSD B1 share one test, because it is the same paper.
+
+## C1 and C2, for later
+
+From the ÖSD practice papers. The app has no C levels yet, so these rules are only written down here.
+
+| | ÖSD C1 | ÖSD C2 |
+|---|---|---|
+| Lesen | 90 min, 20 points: 4 tasks × 5 (task 4: 15 one-word gaps) | 90 min, 40 points: 4 tasks × 10 (task 3: find 10 wrong words; task 4: cut-off margin, 20 gaps) |
+| Hören | about 40 min, 20 points: a-b-c, 10 items, 2 min to read; notes, 10 items. Both play twice | about 40 min, 40 points: correct 5 statements (15); a-b-c, 10 items (13); summary with gaps, 10 items (12) |
+| Schreiben | 90 min, 15 + 15 points: formal reply; text of at least 250 words | 90 min, 18 + 22 points: formal letter; text of at least 250 words, A or B |
+| Sprechen | 15–20 min, 20 min to prepare, 30 points: phone call / discussion / short talk | 15–20 min, 20 min to prepare, 40 points: meeting / presentation of 5–10 min / discussion |
+| Minimum | 10 of 20 in Lesen and in Hören | 24 of 40 in Lesen and in Hören |
+
+Before building them: marking sheets for Schreiben and Sprechen, the pass marks of the current score
+sheets, and the Goethe C1 and C2 papers are still missing.
 
 ## Conflicts and app decisions
 
@@ -183,8 +273,8 @@ Goethe A2 and ÖSD A1 also have a model test.
 
 ## Reference papers
 
-`references/` holds Goethe A1, ÖSD A1 and ÖSD A2. It is git-ignored because the papers are
-copyrighted. Practice items must be original and only match format and difficulty.
+`references/` holds practice papers for Goethe A1, A2 (two) and B1, and ÖSD A1, A2, B1 Österreich, B2,
+C1 and C2. It is git-ignored because the papers are copyrighted. Practice items must be original and only match format and difficulty.
 
 [G1]: https://lansad.unistra.fr/websites/lge/LANSAD/CERTIFICATIONS/Cellule_de_certifications_en_langues/Durchfuehrungsbestimmungen_A1_Start_Deutsch_1.pdf
 [G2]: https://goethe.szczecin.pl/wp-content/uploads/2019/01/A2_Modellsatz_Erwachsene.pdf
@@ -199,3 +289,9 @@ copyrighted. Practice items must be original and only match format and difficult
 [O8]: https://www.osd.at/wp-content/uploads/2023/09/ZB2-Durchfuhrungsbestimmungen_10_2023.pdf
 [O9]: https://osd.at/wp-content/uploads/2025/04/ZA1-AW_SA_Ver.5.0_24_04_25.pdf
 [O10]: https://www.osd.at/wp-content/uploads/2025/05/ZA1-AW_MA_Ver.4.0_25_04_24.pdf
+[O11]: https://osd.at/wp-content/uploads/2026/08/ZDOe-B1-GB_Ver.2.0_05_06_26.pdf
+[O12]: https://www.osd.at/wp-content/uploads/2023/09/ZDO-B1-Durchfuhrungsbestimmungen_10_2023.pdf
+[O13]: https://www.osd.at/wp-content/uploads/2025/09/ZDO-B1-AW_s_Ver.4.0_WEB_13_08_25.pdf
+[O14]: https://www.osd.at/wp-content/uploads/2025/09/ZDO-B1-AW_m_Ver.4.0_WEB_13_08_25.pdf
+[O15]: https://osd.at/wp-content/uploads/2018/10/zb2_eq_fq_auswertungsbogen_schriftlich.pdf
+[O16]: https://osd.at/wp-content/uploads/2018/10/zb2_eq_fq_auswertungsbogen_muendlich.pdf

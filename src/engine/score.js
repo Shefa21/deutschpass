@@ -24,12 +24,40 @@
     return value === item.answer;
   }
 
+  /* The table of offers at ÖSD B2: 1 point for a written answer, 2 for boxes ticked
+     exactly right, 1 if at least half of the boxes are right. A row with every box
+     ticked, or none, brings nothing. */
+  function cells(p, answers) {
+    var sum = 0;
+    (p.rows || []).forEach(function (row) {
+      var line = p.items.filter(function (it) { return it.row === row.id; }), boxes = 0, ticked = 0, got = 0;
+      line.forEach(function (it) {
+        var v = given(answers, it.id);
+        if (!it.options) { if (correct(it, v)) got++; return; }
+        v = v || [];
+        boxes += it.options.length;
+        ticked += v.length;
+        var ok = it.options.filter(function (o) { return (v.indexOf(o.id) !== -1) === (it.answer.indexOf(o.id) !== -1); }).length;
+        got += ok === it.options.length ? 2 : ok * 2 >= it.options.length ? 1 : 0;
+      });
+      if (!boxes || (ticked && ticked < boxes)) sum += got;
+    });
+    return sum;
+  }
+
   /* Points for one part, following the rule's score kind. */
   function part(p, rule, answers) {
     var right = p.items.filter(function (it) { return correct(it, given(answers, it.id)); }).length;
     var s = rule.score, points, max;
     if (s.kind === 'table') {
       points = s.table[right];
+      max = s.table[s.table.length - 1];
+      /* ÖSD A2 Hören 1: too many ticks cost points. All ticks are kept under the part's id. */
+      var ticks = s.overSelect ? (given(answers, p.id) || []).length : 0;
+      if (ticks && ticks > s.overSelect.zeroAbove) points = 0;
+      else if (ticks && ticks === s.overSelect.deductAt) points = Math.max(0, points - s.overSelect.deduct);
+    } else if (s.kind === 'cells') {
+      points = s.table[cells(p, answers)];
       max = s.table[s.table.length - 1];
     } else if (s.kind === 'gridRow') {
       max = p.items.length * s.byErrors[0];
@@ -44,6 +72,9 @@
     } else {
       points = right * s.points;
       max = p.items.length * s.points;
+      /* ÖSD B2 Hören 1: the same answer everywhere is not an answer. */
+      var all = p.items.map(function (it) { return given(answers, it.id); });
+      if (s.zeroIfUniform && all[0] && all.every(function (v) { return v === all[0]; })) points = 0;
     }
     return { id: p.id, right: right, total: p.items.length, points: points, max: max };
   }
@@ -68,8 +99,9 @@
     rubric.criteria.forEach(function (c) {
       var v = get(c.id);
       if (v === 'fail' && c.canFail) fail = true;
-      /* Goethe A2: no points for the task means none for the language either. */
-      else if (v === 0 && c.id === rubric.zeroIfZero) fail = true;
+      /* Goethe: no points for the task means none for the language either.
+         ÖSD B1 Österreich and B2: 0 in one of several criteria fails the task. */
+      else if (v === 0 && [].concat(rubric.zeroIfZero || []).indexOf(c.id) !== -1) fail = true;
       else if (typeof v !== 'number') open = true;
       else points += v;
     });
@@ -185,7 +217,7 @@
 
   GG.Score = {
     words: words, length: length, rubricPoints: rubricPoints, band: band, overall: overall,
-    AUTO: AUTO, correct: correct, part: part, module: module,
+    AUTO: AUTO, correct: correct, cells: cells, part: part, module: module,
     verdicts: verdicts, mistakes: mistakes, segments: segments
   };
 })(window.GG);

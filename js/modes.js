@@ -917,6 +917,7 @@
       var c = card('task');
       var head = el('div', 'row gap wrap');
       head.appendChild(el('span', 'chip', t.l));
+      if (t.exam === 'oesd') head.appendChild(el('span', 'chip ghost', 'ÖSD'));
       head.appendChild(el('span', 'chip ghost', t.teil));
       if (t.words) head.appendChild(el('span', 'chip ghost', '≈ ' + t.words + ' Wörter'));
       c.appendChild(head);
@@ -1014,7 +1015,7 @@
         spoken: spoken ? [{ label: 'What you said', get: function () { return self.heard; }, set: function (v) { if (self.task === t) self.heard = v; } }] : null,
         request: function () {
           return {
-            type: t.skill.toLowerCase(), exam: 'goethe', level: t.l, part: (spoken ? 'p' : 's') + (t.teil.match(/\d/) || [''])[0],
+            type: t.skill.toLowerCase(), exam: t.exam || 'goethe', spec: t.spec, level: t.l, part: (spoken ? 'p' : 's') + (t.teil.match(/\d/) || [''])[0],
             prompt: t.teil + '\n' + t.task + '\n' + t.bullets.map(function (b) { return '- ' + b; }).join('\n') + (t.words ? '\nAbout ' + t.words + ' words.' : ''),
             userText: (spoken ? self.heard : self.draft(t)) || ''
           };
@@ -1123,7 +1124,8 @@
       var list = GG.byLevel(GG.data[cfg.data]);
       return list.length ? list : GG.data[cfg.data];
     },
-    idOf: function (it) { return cfg.id.charAt(0) + ':' + it.teil + ':' + it.l + ':' + it.fragen.length; },
+    /* Texts added later have a name of their own; the first ones keep their old key. */
+    idOf: function (it) { return cfg.id.charAt(0) + ':' + (it.id || it.teil + ':' + it.l + ':' + it.fragen.length); },
 
     next: function (again) {
       Speech.stop();

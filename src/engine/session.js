@@ -22,6 +22,24 @@
     return out;
   }
 
+  /* The rules a test follows. Most use their body and level; one that has a format of
+     its own at the same level (ÖSD B1 Österreich) names it in "spec". */
+  function specKey(test) { return test.spec || test.body + '-' + test.level.toLowerCase(); }
+  function specFor(specs, test) { return resolveSpec(specs, specKey(test)); }
+
+  /* Two writing tasks to choose from: the part with the chosen one filled in, or null
+     while nothing is chosen. Other parts come back unchanged. */
+  function variant(part, s) {
+    if (!part.variants) return part;
+    var id = ((s.picks || {})[part.id] || [])[0];
+    var v = part.variants.filter(function (x) { return x.id === id; })[0];
+    if (!v) return null;
+    var out = {}, k;
+    for (k in part) if (k !== 'variants') out[k] = part[k];
+    for (k in v) if (k !== 'id') out[k] = v[k];
+    return out;
+  }
+
   /* Goethe starts with Hören, ÖSD A1 with Lesen. */
   function order(spec) { return (spec && spec.order) || ORDER; }
 
@@ -155,13 +173,6 @@
     s.markAt = t;
   }
 
-  function isCorrect(item, value) {
-    if (Array.isArray(item.answer)) {
-      return item.answer.some(function (a) { return GG.answerMatches(value, a); });
-    }
-    return value === item.answer;
-  }
-
   function summarise(s, ctx, timedOut) {
     var m = moduleId(s), parts = testParts(s, ctx);
     var target = GG.Pacing.budgets(ctx.spec.modules[m], parts.map(function (p) { return p.id; }), ctx.rubrics);
@@ -172,7 +183,7 @@
           var a = s.answers[it.id];
           if (!a) return;
           answered++;
-          if (isCorrect(it, a.value)) right++;
+          if (GG.Score.correct(it, a.value)) right++;
         });
       } else if (s.answers[p.id]) {
         answered = 1;
@@ -274,7 +285,7 @@
 
   GG.Session = {
     timetable: timetable,
-    ORDER: ORDER, resolveSpec: resolveSpec, blockers: blockers, create: create,
+    ORDER: ORDER, resolveSpec: resolveSpec, specKey: specKey, specFor: specFor, variant: variant, blockers: blockers, create: create,
     moduleId: moduleId, block: block, blockMinutes: blockMinutes, goModule: goModule, start: start, begin: begin, account: account, pause: pause,
     resume: resume, goPart: goPart, answer: answer, submit: submit, next: next,
     remaining: remaining, tick: tick, play: play, refund: refund, prepSeconds: prepSeconds

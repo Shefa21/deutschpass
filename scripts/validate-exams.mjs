@@ -12,7 +12,7 @@ const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const EXAMS = join(ROOT, 'src/data/exams');
 const MODULES = ['lesen', 'hoeren', 'schreiben', 'sprechen'];
 const TYPES = ['true_false', 'yes_no', 'multiple_choice', 'matching', 'multi_select',
-  'grid_single', 'grid_multi', 'notes', 'form', 'gap_text', 'writing', 'speaking'];
+  'grid_single', 'grid_multi', 'notes', 'form', 'gap_text', 'mixed', 'offers', 'writing', 'speaking'];
 const SHARED_OPTIONS = ['matching', 'multi_select', 'grid_single', 'grid_multi'];
 // These belong in specs.json. A copy in a test file could silently disagree with it.
 const RULE_KEYS = ['minutes', 'prepMinutes', 'plays', 'pass', 'min', 'max', 'factor', 'score'];
@@ -30,12 +30,16 @@ export function resolveSpec(specs, key) {
   return { ...specs.exams[own.sameAs], ...own };
 }
 
+const baseKey = x => `${x.body}-${String(x.level).toLowerCase()}`;
+/** The rules a test follows: its own "spec", or its body and level. */
+export const specKey = test => test.spec ?? baseKey(test);
+
 /** Highest score a part can give, or null when the rule is not confirmed. */
 export function partMax(part, specs) {
   const s = part.score ?? {};
   switch (s.kind) {
     case 'perItem': return part.items * s.points;
-    case 'table': return s.table.at(-1);
+    case 'table': case 'cells': return s.table.at(-1);
     case 'gridRow': return part.items * s.byErrors[0];
     case 'rubric': return s.rubric ? specs.rubrics[s.rubric]?.max ?? null : s.max ?? null;
     case 'module': return 0; // scored once for the whole module
@@ -57,7 +61,8 @@ export function validateSpecs(specs) {
     const own = specs.exams[key];
     if (own.sameAs && !specs.exams[own.sameAs]) { err(key, `sameAs points to missing "${own.sameAs}"`); continue; }
     const exam = resolveSpec(specs, key);
-    if (key !== `${exam.body}-${exam.level.toLowerCase()}`) err(key, 'key does not match body and level');
+    // A second format at the same level adds a suffix: oesd-b1-at.
+    if (key !== baseKey(exam) && !key.startsWith(`${baseKey(exam)}-`)) err(key, 'key does not match body and level');
     for (const s of exam.sources) if (!specs.sources[s]) err(key, `unknown source "${s}"`);
 
     const gaps = list(exam.unverified);
@@ -95,6 +100,11 @@ export function validateSpecs(specs) {
         if (p.score?.kind === 'table') {
           const t = p.score.table;
           if (t.length !== p.items + 1) err(pa, `table needs ${p.items + 1} entries (0 to ${p.items} correct), has ${t.length}`);
+          if (t.some((v, i) => i && v < t[i - 1])) err(pa, 'table goes down as answers go up');
+        }
+        if (p.score?.kind === 'cells') {
+          const t = p.score.table, want = p.items - p.ticks + 2 * p.ticks + 1;
+          if (t.length !== want) err(pa, `table needs ${want} entries, has ${t.length}`);
           if (t.some((v, i) => i && v < t[i - 1])) err(pa, 'table goes down as answers go up');
         }
         const max = partMax(p, specs);
@@ -149,8 +159,13 @@ export function validateExam(test, specs, fileName) {
   for (const k of ['id', 'title', 'body', 'level']) if (!filled(test[k])) err('test', `"${k}" is missing`);
   if (fileName && test.id && `${test.id}.json` !== fileName) err('test', `file must be named ${test.id}.json`);
 
-  const spec = resolveSpec(specs, `${test.body}-${String(test.level).toLowerCase()}`);
-  if (!spec) { err('test', `no rules for body "${test.body}" at level "${test.level}"`); return done([]); }
+  const spec = resolveSpec(specs, specKey(test));
+  if (!spec) { err('test', `no rules for "${specKey(test)}"`); return done([]); }
+  if (test.spec && (spec.body !== test.body || spec.level !== test.level || !filled(test.name))) err('test', 'a test with its own "spec" needs the same body and level, and a "name"');
+  // One paper, two certificates: the app offers the same test under the other body too.
+  if (test.joint && (!filled(test.joint.id) || !filled(test.joint.title) || specs.exams[baseKey({ ...test, ...test.joint })]?.sameAs !== specKey(test))) {
+    err('test', '"joint" needs an "id", a "title" and a body whose rules are the same as this one');
+  }
   if (!isObj(test.modules)) { err('test', '"modules" is missing'); return done([]); }
 
   const seen = new Set();
@@ -188,7 +203,7 @@ export function validateExam(test, specs, fileName) {
     if (!TYPES.includes(part.type)) return err(at, `unknown type "${part.type}"`);
     if (rule && part.type !== rule.type) return err(at, `type must be ${rule.type}, found ${part.type}`);
     if (!filled(part.instructions)) err(at, '"instructions" is missing');
-    if (part.type === 'writing' || part.type === 'speaking') return checkTask(part, at, m);
+    if (part.type === 'writing' || part.type === 'speaking') return checkTask(part, at, m, rule);
     if (part.type === 'matching' && rule && !!part.noneOption !== !!rule.noneOption) err(at, `"noneOption" must be ${!!rule.noneOption}`);
 
     // Everything evidence can quote: reading texts, transcripts, and the ads or headings themselves.
@@ -212,6 +227,7 @@ export function validateExam(test, specs, fileName) {
       if (m === 'lesen') for (const o of list(part.options)) if (filled(o?.text)) texts.set(o.id, squash(o.text));
     }
     if (!texts.size) err(at, '"texts" is missing or empty');
+    const gaps = [...texts.values()].flatMap(t => [...t.matchAll(/\{([\w-]+)\}/g)].map(x => x[1]));
 
     const items = list(part.items);
     if (!items.length) return err(at, '"items" is missing or empty');
@@ -223,11 +239,27 @@ export function validateExam(test, specs, fileName) {
       if (!isObj(item)) { err(at, 'every item must be an object'); continue; }
       claim(item.id, ia);
       noRuleKeys(item, ia);
-      if (part.type !== 'multi_select' && !filled(item.prompt)) err(ia, '"prompt" is missing');
+      if (!filled(item.prompt)) err(ia, '"prompt" is missing');
       checkAnswer(item, part, rule, options, used, ia);
-      checkFeedback(item, m, texts, ia);
+      checkFeedback(item, m, texts, ia, gaps.length > 0 || part.type === 'offers');
     }
+    if ((gaps.length || part.type === 'gap_text') && gaps.join() !== items.map(i => i?.id).join()) err(at, 'the gaps {id} in the text must be the items, in the same order');
+    if (part.type === 'offers') checkOffers(part, items, rule, at);
     if (part.type === 'form') checkForm(part, items, at);
+  }
+
+  // Rows by columns; every cell is one item, and a row is either written or ticked.
+  function checkOffers(part, items, rule, at) {
+    const rows = list(part.rows), columns = list(part.columns);
+    if (rows.some(r => !filled(r?.id) || !filled(r?.label)) || columns.some(c => !filled(c?.id) || !filled(c?.text))) err(at, 'rows need "id" and "label", columns "id" and "text"');
+    const want = rows.flatMap(r => columns.map(c => `${r.id}/${c.id}`)).join(' '), got = items.map(i => `${i?.row}/${i?.col}`).join(' ');
+    if (!rows.length || want !== got) err(at, 'items must fill the table row by row');
+    if (rule && items.filter(i => i?.options).length !== rule.ticks) err(at, `needs ${rule.ticks} cells with boxes`);
+    for (const r of rows) {
+      const ticks = items.filter(i => i?.row === r.id && i.options);
+      const boxes = ticks.reduce((n, i) => n + i.options.length, 0), on = ticks.reduce((n, i) => n + list(i.answer).length, 0);
+      if (ticks.length && (!on || on === boxes)) err(at, `row "${r.id}" cannot have every box or no box as the answer; it would score 0`);
+    }
   }
 
   // The form shows filled-in rows and gaps together; every gap must appear once.
@@ -261,12 +293,19 @@ export function validateExam(test, specs, fileName) {
       case 'true_false': return oneOf(['richtig', 'falsch']);
       case 'yes_no': return oneOf(['ja', 'nein']);
       case 'multiple_choice': return oneOf([...checkOptions(item.options, at, rule?.options)]);
+      case 'mixed': return oneOf(item.options ? [...checkOptions(item.options, at, rule?.options)] : ['richtig', 'falsch']);
+      case 'offers': {
+        if (!item.options) break;
+        const ids = checkOptions(item.options, at, rule?.options);
+        if (!Array.isArray(a) || a.some(x => !ids.has(x)) || new Set(a).size !== a.length) err(at, 'answer must be a list of different option ids');
+        return;
+      }
       case 'grid_single': return oneOf([...options]);
       case 'matching':
       case 'multi_select': {
         const none = part.type === 'matching' && rule?.noneOption;
         oneOf(none ? [...options, 'none'] : [...options]);
-        if (used.has(a)) err(at, `"${a}" is already the answer to another item`);
+        if (used.has(a) && !(rule?.reuse || a === 'none')) err(at, `"${a}" is already the answer to another item`);
         used.add(a);
         return;
       }
@@ -275,14 +314,16 @@ export function validateExam(test, specs, fileName) {
           err(at, 'answer must be a list of different option ids');
         } else if (a.length === options.size) err(at, 'answer cannot be every option; that row always scores 0');
         return;
-      default: // notes, form, gap_text: accepted spellings, or a tick-box inside a form
+      case 'form':
         if (item.options) return oneOf([...checkOptions(item.options, at)]);
-        if (!Array.isArray(a) || !a.length || !a.every(filled)) err(at, 'answer must be a list of accepted answers');
     }
+    // notes, form, gap_text, offers: accepted spellings
+    if (!Array.isArray(a) || !a.length || !a.every(filled)) err(at, 'answer must be a list of accepted answers');
   }
 
-  function checkFeedback(item, m, texts, at) {
-    const required = m === 'lesen' || m === 'hoeren';
+  // loose: a gap has no sentence to quote, and a table cell explains itself.
+  function checkFeedback(item, m, texts, at, loose) {
+    const required = !loose && (m === 'lesen' || m === 'hoeren');
     const quotes = [item.evidence ?? []].flat();
     if (item.textId !== undefined && !texts.has(item.textId)) err(at, `textId "${item.textId}" does not exist in this part`);
     if (required && !quotes.length) err(at, '"evidence" is missing');
@@ -328,7 +369,16 @@ export function validateExam(test, specs, fileName) {
     }
   }
 
-  function checkTask(part, at, m) {
+  function checkTask(part, at, m, rule) {
+    if (list(part.variants).length !== (rule?.variants ?? 0)) return err(at, `needs ${rule?.variants ?? 0} "variants"`);
+    if (part.variants) {
+      for (const v of part.variants) {
+        claim(v?.id, `${at} variant`);
+        if (!filled(v?.title)) err(`${at} variant ${v?.id}`, '"title" is missing');
+        checkTask({ ...part, ...v, variants: undefined }, `${at} variant ${v?.id}`, m);
+      }
+      return;
+    }
     for (const t of list(part.texts)) {
       claim(t?.id, `${at} text`);
       if (!filled(t?.body)) err(`${at} text ${t?.id}`, '"body" is missing');

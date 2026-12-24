@@ -55,6 +55,42 @@ GG.data.hoeren = [
   {q:"Warum fährt der Fahrer so früh?",opts:["wegen des Verkehrs","wegen einer Besprechung","weil er es so gewohnt ist"],a:"wegen einer Besprechung",why:"\"ich habe eine Besprechung\"."}
  ]},
 
+{l:"A2",id:"a2-durchsagen",teil:"Teil 1",typ:"Multiple Choice",sprecher:"Durchsagen und Nachrichten",
+ text:"Erste Durchsage: Liebe Fahrgäste, die Linie 7 fährt heute nur bis zum Rathaus. Möchten Sie weiter zum Zoo? Dann steigen Sie bitte am Rathaus in den Bus um. — Zweite Nachricht: Hallo Mama, ich bin es, Felix. Ich komme heute später, wir haben noch Training. Du musst mich nicht abholen, der Vater von Jan bringt mich nach Hause. — Dritte Nachricht: Guten Tag, Herr Costa, hier ist die Buchhandlung am Dom. Ihr Kochbuch ist da. Wir haben heute bis 19 Uhr offen, morgen, am Samstag, nur bis 14 Uhr.",
+ fragen:[
+  {q:"Wie kommt man heute zum Zoo?",opts:["mit der Linie 7", "mit dem Bus ab Rathaus", "zu Fuß ab Rathaus"],a:"mit dem Bus ab Rathaus",why:"\"steigen Sie bitte am Rathaus in den Bus um\"."},
+  {q:"Wie kommt Felix nach Hause?",opts:["Seine Mutter holt ihn ab.", "Er fährt mit dem Bus.", "Der Vater von einem Freund fährt ihn."],a:"Der Vater von einem Freund fährt ihn.",why:"\"der Vater von Jan bringt mich nach Hause\"."},
+  {q:"Bis wann ist die Buchhandlung am Samstag geöffnet?",opts:["bis 14 Uhr", "bis 18 Uhr", "bis 19 Uhr"],a:"bis 14 Uhr",why:"Bis 19 Uhr gilt nur für heute, morgen ist Samstag."}
+ ]},
+
+{l:"A2",id:"a2-ferienwoche",teil:"Teil 2",typ:"Zuordnung",sprecher:"Gespräch: Was macht Lina in der Ferienwoche?",
+ text:"Lina, was machst du denn in deiner Ferienwoche? — Ganz viel! Am Montag gehe ich mit meiner Schwester schwimmen. — Bei dem Wetter? — Im Hallenbad natürlich. Und am Dienstag wollte ich eigentlich ins Museum, aber da ist es geschlossen. Also räume ich endlich meinen Keller auf. — Oh je. Und am Mittwoch? — Da kommt meine Oma, und wir backen zusammen Brot. — Schön! Gehen wir am Donnerstag ins Kino? — Donnerstag geht nicht, da bin ich den ganzen Tag im Garten von meinen Eltern und helfe. Aber am Freitag habe ich Zeit fürs Kino! — Super, dann am Freitag um acht.",
+ fragen:[
+  {q:"Was macht Lina am Montag?",opts:["schwimmen", "ins Museum gehen", "im Garten arbeiten", "backen"],a:"schwimmen",why:"\"mit meiner Schwester schwimmen\", im Hallenbad."},
+  {q:"Was macht Lina am Dienstag?",opts:["ins Museum gehen", "aufräumen", "ins Kino gehen", "schwimmen"],a:"aufräumen",why:"Das Museum ist geschlossen: \"Also räume ich endlich meinen Keller auf.\""},
+  {q:"Was macht Lina am Mittwoch?",opts:["im Garten arbeiten", "aufräumen", "backen", "einkaufen"],a:"backen",why:"\"wir backen zusammen Brot\"."},
+  {q:"Was macht Lina am Donnerstag?",opts:["ins Kino gehen", "im Garten arbeiten", "backen", "ins Museum gehen"],a:"im Garten arbeiten",why:"Kino ist nur der Vorschlag. Am Donnerstag hilft sie im Garten."},
+  {q:"Was macht Lina am Freitag?",opts:["ins Kino gehen", "schwimmen", "aufräumen", "Oma besuchen"],a:"ins Kino gehen",why:"\"am Freitag habe ich Zeit fürs Kino\"."}
+ ]},
+
+{l:"A2",id:"a2-kurze-gespraeche",teil:"Teil 3",typ:"Multiple Choice",sprecher:"Drei kurze Gespräche",
+ text:"Erstes Gespräch: Entschuldigung, haben Sie diese Bluse auch in Blau? — In Blau leider nicht mehr, nur noch in Grün und Weiß. — Hm, weiße habe ich schon so viele. Dann nehme ich die grüne. — Zweites Gespräch: Was möchten Sie trinken? — Ich nehme einen Tee, bitte. — Tut mir leid, die Maschine für heißes Wasser ist kaputt. Kaffee geht aber. — Nein, danke, dann lieber einen Apfelsaft. — Drittes Gespräch: Wann beginnt denn der Film? — Um Viertel vor neun. — Und wann treffen wir uns? — Eine halbe Stunde vorher vor dem Kino. — Also um Viertel nach acht. Gut!",
+ fragen:[
+  {q:"Welche Bluse kauft die Frau?",opts:["die blaue", "die grüne", "die weiße"],a:"die grüne",why:"Blau gibt es nicht mehr, weiße hat sie schon: \"Dann nehme ich die grüne.\""},
+  {q:"Was trinkt der Gast?",opts:["Tee", "Kaffee", "Apfelsaft"],a:"Apfelsaft",why:"Tee gibt es nicht, Kaffee möchte er nicht."},
+  {q:"Wann treffen sich die zwei?",opts:["um 20:15 Uhr", "um 20:45 Uhr", "um 21:15 Uhr"],a:"um 20:15 Uhr",why:"Der Film beginnt um 20:45 Uhr, sie treffen sich eine halbe Stunde vorher."}
+ ]},
+
+{l:"A2",id:"a2-busfahrerin",teil:"Teil 4",typ:"Richtig / Falsch",sprecher:"Radiointerview mit einer Busfahrerin",
+ text:"Moderator: Heute spreche ich mit Svenja Brandt. Sie fährt einen Linienbus in Rostock. Frau Brandt, wollten Sie das schon als Kind werden? — Svenja Brandt: Nein, gar nicht. Ich habe zuerst als Friseurin gearbeitet. Aber ich hatte Probleme mit dem Rücken vom vielen Stehen. — Moderator: War die Ausbildung schwer? — Svenja Brandt: Die Prüfung war nicht leicht, beim ersten Mal habe ich sie nicht geschafft. Beim zweiten Mal ging es dann. — Moderator: Was gefällt Ihnen an der Arbeit? — Svenja Brandt: Die Menschen! Manche Fahrgäste kenne ich seit Jahren. Eine alte Dame bringt mir jeden Freitag ein Stück Kuchen mit. — Moderator: Und was mögen Sie nicht? — Svenja Brandt: Wenn ich am Wochenende arbeiten muss. Mein Sohn ist acht und möchte dann mit mir spielen.",
+ fragen:[
+  {q:"Svenja Brandt wollte schon immer Busfahrerin werden.",opts:["Richtig", "Falsch"],a:"Falsch",why:"\"Nein, gar nicht.\" Sie war zuerst Friseurin."},
+  {q:"Sie hat den Beruf wegen ihrer Gesundheit gewechselt.",opts:["Richtig", "Falsch"],a:"Richtig",why:"\"Probleme mit dem Rücken vom vielen Stehen\"."},
+  {q:"Sie hat die Prüfung sofort geschafft.",opts:["Richtig", "Falsch"],a:"Falsch",why:"Erst beim zweiten Mal."},
+  {q:"Sie mag den Kontakt mit den Fahrgästen.",opts:["Richtig", "Falsch"],a:"Richtig",why:"\"Die Menschen! Manche Fahrgäste kenne ich seit Jahren.\""},
+  {q:"Sie hat jedes Wochenende frei.",opts:["Richtig", "Falsch"],a:"Falsch",why:"Manchmal muss sie am Wochenende arbeiten, und das mag sie nicht."}
+ ]},
+
 /* ========================= B1 ========================================== */
 {l:"B1",teil:"Teil 1",typ:"Richtig / Falsch",sprecher:"Ansage eines Veranstalters",
  text:"Herzlich willkommen zum Stadtlauf. Bevor es losgeht, noch ein paar organisatorische Hinweise. Die Startnummern holen Sie bitte bis spätestens neun Uhr dreißig am weißen Zelt neben dem Rathaus ab, nicht am Start selbst. Wer später kommt, kann leider nicht mehr starten. Ihre Taschen können Sie kostenlos im Bürgerhaus abgeben; bitte nehmen Sie Wertsachen aber mit. Auf der Strecke gibt es drei Wasserstationen, die erste nach fünf Kilometern. Und noch ein Hinweis für die Angehörigen: Der Zielbereich ist in diesem Jahr nur mit Ticket zugänglich, weil es im letzten Jahr zu voll geworden ist.",
@@ -84,6 +120,44 @@ GG.data.hoeren = [
   {q:"Er zieht in die Nähe der Arbeit um.",opts:["Richtig","Falsch"],a:"Falsch",why:"Wegen der hohen Mieten bleibt er vorerst wohnen, wo er ist."},
   {q:"Die Kollegen sind besser als erwartet.",opts:["Richtig","Falsch"],a:"Richtig",why:"\"Die sind wirklich nett, das war die positive Überraschung.\""},
   {q:"Er darf künftig zwei Tage pro Woche im Homeoffice arbeiten.",opts:["Richtig","Falsch"],a:"Richtig",why:"Das Angebot des Chefs; er nimmt es ab nächstem Monat an, hätte aber lieber drei Tage."}
+ ]},
+
+{l:"B1",id:"b1-ansagen",teil:"Teil 1",typ:"Multiple Choice",sprecher:"Drei kurze Ansagen",
+ text:"Erste Nachricht: Guten Tag, Frau Albrecht, hier ist die Autowerkstatt Krüger. Ihr Wagen ist fertig, es war zum Glück nur die Batterie. Sie können ihn heute bis achtzehn Uhr abholen. Bringen Sie bitte das alte Ersatzauto vollgetankt zurück. — Zweite Meldung: Und nun der Verkehr: Auf der A7 zwischen Göttingen und Kassel ist nach einem Unfall nur eine Spur frei. Sie brauchen dort etwa vierzig Minuten länger. Die Polizei bittet Sie, nicht auf die Landstraße auszuweichen, denn auch dort steht der Verkehr bereits. — Dritte Ansage: Willkommen beim Theater am Wall. Die Vorstellung am Samstag ist ausverkauft. Für Sonntag gibt es noch Karten, allerdings nur an der Abendkasse. Telefonisch reservieren können Sie erst wieder für die Vorstellungen im Mai.",
+ fragen:[
+  {q:"Was soll Frau Albrecht tun?",opts:["eine neue Batterie kaufen", "vor der Rückgabe tanken", "bis morgen warten"],a:"vor der Rückgabe tanken",why:"Das Ersatzauto soll \"vollgetankt\" zurückkommen."},
+  {q:"Was rät die Polizei?",opts:["auf der Autobahn zu bleiben", "über die Landstraße zu fahren", "erst in vierzig Minuten loszufahren"],a:"auf der Autobahn zu bleiben",why:"Man soll \"nicht auf die Landstraße\" ausweichen."},
+  {q:"Wie bekommt man eine Karte für Sonntag?",opts:["telefonisch", "im Internet", "am Abend an der Kasse"],a:"am Abend an der Kasse",why:"\"nur an der Abendkasse\". Das Telefon hilft erst für Mai."}
+ ]},
+
+{l:"B1",id:"b1-praktikum",teil:"Teil 2",typ:"Multiple Choice",sprecher:"Informationen zu Beginn eines Betriebspraktikums",
+ text:"Guten Morgen und herzlich willkommen in unserer Großbäckerei. Ich bin Miriam Scholz und kümmere mich hier um alle Praktikantinnen und Praktikanten. Zuerst das Wichtigste: Ihr Arbeitstag beginnt um sechs Uhr. Das ist früh, ich weiß. Die Kollegen in der Produktion fangen allerdings schon um zwei an, Sie haben es also noch gut. Bevor Sie in die Halle gehen, ziehen Sie bitte die weiße Kleidung an, die in Ihrem Schrank liegt. Ringe und Uhren müssen Sie ablegen, auch wenn Sie nur kurz etwas fragen möchten. In der ersten Woche schauen Sie sich alle Abteilungen an, jeden Tag eine andere. Danach dürfen Sie selbst entscheiden, wo Sie die restlichen zwei Wochen mitarbeiten möchten. Mittagessen gibt es in der Kantine, das bezahlen wir. Und Brot dürfen Sie natürlich auch mitnehmen, soviel Sie tragen können. Noch eine Bitte: Wenn Sie krank sind, schreiben Sie keine E-Mail, sondern rufen Sie mich vor sechs Uhr an. Am letzten Tag bekommen Sie von mir eine Bescheinigung. So, und jetzt zeige ich Ihnen die Schränke.",
+ fragen:[
+  {q:"Frau Scholz ist …",opts:["die Chefin der Bäckerei.", "für die Praktikanten zuständig.", "selbst Praktikantin."],a:"für die Praktikanten zuständig.",why:"\"kümmere mich hier um alle Praktikantinnen und Praktikanten\"."},
+  {q:"In der Halle darf man …",opts:["keinen Schmuck tragen.", "keine Fragen stellen.", "nur mit Frau Scholz sein."],a:"keinen Schmuck tragen.",why:"\"Ringe und Uhren müssen Sie ablegen\"."},
+  {q:"In der ersten Woche …",opts:["arbeiten die Praktikanten in der Produktion.", "wählen die Praktikanten eine Abteilung.", "lernen die Praktikanten den ganzen Betrieb kennen."],a:"lernen die Praktikanten den ganzen Betrieb kennen.",why:"\"schauen Sie sich alle Abteilungen an\". Wählen dürfen sie erst danach."},
+  {q:"Das Mittagessen …",opts:["ist kostenlos.", "bringt man selbst mit.", "wird vom Lohn abgezogen."],a:"ist kostenlos.",why:"\"das bezahlen wir\"."},
+  {q:"Wer krank ist, soll …",opts:["eine E-Mail schreiben.", "früh am Morgen anrufen.", "am ersten Tag zum Arzt gehen."],a:"früh am Morgen anrufen.",why:"\"rufen Sie mich vor sechs Uhr an\"."}
+ ]},
+
+{l:"B1",id:"b1-papagei",teil:"Teil 3",typ:"Richtig / Falsch",sprecher:"Gespräch zwischen zwei Freundinnen",
+ text:"Nadja, du siehst müde aus! — Kein Wunder, ich habe seit gestern einen Untermieter. — Wie bitte? — Ja, einen Papagei! Er gehört meinem Onkel. Der ist drei Wochen im Krankenhaus, und niemand sonst wollte ihn nehmen. — Dein Onkel ist krank? Ist es schlimm? — Nein, nein, sein Knie wird operiert. Es geht ihm schon wieder gut. Aber der Vogel redet die ganze Nacht! — Was sagt er denn? — Immer dasselbe: Wo ist mein Kaffee? — Das ist ja lustig! — Um vier Uhr morgens nicht mehr. Ich habe schon ein Tuch über den Käfig gelegt, das hat mir mein Onkel geraten. Hat leider nichts gebracht. — Dann bring ihn doch am Wochenende zu mir. Meine Kinder wünschen sich schon lange ein Tier. — Wirklich? Das würdest du machen? — Klar, aber nur bis Sonntagabend. Am Montag muss ich früh raus.",
+ fragen:[
+  {q:"Nadja hat sich einen Vogel gekauft.",opts:["Richtig", "Falsch"],a:"Falsch",why:"Der Papagei gehört ihrem Onkel."},
+  {q:"Der Onkel ist wegen einer Operation im Krankenhaus.",opts:["Richtig", "Falsch"],a:"Richtig",why:"\"sein Knie wird operiert\"."},
+  {q:"Der Tipp vom Onkel hat geholfen.",opts:["Richtig", "Falsch"],a:"Falsch",why:"Das Tuch über dem Käfig \"hat leider nichts gebracht\"."},
+  {q:"Die Kinder der Freundin hätten gern ein Tier.",opts:["Richtig", "Falsch"],a:"Richtig",why:"\"Meine Kinder wünschen sich schon lange ein Tier.\""},
+  {q:"Die Freundin will den Papagei drei Wochen lang nehmen.",opts:["Richtig", "Falsch"],a:"Falsch",why:"\"nur bis Sonntagabend\"."}
+ ]},
+
+{l:"B1",id:"b1-hausaufgaben",teil:"Teil 4",typ:"Wer sagt was?",sprecher:"Diskussion: Moderator, Frau Kern (Lehrerin), Herr Odabaşı (Vater)",
+ text:"Moderator: Sollen Kinder in der Grundschule Hausaufgaben bekommen? Darüber sprechen wir heute mit der Lehrerin Eva Kern und mit Cem Odabaşı, der drei Kinder hat. Frau Kern, Sie geben seit zwei Jahren keine mehr. Warum? — Frau Kern: Weil ich gesehen habe, dass oft die Eltern die Aufgaben machen. Kinder, denen zu Hause niemand helfen kann, haben dann Pech. Das ist nicht gerecht. — Herr Odabaşı: Das stimmt zwar, aber ohne Hausaufgaben weiß ich gar nicht mehr, was meine Kinder in der Schule machen. — Moderator: Ich gebe zu, bei uns zu Hause gab es wegen Mathe oft Streit. — Herr Odabaşı: Bei uns auch! Trotzdem lernen Kinder dadurch, sich ihre Zeit einzuteilen. Das brauchen sie später. — Frau Kern: Das können sie auch in der Schule lernen. Bei uns gibt es jeden Tag eine Stunde, in der alle selbstständig üben, und ich bin dabei. — Herr Odabaşı: Gut, das klingt vernünftig. Aber dafür braucht man eine Schule, die bis zum Nachmittag geht. — Moderator: Und die gibt es längst nicht überall.",
+ fragen:[
+  {q:"Hausaufgaben sind unfair für Kinder, denen niemand helfen kann.",opts:["Moderator", "Frau Kern", "Herr Odabaşı"],a:"Frau Kern",why:"\"Das ist nicht gerecht.\""},
+  {q:"Durch Hausaufgaben erfahre ich, was die Kinder lernen.",opts:["Moderator", "Frau Kern", "Herr Odabaşı"],a:"Herr Odabaşı",why:"\"ohne Hausaufgaben weiß ich gar nicht mehr, was meine Kinder in der Schule machen\"."},
+  {q:"Hausaufgaben haben in meiner Familie zu Streit geführt.",opts:["nur der Moderator", "nur Herr Odabaşı", "der Moderator und Herr Odabaşı"],a:"der Moderator und Herr Odabaşı",why:"Herr Odabaşı antwortet: \"Bei uns auch!\""},
+  {q:"Kinder lernen durch Hausaufgaben, ihre Zeit zu planen.",opts:["Moderator", "Frau Kern", "Herr Odabaşı"],a:"Herr Odabaşı",why:"\"sich ihre Zeit einzuteilen\"."},
+  {q:"Üben sollten die Kinder in der Schule.",opts:["Moderator", "Frau Kern", "Herr Odabaşı"],a:"Frau Kern",why:"Bei ihr üben alle jeden Tag eine Stunde in der Schule."}
  ]},
 
 /* ========================= B2 ========================================== */
