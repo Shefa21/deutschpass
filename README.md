@@ -23,11 +23,17 @@ your browser. An account and AI grading are both optional.
   cards, microphone recording, and self-assessment against the rubric.
 - **Diagnosis and study roadmap** after a timed full mock: score, pacing per part, weak areas, and a
   daily plan with tasks you can tick off.
-- **Grammar & Strategy drawer:** everywhere except while a timed full mock is on screen or its clock
+- **Grammar & Strategy drawer:** exam tips, grammar and useful phrases (Redemittel). A1 grammar is
+  sorted into 11 topics with examples and tables; the phrases are sorted by situation, and a tap reads
+  them aloud. The speaking and writing tasks open the matching ones in practice; a full mock locks them. The drawer is everywhere except while a timed full mock is on screen or its clock
   is running.
 
+- **ÖSD A1** runs by its own rules: 10 minutes to prepare speaking, pictures to choose from, the
+  minimum points per part, separate passes for the written and the oral exam, and notes on Austrian
+  and Swiss words after you answer.
+
 **Current coverage:** the exam rules in [`src/data/specs.json`](src/data/specs.json) span Goethe and
-ÖSD A1–B2, but there is **one model test so far: Goethe A1**. The other choices have the drills only.
+ÖSD A1–B2. There are **two model tests so far: Goethe A1 and ÖSD A1**. The other choices have the drills only.
 See [`exam-specs.md`](exam-specs.md) for the rules and their sources.
 
 The time targets per part are the app's own estimate where the exam does not set them.
@@ -41,7 +47,9 @@ German, as in the exam. Turn it on or off under ⚙ → English help. Questions 
 ### Vocabulary: the complete A1 list
 
 All headwords of the official Goethe A1 list, 798 cards in 17 topics, plus 12 useful extras. Choose a
-topic or a word type above the card, or open **Word list** to search and browse. The back of a card shows
+topic or a word type above the card, or open **Word list** to search and browse. The search finds a word by
+its English meaning, its German form, its plural or another form (*Häuser*, *gefahren*, *größer*).
+**Practice only weak words** keeps the words you got wrong until you remember them for a week. The back of a card shows
 the forms (plural and genitive; er/sie/es, Präteritum and Perfekt; comparative and superlative), an
 example, and for nouns the reason for the article with a memory trick.
 
@@ -153,7 +161,8 @@ node scripts/validate-exams.mjs
 | Live weather on the home page | Location already allowed for the site | The season's look. The app never asks |
 | AI grading and plans | Your own Gemini API key | Self-assessment and a rule-based plan |
 
-On Windows, add a German voice under *Settings → Time & language → Language & region*. Recordings
+⚙ → **Deutsche Stimme** lists the German voices your browser has, natural ones first, or explains how to get
+one. On Windows, add one under *Settings → Time & language → Speech*. Edge has natural ones built in. Recordings
 stay in the open tab and are gone after a reload.
 
 ## Privacy and the optional Gemini key
@@ -219,19 +228,21 @@ A Lesen part:
 - `trap` is the short explanation shown after answering.
 - **Multiple choice** items carry `options: [{ "id": "a", "text": "…" }]`; `answer` is an option id.
 - **Writing** parts need `prompt`, `points` and `sample`. **Speaking** parts need `prompt`, `points`,
-  `phrases` and, where used, `cards` or `topics`.
+  `phrases` and, where used, `cards` or `topics`. Both can name `situations`: ids of the phrase groups
+  in [`src/data/guide-a1.js`](src/data/guide-a1.js).
+- `regional`: notes on Austrian or Swiss words, a list on the item, for example
+  `[{ "term": "Velo", "standard": "das Fahrrad", "region": "CH", "en": "bicycle" }]`.
 
 A new test counts as a **full mock** only if it has all four modules and its exam has no `unverified`
 rules in `specs.json`; otherwise it is practice only.
 
 ### Limits to know before writing for another exam
 
-Only Goethe A1 has been run from start to finish. The validator accepts more than the app handles:
+Only Goethe A1 and ÖSD A1 have been run from start to finish. The validator accepts more than the app handles:
 
-- `multi_select` shows as a single choice, `gap_text` has no layout of its own, and picture options
-  show their text description instead of the picture.
-- Rubrics with automatic-fail or length-penalty rules are not scored yet (Goethe A2 and ÖSD A2
-  writing, for example), and neither are scores given once for a whole module.
+- `multi_select` shows as a single choice, and `gap_text` has no layout of its own.
+- The length and automatic-fail rules are tested for ÖSD A1 only. Check the scoring of Goethe A2 and
+  ÖSD A2 writing before adding a test for them.
 
 ## Keyboard
 

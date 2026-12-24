@@ -11,6 +11,8 @@
     "oesd-a1-br": { "title": "ÖSD Zertifikat A1, Modellsatzbroschüre", "date": "2024", "url": "https://www.osd.at/wp-content/uploads/2024/09/ZA1-Modellsatzbroschure_WEB.pdf" },
     "oesd-a1-gb": { "title": "ÖSD Zertifikat A1, Gesamtbogen Vers. 3.0", "date": "2026-06-05", "url": "https://osd.at/wp-content/uploads/2026/08/ZA1-GB_Ver.3.0_05_06_26.pdf" },
     "oesd-a1-dfb": { "title": "Durchführungsbestimmungen ÖSD Zertifikat A1", "date": "2023-10", "url": "https://www.osd.at/wp-content/uploads/2023/09/ZA1-Durchfuhrungsbestimmungen_10_2023.pdf" },
+    "oesd-a1-aws": { "title": "ÖSD Zertifikat A1, Auswertungsbogen Schreiben Vers. 5.0", "date": "2025-04-24", "url": "https://osd.at/wp-content/uploads/2025/04/ZA1-AW_SA_Ver.5.0_24_04_25.pdf" },
+    "oesd-a1-awm": { "title": "ÖSD Zertifikat A1, Auswertungsbogen Sprechen Vers. 4.0", "date": "2025-04-24", "url": "https://www.osd.at/wp-content/uploads/2025/05/ZA1-AW_MA_Ver.4.0_25_04_24.pdf" },
     "oesd-a2-gb": { "title": "ÖSD Zertifikat A2, Gesamtbogen Vers. 3.0", "date": "2026-06-05", "url": "https://osd.at/wp-content/uploads/2026/08/ZA2-GB_Ver.3.0_05_06_26.pdf" },
     "oesd-a2-dfb": { "title": "Durchführungsbestimmungen ÖSD Zertifikat A2", "date": "2023-10", "url": "https://osd.at/wp-content/uploads/2023/09/ZA2-Durchfuhrungsbestimmungen_10_2023.pdf" },
     "oesd-a2-aws": { "title": "ÖSD Zertifikat A2, Auswertungsbogen Schreiben Vers. 4.0", "date": "2026-09-17", "url": "https://osd.at/wp-content/uploads/2026/10/ZA2-AW_s_Ver.4.0_17_09_26_WEB.pdf" },
@@ -48,6 +50,33 @@
     "goethe-a2-speaking-1": { "max": 4, "source": "goethe-a2-ms", "criteria": [{ "id": "task", "label": "Aufgabenerfüllung", "steps": [2, 1.5, 1, 0.5, 0] }, { "id": "language", "label": "Sprache", "steps": [2, 1.5, 1, 0.5, 0] }] },
     "goethe-a2-speaking-23": { "max": 8, "source": "goethe-a2-ms", "criteria": [{ "id": "task", "label": "Aufgabenerfüllung", "steps": [4, 3, 2, 1, 0] }, { "id": "language", "label": "Sprache", "steps": [4, 3, 2, 1, 0] }] },
     "goethe-a2-pronunciation": { "max": 5, "source": "goethe-a2-ms", "criteria": [{ "id": "pronunciation", "label": "Aussprache", "steps": [5, 3.5, 2, 0.5, 0] }] },
+    "oesd-a1-writing": {
+      "max": 10, "source": "oesd-a1-aws",
+      "lengthDeductions": [
+        { "minWords": 25, "points": 0 },
+        { "minWords": 20, "points": -1 },
+        { "minWords": 15, "points": -2 }
+      ],
+      "failBelowWords": 15,
+      "criteria": [
+        { "id": "task", "label": "Aufgabe", "steps": [0, -1, -2], "levels": ["ganz erfüllt", "größtenteils", "nur teilweise"], "canFail": true },
+        { "id": "form", "label": "Kommunikative Angemessenheit / Textsorte", "steps": [1, 0] },
+        { "id": "coherence", "label": "Textaufbau / Textkohärenz", "steps": [1, 0] },
+        { "id": "vocabulary", "label": "Lexik", "steps": [4, 3, 2, 1, 0] },
+        { "id": "accuracy", "label": "Formale Richtigkeit", "steps": [4, 3, 2, 1, 0] }
+      ]
+    },
+    "oesd-a1-speaking": {
+      "max": 25, "source": "oesd-a1-awm",
+      "criteria": [
+        { "id": "task1", "label": "Erfüllung der Aufgabe 1", "steps": [4, 3, 2, 1, 0] },
+        { "id": "task2", "label": "Erfüllung der Aufgabe 2", "steps": [4, 3, 2, 1, 0] },
+        { "id": "task3", "label": "Erfüllung der Aufgabe 3", "steps": [4, 3, 2, 1, 0] },
+        { "id": "vocabulary", "label": "Ausdruck, Wortschatz", "steps": [5, 4, 3, 2, 1, 0] },
+        { "id": "pronunciation", "label": "Verständlichkeit, Aussprache und Intonation, Flüssigkeit", "steps": [4, 3, 2, 1, 0] },
+        { "id": "accuracy", "label": "Formale Richtigkeit", "steps": [4, 3, 2, 1, 0] }
+      ]
+    },
     "oesd-a2-writing": {
       "max": 15, "source": "oesd-a2-aws",
       "lengthDeductions": [
@@ -191,13 +220,18 @@
     },
     "oesd-a1": {
       "body": "oesd", "level": "A1", "name": "ÖSD Zertifikat A1",
-      "sources": ["ref-za1", "oesd-a1-br", "oesd-a1-gb", "oesd-a1-dfb"],
+      "sources": ["ref-za1", "oesd-a1-br", "oesd-a1-gb", "oesd-a1-dfb", "oesd-a1-aws", "oesd-a1-awm"],
       "dictionary": false, "regionalGerman": true,
-      "unverified": ["modules.schreiben.rubrics", "modules.sprechen.rubrics"],
+      "unverified": [],
+      "order": ["lesen", "hoeren", "schreiben", "sprechen"],
       "groups": [
-        { "id": "written", "label": "Schriftliche Prüfung", "modules": ["lesen", "hoeren", "schreiben"], "max": 75, "pass": 38, "rounding": "none" },
-        { "id": "oral", "label": "Mündliche Prüfung", "modules": ["sprechen"], "max": 25, "pass": 12, "rounding": "none" }
+        { "id": "written", "label": "Schriftliche Prüfung", "modules": ["lesen", "hoeren", "schreiben"], "max": 75, "pass": 38, "rounding": "none",
+          "grades": [{ "min": 66, "label": "Sehr gut bestanden" }, { "min": 56, "label": "Gut bestanden" }, { "min": 38, "label": "Bestanden" }] },
+        { "id": "oral", "label": "Mündliche Prüfung", "modules": ["sprechen"], "max": 25, "pass": 12, "rounding": "none",
+          "grades": [{ "min": 22, "label": "Sehr gut bestanden" }, { "min": 19, "label": "Gut bestanden" }, { "min": 12, "label": "Bestanden" }] }
       ],
+      "overall": { "max": 100, "pass": 50,
+        "grades": [{ "min": 88, "label": "Sehr gut bestanden" }, { "min": 75, "label": "Gut bestanden" }, { "min": 50, "label": "Bestanden" }] },
       "modules": {
         "lesen": { "minutes": 25, "rawMax": 30, "factor": 1, "min": 6, "parts": [
           { "id": "l1", "type": "matching", "items": 5, "options": 6, "score": { "kind": "table", "table": [0, 2, 4, 6, 8, 10] } },
@@ -211,9 +245,9 @@
         ] },
         "schreiben": { "minutes": 20, "rawMax": 15, "factor": 1, "min": 4, "parts": [
           { "id": "s1", "type": "form", "items": 10, "score": { "kind": "table", "table": [0, 0, 1, 1, 2, 2, 3, 3, 4, 4, 5] } },
-          { "id": "s2", "type": "writing", "words": { "target": 30 }, "score": { "kind": "rubric", "rubric": null, "max": 10 } }
+          { "id": "s2", "type": "writing", "words": { "target": 30 }, "score": { "kind": "rubric", "rubric": "oesd-a1-writing" } }
         ] },
-        "sprechen": { "minutes": 10, "prepMinutes": 10, "setting": "individual", "rawMax": 25, "factor": 1, "min": 12, "moduleRubricMax": 25, "parts": [
+        "sprechen": { "minutes": 10, "prepMinutes": 10, "setting": "individual", "rawMax": 25, "factor": 1, "min": 12, "moduleRubric": "oesd-a1-speaking", "parts": [
           { "id": "p1", "type": "speaking", "score": { "kind": "module" } },
           { "id": "p2", "type": "speaking", "score": { "kind": "module" } },
           { "id": "p3", "type": "speaking", "score": { "kind": "module" } }

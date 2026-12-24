@@ -15,9 +15,11 @@ const test = JSON.parse(read('src/data/exams/goethe-a1-01.json'));
 const window = { GG: {} };
 const sandbox = { window, localStorage: { getItem: () => null, setItem() {} } };
 vm.createContext(sandbox);
-for (const f of ['js/core.js', 'src/lib/words.js', 'src/ui/umlaut.js', 'src/ui/wordcard.js', 'src/engine/pacing.js', 'src/engine/session.js', 'src/engine/score.js', 'src/engine/diagnosis.js', 'src/engine/predict.js', 'src/ui/juice.js', 'src/ui/path.js', 'src/data/help.js', 'src/ui/help.js', 'src/lib/ai.js', 'src/lib/weather.js', 'src/data/guide.js', 'src/ui/drawer.js']) vm.runInContext(read(f), sandbox);
+for (const f of ['js/core.js', 'src/lib/words.js', 'src/ui/umlaut.js', 'src/ui/wordcard.js', 'src/engine/pacing.js', 'src/engine/session.js', 'src/engine/score.js', 'src/engine/diagnosis.js', 'src/engine/predict.js', 'src/ui/juice.js', 'src/ui/path.js', 'src/data/help.js', 'src/ui/help.js', 'src/lib/ai.js', 'src/lib/weather.js', 'src/data/guide.js', 'src/data/guide-a1.js', 'src/ui/phrases.js', 'src/ui/drawer.js', 'src/lib/audio.js']) vm.runInContext(read(f), sandbox);
 const { Session: S, Pacing: P, Score: G } = window.GG;
 
+const oesd = JSON.parse(read('src/data/exams/oesd-a1-01.json'));
+const oesdSpec = specs.exams['oesd-a1'];
 const ctx = { spec: S.resolveSpec(specs, 'goethe-a1'), rubrics: specs.rubrics, test };
 const MIN = 60000;
 let count = 0;
@@ -66,7 +68,7 @@ it('flags too slow, rushing and on pace', () => {
 
 it('a full mock is offered for Goethe A1 and runs all four modules in order', () => {
   assert.equal(S.blockers(ctx.spec, test).length, 0);
-  assert.ok(S.blockers(S.resolveSpec(specs, 'oesd-a1'), test).length > 0);
+  assert.ok(S.blockers(S.resolveSpec(specs, 'oesd-b2'), test).length > 0);
   const s = S.create(test, { mode: 'mock', timed: false });
   assert.equal(s.timed, true, 'a mock is always timed');
   let now = 0;
@@ -491,7 +493,7 @@ it('English help is on for A1 and A2 unless the learner chose otherwise', () => 
 });
 
 it('every model test instruction has English help', () => {
-  for (const mod of Object.values(test.modules)) {
+  for (const t of [test, oesd]) for (const mod of Object.values(t.modules)) {
     for (const part of mod.parts) assert.ok(window.GG.help.translate(part.instructions), part.instructions);
   }
 });
@@ -584,6 +586,204 @@ it('every noun gets a reason for its article, also without its own note', () => 
   assert.match(why({ w: 'Erfahrung', a: 'die' }).rule, /-ung are always die/);
   assert.match(why({ w: 'Grund', a: 'der' }).rule, /No strict ending rule/);
   assert.equal(why(a1.words.find(v => v.w === 'Wohnung')).trick.length > 0, true);
+});
+
+// ---- ÖSD A1 ----
+const rate = (key, rubric, pick) => Object.fromEntries(specs.rubrics[rubric].criteria.map(c => [`${key}:${c.id}`, pick(c)]));
+const best = c => c.steps[0];
+const oesdAnswers = (text, wrong = []) => {
+  const a = { s2: { value: text } };
+  for (const m of ['lesen', 'hoeren', 'schreiben']) for (const p of oesd.modules[m].parts) for (const it of p.items ?? []) {
+    a[it.id] = { value: wrong.includes(p.id) ? 'zzz' : [].concat(it.answer)[0] };
+  }
+  return a;
+};
+const wordsOf = n => Array(n).fill('Wort').join(' ');
+const oesdScores = (answers, self) => Object.fromEntries(oesdSpec.order.map(m => [m, G.module(oesdSpec, oesd, m, answers, self, specs.rubrics)]));
+const allBest = { ...rate('s2', 'oesd-a1-writing', best), ...rate('sprechen', 'oesd-a1-speaking', best) };
+
+it('ÖSD A1 is offered as a full mock, in its own order, with 10 minutes to prepare speaking', () => {
+  assert.deepEqual([...S.blockers(oesdSpec, oesd)], []);
+  const s = S.create(oesd, { mode: 'mock', timed: true, spec: oesdSpec });
+  assert.deepEqual([...s.modules], ['lesen', 'hoeren', 'schreiben', 'sprechen']);
+  const o = { spec: oesdSpec, rubrics: specs.rubrics, test: oesd };
+  s.index = 3;
+  S.start(s, o, 0);
+  assert.equal(s.phase, 'prep');
+  assert.equal(s.prepEndAt, 10 * MIN);
+  S.tick(s, o, 10 * MIN);
+  assert.equal(s.phase, 'run');
+  assert.equal(s.endAt, 20 * MIN);
+});
+
+it('a perfect ÖSD A1 paper scores 30, 30, 15 and 25', () => {
+  const scores = oesdScores(oesdAnswers(wordsOf(30)), allBest);
+  assert.deepEqual(oesdSpec.order.map(m => scores[m].points), [30, 30, 15, 25]);
+  const list = G.verdicts(oesdSpec, scores);
+  assert.deepEqual([...list].map(v => [v.status, v.points]), [['pass', 75], ['pass', 25]]);
+  const total = G.overall(oesdSpec, list);
+  assert.equal(total.points, 100);
+  assert.equal(total.grade.label, 'Sehr gut bestanden');
+});
+
+it('ÖSD A1 floors: under 6 in Lesen fails the written exam, and written points never save the oral', () => {
+  const low = oesdScores(oesdAnswers(wordsOf(30), ['l1', 'l2', 'l3']), allBest);
+  assert.equal(low.lesen.points, 0);
+  const [written, oral] = G.verdicts(oesdSpec, low);
+  assert.equal(written.points, 45, 'enough points in total');
+  assert.equal(written.status, 'fail');
+  assert.equal(written.floorFailed, true);
+  assert.equal(oral.status, 'pass');
+  assert.equal(G.overall(oesdSpec, [written, oral]).pass, false);
+
+  const weakOral = { ...allBest, ...rate('sprechen', 'oesd-a1-speaking', c => (c.id === 'vocabulary' ? 1 : 2)) };
+  const v = G.verdicts(oesdSpec, oesdScores(oesdAnswers(wordsOf(30)), weakOral));
+  assert.deepEqual([...v].map(x => [x.points, x.status]), [[75, 'pass'], [11, 'fail']]);
+});
+
+it('ÖSD A1 writing: short texts lose points, very short or off-topic ones score 0', () => {
+  const task = (n, self) => G.module(oesdSpec, oesd, 'schreiben', oesdAnswers(wordsOf(n)), self, specs.rubrics);
+  assert.deepEqual([25, 24, 20, 19, 15, 14].map(n => task(n, allBest).parts[1].points), [10, 9, 9, 8, 8, 0]);
+  assert.equal(task(30, { ...allBest, 's2:task': 'fail' }).parts[1].points, 0);
+  assert.equal(task(30, { ...allBest, 's2:task': -2 }).parts[1].points, 8);
+  assert.equal(task(20, rate('s2', 'oesd-a1-writing', c => c.steps.at(-1))).parts[1].points, 0, 'never below zero');
+  assert.equal(task(30, {}), null, 'unrated stays open');
+  assert.equal(task(10, {}).points, 5, 'too short needs no rating');
+});
+
+it('one missing speaking criterion keeps the oral exam open', () => {
+  const self = { ...allBest };
+  delete self['sprechen:accuracy'];
+  assert.equal(oesdScores(oesdAnswers(wordsOf(30)), self).sprechen, null);
+});
+
+it('ÖSD grade bands start at the official points', () => {
+  const [w, o] = oesdSpec.groups;
+  const name = (g, n) => G.band(g, n)?.label ?? null;
+  assert.deepEqual([75, 66, 65, 56, 55, 38, 37].map(n => name(w.grades, n)), ['Sehr gut bestanden', 'Sehr gut bestanden', 'Gut bestanden', 'Gut bestanden', 'Bestanden', 'Bestanden', null]);
+  assert.deepEqual([22, 21, 19, 18, 12, 11].map(n => name(o.grades, n)), ['Sehr gut bestanden', 'Gut bestanden', 'Gut bestanden', 'Bestanden', 'Bestanden', null]);
+  assert.equal(Pr.grade(50, oesdSpec.overall).pass, true);
+  assert.equal(Pr.grade(49, oesdSpec.overall).pass, false);
+});
+
+it('numbers count by their digits, however they are grouped', () => {
+  const phone = oesd.modules.hoeren.parts[1].items[4], time = oesd.modules.hoeren.parts[1].items[2], born = oesd.modules.schreiben.parts[0].items[1];
+  for (const v of ['4081537', '408 1537', '408/15-37']) assert.equal(G.correct(phone, v), true, v);
+  assert.equal(G.correct(phone, '4081573'), false);
+  for (const v of ['15.30', '15:30 Uhr', 'halb vier']) assert.equal(G.correct(time, v), true, v);
+  assert.equal(G.correct(time, '16:30'), false);
+  for (const v of ['04/02/1995', '4.2.1995', '4. Februar 1995']) assert.equal(G.correct(born, v), true, v);
+  assert.equal(G.correct(born, '2.4.1995'), false);
+});
+
+it('ÖSD regional words are explained in reading and in listening', () => {
+  const notes = m => oesd.modules[m].parts.flatMap(p => p.items.flatMap(i => i.regional ?? []));
+  for (const m of ['lesen', 'hoeren']) assert.deepEqual([...new Set(notes(m).map(r => r.region))].sort(), ['AT', 'CH']);
+  assert.ok(notes('lesen').concat(notes('hoeren')).every(r => r.en));
+});
+
+it('the speaking sheet is graded in one request, with three recordings', () => {
+  const o = { exam: 'ÖSD', parts: oesd.modules.sprechen.parts, part: oesd.modules.sprechen.parts[0], rubric: specs.rubrics['oesd-a1-speaking'] };
+  const body = AI.gradingRequest(o, [1, 2, 3].map(n => ({ data: 'x' + n, mime: 'audio/webm' })));
+  assert.equal(body.input.filter(x => x.type === 'audio').length, 3);
+  assert.ok(/TASK 3/.test(body.input[0].text));
+  const w = specs.rubrics['oesd-a1-writing'];
+  const reply = task => JSON.stringify({ criteria: w.criteria.map(c => ({ id: c.id, points: c.id === 'task' ? task : c.steps[0] })) });
+  assert.equal(AI.scorecard(reply(0), w, wordsOf(22)).points, 9);
+  assert.equal(AI.scorecard(reply(-99), w, wordsOf(30)).points, 0);
+});
+
+it('a finished ÖSD mock gives a diagnosis without broken numbers', () => {
+  const s = S.create(oesd, { mode: 'mock', timed: true, spec: oesdSpec });
+  const o = { spec: oesdSpec, rubrics: specs.rubrics, test: oesd };
+  s.answers = oesdAnswers(wordsOf(30));
+  s.self = { ...allBest, 's2:task': -1, 'sprechen:task2': 1 };
+  s.results = Object.fromEntries(oesdSpec.order.map(m => [m, { seconds: 60, parts: oesd.modules[m].parts.map(p => ({ id: p.id, seconds: 20, budget: 60, total: 1, answered: 1, flag: 'ok' })) }]));
+  const p = window.GG.Diagnosis.profile(s, oesdSpec, oesd, oesdScores(s.answers, s.self), specs.rubrics, 0);
+  assert.deepEqual([...p.weakCriteria].map(c => [c.module, c.part, c.points, c.max]), [['sprechen', null, 1, 4], ['schreiben', 2, 1, 2]]);
+  window.GG.Diagnosis.rulePlan(p, { now: 0, mistakes: 0 });
+});
+
+// ---- grammar and phrases ----
+it('A1 grammar and phrases are complete, and tasks only name existing groups', () => {
+  const g = window.GG.guide, ids = [...g.phrases].map(p => p.id);
+  assert.equal(new Set(ids).size, ids.length);
+  for (const group of g.a1grammar) for (const t of group.topics) {
+    assert.ok(filled(t[0]) && filled(t[1]) && t[2].length, t[0]);
+    assert.ok([...t[2]].every(e => e.length === 2 && filled(e[0]) && filled(e[1])), t[0]);
+    if (t[3]) assert.equal(new Set([...t[3]].map(r => r.length)).size, 1, 'uneven table: ' + t[0]);
+  }
+  for (const p of g.phrases) {
+    assert.ok([...p.lines].every(l => l.length === 2 && filled(l[0]) && filled(l[1])), p.id);
+    assert.ok(p.skills.length && [...p.skills].every(s => ['sprechen', 'schreiben'].includes(s)), p.id);
+  }
+  vm.runInContext(read('data/pruefung.js'), sandbox);
+  const drills = [...window.GG.data.pruefung].filter(t => t.l === 'A1');
+  assert.ok(drills.every(t => t.sit?.length));
+  const used = drills.flatMap(t => [...t.sit]);
+  for (const t of [test, oesd]) for (const m of ['schreiben', 'sprechen']) for (const p of t.modules[m].parts) {
+    if (p.type !== 'form') assert.ok(p.situations?.length, `${t.id} ${p.id}`);
+    used.push(...(p.situations ?? []));
+  }
+  assert.deepEqual(used.filter(id => !ids.includes(id)), []);
+});
+
+it('phrases are read aloud without gaps', () => {
+  const say = window.GG.Phrases.spoken;
+  assert.equal(say('Ich komme aus … und wohne in …'), 'Ich komme aus und wohne in');
+  assert.equal(say('Kein Problem! / Macht nichts!'), 'Kein Problem! Macht nichts!');
+});
+
+// ---- voices ----
+const withVoices = (list, fn) => {
+  const V = window.GG.Speech, before = window.GG.Store.settings.voice;
+  window.speechSynthesis = { getVoices: () => list.map(([name, lang, localService = true]) => ({ name, lang, localService, voiceURI: name })) };
+  try { fn(V, window.GG.Audio); } finally { delete window.speechSynthesis; window.GG.Store.settings.voice = before; }
+};
+it('German voices: natural ones first, German and Austrian before Swiss, no other languages', () => {
+  withVoices([['Microsoft Hedda - German (Germany)', 'de-DE'], ['Microsoft Leni Online (Natural) - German (Switzerland)', 'de-CH', false],
+    ['Microsoft Aria', 'en-US'], ['Microsoft Ingrid Online (Natural) - German (Austria)', 'de-AT', false], ['Microsoft Conrad Online (Natural) - German (Germany)', 'de-DE', false]], V => {
+    assert.deepEqual([...V.german()].map(v => v.name), ['Conrad', 'Ingrid', 'Leni', 'Hedda']);
+    assert.deepEqual([...V.german()].map(v => v.region), ['Deutschland', 'Österreich', 'Schweiz', 'Deutschland']);
+    assert.equal(V.pickVoice().name.includes('Conrad'), true);
+    window.GG.Store.settings.voice = 'Microsoft Hedda - German (Germany)';
+    assert.equal(V.pickVoice().name.includes('Hedda'), true);
+    window.GG.Store.settings.voice = 'gone';
+    assert.equal(V.pickVoice().name.includes('Conrad'), true, 'a missing choice falls back');
+  });
+  withVoices([], V => assert.equal(V.pickVoice(), null));
+});
+it('dialogues use the chosen voice for its own part and a second voice for the other', () => {
+  withVoices([['Katja', 'de-DE'], ['Conrad', 'de-DE'], ['Ingrid', 'de-AT']], (V, A) => {
+    window.GG.Store.settings.voice = 'Ingrid';
+    const pick = k => A.pickVoice(k, V.german(), V.chosen()).voice.name;
+    assert.deepEqual([pick('f'), pick('m')], ['Ingrid', 'Conrad']);
+  });
+  withVoices([['Google Deutsch', 'de-DE', false]], (V, A) => {
+    const a = A.pickVoice('f', V.german(), null), b = A.pickVoice('m', V.german(), null);
+    assert.ok(a.voice === b.voice || a.voice.name === b.voice.name);
+    assert.notEqual(a.pitch, b.pitch);
+  });
+  assert.equal(window.GG.Audio.pickVoice('f', [], null).voice, null);
+});
+
+// ---- the word list ----
+it('the word list finds a word by English, German, plural and other forms', () => {
+  const find = q => window.GG.Words.search(a1.words, q);
+  const first = (q, w) => assert.equal(find(q)[0]?.word.w, w, q);
+  first('house', 'Haus'); first('Haus', 'Haus'); first('das haus', 'Haus'); first('Häuser', 'Haus'); first('haeuser', 'Haus');
+  first('doctor', 'Arzt'); first('Ärztin', 'Arzt'); first('fährt', 'fahren'); first('größer', 'groß');
+  assert.ok(find('gefahren').some(x => x.word.w === 'fahren' && /gefahren/.test(x.note)));
+  assert.ok(find('hauser').some(x => x.word.w === 'Haus'), 'without umlauts');
+  assert.equal(find('').length, a1.words.length);
+  assert.equal(find('qqqq').length, 0);
+});
+it('a word is weak after a mistake until it is remembered for a week', () => {
+  const weak = window.GG.Words.weak;
+  assert.equal(weak(undefined), false);
+  assert.equal(weak({ lapses: 0, ivl: 1 }), false);
+  assert.equal(weak({ lapses: 1, ivl: 0 }), true);
+  assert.equal(weak({ lapses: 2, ivl: 7 }), false);
 });
 
 console.log(`\n${count} tests passed`);

@@ -162,6 +162,7 @@
       sndRow.appendChild(b);
     });
     box.appendChild(sndRow);
+    renderVoices(box, panel);
 
     box.appendChild(el('div', 'sep'));
     var stats = el('div', 'muted sm');
@@ -190,6 +191,78 @@
     box.appendChild(reset);
     panel.appendChild(box);
   }
+
+  /* Which German voice reads aloud. Everything here comes from the browser. */
+  function renderVoices(box, panel) {
+    var S = GG.Speech, list = S.german();
+    box.appendChild(el('h3', '', 'Deutsche Stimme'));
+
+    if (!list.length) {
+      var none = el('div', 'voice-none');
+      none.setAttribute('role', 'status');
+      none.appendChild(el('b', '', S.ready() ? 'No German voice found in this browser.' : 'This browser cannot read text aloud.'));
+      none.appendChild(el('p', '', 'Listening tasks and 🔊 buttons need one. Everything else works without it, and you can read the transcript in the Hören drill.'));
+      var how = el('ul', 'points');
+      ['Easiest: open the app in Microsoft Edge. It has free, natural German voices.',
+        'Windows: Settings → Time & language → Speech → Add voices → German.',
+        'Mac, iPhone, iPad: Settings → Accessibility → Spoken Content → Voices → German.',
+        'Android: install "Speech Services by Google" and download German.'].forEach(function (t) { how.appendChild(el('li', '', t)); });
+      none.appendChild(how);
+      if (S.ready()) {
+        var again = el('button', 'btn ghost sm self-start', 'Search again');
+        again.addEventListener('click', function () { renderSettings(panel); });
+        none.appendChild(again);
+      }
+      box.appendChild(none);
+      return;
+    }
+
+    var chosen = S.chosen(), row = el('div', 'voice-row');
+    var select = el('select', 'input');
+    select.setAttribute('aria-label', 'Deutsche Stimme');
+    var auto = el('option', '', 'Automatic: ' + list[0].name + ' (' + list[0].region + ')');
+    auto.value = '';
+    select.appendChild(auto);
+    ['Deutschland', 'Österreich', 'Schweiz'].concat(list.map(function (v) { return v.region; })).filter(function (r, i, all) {
+      return all.indexOf(r) === i;
+    }).forEach(function (region) {
+      var here = list.filter(function (v) { return v.region === region; });
+      if (!here.length) return;
+      var group = el('optgroup');
+      group.label = region;
+      here.forEach(function (v) {
+        var o = el('option', '', v.name + (v.gender ? v.gender === 'f' ? ' ♀' : ' ♂' : '') + (v.natural ? ' · natural' : ''));
+        o.value = v.id;
+        o.selected = !!chosen && chosen.id === v.id;
+        group.appendChild(o);
+      });
+      select.appendChild(group);
+    });
+    select.addEventListener('change', function () {
+      Store.setSetting('voice', select.value || null);
+      S.pickVoice();
+      test();
+    });
+    function test() { S.say('Guten Tag! So klingt diese Stimme.'); }
+    row.appendChild(select);
+    var play = el('button', 'btn sm', '▶ Test');
+    play.addEventListener('click', test);
+    row.appendChild(play);
+    box.appendChild(row);
+
+    var natural = list.filter(function (v) { return v.natural; }).length;
+    var note = list.length + (list.length === 1 ? ' German voice' : ' German voices') + ' in this browser' +
+      (natural ? ', ' + natural + ' of them natural.' : '.');
+    if (Store.settings.voice && !chosen) note += ' The voice you chose is not available here, so the best one is used.';
+    else if (!natural) note += ' For more natural voices, open the app in Microsoft Edge.';
+    if (list.length === 1) note += ' Dialogues use this voice at two different pitches.';
+    box.appendChild(el('p', 'muted sm voice-note', note));
+  }
+  GG.voicesChanged = function () {
+    var panel = document.getElementById('settings');
+    /* Do not pull the list away while it is being used. */
+    if (panel && panel.classList.contains('open') && !panel.contains(document.activeElement)) renderSettings(panel);
+  };
 
   /* ---------- account ---------------------------------------------------- */
   function renderAccount(box, panel) {

@@ -64,6 +64,34 @@
     'Teil 2: Um Informationen bitten und Informationen geben.': 'Part 2: ask for and give information.',
     'Teil 3: Bitten formulieren und darauf reagieren.': 'Part 3: make requests and respond to them.',
 
+    /* ÖSD A1 model test */
+    'Sie suchen verschiedene Dinge in der Zeitung. Welche Anzeige passt zu welcher Situation? Achtung: Eine Anzeige ist zu viel.': 'You are looking for different things in the newspaper. Which advert fits which situation? One advert is left over.',
+    'Sie lesen drei Anzeigen. Zu jeder Anzeige gibt es zwei Fragen. Antworten Sie mit Ja oder Nein.': 'You read three adverts, each with two questions. Answer yes or no.',
+    'Sie lesen fünf kurze Texte. Welches Bild passt zu welchem Text? Achtung: Ein Bild ist zu viel.': 'You read five short texts. Which picture fits which text? One picture is left over.',
+    'Sie hören fünf kurze Texte. Welches Bild passt zu welchem Text? Sie hören jeden Text einmal. Achtung: Ein Bild ist zu viel.': 'You hear five short texts, once each. Which picture fits which text? One picture is left over.',
+    'Sie hören eine Nachricht. Schreiben Sie die wichtigsten Informationen auf. Sie hören den Text zweimal.': 'You hear a message, twice. Write down the most important information.',
+    'Fünf Personen antworten auf eine Frage: Wie kommen Sie zur Arbeit? Wählen Sie pro Person eine Antwort. Sie hören die Texte einmal.': 'Five people answer one question: how do you get to work? Choose one answer per person. You hear the texts once.',
+    'Helfen Sie Ihrem Freund und füllen Sie das Formular aus.': 'Help your friend and fill in the form.',
+    'Antworten Sie auf die E-Mail. Schreiben Sie circa 30 Wörter.': 'Answer the email in about 30 words.',
+    'Schreiben Sie am Ende einen Gruß.': 'Finish with a greeting.',
+    'Aufgabe 1: Über sich sprechen.': 'Task 1: talk about yourself.', 'Aufgabe 2: Ein Bild beschreiben.': 'Task 2: describe a picture.',
+    'Aufgabe 3: Miteinander sprechen.': 'Task 3: talk with a partner.',
+    'Ihre Gesprächspartnerin möchte Sie kennenlernen. Wählen Sie vier Themen. Sprechen Sie zu jedem Thema ein paar Sätze.': 'Your partner would like to get to know you. Choose four topics and say a few sentences on each.',
+    'zwei bis drei Sätze zu jedem Thema': 'two or three sentences on each topic', 'Antworten Sie auch auf Fragen.': 'Answer questions too.',
+    'Sie bekommen drei Bilder. Wählen Sie ein Bild und sprechen Sie darüber.': 'You get three pictures. Choose one and talk about it.',
+    'Was sehen Sie?': 'What do you see?', 'Wie viele Personen sehen Sie?': 'How many people do you see?', 'Wo sind diese Personen?': 'Where are they?', 'Was machen diese Personen?': 'What are they doing?',
+    'Sie sind jetzt in der Situation von Ihrem Bild. Spielen Sie die Situation mit Ihrer Gesprächspartnerin.': 'You are now in the situation from your picture. Act it out with your partner.',
+    'Grüßen Sie.': 'Say hello.', 'Antworten Sie und fragen Sie auch selbst.': 'Answer, and ask questions yourself too.', 'Verabschieden Sie sich.': 'Say goodbye.',
+    'Sie sind auf dem Markt und möchten Obst und Gemüse kaufen. Ihre Gesprächspartnerin ist die Verkäuferin.': 'You are at the market and want to buy fruit and vegetables. Your partner is the seller.',
+    'Sie sind mit einer Freundin im Park und möchten zusammen essen. Ihre Gesprächspartnerin ist die Freundin.': 'You are in the park with a friend and want to eat together. Your partner is the friend.',
+    'Sie sind am Bahnhof und möchten eine Fahrkarte kaufen. Ihre Gesprächspartnerin arbeitet am Schalter.': 'You are at the station and want to buy a ticket. Your partner works at the counter.',
+    'Sieh dir alle Aufgaben an und überleg dir, was du sagst. Danach startet die Prüfung von selbst.': 'Look at all the tasks and think about what to say. The exam then starts by itself.',
+    'Wähle zuerst ein Bild. Es gilt für Aufgabe 2 und 3.': 'Choose a picture first. It counts for tasks 2 and 3.',
+    'Das fragt deine Gesprächspartnerin vielleicht': 'Questions your partner may ask', 'Deine Gesprächspartnerin sagt: höre und antworte': 'Your partner speaks: listen and answer',
+    'Bewertung für alle Aufgaben zusammen': 'Marks for all tasks together',
+    'Sprechen: Vorbereitung': 'Speaking: preparation', 'Deutsche Stimme': 'German voice',
+    'Schreiben und Sprechen sind geschätzt (von dir oder der KI). Prüfer können strenger sein.': 'Writing and speaking are estimates (by you or the AI). Examiners can be stricter.',
+
     /* A1 and A2 speaking and writing tasks */
     'Teil 1 - Sich vorstellen': 'Introduce yourself', 'Teil 2 - Um Informationen bitten': 'Ask for information',
     'Teil 3 - Bitten formulieren': 'Make requests', 'Teil 2 - Kurze Mitteilung': 'Short message',
@@ -168,7 +196,24 @@
     [/^(\d+) Wörter( \/ Ziel (\d+))?$/, function (m) { return m[1] + ' words' + (m[3] ? ', aim for ' + m[3] : ''); }],
     [/^(\d+) \/ (\d+) richtig$/, function (m) { return m[1] + ' of ' + m[2] + ' correct'; }],
     [/^Fehler wiederholen \((\d+)\)$/, function () { return 'Retry your mistakes'; }],
-    [/^Restzeit für /, function () { return 'time left'; }]
+    [/^Restzeit für /, function () { return 'time left'; }],
+    [/^Gesamt: ([\d,]+) von (\d+) Punkten · (.+)$/, function (m) {
+      return 'Total: ' + m[1].replace(',', '.') + ' of ' + m[2] + ' points · ' + (/^nicht/.test(m[3]) ? 'not passed' : 'passed');
+    }],
+    [/^(Schriftliche Prüfung|Mündliche Prüfung|Gesamt|Lesen|Hören|Schreiben|Sprechen): ([\d,]+) von (\d+) Punkten(.*)$/, function (m) {
+      var name = { 'Schriftliche Prüfung': 'Written exam', 'Mündliche Prüfung': 'Oral exam', Gesamt: 'Total', Lesen: 'Reading', 'Hören': 'Listening', Schreiben: 'Writing', Sprechen: 'Speaking' }[m[1]];
+      var rest = m[4];
+      return name + ': ' + m[2].replace(',', '.') + ' of ' + m[3] + ' points' + (/nicht bestanden \(Mindest/.test(rest) ? ' · not passed: one part is below its minimum'
+        : /nicht bestanden/.test(rest) ? ' · not passed' : /bestanden ✓/.test(rest) ? ' · passed ✓'
+        : /reicht schon/.test(rest) ? ' so far. That is enough to pass in total, but the parts below still need your rating' + (/Nötig/.test(rest) ? ' and their minimum points.' : '.')
+        : ' so far. Rate the open parts below to see whether you pass.');
+    }],
+    [/^Note: (.+)$/, function (m) {
+      var g = { 'Sehr gut bestanden': 'passed, very good', 'Gut bestanden': 'passed, good', Bestanden: 'passed', 'Nicht bestanden': 'not passed' }[m[1]];
+      return g ? 'Grade: ' + g : null;
+    }],
+    [/^(\d+) von (\d+) gewählt$/, function (m) { return m[1] + ' of ' + m[2] + ' chosen'; }],
+    [/^Lies zuerst die Aufgabe\. In der Prüfung hast du dafür (\d+) Sekunden\.$/, function (m) { return 'Read the task first. The exam gives you ' + m[1] + ' seconds for this.'; }]
   ];
 
   function translate(text) {
@@ -186,8 +231,8 @@
   var MODULES = {
     hoeren: 'Listening. You hear short conversations, announcements and messages in German and tick the right answer. Read the question before you press play: some texts play only once.',
     lesen: 'Reading. You read short emails, notes, adverts and signs, then decide whether a statement is true or which option fits.',
-    schreiben: 'Writing. First you fill in a form, then you write a short message that covers three points, with a greeting and a sign-off.',
-    sprechen: 'Speaking. You introduce yourself, ask and answer questions, and make and respond to requests.'
+    schreiben: 'Writing. First you fill in a form, then you write a short message that answers three points, with a greeting and a sign-off.',
+    sprechen: 'Speaking. You introduce yourself and talk with a partner in short everyday situations.'
   };
 
   GG.help = { translate: translate, modules: MODULES, text: TEXT };

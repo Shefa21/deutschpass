@@ -70,6 +70,19 @@
     return row;
   }
 
+  /* A small table; the first row is the heading. */
+  function forms(rows) {
+    var box = el('div', 'guide-table'), t = el('table');
+    rows.forEach(function (cells, r) {
+      var tr = el('tr');
+      cells.forEach(function (c) { tr.appendChild(el(r ? 'td' : 'th', '', c)); });
+      t.appendChild(tr);
+    });
+    t.lang = 'de';
+    box.appendChild(t);
+    return box;
+  }
+
   function draw() {
     var where = context();
     level = level || where.level || 'A1';
@@ -79,16 +92,17 @@
     var head = el('div', 'guide-head');
     var names = el('div', '');
     names.appendChild(el('h2', '', 'Grammar & Strategy'));
-    names.appendChild(el('p', 'guide-sub', 'Short notes for your exam'));
+    names.appendChild(el('p', 'guide-sub', 'Short notes and phrases for your exam'));
     head.appendChild(names);
     var shut = el('button', 'btn ghost sm guide-close', '✕');
     shut.setAttribute('aria-label', 'Close');
     shut.addEventListener('click', function () { show(false); toggle.focus(); });
     head.appendChild(shut);
     top.appendChild(head);
-    top.appendChild(choices('guide-tabs', 'Section', [['tips', 'Exam tips'], ['grammar', 'Grammar']], tab,
+    top.appendChild(choices('guide-tabs', 'Section', [['tips', 'Exam tips'], ['grammar', 'Grammar'], ['phrases', 'Phrases']], tab,
       function (t) { tab = t; }));
-    top.appendChild(choices('guide-levels', 'Level', LEVELS.map(function (l) { return [l, l]; }), level,
+    if (tab === 'phrases') top.appendChild(el('p', 'guide-sub', 'Redemittel for A1 and up, by situation. Tap a phrase to hear it.'));
+    else top.appendChild(choices('guide-levels', 'Level', LEVELS.map(function (l) { return [l, l]; }), level,
       function (l) { level = l; }));
     panel.appendChild(top);
 
@@ -102,6 +116,35 @@
         var ul = el('ul', 'points');
         tips.forEach(function (t) { ul.appendChild(el('li', '', t)); });
         body.appendChild(ul);
+      });
+    } else if (tab === 'phrases') {
+      GG.guide.phrases.forEach(function (g, i) {
+        var body = section(g.icon, g.title, g.de, i === 0);
+        body.appendChild(GG.Phrases.list(g, true));
+        var row = el('div', 'guide-links');
+        g.skills.forEach(function (skill) {
+          var b = el('button', 'btn ghost sm', 'Practise ' + MODULES[skill][1].toLowerCase() + ' →');
+          b.addEventListener('click', function () { show(false); GG.go(skill); window.scrollTo(0, 0); });
+          row.appendChild(b);
+        });
+        body.appendChild(row);
+      });
+    } else if (level === 'A1') {
+      GG.guide.a1grammar.forEach(function (g, i) {
+        var body = section(g.icon, g.title, g.topics.length + ' rules', i === 0);
+        g.topics.forEach(function (topic) {
+          body.appendChild(el('h3', 'guide-topic', topic[0]));
+          body.appendChild(el('p', '', topic[1]));
+          if (topic[3]) body.appendChild(forms(topic[3]));
+          var examples = el('div', 'guide-examples');
+          topic[2].forEach(function (pair) {
+            var de = el('p', '', pair[0]), en = el('p', 'guide-en', pair[1]);
+            de.lang = 'de';
+            examples.appendChild(de);
+            examples.appendChild(en);
+          });
+          body.appendChild(examples);
+        });
       });
     } else {
       GG.guide.grammar[level].forEach(function (topic, i) {

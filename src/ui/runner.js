@@ -45,7 +45,7 @@
     GG.ExamHome(root, lib, {
       start: function (test, cfg) {
         GG.Recorder.reset();
-        s = GG.Session.create(test, { mode: cfg.mode, module: cfg.module, timed: cfg.timed });
+        s = GG.Session.create(test, { mode: cfg.mode, module: cfg.module, timed: cfg.timed, spec: GG.Session.resolveSpec(lib.specs, test.body + '-' + test.level.toLowerCase()) });
         ctx = context(s);
         save(); draw(); window.scrollTo(0, 0);
       },
@@ -240,10 +240,31 @@
     c.appendChild(el('h2', '', name() + ': Vorbereitung'));
     clockNode = el('div', 'clock big-clock');
     c.appendChild(clockNode);
+    c.appendChild(el('p', 'muted sm', 'Sieh dir alle Aufgaben an und überleg dir, was du sagst. Danach startet die Prüfung von selbst.'));
     c.appendChild(button('Jetzt beginnen', 'btn primary wide', function () {
-      GG.Session.begin(s, ctx, Date.now()); save(); draw();
+      GG.Session.begin(s, ctx, Date.now()); save(); draw(); window.scrollTo(0, 0);
     }));
     root.appendChild(c);
+    var m = GG.Session.moduleId(s);
+    ctx.test.modules[m].parts.forEach(function (part) {
+      var task = el('div', 'card task-card');
+      task.appendChild(el('p', 'instructions', part.instructions));
+      GG.Tasks.render(task, part, taskOptions(m, part, { prep: true }));
+      root.appendChild(task);
+    });
+  }
+
+  function taskOptions(m, part, more) {
+    var o = {
+      session: s, value: value, put: put, save: save, progress: function () {},
+      /* Model phrases are help, so a mock keeps them locked. */
+      locked: s.mode === 'mock',
+      parts: ctx.test.modules[m].parts,
+      rule: ((ctx.spec.modules[m].parts || []).filter(function (r) { return r.id === part.id; })[0]) || {},
+      rubrics: ctx.rubrics
+    };
+    Object.keys(more).forEach(function (k) { o[k] = more[k]; });
+    return o;
   }
 
   function counts(parts) {
@@ -316,13 +337,7 @@
     var c = el('div', 'card task-card');
     c.appendChild(el('p', 'instructions', part.instructions || ''));
     if (GG.Score.AUTO.indexOf(m) !== -1) autoPart(c, m, part, progress);
-    else GG.Tasks.render(c, part, {
-      session: s, value: value, put: put, progress: progress, save: save,
-      /* Model phrases are help, so a mock keeps them locked. */
-      locked: s.mode === 'mock',
-      rule: ((ctx.spec.modules[m].parts || []).filter(function (r) { return r.id === part.id; })[0]) || {},
-      rubrics: ctx.rubrics
-    });
+    else GG.Tasks.render(c, part, taskOptions(m, part, { progress: progress }));
     root.appendChild(c);
 
     var nav = el('div', 'row between exam-nav');
@@ -397,6 +412,9 @@
         return slots[item.id];
       }
     };
+
+    if (m === 'hoeren' && s.timed && rule.readSeconds) card.appendChild(el('p', 'muted sm',
+      'Lies zuerst die Aufgabe. In der Prüfung hast du dafür ' + rule.readSeconds + ' Sekunden.'));
 
     /* Mock only: like the exam CD, run on to the next text with plays left.
        The pause gives time to read the next question. */
@@ -482,7 +500,7 @@
     r.parts.forEach(function (p, i) {
       var row = [String(i + 1), fmt(p.seconds), fmt(p.budget), String(p.total - p.answered),
         { cls: 'flag-' + p.flag, text: FLAGS[p.flag] }];
-      if (sc) row.splice(1, 0, sc.self
+      if (sc) row.splice(1, 0, sc.parts[i].whole ? '–' : sc.self
         ? num(sc.parts[i].points) + '/' + num(sc.parts[i].max)
         : sc.parts[i].right + '/' + sc.parts[i].total);
       rows.push(row);
@@ -498,21 +516,33 @@
     s.modules.forEach(function (m) { scores[m] = score(m); });
     var c = el('div', 'card');
     c.appendChild(el('h2', '', 'Ergebnis'));
-    GG.Score.verdicts(ctx.spec, scores).forEach(function (v) {
+    var verdicts = GG.Score.verdicts(ctx.spec, scores);
+    var total = GG.Score.overall(ctx.spec, verdicts);
+    if (total) c.appendChild(el('p', 'verdict-' + (total.pass ? 'pass' : 'fail'), 'Gesamt: ' + num(total.points) + ' von ' + total.max + ' Punkten · ' +
+      (total.pass ? total.grade.label.toLowerCase() + ' ✓' : 'nicht bestanden')));
+    verdicts.forEach(function (v) {
       if (!v.scored.length) return;
       var line = v.label + ': ' + num(v.points) + ' von ' + v.max + ' Punkten';
       if (v.status === 'pass') line += ' · bestanden ✓';
-      else if (v.status === 'fail') line += v.floorFailed ? ' · nicht bestanden (Mindestpunkte verfehlt)' : ' · nicht bestanden';
-      else line += ' aus ' + v.scored.map(function (m) { return GG.ExamNames[m]; }).join(' + ') +
-        '. Zum Bestehen (' + v.pass + ') fehlen ' + num(v.needed) + ' aus ' +
-        v.open.map(function (m) { return GG.ExamNames[m]; }).join(' + ') + '. Bewerte dich dafür unten selbst.';
+      else if (v.status === 'fail') line += ' · nicht bestanden' + (v.floorFailed ? ' (Mindestpunkte verfehlt: ' + v.scored.filter(function (m) { return !scores[m].floorMet; })
+        .map(function (m) { return GG.ExamNames[m] + ' ' + num(scores[m].raw) + ', nötig ' + scores[m].floor; }).join('; ') + ')' : '');
+      else {
+        var openNames = v.open.map(function (m) { return GG.ExamNames[m]; }).join(' + ');
+        var least = v.open.filter(function (m) { return v.scored.length + v.open.length > 1 && ctx.spec.modules[m].min; })
+          .map(function (m) { return GG.ExamNames[m] + ' mindestens ' + ctx.spec.modules[m].min + ' Punkte'; }).join(', ');
+        line += ' aus ' + v.scored.map(function (m) { return GG.ExamNames[m]; }).join(' + ') + '. ' +
+          (v.needed > 0 ? 'Zum Bestehen (' + v.pass + ') fehlen ' + num(v.needed) + ' aus ' + openNames + '.'
+            : 'Das reicht schon für die ' + v.pass + ' Punkte zum Bestehen, es fehlt nur noch die Bewertung von ' + openNames + '.') +
+          (least ? ' Nötig: ' + least + '.' : '') + ' Bewerte dich dafür unten selbst.';
+      }
       c.appendChild(el('p', 'verdict-' + v.status, line));
       /* A grade band once every module of the group is marked. */
-      if (!v.open.length) c.appendChild(el('p', 'grade-line', 'Note: ' + GG.Predict.grade(v.status === 'fail' ? 0 : 100 * v.points / v.max).label));
+      if (!v.open.length) c.appendChild(el('p', 'grade-line', 'Note: ' + (v.status === 'fail' ? 'Nicht bestanden'
+        : v.grades ? GG.Score.band(v.grades, v.points).label : GG.Predict.grade(100 * v.points / v.max).label)));
       if (v.status === 'pass' && !s.celebrated) { s.celebrated = true; save(); GG.Juice.celebrate(); }
-      if (v.scored.some(function (m) { return scores[m].self; })) c.appendChild(el('p', 'muted sm',
-        'Schreiben und Sprechen sind geschätzt (von dir oder der KI). Prüfer können strenger sein.'));
     });
+    if (s.modules.some(function (m) { return scores[m] && scores[m].self; })) c.appendChild(el('p', 'muted sm',
+      'Schreiben und Sprechen sind geschätzt (von dir oder der KI). Prüfer können strenger sein.'));
     return c;
   }
 

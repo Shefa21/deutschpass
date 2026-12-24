@@ -1,6 +1,7 @@
 /* Sprechen & Schreiben - real Goethe task shapes with a timer and Redemittel.
    sec = the time the real exam gives you (or a sensible practice budget).
-   words = target length for written tasks.                                   */
+   words = target length for written tasks.
+   sit = groups of useful phrases in src/data/guide-a1.js that fit the task.                                   */
 window.GG = window.GG || {}; GG.data = GG.data || {};
 GG.data.pruefung = [
 
@@ -8,19 +9,19 @@ GG.data.pruefung = [
 {l:"A1",skill:"Sprechen",teil:"Teil 1 - Sich vorstellen",sec:120,
  task:"Stell dich vor. Sag etwas zu jedem Stichwort. Buchstabiere danach deinen Namen und nenne deine Telefonnummer.",
  bullets:["Name","Alter","Land","Wohnort","Sprachen","Beruf","Hobby"],
- redemittel:["Ich heiße ... / Mein Name ist ...","Ich bin ... Jahre alt.","Ich komme aus ... und wohne in ...","Ich spreche ... und ein bisschen ...","Ich bin ... von Beruf.","In meiner Freizeit ... ich gern."]},
+ redemittel:["Ich heiße ... / Mein Name ist ...","Ich bin ... Jahre alt.","Ich komme aus ... und wohne in ...","Ich spreche ... und ein bisschen ...","Ich bin ... von Beruf.","In meiner Freizeit ... ich gern."],sit:["greet","work","clear"]},
 {l:"A1",skill:"Sprechen",teil:"Teil 2 - Um Informationen bitten",sec:90,
  task:"Thema: Einkaufen. Stell eine Frage mit dem Stichwort 'Brot' und beantworte danach die Gegenfrage zu 'Supermarkt'.",
  bullets:["Frage stellen","Antwort geben","W-Frage oder Ja/Nein-Frage"],
- redemittel:["Wo kaufst du ...?","Wie viel kostet ...?","Kaufst du oft ...?","Ich kaufe ... meistens im ...","Nein, ich kaufe lieber ..."]},
+ redemittel:["Wo kaufst du ...?","Wie viel kostet ...?","Kaufst du oft ...?","Ich kaufe ... meistens im ...","Nein, ich kaufe lieber ..."],sit:["shop","order","clear"]},
 {l:"A1",skill:"Sprechen",teil:"Teil 3 - Bitten formulieren",sec:60,
  task:"Du siehst eine Bildkarte: ein geschlossenes Fenster. Formuliere eine höfliche Bitte und reagiere auf die Bitte deines Partners.",
  bullets:["Höfliche Bitte","Reaktion: ja oder nein","Immer 'bitte' benutzen"],
- redemittel:["Können Sie bitte das Fenster öffnen?","Kannst du mir bitte helfen?","Ja, gern. / Ja, natürlich.","Tut mir leid, das geht leider nicht."]},
+ redemittel:["Können Sie bitte das Fenster öffnen?","Kannst du mir bitte helfen?","Ja, gern. / Ja, natürlich.","Tut mir leid, das geht leider nicht."],sit:["ask","sorry"]},
 {l:"A1",skill:"Schreiben",teil:"Teil 2 - Kurze Mitteilung",sec:900,words:30,
  task:"Deine Freundin Maria hat Geburtstag. Du kannst nicht zur Party kommen. Schreib ihr eine kurze Nachricht.",
  bullets:["Entschuldige dich.","Schreib, warum du nicht kommst.","Mach einen anderen Vorschlag."],
- redemittel:["Liebe Maria,","es tut mir sehr leid, aber ...","Ich kann leider nicht kommen, weil ...","Wollen wir uns am ... treffen?","Viele Grüße, ..."]},
+ redemittel:["Liebe Maria,","es tut mir sehr leid, aber ...","Ich kann leider nicht kommen, weil ...","Wollen wir uns am ... treffen?","Viele Grüße, ..."],sit:["mail","sorry","plan"]},
 
 /* === A2 ================================================================= */
 {l:"A2",skill:"Sprechen",teil:"Teil 1 - Fragen zur Person",sec:120,

@@ -43,7 +43,9 @@
       this.browsing = false;
       var all = this.chosen(), self = this;
       this.extra = false;
-      var due = again || all.filter(function (v) { return SRS.isDue(self.idOf(v)); });
+      /* Weak words are practised whether or not they are due today. */
+      var weak = Store.settings.vocabWeak;
+      var due = again || all.filter(function (v) { return weak || SRS.isDue(self.idOf(v)); });
       if (!due.length) { due = shuffle(all).slice(0, 20); this.extra = true; }
       /* Words you have met come back before new ones. */
       var known = due.filter(function (v) { return Store.progress[self.idOf(v)]; });
@@ -58,16 +60,31 @@
     },
     idOf: function (v) { return 'v:' + GG.Words.key(v); },
 
+    weakWords: function () {
+      var self = this;
+      return GG.byLevel(GG.data.vokabeln).filter(function (v) { return GG.Words.weak(Store.progress[self.idOf(v)]); });
+    },
+    /* All words of the levels, or only the weak ones. The switch turns itself
+       off when no weak word is left. */
+    base: function () {
+      if (Store.settings.vocabWeak) {
+        var weak = this.weakWords();
+        if (weak.length) return weak;
+        Store.setSetting('vocabWeak', false);
+      }
+      return GG.byLevel(GG.data.vokabeln);
+    },
+
     /* The words of the chosen topic and type; everything if that leaves none. */
     chosen: function () {
-      var all = GG.byLevel(GG.data.vokabeln), s = Store.settings;
+      var all = this.base(), s = Store.settings;
       var some = GG.Words.pick(all, s.vocabTopic, s.vocabType);
       return some.length ? some : all;
     },
 
     /* Topic, word type, and the way to the word list. */
     tools: function () {
-      var self = this, s = Store.settings, all = GG.byLevel(GG.data.vokabeln);
+      var self = this, s = Store.settings, all = this.base();
       var filtered = GG.Words.pick(all, s.vocabTopic, s.vocabType).length > 0;
       var bar = el('div', 'vocab-tools');
       bar.lang = 'en';
@@ -96,6 +113,15 @@
       }
       chooser('Word type', 'vocabType', type, [['', 'All word types'], ['noun', 'Nouns'], ['verb', 'Verbs'],
         ['adjective', 'Adjectives'], ['other', 'Phrases and other']].map(function (k) { return [k[0], k[1], count(topic, k[0])]; }));
+      var weak = this.weakWords().length;
+      var only = button('Practice only weak words (' + weak + ')', 'chip toggle' + (s.vocabWeak ? ' on' : ''), function () {
+        Store.setSetting('vocabWeak', !s.vocabWeak);
+        if (self.browsing) self.browse(); else { self.unmount(); self.mount(self.root); }
+      });
+      only.disabled = !weak;
+      only.title = weak ? 'Words you got wrong and do not know safely yet' : 'Words you get wrong are collected here';
+      only.setAttribute('aria-pressed', String(!!s.vocabWeak));
+      bar.appendChild(only);
       bar.appendChild(button(this.browsing ? 'Practise' : 'Word list', 'btn ghost sm', function () {
         self.unmount();
         if (self.browsing) self.mount(self.root); else self.browse();
@@ -105,7 +131,7 @@
 
     /* The word list: search, and open a word to see its full card. */
     browse: function () {
-      var root = this.root, words = this.chosen(), shown = 60;
+      var root = this.root, self = this, words = this.chosen(), shown = 60;
       this.browsing = true;
       clear(root);
       GG.Juice.progress(0);
@@ -113,7 +139,7 @@
       var c = card('');
       var search = el('input', 'input');
       search.type = 'search';
-      search.placeholder = 'Search German or English';
+      search.placeholder = 'Search: Haus, Häuser, house, gegangen …';
       search.setAttribute('aria-label', 'Search the word list');
       c.appendChild(search);
       c.appendChild(GG.Umlaut.bar([search]));
@@ -124,12 +150,18 @@
       var list = el('div', 'word-list');
       c.appendChild(list);
       root.appendChild(c);
-      function row(v) {
+      function row(v, note) {
         var d = el('details', 'word-item'), sum = el('summary');
         var de = el('span', 'word-item-de');
         de.lang = 'de';
         if (v.a) de.appendChild(el('b', 'art-' + v.a, v.a + ' '));
         de.appendChild(document.createTextNode(v.w));
+        if (note) de.appendChild(el('span', 'word-item-form', note));
+        if (GG.Words.weak(Store.progress[self.idOf(v)])) {
+          var tag = el('span', 'word-item-weak', 'weak');
+          tag.lang = 'en';
+          de.appendChild(tag);
+        }
         sum.appendChild(de);
         sum.appendChild(el('span', 'muted sm', v.en));
         d.appendChild(sum);
@@ -139,13 +171,11 @@
         return d;
       }
       function draw() {
-        var q = GG.normalize(search.value);
-        var hits = !q ? words : words.filter(function (v) {
-          return GG.normalize(GG.Words.full(v)).indexOf(q) !== -1 || GG.normalize(v.en).indexOf(q) !== -1;
-        });
+        var hits = GG.Words.search(words, search.value);
         clear(list);
-        info.textContent = hits.length + (hits.length === 1 ? ' word' : ' words');
-        hits.slice(0, shown).forEach(function (v) { list.appendChild(row(v)); });
+        info.textContent = hits.length ? hits.length + (hits.length === 1 ? ' word' : ' words') : 'No word found' +
+          (words.length < GG.byLevel(GG.data.vokabeln).length ? ' with these filters. Try "All topics" and "All word types".' : '. Check the spelling, or try the English word.');
+        hits.slice(0, shown).forEach(function (h) { list.appendChild(row(h.word, h.note)); });
         if (hits.length > shown) {
           list.appendChild(button('Show more', 'btn ghost', function () { shown += 100; draw(); }));
         }
@@ -912,6 +942,7 @@
           box.appendChild(line);
         });
         c.appendChild(box);
+        if (t.sit) c.appendChild(GG.Phrases.bank(t.sit, t.skill.toLowerCase()));
       }
 
       this.doneNote = el('div', 'muted sm center-text');

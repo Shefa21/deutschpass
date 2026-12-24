@@ -64,16 +64,20 @@
           return;
         }
         var rule = ((spec.modules[m].parts || []).filter(function (x) { return x.id === part.id; })[0] || {}).score || {};
-        var rubric = rubrics[rule.rubric];
-        if (!rubric) return;
-        rubric.criteria.forEach(function (c) {
-          var v = (s.self || {})[part.id + ':' + c.id];
-          if (typeof v === 'number' && v < c.steps[0]) {
-            criteria.push({ module: m, part: i + 1, label: c.label, points: v, max: c.steps[0] });
-          }
-        });
+        weak(m, i + 1, part.id, rubrics[rule.rubric]);
       });
+      weak(m, null, m, rubrics[spec.modules[m].moduleRubric]);
     });
+    /* A criterion that only takes points off runs from its lowest step up. */
+    function weak(m, n, key, rubric) {
+      if (rubric) rubric.criteria.forEach(function (c) {
+        var v = (s.self || {})[key + ':' + c.id], low = Math.min.apply(null, c.steps.concat(0));
+        if (v === 'fail') v = low;
+        if (typeof v === 'number' && v < c.steps[0]) {
+          criteria.push({ module: m, part: n, label: c.label, points: v - low, max: c.steps[0] - low });
+        }
+      });
+    }
     criteria.sort(function (a, b) { return a.points / a.max - b.points / b.max; });
     return {
       v: 1, at: at, testId: test.id, title: test.title, body: test.body, level: test.level,

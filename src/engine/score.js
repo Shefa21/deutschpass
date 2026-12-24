@@ -7,6 +7,9 @@
 
   function given(answers, id) { return answers[id] ? answers[id].value : undefined; }
 
+  /* Phone numbers, times and dates: only the digits count, not how they are grouped. */
+  function digits(s) { return /^[\d\s\/().:+-]+$/.test(s) ? String(s).replace(/\D/g, '') : ''; }
+
   function correct(item, value) {
     if (value === undefined || value === null || value === '') return false;
     if (Array.isArray(value)) {
@@ -14,7 +17,9 @@
         value.every(function (v) { return item.answer.indexOf(v) !== -1; });
     }
     if (Array.isArray(item.answer)) {
-      return item.answer.some(function (a) { return GG.answerMatches(value, a); });
+      return item.answer.some(function (a) {
+        return GG.answerMatches(value, a) || (digits(a) !== '' && digits(a) === digits(value));
+      });
     }
     return value === item.answer;
   }
@@ -43,21 +48,36 @@
     return { id: p.id, right: right, total: p.items.length, points: points, max: max };
   }
 
-  /* A rubric part rated by the learner: self[partId + ':' + criterionId] = points.
-     Returns null while something is unrated. Rubrics with automatic-fail or
-     length rules are not handled, so they stay unscored rather than wrong. */
-  function selfPart(p, rule, answers, self, rubrics) {
-    var rubric = rubrics[rule.score.rubric];
-    if (!rubric || rubric.zeroIfZero || rubric.failBelowWords || rubric.failBelowWordShare ||
-        rubric.lengthDeductions) return null;
-    var empty = p.type === 'writing' && !String(given(answers, p.id) || '').trim();
-    var points = 0;
-    for (var i = 0; i < rubric.criteria.length; i++) {
-      var v = empty ? 0 : self[p.id + ':' + rubric.criteria[i].id];
-      if (typeof v !== 'number') return null;
-      points += v;
-    }
-    return { id: p.id, points: points, max: rubric.max };
+  /* What the length of a text costs: { words, fail, points }. ÖSD takes off points
+     for short texts and does not mark very short ones at all. */
+  function length(rubric, text) {
+    var n = words(text), step = (rubric.lengthDeductions || []).filter(function (d) { return n >= d.minWords; })[0];
+    var fail = !n || (rubric.failBelowWords || 0) > n;
+    return { words: n, fail: fail, points: fail || !step ? 0 : step.points };
+  }
+
+  /* Points for one rubric, or null while a criterion is unrated. get(id) returns
+     the rating: a number, or 'fail' where missing the task makes everything 0.
+     `text` is given for writing only. A total never goes below 0. */
+  function rubricPoints(rubric, get, text) {
+    var len = text === undefined ? null : length(rubric, text);
+    if (len && len.fail) return 0;
+    var points = len ? len.points : 0, open = false, fail = false;
+    rubric.criteria.forEach(function (c) {
+      var v = get(c.id);
+      if (v === 'fail' && c.canFail) fail = true;
+      else if (typeof v !== 'number') open = true;
+      else points += v;
+    });
+    return fail ? 0 : open ? null : Math.max(0, points);
+  }
+
+  /* A rubric rated by the learner: self[key + ':' + criterionId] = points. The two
+     Goethe A2 rules are not handled, so that part stays unscored rather than wrong. */
+  function selfPart(key, rubric, self, text) {
+    if (!rubric || rubric.zeroIfZero || rubric.failBelowWordShare) return null;
+    var points = rubricPoints(rubric, function (id) { return self[key + ':' + id]; }, text);
+    return points === null ? null : { id: key, points: points, max: rubric.max };
   }
 
   /* A whole module; null when it cannot be scored (yet). `self` and `rubrics`
@@ -68,12 +88,15 @@
     if (!mod.parts || (!auto && !rubrics)) return null;
     var parts = test.modules[m].parts.map(function (p) {
       var rule = mod.parts.filter(function (r) { return r.id === p.id; })[0];
+      if (rule.score.kind === 'module') return { id: p.id, whole: true };
       return rule.score.kind === 'rubric'
-        ? selfPart(p, rule, answers, self || {}, rubrics)
+        ? selfPart(p.id, rubrics[rule.score.rubric], self || {}, p.type === 'writing' ? given(answers, p.id) || '' : undefined)
         : part(p, rule, answers);
     });
-    if (parts.some(function (p) { return !p; })) return null;
-    function add(k) { return parts.reduce(function (n, p) { return n + (p[k] || 0); }, 0); }
+    /* ÖSD marks all speaking tasks together, on one sheet. */
+    var sheet = mod.moduleRubric ? selfPart(m, (rubrics || {})[mod.moduleRubric], self || {}) : { points: 0 };
+    if (!sheet || parts.some(function (p) { return !p; })) return null;
+    function add(k) { return parts.reduce(function (n, p) { return n + (p[k] || 0); }, k === 'points' ? sheet.points : 0); }
     return {
       self: !auto,
       parts: parts, right: auto ? add('right') : null, total: auto ? add('total') : null,
@@ -96,11 +119,25 @@
         : open.length ? 'pending'
         : points >= g.pass ? 'pass' : 'fail';
       return {
-        id: g.id, label: g.label, status: status, points: points, pass: g.pass, max: g.max,
+        id: g.id, label: g.label, status: status, points: points, pass: g.pass, max: g.max, grades: g.grades,
         open: open, scored: have, floorFailed: floorFailed,
         needed: Math.max(0, Math.round((g.pass - points) * 100) / 100)
       };
     });
+  }
+
+  /* The official word for a result: { min, label }, or null below the lowest one. */
+  function band(grades, points) {
+    return (grades || []).filter(function (g) { return points >= g.min; })[0] || null;
+  }
+
+  /* The whole exam, where the certificate also states a total. Every group must be
+     passed; null until all of them are marked. */
+  function overall(spec, list) {
+    if (!spec.overall || list.some(function (v) { return v.open.length; })) return null;
+    var points = list.reduce(function (n, v) { return n + v.points; }, 0);
+    var pass = points >= spec.overall.pass && list.every(function (v) { return v.status === 'pass'; });
+    return { points: points, max: spec.overall.max, pass: pass, grade: pass ? band(spec.overall.grades, points) : null };
   }
 
   function mistakes(test, m, answers) {
@@ -142,7 +179,7 @@
   }
 
   GG.Score = {
-    words: words,
+    words: words, length: length, rubricPoints: rubricPoints, band: band, overall: overall,
     AUTO: AUTO, correct: correct, part: part, module: module,
     verdicts: verdicts, mistakes: mistakes, segments: segments
   };

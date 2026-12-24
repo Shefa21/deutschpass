@@ -128,6 +128,7 @@ discussion). The split of items is **not confirmed** and is left empty.
 |---|---|---|
 | Goethe A1 | 3 content points (3 / 1.5 / 0 each), form (1 / 0.5 / 0) | full, half or no points per part |
 | Goethe A2 | Aufgabenerfüllung and Sprache, 5 each per task. Under 50% of the word count, or 0 for the task, scores 0 | Aufgabenerfüllung and Sprache per part, plus Aussprache |
+| ÖSD A1 [O9] [O10] | Task (0, −1, −2, or off topic: everything 0), text type 1, coherence 1, vocabulary 4, accuracy 4. 20–24 words lose 1 point, 15–19 lose 2, under 15 scores 0 | One sheet for all tasks: tasks 1–3 4 each, vocabulary 5, pronunciation and fluency 4, accuracy 4 |
 | ÖSD A2 | Task (+1 to −2), text type 2, coherence 2, vocabulary 5, accuracy 5. Under 40 words loses 1 to 3 points; under 26 scores 0 | Task 1: 3, task 2: 3, vocabulary 5, pronunciation and fluency 4, accuracy 5 |
 | All others | point totals known, criteria not confirmed | point totals known, criteria not confirmed |
 
@@ -149,15 +150,18 @@ anything on this list affects it.
 |---|---|
 | B1 (both) | Hören split and plays; Schreiben and Sprechen criteria |
 | Goethe B2 | Item split in all modules; dictionary rule |
-| ÖSD A1 | Criteria for Schreiben 2 and Sprechen (35 of 100 points) |
 | ÖSD B2 | Hören tasks; Schreiben and Sprechen criteria |
 
-Rules complete for a full mock: **Goethe A1**, **Goethe A2** and **ÖSD A2**.
+Rules complete for a full mock: **Goethe A1**, **Goethe A2**, **ÖSD A1** and **ÖSD A2**. Goethe A1 and
+ÖSD A1 also have a model test.
 
 ## Conflicts and app decisions
 
-- **ÖSD A1 Schreiben floor.** The June 2026 score sheet says 4 of 15 across both tasks; the 2024
-  brochure says 4 of 10 on task 2. The app follows the newer sheet.
+- **ÖSD A1 Schreiben floor.** The June 2026 score sheet [O1] says 4 of 15 across both tasks; the 2024
+  brochure and the April 2025 marking sheet [O9] say 4 of 10 on task 2. The app follows the newest one.
+- **ÖSD A1 marking sheets.** The app uses the 2025 sheets [O9] [O10]. Newer versions may exist, but
+  could not be downloaded when this was checked.
+- **ÖSD A1 module order.** A full mock runs Lesen, Hören, Schreiben, Sprechen, as in the ÖSD paper.
 - **ÖSD B2 floors.** Older papers and websites say 7 for Lesen and Hören. The June 2026 score
   sheet says 10.
 - **Goethe A1 Sprechen 2 and 3.** The paper gives full, half or no points for each part. The app
@@ -185,3 +189,5 @@ copyrighted. Practice items must be original and only match format and difficult
 [O6]: https://www.osd.at/wp-content/uploads/2023/09/ZB1-Durchfuhrungsbestimmungen_10_2023.pdf
 [O7]: https://osd.at/wp-content/uploads/2026/08/ZB2-GB_Ver.5.0_05_06_26.pdf
 [O8]: https://www.osd.at/wp-content/uploads/2023/09/ZB2-Durchfuhrungsbestimmungen_10_2023.pdf
+[O9]: https://osd.at/wp-content/uploads/2025/04/ZA1-AW_SA_Ver.5.0_24_04_25.pdf
+[O10]: https://www.osd.at/wp-content/uploads/2025/05/ZA1-AW_MA_Ver.4.0_25_04_24.pdf

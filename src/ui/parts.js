@@ -5,13 +5,15 @@
 
   var SPEAKERS = { f: 'Sprecherin', m: 'Sprecher' };
 
+  var REGIONS = { AT: 'Österreich', CH: 'Schweiz', DE: 'Deutschland' };
+
   function choices(part, item) {
     if (item.options) return item.options.map(function (o) { return { id: o.id, text: o.text, textId: o.textId }; });
     if (part.type === 'true_false') return [{ id: 'richtig', text: 'Richtig' }, { id: 'falsch', text: 'Falsch' }];
     if (part.type === 'yes_no') return [{ id: 'ja', text: 'Ja' }, { id: 'nein', text: 'Nein' }];
     if (part.options) {
-      var list = part.options.map(function (o) { return { id: o.id, text: o.text || o.alt }; });
-      if (part.type === 'matching') list.push({ id: 'none', text: 'Keine passt' });
+      var list = part.options.map(function (o) { return { id: o.id, text: o.title || o.text || o.alt, icon: o.icon }; });
+      if (part.noneOption) list.push({ id: 'none', text: 'Keine passt' });
       return list;
     }
     return null;
@@ -24,6 +26,7 @@
     return [].concat(value).map(function (v) {
       var c = list.filter(function (x) { return x.id === v; })[0];
       if (!c) return v;
+      if (c.icon) return v + ') ' + c.icon + ' ' + c.text;
       return v.length === 1 && c.text !== v ? v + ') ' + c.text : c.text;
     }).join(', ');
   }
@@ -42,8 +45,22 @@
   /* The text an item's evidence comes from. */
   function sourceOf(part, item) {
     if (item.textId) return textById(part, item.textId);
+    var advert = adverts(part).filter(function (o) { return o.id === item.answer; })[0];
+    if (advert) return { title: advert.id + ') ' + advert.title, body: advert.text };
     var right = (item.options || []).filter(function (o) { return o.id === item.answer; })[0];
     return right && right.textId ? textById(part, right.textId) : null;
+  }
+
+  /* Options that are whole texts, such as small ads: shown once above the questions. */
+  function adverts(part) {
+    return (part.options || []).filter(function (o) { return o.title && o.text; });
+  }
+  function sheet(part) {
+    var list = adverts(part);
+    if (!list.length) return null;
+    var box = el('div', 'sites adverts');
+    list.forEach(function (o) { box.appendChild(source({ title: o.id + ')  ' + o.title, body: o.text })); });
+    return box;
   }
 
   function marked(node, text, quotes) {
@@ -87,7 +104,8 @@
       input.addEventListener('blur', function () {
         if (input.value !== sent) { sent = input.value; opts.onAnswer(item.id, input.value.trim()); }
       });
-      if (!locked) box.appendChild(GG.Umlaut.bar([input]));
+      if (!locked && !opts.typed) box.appendChild(GG.Umlaut.bar([input]));
+      if (!locked && opts.typed) opts.typed.push(input);
       box.appendChild(input);
       return box;
     }
@@ -114,7 +132,11 @@
         b.appendChild(el('span', 'site-body', t.body || ''));
       } else {
         if (c.id.length === 1) b.appendChild(el('span', 'choice-key', c.id));
-        b.appendChild(el('span', '', c.text));
+        if (c.icon) {
+          b.classList.add('picture');
+          b.setAttribute('aria-label', c.id + ': ' + c.text);
+          b.appendChild(el('span', 'choice-icon', c.icon));
+        } else b.appendChild(el('span', '', c.text));
       }
       b.addEventListener('click', function () {
         if (multi) {
@@ -157,7 +179,16 @@
       box.appendChild(trap);
     }
     (item.regional || []).forEach(function (r) {
-      box.appendChild(el('div', 'regional', r.term + ' = ' + r.standard));
+      var callout = el('div', 'regional');
+      if (r.region) {
+        var tag = el('span', 'region-tag', r.region);
+        tag.title = REGIONS[r.region];
+        callout.appendChild(tag);
+      }
+      callout.appendChild(el('b', '', r.term));
+      callout.appendChild(document.createTextNode(' = ' + r.standard));
+      if (r.en) { var en = el('span', 'muted', ' · ' + r.en); en.lang = 'en'; callout.appendChild(en); }
+      box.appendChild(callout);
     });
     if (!ok) box.appendChild(GG.AiUI.explainButton(explainPrompt(part, item, value, text)));
     return box;
@@ -178,6 +209,15 @@
 
   /* One whole part. opts also has: play(text) -> node (Hören only), after(item) -> node */
   function render(card, part, opts) {
+    opts.typed = [];
+    draw(card, part, opts);
+    if (!opts.typed.length) return;
+    /* One row of umlaut keys for all blanks, above the first one. */
+    var first = opts.typed[0].closest('.question-box');
+    first.parentNode.insertBefore(GG.Umlaut.bar(opts.typed), first);
+  }
+
+  function draw(card, part, opts) {
     var listening = !!opts.play;
     var items = part.items;
     var websites = items.some(function (i) { return (i.options || []).some(function (o) { return o.textId; }); });
@@ -189,6 +229,8 @@
     }
     function show(t) { card.appendChild(listening ? opts.play(t) : source(t)); }
 
+    var ads = sheet(part);
+    if (ads) card.appendChild(ads);
     if (websites) return items.forEach(add);
     if (grouped) {
       return (part.texts || []).forEach(function (t) {
@@ -201,7 +243,7 @@
   }
 
   GG.Parts = {
-    offset: offset, render: render, question: question, feedback: feedback, source: source,
+    offset: offset, render: render, question: question, feedback: feedback, source: source, sheet: sheet,
     sourceOf: sourceOf, label: label, textById: textById
   };
 })(window.GG);

@@ -134,7 +134,7 @@
     function quickMock() {
       var test = mockable(lib, testsFor(lib, cfg.body === 'combined' ? 'goethe' : cfg.body, cfg.level))[0];
       if (test) return begin(test, { mode: 'mock', timed: true });
-      note = 'There is no full mock for this choice yet. Goethe A1 has one.';
+      note = 'There is no full mock for this choice yet. Goethe A1 and ÖSD A1 have one.';
       draw();
       var picker = root.querySelector('.p-exam');
       if (picker) picker.scrollIntoView({ behavior: 'smooth' });
@@ -210,7 +210,7 @@
       box.appendChild(el('b', '', spec.name));
       var times = el('div', 'times');
       var together = cfg.mode === 'mock' ? spec.shared || [] : [];
-      GG.Session.ORDER.forEach(function (m) {
+      (spec.order || GG.Session.ORDER).forEach(function (m) {
         var mod = spec.modules[m];
         var block = together.filter(function (b) { return b.modules.indexOf(m) !== -1; })[0];
         if (block) {
@@ -218,14 +218,17 @@
             block.modules.map(function (x) { return NAMES[x]; }).join(' + ') + ' ' + block.minutes + '′ together'));
           return;
         }
-        var t = el('span', 'time', NAMES[m] + ' ' + mod.minutes + '′');
-        if (mod.prepMinutes) t.title = mod.prepMinutes + ' minutes preparation';
-        times.appendChild(t);
+        times.appendChild(el('span', 'time', NAMES[m] + ' ' + (mod.prepMinutes ? mod.prepMinutes + '′ preparation + ' : '') + mod.minutes + '′'));
       });
+      var floors = (spec.order || GG.Session.ORDER).filter(function (m) { return spec.modules[m].min && spec.groups.some(function (g) {
+        return g.modules.length > 1 && g.modules.indexOf(m) !== -1;
+      }); });
       box.appendChild(times);
       box.appendChild(el('div', 'muted sm', 'Pass: ' + spec.groups.map(function (g) {
         return g.label + ' ' + g.pass + '/' + g.max;
-      }).join(' and ') + ' · Dictionary ' +
+      }).join(' and ') + (floors.length ? ', with at least ' + floors.map(function (m) {
+        return NAMES[m] + ' ' + spec.modules[m].min + '/' + spec.modules[m].rawMax;
+      }).join(', ') : '') + ' · Dictionary ' +
         (spec.dictionary === null ? 'not confirmed' : spec.dictionary ? 'allowed' : 'not allowed')));
       return box;
     }
@@ -348,10 +351,15 @@
       return p;
     }
 
+    function testTitle(id) {
+      var t = lib.tests.filter(function (x) { return x.id === id; })[0];
+      return t ? t.title : id;
+    }
+
     function resumePanel(s) {
       var p = panel('p-resume', 'Exam in progress');
       var live = s.phase === 'run' || s.phase === 'prep';
-      p.appendChild(el('p', 'muted sm', s.testId + ' · ' + NAMES[GG.Session.moduleId(s)] +
+      p.appendChild(el('p', 'muted sm', testTitle(s.testId) + ' · ' + NAMES[GG.Session.moduleId(s)] +
         (live ? (s.timed ? ' · the clock is still running' : ' · paused') : '')));
       var row = el('div', 'row gap');
       row.appendChild(button('Resume', 'btn primary', on.resume));

@@ -56,7 +56,21 @@ mark { background: var(--mark); color: inherit; border-radius: 3px; padding: 1px
 .fb.ok { border-color: var(--ok); }
 .fb-head { font-weight: 700; color: var(--no); }
 .fb.ok .fb-head { color: var(--ok); }
-.regional { font-size: 13px; color: var(--accent); }
+.regional { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 6px; align-self: flex-start; font-size: 14px;
+  background: var(--card2); border: 1px solid var(--line); border-radius: 10px; padding: 6px 10px; }
+.region-tag { font-size: 11px; font-weight: 750; letter-spacing: 0.04em; background: var(--accent); color: var(--on-accent); border-radius: 5px; padding: 2px 6px; }
+
+/* ---------- pictures ---------------------------------------------------- */
+.choice.picture { flex-direction: column; gap: 4px; min-width: 76px; padding: 8px 10px; }
+.choice-icon { font-size: 42px; line-height: 1.15; }
+.adverts .source { padding: 14px 16px; }
+.adverts .source-body { font-size: 15px; line-height: 1.55; }
+.pick-pictures { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.pick-picture { display: flex; flex-direction: column; gap: 6px; padding: 6px 6px 10px; text-align: center; background: var(--card2);
+  border: 1px solid var(--line); border-radius: 14px; color: var(--text); font-family: inherit; font-size: 14px; font-weight: 650; cursor: pointer; }
+.pick-picture img, .scene-picture { display: block; width: 100%; aspect-ratio: 3 / 2; border-radius: 10px; }
+.pick-picture.on { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); background: color-mix(in srgb, var(--accent) 14%, var(--card2)); }
+.length-note { margin: 0; font-weight: 650; }
 .exam .score { font-size: 24px; }
 .exam-table { width: 100%; border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums; }
 .exam-table th, .exam-table td { text-align: left; padding: 7px 4px; border-bottom: 1px solid var(--line); }
@@ -66,7 +80,7 @@ mark { background: var(--mark); color: inherit; border-radius: 3px; padding: 1px
 .verdict-fail { color: var(--no); }
 
 @media (max-width: 560px) {
-  .sites { grid-template-columns: 1fr; }
+  .sites, .pick-pictures { grid-template-columns: 1fr; }
   .exam .card { padding: 20px 16px; }
 }
 
@@ -80,6 +94,7 @@ mark { background: var(--mark); color: inherit; border-radius: 3px; padding: 1px
 .form-row .input { width: 100%; min-width: 0; }
 .form-label { font-size: 13px; color: var(--muted); }
 .deck, .recorder { display: flex; flex-direction: column; align-items: stretch; gap: 10px; background: var(--card2); border: 1px solid var(--line); border-radius: 14px; padding: 16px; }
+.deck[hidden] { display: none; }
 .word-card { font-size: 30px; font-weight: 750; text-align: center; padding: 18px; background: var(--card); border-radius: 12px; }
 .word-card.picture { font-size: 60px; }
 .listen { text-align: left; background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; color: var(--text); font-family: inherit; font-size: 15px; cursor: pointer; }

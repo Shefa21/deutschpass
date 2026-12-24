@@ -22,6 +22,9 @@
     return out;
   }
 
+  /* Goethe starts with Hören, ÖSD A1 with Lesen. */
+  function order(spec) { return (spec && spec.order) || ORDER; }
+
   /* Why a full mock cannot be offered; empty means it can. */
   function blockers(spec, test) {
     var out = (spec.unverified || []).map(function (u) { return 'Regel nicht bestätigt: ' + u; });
@@ -30,7 +33,7 @@
   }
 
   function create(test, opts) {
-    var modules = opts.mode === 'mock' ? ORDER.slice() : [opts.module];
+    var modules = opts.mode === 'mock' ? order(opts.spec).slice() : [opts.module];
     return {
       v: 1,
       testId: test.id,

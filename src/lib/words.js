@@ -33,6 +33,49 @@
     return list.filter(function (v) { return (!topic || v.t === topic) && (!type || kind(v) === type); });
   }
 
-  GG.Words = { load: load, merge: merge, pick: pick, kind: kind, key: key, full: full, spoken: spoken,
+  /* Letters only: "schon" finds "schön", for keyboards without umlauts. */
+  function bare(text) {
+    return String(text).toLowerCase().replace(/ß/g, 'ss').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\s+/g, ' ').trim();
+  }
+
+  /* Every German form of a word that the search should find: [label, form]. */
+  function forms(v) {
+    var verb = v.forms || {};
+    return [['', full(v)], ['plural', v.pl], ['', v.f], ['er/sie', verb.er], ['past', verb.praet], ['past', verb.perf],
+      ['comparative', v.comp], ['superlative', v.sup], ['genitive', v.gen]].concat((v.alt || []).map(function (a) { return ['also', a]; }))
+      .filter(function (f) { return f[1] && typeof f[1] === 'string'; });
+  }
+
+  /* { rank, note }, or null. Rank 0 is the word itself, then a word that starts
+     like the search, then any other place. note names the form that matched. */
+  function match(v, query) {
+    var q = GG.normalize(query), b = bare(query), best = null;
+    if (!q) return { rank: 0, note: '' };
+    function look(text, note) {
+      var n = GG.normalize(text), p = bare(text), rank = null;
+      if (n === q || n.replace(/^(der|die|das) /, '') === q) rank = 0;
+      else if ((' ' + n).indexOf(' ' + q) !== -1) rank = 1;
+      else if (n.indexOf(q) !== -1) rank = 2;
+      else if (b && p.indexOf(b) !== -1) rank = 3;
+      if (rank !== null && (!best || rank < best.rank)) best = { rank: rank, note: note };
+    }
+    look(v.en, '');
+    v.en.split(/[,;/]\s*/).forEach(function (en) { look(en.replace(/^(to|the|a|an) /, ''), ''); });
+    forms(v).forEach(function (f) { look(f[1], f[0] ? f[0] + ': ' + f[1] : f[1] === full(v) ? '' : f[1]); });
+    return best;
+  }
+
+  /* Best matches first; otherwise the list keeps its order. */
+  function search(list, query) {
+    return list.map(function (v, i) { return { word: v, hit: match(v, query), at: i }; })
+      .filter(function (x) { return x.hit; })
+      .sort(function (a, b) { return a.hit.rank - b.hit.rank || a.at - b.at; })
+      .map(function (x) { return { word: x.word, note: x.hit.note }; });
+  }
+
+  /* Missed before, and not yet remembered for a week. c: the saved card or nothing. */
+  function weak(c) { return !!c && c.lapses > 0 && c.ivl < 7; }
+
+  GG.Words = { search: search, weak: weak, load: load, merge: merge, pick: pick, kind: kind, key: key, full: full, spoken: spoken,
     topics: function () { return topics; } };
 })(window.GG);

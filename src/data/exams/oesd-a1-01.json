@@ -1,0 +1,506 @@
+{
+  "id": "oesd-a1-01",
+  "title": "ÖSD A1 Model Test 1",
+  "body": "oesd",
+  "level": "A1",
+  "modules": {
+    "lesen": {
+      "parts": [
+        {
+          "id": "l1",
+          "type": "matching",
+          "instructions": "Sie suchen verschiedene Dinge in der Zeitung. Welche Anzeige passt zu welcher Situation? Achtung: Eine Anzeige ist zu viel.",
+          "options": [
+            { "id": "1", "title": "Pension Sonnblick, Salzburg", "text": "Ruhige Zimmer mit Frühstück\nEinzelzimmer 58 Euro, Doppelzimmer 89 Euro\nNur 10 Minuten zum Bahnhof\nWir freuen uns auf Sie!" },
+            { "id": "2", "title": "Wien mit dem Rad", "text": "Jeden Samstag zeigen wir unseren Gästen die Stadt.\nTreffpunkt: 10 Uhr vor der Oper\n3 Stunden, 29 Euro pro Person\nDie Räder bekommen Sie von uns." },
+            { "id": "3", "title": "Café Miteinander", "text": "Reden und Kaffee trinken: jeden Mittwoch von 19 bis 21 Uhr!\nHier treffen sich Menschen aus vielen Ländern.\nWir sprechen langsam und nur Deutsch.\nKommen Sie einfach vorbei, es kostet nichts." },
+            { "id": "4", "title": "Velo Keller, Basel", "text": "Ihr Velo fährt nicht mehr?\nWir reparieren es in 24 Stunden.\nMo–Fr 8–18 Uhr, Sa 9–16 Uhr\nAuch neue und gebrauchte Velos" },
+            { "id": "5", "title": "Stadtbad Linz", "text": "Kurse für Kinder ab 5 Jahren\nDienstag und Donnerstag, 15 Uhr\nKleine Gruppen, warmes Wasser\nAnmeldung an der Kassa" },
+            { "id": "6", "title": "Auto Brandner, Leipzig", "text": "Kleine und große Wagen für einen Tag oder für eine Woche\nPlatz für Bett, Schrank und Sofa\nAb 59 Euro pro Tag\nBitte bringen Sie Ihren Führerschein mit." }
+          ],
+          "items": [
+            {
+              "id": "l1-a", "prompt": "Ihr Fahrrad ist kaputt. Sie brauchen es am Montag wieder.",
+              "answer": "4", "evidence": "Wir reparieren es in 24 Stunden.",
+              "regional": [{ "term": "Velo", "standard": "das Fahrrad", "region": "CH", "en": "bicycle" }],
+              "trap": "Advert 2 also has bikes (\"Räder\"), but it is a city tour. You need a repair: \"reparieren\"."
+            },
+            {
+              "id": "l1-b", "prompt": "Ihre Tochter ist sechs Jahre alt. Sie möchte schwimmen lernen.",
+              "answer": "5", "evidence": "Kurse für Kinder ab 5 Jahren",
+              "regional": [{ "term": "Kassa", "standard": "die Kasse", "region": "AT", "en": "ticket desk" }],
+              "trap": "The advert never says \"schwimmen\". \"Stadtbad\" and \"warmes Wasser\" tell you what the course is."
+            },
+            {
+              "id": "l1-c", "prompt": "Sie haben eine neue Wohnung. Ihre Möbel sind noch in der alten Wohnung.",
+              "answer": "6", "evidence": "Platz für Bett, Schrank und Sofa",
+              "trap": "You are not looking for a flat or a room, so advert 1 is wrong. Bed, wardrobe and sofa are \"Möbel\"."
+            },
+            {
+              "id": "l1-d", "prompt": "Ihre Eltern besuchen Sie. In Ihrer Wohnung haben sie keinen Platz zum Schlafen.",
+              "answer": "1", "evidence": "Ruhige Zimmer mit Frühstück",
+              "trap": "Advert 6 has the words \"Platz\" and \"Bett\", but it rents out cars. Your parents need \"Zimmer\"."
+            },
+            {
+              "id": "l1-e", "prompt": "Sie lernen Deutsch. Sie möchten am Abend mit anderen Leuten sprechen.",
+              "answer": "3", "evidence": ["von 19 bis 21 Uhr", "Wir sprechen langsam und nur Deutsch."],
+              "trap": "Advert 2 also offers time with other people, but at 10 in the morning and without practice in German."
+            }
+          ]
+        },
+        {
+          "id": "l2",
+          "type": "yes_no",
+          "instructions": "Sie lesen drei Anzeigen. Zu jeder Anzeige gibt es zwei Fragen. Antworten Sie mit Ja oder Nein.",
+          "texts": [
+            { "id": "l2-t1", "title": "Stadtbibliothek Freiburg", "body": "Geöffnet: Dienstag bis Freitag 10–19 Uhr, Samstag 10–14 Uhr\n\nAusweis: 15 Euro im Jahr, für Kinder und Jugendliche gratis\n\nBücher dürfen Sie vier Wochen behalten, Filme eine Woche.\n\nIm Lesecafé gibt es Zeitungen, Tee und Kuchen." },
+            { "id": "l2-t2", "title": "Winter-Flohmarkt in Graz", "body": "Samstag, 21. Jänner (= Januar), 8–13 Uhr, Stadthalle\n\nKleidung, Bücher, Spielzeug und vieles mehr\n\nMöchten Sie selbst etwas verkaufen? Ein Tisch kostet 12 Euro. Bitte melden Sie sich bis 14. Jänner an: Tel. 0316 / 55 40 12\n\nDer Eintritt ist frei." },
+            { "id": "l2-t3", "title": "Kino im Park, Zürich", "body": "Vom 5. bis 28. Juli, jeden Abend um 21.30 Uhr\n\nBillette (= Eintrittskarten): CHF 18.–, nur im Internet auf www.parkkino.example\n\nEs regnet? Dann sehen Sie den Film in der Schule neben dem Park.\n\nParkplätze für Autos haben wir leider nicht." }
+          ],
+          "items": [
+            {
+              "id": "l2-1", "textId": "l2-t1", "prompt": "Ist die Bibliothek am Montag offen?",
+              "answer": "nein", "evidence": "Dienstag bis Freitag 10–19 Uhr, Samstag 10–14 Uhr",
+              "trap": "The text does not say \"am Montag geschlossen\". You have to notice that Monday is missing."
+            },
+            {
+              "id": "l2-2", "textId": "l2-t1", "prompt": "Ist der Ausweis für ein Kind kostenlos?",
+              "answer": "ja", "evidence": "für Kinder und Jugendliche gratis",
+              "trap": "15 euros is the price for adults. \"gratis\" means the same as \"kostenlos\"."
+            },
+            {
+              "id": "l2-3", "textId": "l2-t2", "prompt": "Kann man auf dem Flohmarkt auch eigene Sachen verkaufen?",
+              "answer": "ja", "evidence": "Möchten Sie selbst etwas verkaufen? Ein Tisch kostet 12 Euro.",
+              "trap": "\"selbst\" means yourself. The 12 euros are for a table to sell from, not for getting in."
+            },
+            {
+              "id": "l2-4", "textId": "l2-t2", "prompt": "Kann man sich am 20. Januar noch für einen Tisch anmelden?",
+              "answer": "nein", "evidence": "Bitte melden Sie sich bis 14. Jänner an",
+              "regional": [{ "term": "Jänner", "standard": "der Januar", "region": "AT", "en": "January" }],
+              "trap": "The market is on the 21st, but the last day to sign up is the 14th. \"bis\" means until, not after."
+            },
+            {
+              "id": "l2-5", "textId": "l2-t3", "prompt": "Kann man die Karten im Park kaufen?",
+              "answer": "nein", "evidence": "nur im Internet",
+              "regional": [{ "term": "Billette", "standard": "die Eintrittskarten", "region": "CH", "en": "tickets" }],
+              "trap": "The film is in the park, but the tickets are not sold there: \"nur im Internet\"."
+            },
+            {
+              "id": "l2-6", "textId": "l2-t3", "prompt": "Kann man den Film auch bei Regen sehen?",
+              "answer": "ja", "evidence": "Es regnet? Dann sehen Sie den Film in der Schule neben dem Park.",
+              "trap": "The place changes when it rains, but the film is still shown."
+            }
+          ]
+        },
+        {
+          "id": "l3",
+          "type": "matching",
+          "instructions": "Sie lesen fünf kurze Texte. Welches Bild passt zu welchem Text? Achtung: Ein Bild ist zu viel.",
+          "options": [
+            { "id": "1", "icon": "🦁", "alt": "ein Löwe" },
+            { "id": "2", "icon": "📷", "alt": "eine Kamera" },
+            { "id": "3", "icon": "🧥", "alt": "eine Jacke" },
+            { "id": "4", "icon": "🥖", "alt": "ein Brot" },
+            { "id": "5", "icon": "🏊", "alt": "eine Person beim Schwimmen" },
+            { "id": "6", "icon": "🚌", "alt": "ein Bus" }
+          ],
+          "texts": [
+            { "id": "l3-t1", "title": "Text A", "body": "Liebe Gäste!\nDas Hallenbad in unserem Hotel ist heute leider geschlossen. Morgen ist es ab 7 Uhr wieder für Sie offen.\nIhr Hotel Seeblick" },
+            { "id": "l3-t2", "title": "Text B", "body": "Bei uns bekommen Sie jeden Morgen frische Semmeln. Auch am Sonntag haben wir ab 7 Uhr offen.\nKaffee gibt es auch zum Mitnehmen!" },
+            { "id": "l3-t3", "title": "Text C", "body": "Achtung! Die Linie 5 hält heute nicht am Hauptplatz.\nBitte steigen Sie am Bahnhof ein. Fahrkarten bekommen Sie beim Fahrer." },
+            { "id": "l3-t4", "title": "Text D", "body": "Liebe Eltern!\nMorgen fahren wir mit den Kindern in den Zoo. Bitte geben Sie Ihrem Kind eine Jause (= ein kleines Essen) mit.\nIhr Kindergarten" },
+            { "id": "l3-t5", "title": "Text E", "body": "Liebe Besucherinnen und Besucher!\nBitte machen Sie in unserem Museum keine Fotos. Große Taschen lassen Sie bitte an der Garderobe." }
+          ],
+          "items": [
+            {
+              "id": "l3-a", "textId": "l3-t1", "prompt": "Welches Bild passt zu Text A?",
+              "answer": "5", "evidence": "Das Hallenbad in unserem Hotel ist heute leider geschlossen.",
+              "trap": "A \"Hallenbad\" is an indoor swimming pool. The hotel only tells you who wrote the note."
+            },
+            {
+              "id": "l3-b", "textId": "l3-t2", "prompt": "Welches Bild passt zu Text B?",
+              "answer": "4", "evidence": "jeden Morgen frische Semmeln",
+              "regional": [{ "term": "Semmeln", "standard": "die Brötchen", "region": "AT", "en": "bread rolls" }],
+              "trap": "If you do not know \"Semmeln\", the words \"frisch\", \"jeden Morgen\" and \"Kaffee\" point to a bakery."
+            },
+            {
+              "id": "l3-c", "textId": "l3-t3", "prompt": "Welches Bild passt zu Text C?",
+              "answer": "6", "evidence": "Die Linie 5 hält heute nicht am Hauptplatz.",
+              "trap": "\"Linie\", \"einsteigen\" and \"Fahrer\" belong to a bus. The station is only the place to get on."
+            },
+            {
+              "id": "l3-d", "textId": "l3-t4", "prompt": "Welches Bild passt zu Text D?",
+              "answer": "1", "evidence": "Morgen fahren wir mit den Kindern in den Zoo.",
+              "regional": [{ "term": "Jause", "standard": "ein kleines Essen, die Brotzeit", "region": "AT", "en": "snack" }],
+              "trap": "Bread could be the snack, but the text is about a trip to see animals. Look for the main topic."
+            },
+            {
+              "id": "l3-e", "textId": "l3-t5", "prompt": "Welches Bild passt zu Text E?",
+              "answer": "2", "evidence": "Bitte machen Sie in unserem Museum keine Fotos.",
+              "trap": "A \"Garderobe\" is for jackets, but here only bags must go there. The rule is about photos."
+            }
+          ]
+        }
+      ]
+    },
+    "hoeren": {
+      "parts": [
+        {
+          "id": "h1",
+          "type": "matching",
+          "instructions": "Sie hören fünf kurze Texte. Welches Bild passt zu welchem Text? Sie hören jeden Text einmal. Achtung: Ein Bild ist zu viel.",
+          "options": [
+            { "id": "a", "icon": "☕", "alt": "eine Tasse Kaffee" },
+            { "id": "b", "icon": "🍎", "alt": "ein Apfel" },
+            { "id": "c", "icon": "✈️", "alt": "ein Flugzeug" },
+            { "id": "d", "icon": "💊", "alt": "eine Tablette" },
+            { "id": "e", "icon": "🚕", "alt": "ein Taxi" },
+            { "id": "f", "icon": "👕", "alt": "ein T-Shirt" }
+          ],
+          "texts": [
+            {
+              "id": "h1-t1", "title": "Text 1",
+              "lines": [
+                { "speaker": "Frau", "voice": "f", "text": "Guten Morgen. Sind Sie frei? Ich muss schnell zum Flughafen." },
+                { "speaker": "Mann", "voice": "m", "text": "Ja, bitte steigen Sie ein. In zwanzig Minuten sind wir dort." },
+                { "speaker": "Frau", "voice": "f", "text": "Sehr gut. Kann ich bei Ihnen mit Karte zahlen?" }
+              ]
+            },
+            {
+              "id": "h1-t2", "title": "Text 2",
+              "lines": [
+                { "speaker": "Mann", "voice": "m", "text": "Grüß Gott, was darf es sein?" },
+                { "speaker": "Frau", "voice": "f", "text": "Ich möchte ein Kilo Äpfel, bitte. Sind die süß?" },
+                { "speaker": "Mann", "voice": "m", "text": "Ja, sehr süß. Brauchen Sie ein Sackerl?" }
+              ]
+            },
+            {
+              "id": "h1-t3", "title": "Text 3",
+              "lines": [
+                { "speaker": "Frau", "voice": "f", "text": "Und, passt es Ihnen?" },
+                { "speaker": "Mann", "voice": "m", "text": "Nein, es ist zu klein. Haben Sie es auch in Größe L?" },
+                { "speaker": "Frau", "voice": "f", "text": "In L haben wir es nur noch in Blau." }
+              ]
+            },
+            {
+              "id": "h1-t4", "title": "Text 4",
+              "lines": [
+                { "speaker": "Mann", "voice": "m", "text": "Guten Tag. Ich habe seit gestern Kopfschmerzen. Was können Sie mir geben?" },
+                { "speaker": "Frau", "voice": "f", "text": "Nehmen Sie diese hier, dreimal am Tag, immer nach dem Essen und mit viel Wasser." },
+                { "speaker": "Mann", "voice": "m", "text": "Danke. Was kostet das?" }
+              ]
+            },
+            {
+              "id": "h1-t5", "title": "Text 5",
+              "lines": [
+                { "speaker": "Mann", "voice": "m", "text": "Wir möchten bitte zahlen." },
+                { "speaker": "Frau", "voice": "f", "text": "Gern. Sie hatten zwei Kaffee und ein Gipfeli, richtig? Das macht vierzehn Franken." },
+                { "speaker": "Mann", "voice": "m", "text": "Hier sind fünfzehn. Stimmt so." }
+              ]
+            }
+          ],
+          "items": [
+            {
+              "id": "h1-1", "textId": "h1-t1", "prompt": "Welches Bild passt zu Text 1?",
+              "answer": "e", "evidence": ["Sind Sie frei?", "bitte steigen Sie ein"],
+              "trap": "You hear \"Flughafen\", but she is not there yet. She is getting into a car that takes her to the plane."
+            },
+            {
+              "id": "h1-2", "textId": "h1-t2", "prompt": "Welches Bild passt zu Text 2?",
+              "answer": "b", "evidence": "Ich möchte ein Kilo Äpfel, bitte.",
+              "regional": [{ "term": "Sackerl", "standard": "die Tüte", "region": "AT", "en": "bag" }],
+              "trap": "\"süß\" could also be a cake in a café, but nobody buys cake by the kilo."
+            },
+            {
+              "id": "h1-3", "textId": "h1-t3", "prompt": "Welches Bild passt zu Text 3?",
+              "answer": "f", "evidence": ["passt es Ihnen", "Haben Sie es auch in Größe L?"],
+              "trap": "Nobody says what the thing is. \"passt\", \"zu klein\" and \"Größe\" tell you it is something to wear."
+            },
+            {
+              "id": "h1-4", "textId": "h1-t4", "prompt": "Welches Bild passt zu Text 4?",
+              "answer": "d", "evidence": ["Ich habe seit gestern Kopfschmerzen.", "dreimal am Tag"],
+              "trap": "You hear \"Essen\" and \"Wasser\", but this is a pharmacy. They only say how to take the medicine."
+            },
+            {
+              "id": "h1-5", "textId": "h1-t5", "prompt": "Welches Bild passt zu Text 5?",
+              "answer": "a", "evidence": "Sie hatten zwei Kaffee und ein Gipfeli",
+              "regional": [{ "term": "Gipfeli", "standard": "das Croissant", "region": "CH", "en": "croissant" }],
+              "trap": "People pay in Text 1 and Text 4 as well. \"zwei Kaffee\" is what decides it here."
+            }
+          ]
+        },
+        {
+          "id": "h2",
+          "type": "notes",
+          "instructions": "Sie hören eine Nachricht. Schreiben Sie die wichtigsten Informationen auf. Sie hören den Text zweimal.",
+          "texts": [
+            {
+              "id": "h2-t1", "title": "Nachricht: Ihre erste Gitarrenstunde",
+              "lines": [
+                { "speaker": "Frau Moser", "voice": "f", "text": "Guten Tag, hier spricht Karin Moser von der Musikschule." },
+                { "speaker": "Frau Moser", "voice": "f", "text": "Ihre erste Gitarrenstunde ist nicht am Dienstag, sondern am Donnerstag. Das ist der neunte März." },
+                { "speaker": "Frau Moser", "voice": "f", "text": "Bitte kommen Sie am Nachmittag um halb vier." },
+                { "speaker": "Frau Moser", "voice": "f", "text": "Unsere Schule ist jetzt in der Lindnergasse 8. Ich buchstabiere: L, I, N, D, N, E, R. Lindnergasse 8." },
+                { "speaker": "Frau Moser", "voice": "f", "text": "Haben Sie noch Fragen? Dann rufen Sie mich bitte an. Meine Nummer ist null sechs sieben sechs, vier null acht, eins fünf, drei sieben." },
+                { "speaker": "Frau Moser", "voice": "f", "text": "Vielen Dank und auf Wiederhören!" }
+              ]
+            }
+          ],
+          "items": [
+            {
+              "id": "h2-1", "textId": "h2-t1", "prompt": "Wochentag: am …",
+              "answer": ["Donnerstag", "Do", "am Donnerstag"], "evidence": "nicht am Dienstag, sondern am Donnerstag",
+              "trap": "You hear two days. \"nicht … sondern …\" means the second one is right."
+            },
+            {
+              "id": "h2-2", "textId": "h2-t1", "prompt": "Datum: der … März",
+              "answer": ["9", "9. März", "neunte", "neunter", "neunten", "der neunte", "9. 3.", "09.03."], "evidence": "Das ist der neunte März.",
+              "trap": "\"neunte\" is the 9th. \"neunzehnte\" would be the 19th."
+            },
+            {
+              "id": "h2-3", "textId": "h2-t1", "prompt": "Uhrzeit: um … Uhr",
+              "answer": ["15:30", "15:30 Uhr", "3:30", "3:30 Uhr", "halb vier", "halb 4"], "evidence": "am Nachmittag um halb vier",
+              "trap": "\"halb vier\" is half an hour before four: 3:30, not 4:30."
+            },
+            {
+              "id": "h2-4", "textId": "h2-t1", "prompt": "Ort: in der …gasse 8",
+              "answer": ["Lindner", "Lindnergasse", "Lindnergasse 8"], "evidence": "L, I, N, D, N, E, R.",
+              "regional": [{ "term": "Gasse", "standard": "eine kleine Straße", "region": "AT", "en": "small street" }],
+              "trap": "Spelled names must be completely right in the exam. Write each letter while you listen, and check on the second play."
+            },
+            {
+              "id": "h2-5", "textId": "h2-t1", "prompt": "Telefonnummer: 0676 / …",
+              "answer": ["408 15 37", "0676 408 15 37"], "evidence": "vier null acht, eins fünf, drei sieben",
+              "trap": "One wrong digit costs the point. The number starts with 0676, which is already printed on the note."
+            }
+          ]
+        },
+        {
+          "id": "h3",
+          "type": "grid_single",
+          "instructions": "Fünf Personen antworten auf eine Frage: Wie kommen Sie zur Arbeit? Wählen Sie pro Person eine Antwort. Sie hören die Texte einmal.",
+          "options": [
+            { "id": "auto", "text": "mit dem Auto" },
+            { "id": "rad", "text": "mit dem Fahrrad" },
+            { "id": "zug", "text": "mit dem Zug" },
+            { "id": "fuss", "text": "zu Fuß" }
+          ],
+          "texts": [
+            {
+              "id": "h3-t1", "title": "Person 1",
+              "lines": [
+                { "speaker": "Reporter", "voice": "m", "text": "Entschuldigung, wie kommen Sie zur Arbeit?" },
+                { "speaker": "Person 1", "voice": "f", "text": "Früher hatte ich ein Auto, aber das war zu teuer. Jetzt nehme ich jeden Tag den Zug. Da kann ich lesen." }
+              ]
+            },
+            {
+              "id": "h3-t2", "title": "Person 2",
+              "lines": [
+                { "speaker": "Reporterin", "voice": "f", "text": "Und Sie? Wie kommen Sie zur Arbeit?" },
+                { "speaker": "Person 2", "voice": "m", "text": "Ich wohne gleich neben meinem Büro. Ein Fahrrad brauche ich nicht, ich gehe nur fünf Minuten." }
+              ]
+            },
+            {
+              "id": "h3-t3", "title": "Person 3",
+              "lines": [
+                { "speaker": "Reporter", "voice": "m", "text": "Wie kommen Sie zur Arbeit?" },
+                { "speaker": "Person 3", "voice": "f", "text": "Ich nehme immer das Velo, im Sommer und im Winter. Das ist gesund und ich brauche keinen Parkplatz." }
+              ]
+            },
+            {
+              "id": "h3-t4", "title": "Person 4",
+              "lines": [
+                { "speaker": "Reporterin", "voice": "f", "text": "Darf ich Sie auch fragen? Wie kommen Sie zur Arbeit?" },
+                { "speaker": "Person 4", "voice": "m", "text": "Ich bin Krankenpfleger und arbeite oft in der Nacht. Da fährt kein Zug mehr. Ich muss mit dem Auto fahren." }
+              ]
+            },
+            {
+              "id": "h3-t5", "title": "Person 5",
+              "lines": [
+                { "speaker": "Reporter", "voice": "m", "text": "Und wie ist das bei Ihnen?" },
+                { "speaker": "Person 5", "voice": "f", "text": "Meine Kollegen kommen alle mit dem Rad. Aber ich wohne sechzig Kilometer weit weg. Ich fahre mit der Bahn." }
+              ]
+            }
+          ],
+          "items": [
+            {
+              "id": "h3-1", "textId": "h3-t1", "prompt": "Person 1", "answer": "zug",
+              "evidence": "Jetzt nehme ich jeden Tag den Zug.",
+              "trap": "The car is in the past: \"Früher hatte ich ein Auto\". Listen for \"jetzt\"."
+            },
+            {
+              "id": "h3-2", "textId": "h3-t2", "prompt": "Person 2", "answer": "fuss",
+              "evidence": "ich gehe nur fünf Minuten",
+              "trap": "You hear \"Fahrrad\", but he does not need one. \"gehen\" means to walk."
+            },
+            {
+              "id": "h3-3", "textId": "h3-t3", "prompt": "Person 3", "answer": "rad",
+              "evidence": "Ich nehme immer das Velo",
+              "regional": [{ "term": "Velo", "standard": "das Fahrrad", "region": "CH", "en": "bicycle" }],
+              "trap": "\"Parkplatz\" makes you think of a car, but she says she does not need one."
+            },
+            {
+              "id": "h3-4", "textId": "h3-t4", "prompt": "Person 4", "answer": "auto",
+              "evidence": "Ich muss mit dem Auto fahren.",
+              "trap": "\"Da fährt kein Zug mehr\": the train is mentioned because he cannot take it."
+            },
+            {
+              "id": "h3-5", "textId": "h3-t5", "prompt": "Person 5", "answer": "zug",
+              "evidence": "Ich fahre mit der Bahn.",
+              "trap": "Her colleagues cycle, not she. \"die Bahn\" is another word for the train."
+            }
+          ]
+        }
+      ]
+    },
+    "schreiben": {
+      "parts": [
+        {
+          "id": "s1",
+          "type": "form",
+          "instructions": "Helfen Sie Ihrem Freund und füllen Sie das Formular aus.",
+          "texts": [
+            { "id": "s1-t1", "title": "Situation", "body": "Ihr Freund Mateo Silva möchte im August einen Deutschkurs machen. Mateo kommt aus Chile und wohnt jetzt in Innsbruck. Er ist am 4. Februar 1995 geboren.\n\nEr arbeitet als Koch, immer am Vormittag und am Nachmittag. Für den Kurs hat er nur am Abend Zeit. Den Kurs A1 hat er schon gemacht. Jetzt möchte er mit A2 beginnen.\n\nEin Kursbuch hat er noch nicht, er möchte es in der Schule kaufen. Er bezahlt alles mit Karte." }
+          ],
+          "form": {
+            "title": "Volkshochschule Innsbruck · Anmeldung zum Deutschkurs",
+            "rows": [
+              { "label": "Familienname", "value": "Silva" },
+              { "itemId": "s1-1" },
+              { "itemId": "s1-2" },
+              { "itemId": "s1-3" },
+              { "itemId": "s1-4" },
+              { "itemId": "s1-5" },
+              { "itemId": "s1-6" },
+              { "itemId": "s1-7" },
+              { "itemId": "s1-8" },
+              { "itemId": "s1-9" },
+              { "itemId": "s1-10" }
+            ]
+          },
+          "items": [
+            { "id": "s1-1", "prompt": "Vorname", "answer": ["Mateo"], "evidence": "Ihr Freund Mateo Silva" },
+            { "id": "s1-2", "prompt": "Geburtsdatum", "answer": ["4. Februar 1995", "4.2.1995", "04.02.1995", "4. Feb. 1995", "4.2.95", "04.02.95"], "evidence": "Er ist am 4. Februar 1995 geboren." },
+            { "id": "s1-3", "prompt": "Heimatland", "answer": ["Chile"], "evidence": "Mateo kommt aus Chile" },
+            { "id": "s1-4", "prompt": "Wohnort", "answer": ["Innsbruck"], "evidence": "wohnt jetzt in Innsbruck" },
+            { "id": "s1-5", "prompt": "Beruf", "answer": ["Koch"], "evidence": "Er arbeitet als Koch" },
+            { "id": "s1-6", "prompt": "Kurs im Monat", "answer": ["August", "Aug.", "im August"], "evidence": "möchte im August einen Deutschkurs machen" },
+            {
+              "id": "s1-7", "prompt": "Kurszeit", "answer": "c", "evidence": "Für den Kurs hat er nur am Abend Zeit.",
+              "options": [{ "id": "a", "text": "Vormittag" }, { "id": "b", "text": "Nachmittag" }, { "id": "c", "text": "Abend" }]
+            },
+            {
+              "id": "s1-8", "prompt": "Niveau", "answer": "b", "evidence": "Jetzt möchte er mit A2 beginnen.",
+              "options": [{ "id": "a", "text": "A1" }, { "id": "b", "text": "A2" }, { "id": "c", "text": "B1" }]
+            },
+            {
+              "id": "s1-9", "prompt": "Kursbuch in der Schule kaufen", "answer": "a", "evidence": "er möchte es in der Schule kaufen",
+              "options": [{ "id": "a", "text": "Ja" }, { "id": "b", "text": "Nein" }]
+            },
+            {
+              "id": "s1-10", "prompt": "Bezahlung", "answer": "b", "evidence": "Er bezahlt alles mit Karte.",
+              "options": [{ "id": "a", "text": "bar" }, { "id": "b", "text": "mit Karte" }]
+            }
+          ]
+        },
+        {
+          "id": "s2",
+          "type": "writing",
+          "situations": ["mail", "plan", "time"],
+          "instructions": "Antworten Sie auf die E-Mail. Schreiben Sie circa 30 Wörter.",
+          "prompt": "Ihr Freund Jonas möchte mit Ihnen einen Ausflug machen. Sie bekommen dieses E-Mail von ihm:",
+          "texts": [
+            { "id": "s2-t1", "title": "Betreff: Ausflug am Wochenende", "body": "Hallo!\n\nAm Wochenende ist das Wetter endlich wieder schön. Machen wir zusammen einen Ausflug? Ich habe ein Auto und bringe die Getränke mit.\n\nSchreib mir bitte: An welchem Tag und um wie viel Uhr hast du Zeit? Wohin möchtest du gern fahren? Was bringst du zum Essen mit?\n\nLiebe Grüße\nJonas" }
+          ],
+          "points": [
+            "An welchem Tag und um wie viel Uhr haben Sie Zeit?",
+            "Wohin möchten Sie fahren?",
+            "Was bringen Sie zum Essen mit?",
+            "Schreiben Sie am Ende einen Gruß."
+          ],
+          "sample": "Lieber Jonas,\n\nvielen Dank für dein E-Mail. Ein Ausflug ist eine super Idee! Ich habe am Sonntag ab zehn Uhr Zeit. Ich möchte gern an einen See fahren. Ich bringe Brot, Käse und Obst mit.\n\nBis Sonntag und liebe Grüße\nMina"
+        }
+      ]
+    },
+    "sprechen": {
+      "parts": [
+        {
+          "id": "p1",
+          "type": "speaking",
+          "situations": ["greet", "work", "home", "like"],
+          "instructions": "Aufgabe 1: Über sich sprechen.",
+          "prompt": "Ihre Gesprächspartnerin möchte Sie kennenlernen. Wählen Sie vier Themen. Sprechen Sie zu jedem Thema ein paar Sätze.",
+          "points": ["zwei bis drei Sätze zu jedem Thema", "Antworten Sie auch auf Fragen."],
+          "choose": {
+            "count": 4,
+            "options": [
+              { "id": "p1-wohnen", "title": "Wohnen?", "question": "Wie viele Zimmer hat Ihre Wohnung?", "sample": "Ich wohne in Graz, in einer kleinen Wohnung. Sie hat zwei Zimmer, eine Küche und ein Bad. Die Wohnung ist hell, aber leider ein bisschen laut." },
+              { "id": "p1-arbeit", "title": "Arbeit oder Schule?", "question": "Wann beginnen Sie am Morgen?", "sample": "Ich bin Verkäuferin und arbeite in einem Schuhgeschäft. Ich beginne um neun Uhr. Meine Kollegen sind sehr nett." },
+              { "id": "p1-freunde", "title": "Freunde?", "question": "Was machen Sie gern mit Ihren Freunden?", "sample": "Ich habe viele Freunde. Meine beste Freundin heißt Lena. Wir telefonieren oft und gehen am Wochenende zusammen ins Kino." },
+              { "id": "p1-essen", "title": "Essen und Trinken?", "question": "Kochen Sie gern?", "sample": "Am liebsten esse ich Suppe und Salat. Fleisch esse ich nicht. Zum Frühstück trinke ich immer Tee. Ich koche gern, aber nur am Wochenende." },
+              { "id": "p1-freizeit", "title": "Freizeit?", "question": "Haben Sie am Wochenende viel Zeit?", "sample": "In meiner Freizeit höre ich gern Musik und lese. Am Sonntag gehe ich oft spazieren. Im Winter fahre ich gern Ski." },
+              { "id": "p1-reisen", "title": "Reisen?", "question": "Wohin möchten Sie gern einmal fahren?", "sample": "Ich reise sehr gern. Letztes Jahr war ich in Italien am Meer. Im Sommer möchte ich in die Schweiz fahren und dort wandern." }
+            ]
+          },
+          "phrases": ["Ich möchte über ... sprechen.", "Ich wohne in ... / Ich arbeite als ...", "Am liebsten esse ich ...", "In meiner Freizeit ... ich gern.", "Mein nächstes Thema ist ...", "Können Sie die Frage bitte wiederholen?"]
+        },
+        {
+          "id": "p2",
+          "type": "speaking",
+          "situations": ["picture"],
+          "instructions": "Aufgabe 2: Ein Bild beschreiben.",
+          "prompt": "Sie bekommen drei Bilder. Wählen Sie ein Bild und sprechen Sie darüber.",
+          "points": ["Was sehen Sie?", "Wie viele Personen sehen Sie?", "Wo sind diese Personen?", "Was machen diese Personen?"],
+          "choose": {
+            "count": 1,
+            "options": [
+              { "id": "p2-markt", "title": "Auf dem Markt", "image": "src/data/exams/img/oesd-a1-01-markt.svg", "alt": "Eine Verkäuferin steht hinter einem Marktstand mit Obst und Gemüse, davor stehen ein Mann mit einer Tasche und ein Kind", "sample": "Auf dem Bild sehe ich einen Markt. Ich sehe drei Personen: eine Frau, einen Mann und ein Kind. Die Frau verkauft Obst und Gemüse. Der Mann hat eine Tasche und kauft ein. Das Kind steht neben dem Mann. Die Sonne scheint." },
+              { "id": "p2-park", "title": "Im Park", "image": "src/data/exams/img/oesd-a1-01-park.svg", "alt": "Eine Frau und ein Mann sitzen im Park auf einer Decke und essen, ein Kind spielt mit einem Ball", "sample": "Das Bild zeigt einen Park. Es gibt drei Personen. Eine Frau und ein Mann sitzen auf einer Decke. Sie essen und trinken etwas. Ein Kind spielt mit dem Ball. Hinten sieht man einen Baum. Das Wetter ist schön." },
+              { "id": "p2-bahnhof", "title": "Am Bahnhof", "image": "src/data/exams/img/oesd-a1-01-bahnhof.svg", "alt": "Eine Frau mit einem Koffer steht am Fahrkartenschalter, hinter dem Schalter sitzt ein Mann, daneben steht ein Zug", "sample": "Ich sehe einen Bahnhof. Auf dem Bild sind zwei Personen. Die Frau hat einen roten Koffer. Sie kauft eine Fahrkarte. Der Mann arbeitet am Schalter. Rechts steht ein Zug. Es ist zehn Uhr." }
+            ]
+          },
+          "phrases": ["Auf dem Bild sehe ich ...", "Es gibt ... Personen: einen Mann, eine Frau, ein Kind.", "Links / Rechts / In der Mitte ist ...", "Die Frau steht / sitzt ...", "Der Mann kauft / isst / wartet ...", "Ich glaube, sie sind ..."]
+        },
+        {
+          "id": "p3",
+          "type": "speaking",
+          "situations": ["shop", "plan", "way"],
+          "instructions": "Aufgabe 3: Miteinander sprechen.",
+          "prompt": "Sie sind jetzt in der Situation von Ihrem Bild. Spielen Sie die Situation mit Ihrer Gesprächspartnerin.",
+          "points": ["Grüßen Sie.", "Antworten Sie und fragen Sie auch selbst.", "Verabschieden Sie sich."],
+          "follows": "p2",
+          "scenes": [
+            {
+              "for": "p2-markt", "situation": "Sie sind auf dem Markt und möchten Obst und Gemüse kaufen. Ihre Gesprächspartnerin ist die Verkäuferin.",
+              "lines": [
+                { "question": "Guten Tag. Was darf es sein?", "reply": "Guten Tag. Ich möchte bitte ein Kilo Äpfel." },
+                { "question": "Gern. Darf es noch etwas sein?", "reply": "Ja, bitte. Was kosten die Tomaten?" },
+                { "question": "Ein Kilo kostet drei Euro. Brauchen Sie ein Sackerl?", "reply": "Dann nehme ich ein Kilo. Nein danke, ich habe eine Tasche." },
+                { "question": "Das macht zusammen fünf Euro fünfzig.", "reply": "Hier sind sechs Euro. Danke und auf Wiedersehen!" }
+              ]
+            },
+            {
+              "for": "p2-park", "situation": "Sie sind mit einer Freundin im Park und möchten zusammen essen. Ihre Gesprächspartnerin ist die Freundin.",
+              "lines": [
+                { "question": "Hallo! Schön, dass du da bist. Was möchtest du trinken?", "reply": "Hallo! Ich nehme gern ein Glas Wasser, bitte." },
+                { "question": "Ich habe Kuchen gebacken. Was hast du mitgebracht?", "reply": "Ich habe Brot und Käse mitgebracht. Der Kuchen sieht gut aus!" },
+                { "question": "Was machen wir nach dem Essen?", "reply": "Wir können Ball spielen. Oder möchtest du spazieren gehen?" },
+                { "question": "Gute Idee! Hast du nächsten Samstag auch Zeit?", "reply": "Ja, am Samstag habe ich Zeit. Wann treffen wir uns?" }
+              ]
+            },
+            {
+              "for": "p2-bahnhof", "situation": "Sie sind am Bahnhof und möchten eine Fahrkarte kaufen. Ihre Gesprächspartnerin arbeitet am Schalter.",
+              "lines": [
+                { "question": "Guten Tag. Wohin möchten Sie fahren?", "reply": "Guten Tag. Ich möchte nach Salzburg fahren." },
+                { "question": "Fahren Sie heute? Und nur hin oder auch zurück?", "reply": "Ich fahre morgen, hin und zurück, bitte. Wann fährt der Zug?" },
+                { "question": "Um neun Uhr zwölf. Möchten Sie einen Sitzplatz am Fenster?", "reply": "Ja, gern. Muss ich umsteigen?" },
+                { "question": "Nein. Das macht sechsunddreißig Euro. Zahlen Sie bar oder mit Karte?", "reply": "Mit Karte, bitte. Vielen Dank!" }
+              ]
+            }
+          ],
+          "phrases": ["Guten Tag, ich möchte ...", "Was kostet ...?", "Ich nehme ...", "Wann fährt ...?", "Ja, gern. / Nein, danke.", "Vielen Dank und auf Wiedersehen!"]
+        }
+      ]
+    }
+  }
+}

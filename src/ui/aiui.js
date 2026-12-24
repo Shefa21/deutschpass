@@ -32,8 +32,9 @@
       ' (' + pct + ' %)' + (pass ? ' · ' + (pct >= pass ? 'über' : 'unter') + ' der Bestehensgrenze von ' + pass + ' %' : '')));
     box.lang = 'en';
     result.criteria.forEach(function (c) {
-      box.appendChild(el('div', '', c.label + ': ' + String(c.points).replace('.', ',') + '. ' + c.reason));
+      box.appendChild(el('div', '', c.label + ': ' + (c.points === 'fail' ? 'Thema verfehlt, 0 Punkte' : String(c.points).replace('.', ',')) + '. ' + c.reason));
     });
+    if (result.length) box.appendChild(el('div', '', 'Textlänge: ' + result.length + '. The text is shorter than the exam asks.'));
     [['Task', 'taskFulfillment'], ['Coherence', 'coherence'], ['Vocabulary', 'vocabulary'], ['Grammar', 'grammar'],
       ['Pronunciation', 'pronunciation'], ['Heard', 'transcript']].forEach(function (f) {
       if (result[f[1]]) box.appendChild(el('div', '', f[0] + ': ' + result[f[1]]));
@@ -56,21 +57,21 @@
     return box;
   }
 
-  /* o: {id, result, pass, request: {exam, part, rubric, text}, blob,
+  /* o: {id, result, pass, request: {exam, part or parts, rubric, text}, blobs (one per task),
          keep(result, node), apply()} */
   function panel(o) {
     var box = el('div', 'stack');
-    var speaking = o.request.part.type === 'speaking';
+    var speaking = !!o.request.parts || o.request.part.type === 'speaking';
     var note = el('div', 'muted sm');
     note.setAttribute('role', 'status');
-    var missing = speaking && !o.blob;
+    var missing = speaking && !(o.blobs || []).every(Boolean);
 
     var grade = button(o.result ? 'Neu bewerten lassen' : 'Mit Gemini bewerten', 'btn', function () {
       if (!GG.AI.getKey()) { note.textContent = 'Add your Gemini API key in Settings (⚙) first.'; return; }
       pending[o.id] = true;
       grade.disabled = true;
       note.textContent = 'Gemini is grading … this can take a minute.';
-      GG.AI.grade(o.request, speaking ? o.blob : null).then(function (result) {
+      GG.AI.grade(o.request, speaking ? o.blobs : null).then(function (result) {
         delete pending[o.id];
         o.keep(result, box);
       }, function (e) {
@@ -85,11 +86,11 @@
     row.appendChild(grade);
     row.appendChild(button('Prompt für Claude/Gemini kopieren', 'btn ghost', function () {
       var text = GG.AI.gradingPrompt(o.request);
-      if (speaking) text = text.replace(/The candidate's recording is the attached audio\./, 'I will attach my recording to this chat.');
+      if (speaking) text = text.replace(/The candidate's recordings? (is|are) the attached audio[^.]*\./, 'I will attach my recording to this chat.');
       copy(text, note);
     }));
     box.appendChild(row);
-    box.appendChild(el('div', 'muted xs', missing ? 'Zum Bewerten brauchst du zuerst eine Aufnahme.'
+    box.appendChild(el('div', 'muted xs', missing ? (o.request.parts ? 'Zum Bewerten brauchst du eine Aufnahme von jeder Aufgabe.' : 'Zum Bewerten brauchst du zuerst eine Aufnahme.')
       : (speaking ? 'Your recording' : 'Your text') + ' is sent to Google only when you press the button.'));
     box.appendChild(note);
     if (o.result) {

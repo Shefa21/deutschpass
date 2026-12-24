@@ -1,6 +1,7 @@
 /* tasks.js - Schreiben and Sprechen: the task screens and the self-assessment.
    render(card, part, o)  o: session, value(key), put(key, v), progress(), save(),
-                             locked (no model phrases), rule, rubrics
+                             locked (no model phrases), rule, rubrics, parts (the
+                             whole module), prep (preparation time: look, do not speak)
    assess(o)              o: session, test, spec, rubrics, module, rate(key, points),
                              apply({key: points}), keep(partId, aiResult, node) */
 (function (GG) {
@@ -80,9 +81,12 @@
 
   function writing(card, part, o) {
     var split = el('div', 'split');
-    var left = el('div', 'source');
-    left.appendChild(el('p', '', part.prompt));
-    left.appendChild(points(part.points));
+    var left = el('div', 'stack');
+    var task = el('div', 'source');
+    task.appendChild(el('p', '', part.prompt));
+    left.appendChild(task);
+    (part.texts || []).forEach(function (t) { left.appendChild(GG.Parts.source(t)); });
+    (part.texts ? left.appendChild(el('div', 'source')) : task).appendChild(points(part.points));
     var right = el('div', 'stack');
     var area = plain(el('textarea', 'input editor'));
     area.value = o.value(part.id) || '';
@@ -110,6 +114,22 @@
     split.appendChild(left);
     split.appendChild(right);
     card.appendChild(split);
+    phrases(card, part, o, 'schreiben');
+  }
+
+  /* The phrase bank: the task's own phrases, then the ones for its situations.
+     A mock says that it is locked instead. */
+  function phrases(card, part, o, skill) {
+    if (!part.phrases && !part.situations) return;
+    if (o.locked) {
+      card.appendChild(el('p', 'muted sm', '🔒 Redemittel sind in der Prüfung gesperrt.'));
+      return;
+    }
+    var bank = el('details', 'phrases');
+    bank.appendChild(el('summary', '', 'Redemittel zeigen'));
+    (part.phrases || []).forEach(function (p) { bank.appendChild(listen(p)); });
+    if (part.situations) bank.appendChild(GG.Phrases.bank(part.situations, skill));
+    card.appendChild(bank);
   }
 
   /* ---------- Sprechen -------------------------------------------------- */
@@ -188,6 +208,103 @@
     }
   }
 
+  /* ---------- choosing topics or a picture ------------------------------ */
+  function picked(o, part) {
+    var ids = (o.session.picks || {})[part.id] || [];
+    return part.choose.options.filter(function (x) { return ids.indexOf(x.id) !== -1; });
+  }
+
+  /* change() runs after every choice. */
+  function chooser(part, o, change) {
+    var count = part.choose.count, box = el('div', 'stack');
+    var note = el('div', 'muted sm');
+    var grid = el('div', part.choose.options.some(function (x) { return x.image; }) ? 'pick-pictures' : 'choices');
+    function paint() {
+      var chosen = picked(o, part);
+      note.textContent = chosen.length + ' von ' + count + ' gewählt';
+      part.choose.options.forEach(function (x, i) {
+        var on = chosen.indexOf(x) !== -1, b = grid.children[i];
+        b.classList.toggle('on', on);
+        b.setAttribute('aria-pressed', String(on));
+        b.disabled = !on && count > 1 && chosen.length >= count;
+      });
+    }
+    part.choose.options.forEach(function (x, i) {
+      var b = button('', x.image ? 'pick-picture' : 'choice', function () {
+        o.session.picks = o.session.picks || {};
+        var ids = picked(o, part).map(function (p) { return p.id; }), at = ids.indexOf(x.id);
+        if (count === 1) ids = [x.id];
+        else if (at === -1) ids.push(x.id);
+        else ids.splice(at, 1);
+        o.session.picks[part.id] = ids;
+        o.save();
+        paint();
+        if (change) change();
+      });
+      if (x.image) {
+        var img = el('img');
+        img.src = x.image;
+        img.alt = 'Bild ' + (i + 1) + ': ' + x.alt;
+        b.appendChild(img);
+        b.appendChild(el('span', '', 'Bild ' + (i + 1)));
+      } else b.appendChild(el('span', '', x.title));
+      grid.appendChild(b);
+    });
+    paint();
+    box.appendChild(note);
+    box.appendChild(grid);
+    return box;
+  }
+
+  function choosing(card, part, o) {
+    var asked = el('div', 'deck');
+    function paint() {
+      var list = picked(o, part).filter(function (x) { return x.question; });
+      clear(asked);
+      asked.hidden = o.prep || !list.length;
+      asked.appendChild(el('div', 'source-title', 'Das fragt deine Gesprächspartnerin vielleicht'));
+      list.forEach(function (x) { asked.appendChild(listen(x.question)); });
+    }
+    card.appendChild(chooser(part, o, paint));
+    paint();
+    card.appendChild(asked);
+  }
+
+  /* The role play belongs to the picture chosen in the part before. */
+  function scenes(card, part, o) {
+    var from = o.parts.filter(function (p) { return p.id === part.follows; })[0];
+    var box = el('div', 'stack');
+    function paint() {
+      clear(box);
+      var choice = picked(o, from)[0];
+      if (!choice) {
+        box.appendChild(el('p', 'muted sm', 'Wähle zuerst ein Bild. Es gilt für Aufgabe 2 und 3.'));
+        box.appendChild(chooser(from, o, paint));
+        return;
+      }
+      var scene = part.scenes.filter(function (s) { return s.for === choice.id; })[0];
+      var split = el('div', 'split');
+      var img = el('img', 'scene-picture');
+      img.src = choice.image;
+      img.alt = choice.alt;
+      split.appendChild(img);
+      var side = el('div', 'deck');
+      side.appendChild(el('p', '', scene.situation));
+      if (!o.prep) {
+        side.appendChild(el('div', 'source-title', 'Deine Gesprächspartnerin sagt: höre und antworte'));
+        scene.lines.forEach(function (l, i) {
+          var b = listen(l.question);
+          b.textContent = '🔊 ' + (i + 1) + '. Satz';
+          side.appendChild(b);
+        });
+      }
+      split.appendChild(side);
+      box.appendChild(split);
+    }
+    paint();
+    card.appendChild(box);
+  }
+
   function clipKey(session, partId) { return session.testId + ':' + partId; }
 
   function player(key) {
@@ -239,17 +356,12 @@
   function speaking(card, part, o) {
     card.appendChild(el('p', '', part.prompt));
     card.appendChild(points(part.points));
+    if (part.choose) choosing(card, part, o);
+    if (part.scenes) scenes(card, part, o);
     cards(card, part, o);
+    if (o.prep) return;
     card.appendChild(recorder(part, o));
-    if (!part.phrases) return;
-    if (o.locked) {
-      card.appendChild(el('p', 'muted sm', '🔒 Redemittel sind in der Prüfung gesperrt.'));
-      return;
-    }
-    var bank = el('details', 'phrases');
-    bank.appendChild(el('summary', '', 'Redemittel zeigen'));
-    part.phrases.forEach(function (p) { bank.appendChild(listen(p)); });
-    card.appendChild(bank);
+    phrases(card, part, o, 'sprechen');
   }
 
   function render(card, part, o) {
@@ -257,6 +369,18 @@
     else if (part.type === 'writing') writing(card, part, o);
     else if (part.type === 'speaking') speaking(card, part, o);
     else card.appendChild(el('p', 'muted', 'Dieser Aufgabentyp wird noch nicht unterstützt.'));
+  }
+
+  function stepName(c, i, gap) {
+    var name = c.levels ? c.levels[i] : c.steps.length === 3 ? LEVELS[i] : '';
+    return num(c.steps[i]) + (name ? gap + name : '');
+  }
+
+  function lengthNote(rubric, text) {
+    var len = GG.Score.length(rubric, text);
+    return 'Textlänge: ' + len.words + (len.words === 1 ? ' Wort' : ' Wörter') + (len.fail
+      ? '. Unter ' + rubric.failBelowWords + ' Wörtern gibt es 0 Punkte.'
+      : len.points ? ', das kostet ' + num(-len.points) + (len.points === -1 ? ' Punkt.' : ' Punkte.') : ', kein Abzug.');
   }
 
   /* ---------- printable rubric ------------------------------------------ */
@@ -275,11 +399,13 @@
         var tr = el('tr');
         tr.appendChild(el('td', '', c.label));
         c.steps.forEach(function (step, i) {
-          tr.appendChild(el('td', '', '☐ ' + num(step) + (c.steps.length === 3 ? ' ' + LEVELS[i] : '')));
+          tr.appendChild(el('td', '', '☐ ' + stepName(c, i, ' ')));
         });
+        if (c.canFail) tr.appendChild(el('td', '', '☐ Thema verfehlt: alles 0'));
         table.appendChild(tr);
       });
       sheet.appendChild(table);
+      if (rubric.lengthDeductions) sheet.appendChild(el('p', '', lengthNote(rubric, text)));
       sheet.appendChild(el('p', '', 'Summe: ______ / ' + num(rubric.max)));
     }
     document.body.appendChild(sheet);
@@ -287,48 +413,63 @@
   }
 
   /* ---------- after the module ------------------------------------------ */
-  function criteria(box, part, rubric, o) {
+  /* id: the part, or the module where one sheet covers every task. */
+  function criteria(box, id, rubric, o) {
     var self = o.session.self || {};
     rubric.criteria.forEach(function (c) {
-      var key = part.id + ':' + c.id;
+      var key = id + ':' + c.id;
       var row = el('div', 'criterion');
       row.appendChild(el('span', '', c.label));
       var steps = el('div', 'choices');
-      c.steps.forEach(function (step, i) {
-        var b = button(num(step) + (c.steps.length === 3 ? ' · ' + LEVELS[i] : ''),
-          'choice' + (self[key] === step ? ' on' : ''), function () { o.rate(key, step); });
+      function add(name, step) {
+        var b = button(name, 'choice' + (self[key] === step ? ' on' : ''), function () { o.rate(key, step); });
         b.setAttribute('aria-pressed', self[key] === step ? 'true' : 'false');
         steps.appendChild(b);
-      });
+      }
+      c.steps.forEach(function (step, i) { add(stepName(c, i, ' · '), step); });
+      if (c.canFail) add('Thema verfehlt: alles 0', 'fail');
       row.appendChild(steps);
       box.appendChild(row);
     });
   }
 
-  function aiPanel(o, part, rubric, text) {
-    var result = (o.session.ai || {})[part.id];
+  /* tasks: one part, or every part of a module marked on one sheet. */
+  function aiPanel(o, id, tasks, rubric, text) {
+    var result = (o.session.ai || {})[id];
     var group = o.spec.groups.filter(function (g) { return g.modules.indexOf(o.module) !== -1; })[0];
     return GG.AiUI.panel({
-      id: o.session.testId + ':' + part.id,
+      id: o.session.testId + ':' + id,
       result: result,
       pass: group ? Math.round(100 * group.pass / group.max) : 0,
-      request: { exam: o.spec.name, part: part, rubric: rubric, text: text },
-      blob: GG.Recorder.blob(clipKey(o.session, part.id)),
-      keep: function (r, node) { o.keep(part.id, r, node); },
+      request: { exam: o.spec.name, part: tasks[0], parts: tasks.length > 1 ? tasks : null, rubric: rubric, text: text },
+      blobs: tasks.map(function (p) { return GG.Recorder.blob(clipKey(o.session, p.id)); }),
+      keep: function (r, node) { o.keep(id, r, node); },
       apply: function () {
         var points = {};
-        result.criteria.forEach(function (c) { points[part.id + ':' + c.id] = c.points; });
+        result.criteria.forEach(function (c) { points[id + ':' + c.id] = c.points; });
         o.apply(points);
       }
     });
   }
 
-  function model(part) {
+  function model(part, o) {
     var d = el('details', 'phrases');
     d.appendChild(el('summary', '', 'Beispiele ansehen'));
     var all = [].concat(part.cards || []);
     (part.topics || []).forEach(function (t) { all = all.concat(t.cards); });
     all.forEach(function (c) { d.appendChild(el('p', '', (c.icon ? c.icon + ' ' : '') + c.question + ' – ' + c.reply)); });
+    /* What was chosen comes first; without a choice, show everything. */
+    if (part.choose) (picked(o, part).length ? picked(o, part) : part.choose.options).forEach(function (x) {
+      d.appendChild(el('b', '', x.title));
+      d.appendChild(el('p', '', x.sample));
+    });
+    (part.scenes || []).filter(function (s) {
+      var ids = (o.session.picks || {})[part.follows] || [];
+      return !ids.length || ids.indexOf(s.for) !== -1;
+    }).forEach(function (s) {
+      d.appendChild(el('b', '', s.situation));
+      s.lines.forEach(function (l) { d.appendChild(el('p', '', l.question + ' – ' + l.reply)); });
+    });
     (part.phrases || []).forEach(function (p) { d.appendChild(el('p', '', p)); });
     return d;
   }
@@ -353,6 +494,7 @@
         });
       } else if (part.type === 'writing') {
         box.appendChild(el('p', '', part.prompt));
+        (part.texts || []).forEach(function (t) { box.appendChild(GG.Parts.source(t)); });
         box.appendChild(points(part.points));
         var split = el('div', 'split');
         var mine = el('div', 'source');
@@ -365,8 +507,11 @@
         split.appendChild(sample);
         box.appendChild(split);
         if (rubric && value) {
-          criteria(box, part, rubric, o);
-          box.appendChild(aiPanel(o, part, rubric, value));
+          if (rubric.lengthDeductions) box.appendChild(el('p', 'length-note', lengthNote(rubric, value)));
+          if (!GG.Score.length(rubric, value).fail) {
+            criteria(box, part.id, rubric, o);
+            box.appendChild(aiPanel(o, part.id, [part], rubric, value));
+          }
         }
         box.appendChild(button('Bewertungsbogen drucken', 'btn ghost sm self-start', function () {
           printSheet(part, rubric, value);
@@ -374,14 +519,22 @@
       } else {
         box.appendChild(el('p', '', part.prompt));
         box.appendChild(player(clipKey(o.session, part.id)));
-        box.appendChild(model(part));
+        box.appendChild(model(part, o));
         if (rubric) {
-          criteria(box, part, rubric, o);
-          box.appendChild(aiPanel(o, part, rubric, ''));
+          criteria(box, part.id, rubric, o);
+          box.appendChild(aiPanel(o, part.id, [part], rubric, ''));
         }
       }
       card.appendChild(box);
     });
+    var sheet = o.rubrics[o.spec.modules[m].moduleRubric];
+    if (sheet) {
+      var all = el('div', 'question-box');
+      all.appendChild(el('div', 'question', 'Bewertung für alle Aufgaben zusammen'));
+      criteria(all, m, sheet, o);
+      all.appendChild(aiPanel(o, m, o.test.modules[m].parts, sheet, ''));
+      card.appendChild(all);
+    }
     return card;
   }
 

@@ -599,6 +599,7 @@
         {
           "id": "s2",
           "type": "writing",
+          "situations": ["mail", "sorry", "time"],
           "instructions": "Schreiben Sie zu jedem Punkt ein bis zwei Sätze (circa 30 Wörter). Vergessen Sie Anrede und Gruß nicht.",
           "prompt": "Sie können am Montag nicht zum Deutschkurs kommen. Schreiben Sie eine E-Mail an Ihre Lehrerin, Frau Schubert.",
           "points": [
@@ -615,6 +616,7 @@
         {
           "id": "p1",
           "type": "speaking",
+          "situations": ["greet", "work", "clear"],
           "instructions": "Teil 1: Sich vorstellen.",
           "prompt": "Stellen Sie sich vor. Sagen Sie etwas zu jedem Wort.",
           "points": ["Name", "Alter", "Land", "Wohnort", "Sprachen", "Beruf", "Hobby"],
@@ -634,6 +636,7 @@
         {
           "id": "p2",
           "type": "speaking",
+          "situations": ["home", "plan", "like"],
           "instructions": "Teil 2: Um Informationen bitten und Informationen geben.",
           "prompt": "Nehmen Sie zu jedem Thema eine Karte. Stellen Sie mit dem Wort eine Frage. Antworten Sie dann auf eine Frage.",
           "points": [
@@ -675,6 +678,7 @@
         {
           "id": "p3",
           "type": "speaking",
+          "situations": ["ask", "sorry"],
           "instructions": "Teil 3: Bitten formulieren und darauf reagieren.",
           "prompt": "Nehmen Sie eine Karte. Formulieren Sie zu dem Bild eine Bitte. Reagieren Sie dann auf eine andere Bitte.",
           "points": [

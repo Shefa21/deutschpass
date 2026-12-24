@@ -55,11 +55,11 @@
 
   function celebrate() { confetti(); GG.Sound.level(); }
 
-  /* Once a day, when the goal is reached. */
+  /* Once a day, when the goal is reached; an exam screen is never interrupted. */
   function goal(count, target) {
     var today = GG.today(), seen = null;
     try { seen = localStorage.getItem('gg.goalCelebrated'); } catch (e) {}
-    if (count < target || seen === today) return;
+    if (count < target || seen === today || document.body.classList.contains('view-focus')) return;
     try { localStorage.setItem('gg.goalCelebrated', today); } catch (e) {}
     celebrate();
   }

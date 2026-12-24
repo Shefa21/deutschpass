@@ -307,13 +307,43 @@ window.GG = window.GG || {};
   };
 
   /* ---------- text to speech: free German listening practice ------------- */
+  var REGION = { DE: 'Deutschland', AT: 'Österreich', CH: 'Schweiz' };
+  /* Which browser voice speaks as whom, by the names the big systems use. */
+  var FEMALE = /katja|hedda|anna|petra|vicki|marlene|amala|seraphina|ingrid|leni|helena|gisela|elke|klarissa|klara|louisa|maja|tanja|female|frau/i;
+  var MALE = /conrad|stefan|markus|yannick|hans|killian|florian|jonas|jan\b|bernd|christoph|kasper|klaus|ralf|viktor|\bmale|\bmann/i;
+
+  /* { voice, name, region, natural, gender } for a German voice. */
+  function describe(v) {
+    var code = (String(v.lang).replace('_', '-').split('-')[1] || 'DE').toUpperCase();
+    var natural = /natural|neural|premium|enhanced|wavenet/i.test(v.name);
+    var name = v.name.replace(/^(microsoft|google|apple)\s+/i, '').replace(/\s*[-–]\s*german.*$/i, '')
+      .replace(/\s*\((natural|premium|enhanced)\)/i, '').replace(/\s*online\b/i, '').replace(/multilingual/i, '').trim();
+    return {
+      voice: v, id: v.voiceURI || v.name, region: REGION[code] || code, natural: natural,
+      name: /^google/i.test(v.name) ? 'Google ' + name : name || v.name,
+      gender: FEMALE.test(v.name) ? 'f' : MALE.test(v.name) ? 'm' : null,
+      score: (natural ? 100 : 0) + (/google/i.test(v.name) ? 50 : 0) + (v.localService === false ? 20 : 0) +
+        ({ DE: 3, AT: 2, CH: 1 }[code] || 0) - (/espeak|compact|eddy|flo\b|grandma|grandpa|reed|rocko|sandy|shelley/i.test(v.name) ? 60 : 0)
+    };
+  }
+
   var Speech = {
     voice: null,
+    /* All German voices of this browser, the most natural ones first. */
+    german: function () {
+      if (!this.ready()) return [];
+      return window.speechSynthesis.getVoices().filter(function (v) { return /^de/i.test(v.lang); })
+        .map(describe).sort(function (a, b) { return b.score - a.score || (a.name < b.name ? -1 : 1); });
+    },
+    /* The voice chosen in Settings, if this browser has it. */
+    chosen: function () {
+      var id = Store.settings.voice;
+      return (id && this.german().filter(function (v) { return v.id === id; })[0]) || null;
+    },
     ready: function () { return 'speechSynthesis' in window; },
     pickVoice: function () {
-      if (!this.ready()) return null;
-      var vs = window.speechSynthesis.getVoices();
-      this.voice = vs.filter(function (v) { return /^de/i.test(v.lang); })[0] || null;
+      var best = this.chosen() || this.german()[0];
+      this.voice = best ? best.voice : null;
       return this.voice;
     },
     /* o.auto: read on its own, so the "Vorlesen" setting applies. A button the
@@ -336,7 +366,7 @@ window.GG = window.GG || {};
         var u = new SpeechSynthesisUtterance(text), started = false;
         u.lang = 'de-DE';
         u.rate = rate || 0.95;
-        if (useVoice && (self.voice || self.pickVoice())) u.voice = self.voice;
+        if (useVoice && (self.voice || self.pickVoice())) { u.voice = self.voice; u.lang = self.voice.lang.replace('_', '-'); }
         u.onstart = function () { started = true; };
         u.onerror = function (e) {
           if (turn !== self.turn || e.error === 'interrupted' || e.error === 'canceled') return;
@@ -375,7 +405,11 @@ window.GG = window.GG || {};
     setTimeout(function () { n.remove(); }, 8000);
   }
   if (Speech.ready()) {
-    window.speechSynthesis.onvoiceschanged = function () { Speech.pickVoice(); };
+    /* Browsers load their voices late, and online voices can come and go. */
+    window.speechSynthesis.onvoiceschanged = function () {
+      Speech.pickVoice();
+      if (GG.voicesChanged) GG.voicesChanged();
+    };
     Speech.pickVoice();
   }
 

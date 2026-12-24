@@ -4,7 +4,7 @@
 //   node scripts/validate-exams.mjs path/to/x.json  one file, listed or not
 //
 // Errors exit with code 1. Warnings do not.
-import { readFileSync, readdirSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { basename, dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
@@ -115,6 +115,19 @@ export function validateSpecs(specs) {
       if (sum !== block.minutes) err(at, `modules add up to ${sum} minutes, the shared clock has ${block.minutes}`);
     }
 
+    if (exam.order && [...exam.order].sort().join() !== [...MODULES].sort().join()) err(key, 'order must name each module once');
+
+    // Grade bands run from the best down, and the last one starts at the pass mark.
+    const bands = (at, o) => {
+      const mins = list(o.grades).map(g => g.min);
+      if (o.grades && (mins.some((n, i) => i && n >= mins[i - 1]) || mins.at(-1) !== o.pass || mins[0] > o.max || !o.grades.every(g => filled(g.label)))) err(at, 'grades must go down to the pass mark');
+    };
+    for (const g of exam.groups) bands(`${key} group ${g.id}`, g);
+    if (exam.overall) {
+      bands(`${key} overall`, exam.overall);
+      if (exam.overall.max !== exam.groups.reduce((n, g) => n + g.max, 0)) err(`${key} overall`, 'max does not match the groups');
+    }
+
     const grouped = exam.groups.flatMap(g => g.modules);
     if (grouped.length !== 4 || MODULES.some(m => !grouped.includes(m))) err(key, 'groups must cover each module exactly once');
     for (const g of exam.groups) {
@@ -175,7 +188,8 @@ export function validateExam(test, specs, fileName) {
     if (!TYPES.includes(part.type)) return err(at, `unknown type "${part.type}"`);
     if (rule && part.type !== rule.type) return err(at, `type must be ${rule.type}, found ${part.type}`);
     if (!filled(part.instructions)) err(at, '"instructions" is missing');
-    if (part.type === 'writing' || part.type === 'speaking') return checkTask(part, at);
+    if (part.type === 'writing' || part.type === 'speaking') return checkTask(part, at, m);
+    if (part.type === 'matching' && rule && !!part.noneOption !== !!rule.noneOption) err(at, `"noneOption" must be ${!!rule.noneOption}`);
 
     // Everything evidence can quote: reading texts, transcripts, and the ads or headings themselves.
     const texts = new Map();
@@ -192,13 +206,12 @@ export function validateExam(test, specs, fileName) {
       } else if (!filled(body)) err(`${at} text ${t?.id}`, '"body" is missing');
       texts.set(t?.id, squash(body ?? ''));
     }
-    if (!texts.size) err(at, '"texts" is missing or empty');
-
     let options = null;
     if (SHARED_OPTIONS.includes(part.type)) {
       options = checkOptions(part.options, at, rule?.options);
       if (m === 'lesen') for (const o of list(part.options)) if (filled(o?.text)) texts.set(o.id, squash(o.text));
     }
+    if (!texts.size) err(at, '"texts" is missing or empty');
 
     const items = list(part.items);
     if (!items.length) return err(at, '"items" is missing or empty');
@@ -234,8 +247,8 @@ export function validateExam(test, specs, fileName) {
     for (const o of opts) {
       if (!filled(o?.id)) err(at, 'every option needs an "id"');
       else if (ids.has(o.id)) err(at, `option id "${o.id}" is used twice`);
-      if (!filled(o?.text) && !filled(o?.image)) err(at, `option ${o?.id} needs "text" or "image"`);
-      if (filled(o?.image) && !filled(o?.alt)) err(at, `option ${o.id} has an image but no "alt"`);
+      if (!filled(o?.text) && !filled(o?.icon)) err(at, `option ${o?.id} needs "text" or "icon"`);
+      if (filled(o?.icon) && !filled(o?.alt)) err(at, `option ${o.id} has a picture but no "alt"`);
       ids.add(o?.id);
     }
     return ids;
@@ -288,12 +301,40 @@ export function validateExam(test, specs, fileName) {
     if (!Array.isArray(item.regional)) return err(at, '"regional" must be a list');
     const words = [...texts.values(), squash(item.prompt ?? '')].join(' ').toLowerCase();
     for (const r of item.regional) {
+      if (r?.region !== undefined && !['AT', 'CH', 'DE'].includes(r.region)) err(at, `region must be AT, CH or DE, found "${r.region}"`);
       if (!filled(r?.term) || !filled(r?.standard)) err(at, 'each regional note needs "term" and "standard"');
       else if (!words.includes(r.term.toLowerCase())) err(at, `regional term "${r.term}" is not in this part`);
     }
   }
 
-  function checkTask(part, at) {
+  // "Choose 4 of 6 topics", "choose one picture", and the role play that follows from it.
+  function checkChoice(part, at, m) {
+    const options = list(part.choose?.options);
+    if (part.choose) {
+      if (!(part.choose.count >= 1) || options.length <= part.choose.count) err(at, '"choose" needs a count below the number of options');
+      for (const o of options) {
+        claim(o?.id, `${at} choice`);
+        if (!filled(o?.title) || !filled(o?.sample)) err(`${at} choice ${o?.id}`, 'needs a "title" and a "sample"');
+        if (o?.image && !(filled(o.alt) && existsSync(join(ROOT, o.image)))) err(`${at} choice ${o.id}`, 'needs an existing image and an "alt"');
+      }
+    }
+    if (!part.scenes) return;
+    const from = list(test.modules[m].parts).find(p => p?.id === part.follows);
+    const want = list(from?.choose?.options).map(o => o.id).sort().join(), got = list(part.scenes).map(s => s?.for).sort().join();
+    if (!want || want !== got) err(at, `scenes [${got}] do not match the choices of "${part.follows}"`);
+    for (const s of list(part.scenes)) {
+      if (!filled(s?.situation)) err(`${at} scene ${s?.for}`, '"situation" is missing');
+      if (!list(s?.lines).length || s.lines.some(l => !filled(l?.question) || !filled(l?.reply))) err(`${at} scene ${s?.for}`, 'needs "lines" with "question" and "reply"');
+    }
+  }
+
+  function checkTask(part, at, m) {
+    for (const t of list(part.texts)) {
+      claim(t?.id, `${at} text`);
+      if (!filled(t?.body)) err(`${at} text ${t?.id}`, '"body" is missing');
+    }
+    if (part.situations !== undefined && (!list(part.situations).length || !part.situations.every(filled))) err(at, '"situations" must list groups of useful phrases');
+    checkChoice(part, at, m);
     if (!filled(part.prompt)) err(at, '"prompt" is missing');
     if (!list(part.points).length || !part.points.every(filled)) err(at, '"points" must list what to cover');
     if (part.type === 'writing' && !filled(part.sample)) err(at, '"sample" answer is missing');

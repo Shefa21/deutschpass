@@ -90,6 +90,9 @@
         card.appendChild(play);
       });
 
+      var ads = GG.Parts.sheet(q.part);
+      if (ads) card.appendChild(ads);
+
       var after = el('div', 'stack');
       var number = GG.Parts.offset(q.test.modules[q.module], q.part) + q.part.items.indexOf(q.item) + 1;
       card.appendChild(GG.Parts.question(q.part, q.item, number, {

@@ -64,7 +64,7 @@
     box.appendChild(grid);
 
     box.appendChild(el('p', 'muted xs', 'An estimate by this app from your mocks, retried mistakes and drills, not an official result. ' +
-      'The line marks 60 %; some exams also have their own minimum per part.'));
+      'The line marks ' + p.pass + ' %' + (cfg.body === 'oesd' ? '; ÖSD exams also have a minimum per part.' : '; some exams also have their own minimum per part.')));
     if (onMock && (p.confidence === 'none' || p.confidence === 'low')) {
       var b = el('button', 'btn sm self-start', 'Take a mock');
       b.addEventListener('click', onMock);

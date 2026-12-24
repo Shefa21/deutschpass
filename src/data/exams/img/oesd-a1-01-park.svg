@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 240" role="img" aria-label="Park">
+<rect width="360" height="240" fill="#cfe6f2"/><circle cx="318" cy="38" r="17" fill="#f7c948"/><path d="M0 118Q90 86 190 112T360 100V240H0Z" fill="#a9cf8a"/><path d="M0 150Q120 132 360 150V240H0Z" fill="#8dbd6c"/>
+<path d="M62 160V96" stroke="#7d5a3c" stroke-width="13" stroke-linecap="round"/><circle cx="62" cy="66" r="37" fill="#5d9b4c"/><circle cx="35" cy="84" r="24" fill="#5d9b4c"/><circle cx="90" cy="84" r="25" fill="#66a854"/>
+<path d="M92 196L262 196L290 230L66 230Z" fill="#e2645a"/><path d="M85 204.500H269M75.500 217H280M126 196L112 230M168 196L164 230M210 196L216 230M240 196L256 230" stroke="#fff" stroke-width="2.500" opacity=".75"/><g transform="translate(112 208) scale(1 1)">
+ <path d="M0 -8 L34 -16 L46 2" stroke="#3d5a80" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M46 3h8" stroke="#3b3340" stroke-width="7" stroke-linecap="round"/>
+ <path d="M-15 -66Q-20 -38 -12 -34H8Q14 -40 13 -66Z" fill="#c98a3a"/>
+ <rect x="-15" y="-48" width="29" height="46" rx="9" fill="#7a5aa0"/><circle cx="1" cy="-60" r="12.5" fill="#f0c7a0"/><path d="M-12 -59A13 13.5 0 0 1 14 -61Q4 -68 -12 -59Z" fill="#c98a3a"/>
+ <circle cx="2" cy="-60" r="1.4" fill="#3b3340"/><circle cx="9" cy="-60" r="1.4" fill="#3b3340"/><path d="M2 -54q4 2.500 7 0" stroke="#3b3340" stroke-width="1.500" fill="none" stroke-linecap="round"/></g><g transform="translate(248 208) scale(-1 1)">
+ <path d="M0 -8 L34 -16 L46 2" stroke="#5b6b4e" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M46 3h8" stroke="#3b3340" stroke-width="7" stroke-linecap="round"/>
+ 
+ <rect x="-15" y="-48" width="29" height="46" rx="9" fill="#f2f2ee"/><circle cx="1" cy="-60" r="12.5" fill="#8a5637"/><path d="M-12 -59A13 13.5 0 0 1 14 -61Q4 -68 -12 -59Z" fill="#241a1c"/>
+ <circle cx="2" cy="-60" r="1.4" fill="#3b3340"/><circle cx="9" cy="-60" r="1.4" fill="#3b3340"/><path d="M2 -54q4 2.500 7 0" stroke="#3b3340" stroke-width="1.500" fill="none" stroke-linecap="round"/></g><path d="M116 172L138 180" stroke="#7a5aa0" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="141" cy="180" r="4" fill="#f0c7a0"/><path d="M137 169h10l-1.500 12h-7Z" fill="#8fc7dd"/><path d="M242 172L222 170" stroke="#f2f2ee" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="219" cy="169" r="4" fill="#8a5637"/><path d="M208 165l14-5l2 8Z" fill="#e0b36a"/><path d="M166 203h30v14h-30Z" fill="#b98848"/><path d="M168 203q13-19 26 0" stroke="#8f6530" stroke-width="3" fill="none"/><path d="M166 208h30M166 213h30" stroke="#8f6530" stroke-width="1.200"/><ellipse cx="206" cy="222" rx="14" ry="4" fill="#fff"/><path d="M197 220q9-10 18 0Z" fill="#c9793a"/><circle cx="148" cy="221" r="5" fill="#d8433b"/><circle cx="157" cy="223" r="5" fill="#6aa84f"/><g>
+  <path d="M322.4 154.5V187.0M313.6 154.5V187.0" stroke="#3d5a80" stroke-width="8.1" stroke-linecap="round"/>
+  <path d="M324.7 189.3h-4.4M314.3 189.3h-4.4" stroke="#3b3340" stroke-width="3.7" stroke-linecap="round"/>
+  
+  <rect x="308.4" y="135.2" width="19.2" height="22.2" rx="5.9" fill="#e8a33d"/>
+  <circle cx="318.0" cy="126.4" r="7.8" fill="#8a5637"/>
+  <path d="M309.9 125.6 A8.1 8.5 0 0 1 326.1 125.6 Q316.5 120.4 309.9 125.6Z" fill="#241a1c"/>
+  <circle cx="318.7" cy="127.1" r="0.9" fill="#3b3340"/><circle cx="313.6" cy="127.1" r="0.9" fill="#3b3340"/>
+  <path d="M318.0 130.4 Q315.8 131.9 313.6 130.4" stroke="#3b3340" stroke-width="1.0" fill="none" stroke-linecap="round"/>
+ </g><path d="M326 138L338 126" stroke="#e8a33d" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="339" cy="124" r="3" fill="#8a5637"/><path d="M310 138L300 146" stroke="#e8a33d" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="298" cy="147" r="3" fill="#8a5637"/><circle cx="288" cy="184" r="9" fill="#fff"/><path d="M288 175v18M279 184h18" stroke="#d8433b" stroke-width="2.500"/>
+</svg>

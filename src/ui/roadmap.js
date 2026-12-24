@@ -76,7 +76,7 @@
     if (p.weakCriteria.length) {
       c.appendChild(el('b', '', 'Weakest rubric criteria'));
       c.appendChild(list(p.weakCriteria.map(function (x) {
-        return D.NAMES[x.module] + ' Teil ' + x.part + ': ' + x.label + ' (' + x.points + ' of ' + x.max + ')';
+        return D.NAMES[x.module] + (x.part ? ' Teil ' + x.part : '') + ': ' + x.label + ' (' + x.points + ' of ' + x.max + ')';
       })));
     }
     return c;

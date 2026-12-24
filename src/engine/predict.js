@@ -15,9 +15,14 @@
   var MIN_WITHOUT_EXAM = 20;
   var PASS = 60;
 
-  /* The Goethe and ÖSD bands, on a 0-100 total. */
-  function grade(score) {
+  /* The exam's own bands where the rules list them (ÖSD A1), otherwise Goethe's,
+     on a 0-100 total. */
+  function grade(score, overall) {
     var n = Math.round(score);
+    if (overall) {
+      var band = GG.Score.band(overall.grades, n);
+      return { label: band ? band.label : 'Nicht bestanden', pass: !!band };
+    }
     if (n >= 90) return { label: 'Sehr gut', pass: true };
     if (n >= 80) return { label: 'Gut', pass: true };
     if (n >= 70) return { label: 'Befriedigend', pass: true };
@@ -55,6 +60,8 @@
   /* input: { level, body, spec, history (newest first), log: {signal: [0|1]} } */
   function predict(input) {
     var log = input.log || {};
+    var overall = input.body !== 'combined' && input.spec ? input.spec.overall : null;
+    var pass = overall ? overall.pass : PASS;
     var history = (input.history || []).filter(function (e) {
       return levelOf(e) === input.level && (input.body === 'combined' || !input.body || bodyOf(e) === input.body);
     });
@@ -98,20 +105,20 @@
     }
     modules.forEach(function (m) {
       m.points = m.pct === null ? null : m.pct * m.max / 100;
-      m.toPass = m.pct === null ? null : Math.max(0, PASS / 100 * m.max - m.points);
+      m.toPass = m.pct === null ? null : Math.max(0, pass / 100 * m.max - m.points);
     });
     var weakest = known.slice().sort(function (a, b) { return a.pct - b.pct; })[0];
 
     return {
       score: score,
-      grade: score === null ? null : grade(score),
+      grade: score === null ? null : grade(score, overall),
       confidence: score === null ? 'none'
         : !mocks || known.length < 4 ? 'low'
         : whole >= 2 ? 'solid' : 'estimated',
-      toPass: score === null ? null : Math.max(0, PASS - score),
+      toPass: score === null ? null : Math.max(0, pass - score),
       modules: modules,
-      weakest: weakest && known.length > 1 ? weakest.id : null,
-      mocks: mocks, answers: answers, pass: PASS
+      weakest: weakest && known.some(function (m) { return m.pct > weakest.pct; }) ? weakest.id : null,
+      mocks: mocks, answers: answers, pass: pass
     };
   }
 
