@@ -48,35 +48,38 @@
     return { id: p.id, right: right, total: p.items.length, points: points, max: max };
   }
 
-  /* What the length of a text costs: { words, fail, points }. ÖSD takes off points
-     for short texts and does not mark very short ones at all. */
-  function length(rubric, text) {
+  /* What the length of a text costs: { words, min, fail, points }. ÖSD takes off points
+     for short texts and does not mark very short ones at all; at Goethe A2 a text needs
+     half the words asked for (`target`). */
+  function length(rubric, text, target) {
     var n = words(text), step = (rubric.lengthDeductions || []).filter(function (d) { return n >= d.minWords; })[0];
-    var fail = !n || (rubric.failBelowWords || 0) > n;
-    return { words: n, fail: fail, points: fail || !step ? 0 : step.points };
+    var min = rubric.failBelowWords || Math.ceil((rubric.failBelowWordShare || 0) * (target || 0));
+    var fail = !n || min > n;
+    return { words: n, min: min, fail: fail, points: fail || !step ? 0 : step.points };
   }
 
   /* Points for one rubric, or null while a criterion is unrated. get(id) returns
      the rating: a number, or 'fail' where missing the task makes everything 0.
-     `text` is given for writing only. A total never goes below 0. */
-  function rubricPoints(rubric, get, text) {
-    var len = text === undefined ? null : length(rubric, text);
+     `text` (and the word `target`) is given for writing only. A total never goes below 0. */
+  function rubricPoints(rubric, get, text, target) {
+    var len = text === undefined ? null : length(rubric, text, target);
     if (len && len.fail) return 0;
     var points = len ? len.points : 0, open = false, fail = false;
     rubric.criteria.forEach(function (c) {
       var v = get(c.id);
       if (v === 'fail' && c.canFail) fail = true;
+      /* Goethe A2: no points for the task means none for the language either. */
+      else if (v === 0 && c.id === rubric.zeroIfZero) fail = true;
       else if (typeof v !== 'number') open = true;
       else points += v;
     });
     return fail ? 0 : open ? null : Math.max(0, points);
   }
 
-  /* A rubric rated by the learner: self[key + ':' + criterionId] = points. The two
-     Goethe A2 rules are not handled, so that part stays unscored rather than wrong. */
-  function selfPart(key, rubric, self, text) {
-    if (!rubric || rubric.zeroIfZero || rubric.failBelowWordShare) return null;
-    var points = rubricPoints(rubric, function (id) { return self[key + ':' + id]; }, text);
+  /* A rubric rated by the learner: self[key + ':' + criterionId] = points. */
+  function selfPart(key, rubric, self, text, target) {
+    if (!rubric) return null;
+    var points = rubricPoints(rubric, function (id) { return self[key + ':' + id]; }, text, target);
     return points === null ? null : { id: key, points: points, max: rubric.max };
   }
 
@@ -90,7 +93,7 @@
       var rule = mod.parts.filter(function (r) { return r.id === p.id; })[0];
       if (rule.score.kind === 'module') return { id: p.id, whole: true };
       return rule.score.kind === 'rubric'
-        ? selfPart(p.id, rubrics[rule.score.rubric], self || {}, p.type === 'writing' ? given(answers, p.id) || '' : undefined)
+        ? selfPart(p.id, rubrics[rule.score.rubric], self || {}, p.type === 'writing' ? given(answers, p.id) || '' : undefined, (rule.words || {}).target)
         : part(p, rule, answers);
     });
     /* ÖSD marks all speaking tasks together, on one sheet. */

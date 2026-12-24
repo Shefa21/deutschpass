@@ -25,6 +25,9 @@
     if (cards.length) out.push('Possible cards and model exchanges:\n' + cards.map(function (c) {
       return '- ' + (c.text || c.alt) + ': ' + c.question + ' / ' + c.reply;
     }).join('\n'));
+    if (part.partner) out.push('The partner says these lines (after each, a model reply):\n' + part.partner.lines.map(function (l) {
+      return '- ' + l.question + ' / ' + l.reply;
+    }).join('\n'));
     return out.filter(Boolean).join('\n');
   }
 

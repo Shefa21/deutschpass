@@ -152,8 +152,8 @@ anything on this list affects it.
 | Goethe B2 | Item split in all modules; dictionary rule |
 | ÖSD B2 | Hören tasks; Schreiben and Sprechen criteria |
 
-Rules complete for a full mock: **Goethe A1**, **Goethe A2**, **ÖSD A1** and **ÖSD A2**. Goethe A1 and
-ÖSD A1 also have a model test.
+Rules complete for a full mock: **Goethe A1**, **Goethe A2**, **ÖSD A1** and **ÖSD A2**. Goethe A1,
+Goethe A2 and ÖSD A1 also have a model test.
 
 ## Conflicts and app decisions
 

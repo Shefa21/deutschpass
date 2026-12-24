@@ -62,6 +62,45 @@
     'Teil 2: Um Informationen bitten und Informationen geben.': 'Part 2: ask for and give information.',
     'Teil 3: Bitten formulieren und darauf reagieren.': 'Part 3: make requests and respond to them.',
 
+    /* Goethe A2 model test */
+    'Sie lesen in einer Zeitung diesen Text. Wählen Sie für die Aufgaben 1 bis 5 die richtige Lösung a, b oder c.': 'You read this text in a newspaper. For questions 1 to 5 choose the correct answer a, b or c.',
+    'Sie lesen die Informationstafel in einem Bürgerzentrum. Lesen Sie die Aufgaben 6 bis 10 und den Text. In welchen Stock gehen Sie? Wählen Sie die richtige Lösung a, b oder c.': 'You read the information board in a community centre. Read questions 6 to 10 and the text. Which floor do you go to? Choose a, b or c. (EG = ground floor, UG = basement, anderer Stock = another floor)',
+    'Sie lesen eine E-Mail. Wählen Sie für die Aufgaben 11 bis 15 die richtige Lösung a, b oder c.': 'You read an email. For questions 11 to 15 choose the correct answer a, b or c.',
+    'Fünf Personen suchen im Internet eine Unterkunft. Lesen Sie die Aufgaben 16 bis 20 und die Anzeigen a bis f. Welche Anzeige passt zu welcher Person? Für eine Aufgabe gibt es keine Lösung.': 'Five people are looking online for a place to stay. Read questions 16 to 20 and adverts a to f. Which advert fits which person? One question has no match.',
+    'Sie hören fünf kurze Texte. Sie hören jeden Text zweimal. Wählen Sie für die Aufgaben 1 bis 5 die richtige Lösung a, b oder c.': 'You hear five short texts, twice each. For questions 1 to 5 choose the correct answer a, b or c.',
+    'Sie hören ein Gespräch. Sie hören den Text einmal. Was macht Jana in dieser Woche nach der Arbeit? Wählen Sie für die Aufgaben 6 bis 10 ein passendes Bild aus a bis i. Wählen Sie jeden Buchstaben nur einmal. Beispiel: Montag, Bild f.': 'You hear a conversation, once. What does Jana do after work this week? For questions 6 to 10 choose a picture from a to i. Use each letter only once. Example: Monday, picture f.',
+    'Sie hören fünf kurze Gespräche. Sie hören jeden Text einmal. Wählen Sie für die Aufgaben 11 bis 15 die richtige Lösung a, b oder c.': 'You hear five short conversations, once each. For questions 11 to 15 choose the correct answer a, b or c.',
+    'Sie hören ein Interview. Sie hören den Text zweimal. Wählen Sie für die Aufgaben 16 bis 20 Ja oder Nein.': 'You hear an interview, twice. For questions 16 to 20 choose yes or no.',
+    'Schreiben Sie eine SMS mit 20 bis 30 Wörtern. Schreiben Sie zu allen drei Punkten.': 'Write a text message of 20 to 30 words. Write something about all three points.',
+    'Schreiben Sie eine E-Mail mit 30 bis 40 Wörtern. Schreiben Sie zu allen drei Punkten.': 'Write an email of 30 to 40 words. Write something about all three points.',
+    'Teil 1: Fragen zur Person.': 'Part 1: personal questions.',
+    'Teil 2: Von sich erzählen.': 'Part 2: talk about yourself.',
+    'Teil 3: Gemeinsam etwas planen.': 'Part 3: plan something together.',
+    'Sie besuchen gerade Ihre Schwester und bleiben länger als geplant. Schreiben Sie eine SMS an Ihren Mitbewohner Nico.': 'You are visiting your sister and staying longer than planned. Write a text message to your flatmate Nico.',
+    'Schreiben Sie, wann Sie nach Hause kommen.': 'Say when you are coming home.',
+    'Erklären Sie, warum Sie länger bleiben.': 'Explain why you are staying longer.',
+    'Bitten Sie Nico um Hilfe in der Wohnung.': 'Ask Nico for help in the flat.',
+    'Ihre Sprachschule macht ein Sommerfest. Die Leiterin, Frau Reuter, sucht noch Helfer. Schreiben Sie Frau Reuter eine E-Mail.': 'Your language school is having a summer party. The head, Ms Reuter, still needs helpers. Write her an email.',
+    'Sagen Sie, dass Sie gern helfen und was Sie machen können.': 'Say that you would like to help and what you can do.',
+    'Informieren Sie Frau Reuter, wann Sie Zeit haben.': 'Tell Ms Reuter when you are free.',
+    'Fragen Sie, wo sich die Helfer treffen.': 'Ask where the helpers are meeting.',
+    'Auf jeder Karte steht ein Wort. Fragen Sie Ihren Partner oder Ihre Partnerin etwas zu diesem Wort. Danach werden Sie gefragt und antworten. In der Prüfung hat jede Person vier Karten.': 'Each card has one word. Ask your partner a question about it. Then you are asked and answer. In the exam each person gets four cards.',
+    'Stellen Sie zu jeder Karte eine Frage.': 'Ask one question for each card.',
+    'Antworten Sie mit ein bis zwei Sätzen.': 'Answer in one or two sentences.',
+    'Wählen Sie eine Karte. Darauf stehen eine Frage und vier Stichwörter. Erzählen Sie von sich. Danach stellen die Prüfer noch ein bis zwei Fragen.': 'Choose a card. It has a question and four keywords. Talk about yourself. The examiners then ask one or two more questions.',
+    'Sprechen Sie zu allen vier Stichwörtern auf Ihrer Karte.': 'Say something about all four keywords on your card.',
+    'Sagen Sie auch, warum.': 'Say why, too.',
+    'Was machen Sie für Ihre Gesundheit? (Sport? · Essen? · Schlafen? · Stress?)': 'What do you do for your health? (sport, food, sleep, stress)',
+    'Wie lernen Sie Deutsch? (Wo? · Mit wem? · Filme, Musik? · Was ist schwierig?)': 'How do you learn German? (where, with whom, films and music, what is difficult)',
+    'Sie möchten am Samstag zusammen eine Ausstellung im Stadtmuseum besuchen. Das Museum hat von 10 bis 18 Uhr geöffnet, und Sie brauchen circa zwei Stunden. Finden Sie einen Termin.': 'You want to visit an exhibition at the city museum together on Saturday. The museum is open from 10 am to 6 pm and you need about two hours. Find a time.',
+    'Machen Sie Vorschläge.': 'Make suggestions.',
+    'Sagen Sie, warum etwas nicht geht.': 'Say why something does not work.',
+    'Einigen Sie sich auf eine Uhrzeit und einen Treffpunkt.': 'Agree on a time and a meeting place.',
+    'Ihr Kalender: Samstag, 12. Juni': 'Your calendar: Saturday 12 June',
+    'Dein Partner sagt: höre und antworte': 'Your partner speaks: listen and answer',
+    '0 Punkte für die Aufgabenerfüllung heißt: Der ganze Text bekommt 0 Punkte.': '0 points for Aufgabenerfüllung (doing the task) means 0 points for the whole text.',
+    'Die KI hört deine Aussprache nicht. Hör dir deine Aufnahmen an und bewerte sie selbst.': 'The AI cannot hear your pronunciation. Listen to your recordings and rate it yourself.',
+
     /* ÖSD A1 model test */
     'Sie suchen verschiedene Dinge in der Zeitung. Welche Anzeige passt zu welcher Situation? Achtung: Eine Anzeige ist zu viel.': 'You are looking for different things in the newspaper. Which advert fits which situation? One advert is left over.',
     'Sie lesen drei Anzeigen. Zu jeder Anzeige gibt es zwei Fragen. Antworten Sie mit Ja oder Nein.': 'You read three adverts, each with two questions. Answer yes or no.',
@@ -227,6 +266,9 @@
         : /reicht schon/.test(rest) ? ' so far. That is enough to pass in total, but the parts below still need your rating' + (/Nötig/.test(rest) ? ' and their minimum points.' : '.')
         : ' so far. Rate the open parts below to see whether you pass.');
     }],
+    [/^Textlänge: (\d+) W(?:ort|örter)(?:\. Unter (\d+) Wörtern gibt es 0 Punkte\.|, das kostet (\S+) Punkte?\.|, kein Abzug\.)$/, function (m) {
+      return 'Length: ' + m[1] + ' words' + (m[2] ? '. Under ' + m[2] + ' words you get 0 points.' : m[3] ? ', which costs points: ' + m[3] : ', nothing taken off');
+    }],
     [/^Note: (.+)$/, function (m) {
       var g = { 'Sehr gut bestanden': 'passed, very good', 'Gut bestanden': 'passed, good', Bestanden: 'passed', 'Nicht bestanden': 'not passed' }[m[1]];
       return g ? 'Grade: ' + g : null;
@@ -251,6 +293,8 @@
     hoeren: 'Listening. You hear short conversations, announcements and messages in German and tick the right answer. Read the question before you press play: some texts play only once.',
     lesen: 'Reading. You read short emails, notes, adverts and signs, then decide whether a statement is true or which option fits.',
     schreiben: 'Writing. First you fill in a form, then you write a short message that answers three points, with a greeting and a sign-off.',
+    /* An exam without a form. */
+    texts: 'Writing. You write short texts, such as a message and an email. Each one must answer every point of the task and have a greeting and a sign-off.',
     sprechen: 'Speaking. You introduce yourself and talk with a partner in short everyday situations.'
   };
 

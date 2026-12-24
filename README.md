@@ -41,7 +41,7 @@ word or test shows up there by itself.
   and Swiss words after you answer.
 
 **Current coverage:** the exam rules in [`src/data/specs.json`](src/data/specs.json) span Goethe and
-ÖSD A1–B2. There are **two model tests so far: Goethe A1 and ÖSD A1**. The other choices have the drills only.
+ÖSD A1–B2. There are **three model tests so far: Goethe A1, ÖSD A1 and Goethe A2**. The other choices have the drills only.
 See [`exam-specs.md`](exam-specs.md) for the rules and their sources.
 
 The time targets per part are the app's own estimate where the exam does not set them.
@@ -269,8 +269,10 @@ A Lesen part:
 - `evidence` must be copied **word for word** from the text; it is what gets highlighted.
 - `trap` is the short explanation shown after answering.
 - **Multiple choice** items carry `options: [{ "id": "a", "text": "…" }]`; `answer` is an option id.
+  For picture answers use `icon` and `alt` instead of `text`.
 - **Writing** parts need `prompt`, `points` and `sample`. **Speaking** parts need `prompt`, `points`,
-  `phrases` and, where used, `cards` or `topics`. Both can name `situations`: ids of the phrase groups
+  `phrases` and, where used, `cards`, `topics`, or for planning together a calendar in `texts` and
+  the other person's `partner.lines`. Both can name `situations`: ids of the phrase groups
   in [`src/data/guide-a1.js`](src/data/guide-a1.js).
 - `regional`: notes on Austrian or Swiss words, a list on the item, for example
   `[{ "term": "Velo", "standard": "das Fahrrad", "region": "CH", "en": "bicycle" }]`.
@@ -280,11 +282,11 @@ rules in `specs.json`; otherwise it is practice only.
 
 ### Limits to know before writing for another exam
 
-Only Goethe A1 and ÖSD A1 have been run from start to finish. The validator accepts more than the app handles:
+Only Goethe A1, ÖSD A1 and Goethe A2 have been run from start to finish. The validator accepts more than the app handles:
 
 - `multi_select` shows as a single choice, and `gap_text` has no layout of its own.
-- The length and automatic-fail rules are tested for ÖSD A1 only. Check the scoring of Goethe A2 and
-  ÖSD A2 writing before adding a test for them.
+- The length and automatic-fail rules are tested for ÖSD A1 and Goethe A2 only. Check the scoring of
+  ÖSD A2 writing before adding a test for it.
 
 ## Keyboard
 

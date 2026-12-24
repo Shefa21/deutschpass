@@ -243,7 +243,10 @@
     if (GG.Help.on()) {
       var english = el('div', 'why help-intro');
       english.lang = 'en';
-      together.forEach(function (x) { english.appendChild(el('p', '', GG.help.modules[x])); });
+      together.forEach(function (x) { 
+        var noForm = x === 'schreiben' && !ctx.test.modules[x].parts.some(function (p) { return p.type === 'form'; });
+        english.appendChild(el('p', '', GG.help.modules[noForm ? 'texts' : x]));
+      });
       english.appendChild(el('p', '', (s.timed ? 'You have ' + GG.Session.blockMinutes(s, ctx) + ' minutes, and the clock keeps running if you leave.' : 'There is no time limit.') +
         (s.mode === 'mock' ? ' While the clock runs, everything is in German, as in the real exam.' : '')));
       c.appendChild(english);

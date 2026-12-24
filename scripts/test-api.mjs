@@ -60,6 +60,13 @@ await it('points are snapped to the rubric; length and off-topic rules apply', a
   const off = (await write(30)).body;
   assert.deepEqual([off.score, off.criteria[0].points], [0, 'fail']);
 });
+await it('Goethe A2 writing: too few words or 0 for the task gives 0', async () => {
+  says(answer({ task: 5, language: 5 }));
+  const grade = async (part, n) => (await call({ ...task, exam: 'goethe', level: 'A2', part, userText: Array(n).fill('Wort').join(' ') })).body.score;
+  assert.deepEqual([await grade('s1', 10), await grade('s1', 9), await grade('s2', 15), await grade('s2', 14)], [10, 0, 10, 0]);
+  says(answer({ task: 0, language: 5 }));
+  assert.equal(await grade('s1', 25), 0);
+});
 await it('speaking is graded from text, without pronunciation', async () => {
   says(answer({ task1: 4, task2: 4, task3: 4, vocabulary: 5, accuracy: 4 }));
   const { body } = await call({ ...task, type: 'sprechen', exam: 'oesd', part: '' });

@@ -1,0 +1,1452 @@
+{
+  "id": "goethe-a2-01",
+  "title": "Goethe A2 Model Test 1",
+  "body": "goethe",
+  "level": "A2",
+  "modules": {
+    "hoeren": {
+      "parts": [
+        {
+          "id": "h1",
+          "type": "multiple_choice",
+          "instructions": "Sie hören fünf kurze Texte. Sie hören jeden Text zweimal. Wählen Sie für die Aufgaben 1 bis 5 die richtige Lösung a, b oder c.",
+          "texts": [
+            {
+              "id": "h1-t1",
+              "title": "Am Bahnhof",
+              "lines": [
+                {
+                  "speaker": "Durchsage",
+                  "voice": "f",
+                  "text": "Achtung, eine Information für alle Reisenden nach Ulm: Ihr Zug um 14 Uhr 12 fährt heute von Gleis 8 ab, nicht von Gleis 3. Er hat circa zwanzig Minuten Verspätung. Auf Gleis 3 steht jetzt der Zug nach Augsburg. Bitte steigen Sie dort nicht ein."
+                }
+              ]
+            },
+            {
+              "id": "h1-t2",
+              "title": "Nachricht am Telefon",
+              "lines": [
+                {
+                  "speaker": "Mutter",
+                  "voice": "f",
+                  "text": "Hallo Lukas, hier ist Mama. Wir kommen am Sonntag um eins zu dir. Du musst nichts kochen, das Essen bringe ich mit. Und Oma hat schon einen Kuchen gebacken. Nur Getränke haben wir nicht. Kaufst du bitte noch Wasser und Saft? Danke, bis Sonntag!"
+                }
+              ]
+            },
+            {
+              "id": "h1-t3",
+              "title": "Nachricht am Telefon",
+              "lines": [
+                {
+                  "speaker": "Herr Winkler",
+                  "voice": "m",
+                  "text": "Guten Tag, Frau Berger. Hier ist das Autohaus Winkler. Ihr Auto ist leider noch nicht fertig. Wir brauchen noch ein Teil, und das kommt erst am Mittwoch. Sie können Ihr Auto also am Donnerstag ab 16 Uhr abholen. Haben Sie noch Fragen? Dann rufen Sie uns bitte heute bis 18 Uhr an."
+                }
+              ]
+            },
+            {
+              "id": "h1-t4",
+              "title": "Im Radio",
+              "lines": [
+                {
+                  "speaker": "Moderator",
+                  "voice": "m",
+                  "text": "Und hier noch ein Tipp für das Wochenende: Am Samstag ist im Stadtpark großes Sommerfest, mit Musik und Essen aus der ganzen Welt. Es beginnt um 14 Uhr. Und wenn es regnet? Kein Problem! Dann feiern wir in der Sporthalle neben dem Park. Der Eintritt ist frei."
+                }
+              ]
+            },
+            {
+              "id": "h1-t5",
+              "title": "Im Museum",
+              "lines": [
+                {
+                  "speaker": "Durchsage",
+                  "voice": "f",
+                  "text": "Liebe Besucherinnen und Besucher, unser Museum schließt heute schon um 17 Uhr, also in zehn Minuten. Bitte holen Sie jetzt Ihre Jacken und Taschen und gehen Sie zum Ausgang. Unser Museumsladen auf der anderen Straßenseite ist noch bis 19 Uhr geöffnet. Morgen sind wir ab zehn Uhr wieder für Sie da."
+                }
+              ]
+            }
+          ],
+          "items": [
+            {
+              "id": "h1-1",
+              "textId": "h1-t1",
+              "prompt": "Wo fährt der Zug nach Ulm ab?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Auf Gleis 3."
+                },
+                {
+                  "id": "b",
+                  "text": "Auf Gleis 8."
+                },
+                {
+                  "id": "c",
+                  "text": "Auf Gleis 12."
+                }
+              ],
+              "answer": "b",
+              "evidence": "fährt heute von Gleis 8 ab, nicht von Gleis 3",
+              "trap": "You hear both platforms, so listen for \"nicht\": platform 3 is the old one, where another train is standing. The 12 belongs to the time, 14.12."
+            },
+            {
+              "id": "h1-2",
+              "textId": "h1-t2",
+              "prompt": "Was soll Lukas kaufen?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Das Essen."
+                },
+                {
+                  "id": "b",
+                  "text": "Den Kuchen."
+                },
+                {
+                  "id": "c",
+                  "text": "Die Getränke."
+                }
+              ],
+              "answer": "c",
+              "evidence": [
+                "Nur Getränke haben wir nicht.",
+                "Kaufst du bitte noch Wasser und Saft?"
+              ],
+              "trap": "His mother brings the food and his grandmother has baked the cake. Only the drinks are missing."
+            },
+            {
+              "id": "h1-3",
+              "textId": "h1-t3",
+              "prompt": "Wann kann Frau Berger ihr Auto abholen?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Am Donnerstag."
+                },
+                {
+                  "id": "b",
+                  "text": "Am Mittwoch."
+                },
+                {
+                  "id": "c",
+                  "text": "Heute bis 18 Uhr."
+                }
+              ],
+              "answer": "a",
+              "evidence": "Sie können Ihr Auto also am Donnerstag ab 16 Uhr abholen.",
+              "trap": "On Wednesday only the missing part arrives. \"Heute bis 18 Uhr\" is for phone calls."
+            },
+            {
+              "id": "h1-4",
+              "textId": "h1-t4",
+              "prompt": "Was passiert bei Regen?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Das Fest beginnt später."
+                },
+                {
+                  "id": "b",
+                  "text": "Das Fest ist an einem anderen Ort."
+                },
+                {
+                  "id": "c",
+                  "text": "Es gibt kein Fest."
+                }
+              ],
+              "answer": "b",
+              "evidence": "Dann feiern wir in der Sporthalle neben dem Park.",
+              "trap": "\"Kein Problem!\" tells you the party still takes place. Only the place changes, not the time."
+            },
+            {
+              "id": "h1-5",
+              "textId": "h1-t5",
+              "prompt": "Was sollen die Besucher jetzt tun?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Aus dem Museum gehen."
+                },
+                {
+                  "id": "b",
+                  "text": "Im Museumsladen einkaufen."
+                },
+                {
+                  "id": "c",
+                  "text": "Bis 19 Uhr warten."
+                }
+              ],
+              "answer": "a",
+              "evidence": "Bitte holen Sie jetzt Ihre Jacken und Taschen und gehen Sie zum Ausgang.",
+              "trap": "The shop is open longer, but that is only information. After \"Bitte … jetzt\" comes what they should do."
+            }
+          ]
+        },
+        {
+          "id": "h2",
+          "type": "matching",
+          "instructions": "Sie hören ein Gespräch. Sie hören den Text einmal. Was macht Jana in dieser Woche nach der Arbeit? Wählen Sie für die Aufgaben 6 bis 10 ein passendes Bild aus a bis i. Wählen Sie jeden Buchstaben nur einmal. Beispiel: Montag, Bild f.",
+          "options": [
+            {
+              "id": "a",
+              "icon": "🧹",
+              "alt": "putzen"
+            },
+            {
+              "id": "b",
+              "icon": "🏊",
+              "alt": "schwimmen"
+            },
+            {
+              "id": "c",
+              "icon": "🎂",
+              "alt": "Kuchen backen"
+            },
+            {
+              "id": "d",
+              "icon": "🐕",
+              "alt": "mit dem Hund spazieren gehen"
+            },
+            {
+              "id": "e",
+              "icon": "💇",
+              "alt": "zum Friseur gehen"
+            },
+            {
+              "id": "f",
+              "icon": "🛒",
+              "alt": "einkaufen"
+            },
+            {
+              "id": "g",
+              "icon": "🚲",
+              "alt": "Rad fahren"
+            },
+            {
+              "id": "h",
+              "icon": "📚",
+              "alt": "lernen"
+            },
+            {
+              "id": "i",
+              "icon": "🎬",
+              "alt": "ins Kino gehen"
+            }
+          ],
+          "texts": [
+            {
+              "id": "h2-t1",
+              "title": "Gespräch: Jana und Paul",
+              "lines": [
+                {
+                  "speaker": "Paul",
+                  "voice": "m",
+                  "text": "Hallo Jana! Wir haben uns so lange nicht gesehen. Hast du am Montag nach der Arbeit Zeit?"
+                },
+                {
+                  "speaker": "Jana",
+                  "voice": "f",
+                  "text": "Am Montag? Da muss ich einkaufen, mein Kühlschrank ist ganz leer."
+                },
+                {
+                  "speaker": "Paul",
+                  "voice": "m",
+                  "text": "Und am Dienstag? Ach nein, da gehst du ja immer schwimmen."
+                },
+                {
+                  "speaker": "Jana",
+                  "voice": "f",
+                  "text": "Normalerweise schon, aber das Schwimmbad ist diese Woche geschlossen. Ich gehe am Dienstag mit dem Hund von meiner Nachbarin spazieren. Sie ist krank."
+                },
+                {
+                  "speaker": "Paul",
+                  "voice": "m",
+                  "text": "Das ist nett von dir. Und wie ist es am Mittwoch?"
+                },
+                {
+                  "speaker": "Jana",
+                  "voice": "f",
+                  "text": "Da wollte ich eigentlich meine Wohnung putzen. Aber jetzt habe ich endlich einen Termin beim Friseur bekommen, um halb sechs. Das Putzen muss warten."
+                },
+                {
+                  "speaker": "Paul",
+                  "voice": "m",
+                  "text": "Schade. Am Donnerstag spielt im Park eine gute Band. Kommst du mit?"
+                },
+                {
+                  "speaker": "Jana",
+                  "voice": "f",
+                  "text": "Das geht leider nicht. Ich habe am Freitag im Spanischkurs einen Test, da muss ich am Abend vorher lernen."
+                },
+                {
+                  "speaker": "Paul",
+                  "voice": "m",
+                  "text": "Dann gehen wir am Freitag nach dem Test zusammen ins Kino!"
+                },
+                {
+                  "speaker": "Jana",
+                  "voice": "f",
+                  "text": "Ich habe schon Lust, aber meine Schwester wird am Samstag dreißig, und ich möchte ihr einen großen Kuchen mitbringen. Den backe ich am Freitagabend."
+                },
+                {
+                  "speaker": "Paul",
+                  "voice": "m",
+                  "text": "Und am Samstag bist du dann auf ihrer Party."
+                },
+                {
+                  "speaker": "Jana",
+                  "voice": "f",
+                  "text": "Nein, sie feiert erst am Sonntag. Am Samstag nach der Arbeit habe ich wirklich Zeit!"
+                },
+                {
+                  "speaker": "Paul",
+                  "voice": "m",
+                  "text": "Super! Dann machen wir am Samstag eine Radtour. Das Wetter soll schön werden."
+                },
+                {
+                  "speaker": "Jana",
+                  "voice": "f",
+                  "text": "Sehr gern! Holst du mich um drei ab?"
+                }
+              ]
+            }
+          ],
+          "items": [
+            {
+              "id": "h2-1",
+              "textId": "h2-t1",
+              "prompt": "Dienstag",
+              "answer": "d",
+              "evidence": "Ich gehe am Dienstag mit dem Hund von meiner Nachbarin spazieren.",
+              "trap": "She usually swims on Tuesdays, but the pool is closed this week. \"Normalerweise schon, aber …\" announces a change."
+            },
+            {
+              "id": "h2-2",
+              "textId": "h2-t1",
+              "prompt": "Mittwoch",
+              "answer": "e",
+              "evidence": "Aber jetzt habe ich endlich einen Termin beim Friseur bekommen",
+              "trap": "\"Da wollte ich eigentlich …\" is the old plan. The cleaning has to wait."
+            },
+            {
+              "id": "h2-3",
+              "textId": "h2-t1",
+              "prompt": "Donnerstag",
+              "answer": "h",
+              "evidence": "Ich habe am Freitag im Spanischkurs einen Test, da muss ich am Abend vorher lernen.",
+              "trap": "You hear Friday, but \"am Abend vorher\" is the evening before: Thursday."
+            },
+            {
+              "id": "h2-4",
+              "textId": "h2-t1",
+              "prompt": "Freitag",
+              "answer": "c",
+              "evidence": "Den backe ich am Freitagabend.",
+              "trap": "Paul suggests the cinema. \"Ich habe schon Lust, aber …\" is a polite no."
+            },
+            {
+              "id": "h2-5",
+              "textId": "h2-t1",
+              "prompt": "Samstag",
+              "answer": "g",
+              "evidence": [
+                "Dann machen wir am Samstag eine Radtour.",
+                "Sehr gern!"
+              ],
+              "trap": "The birthday is on Saturday, but the party is on Sunday. So she has time for the bike tour."
+            }
+          ]
+        },
+        {
+          "id": "h3",
+          "type": "multiple_choice",
+          "instructions": "Sie hören fünf kurze Gespräche. Sie hören jeden Text einmal. Wählen Sie für die Aufgaben 11 bis 15 die richtige Lösung a, b oder c.",
+          "texts": [
+            {
+              "id": "h3-t1",
+              "title": "Auf dem Markt",
+              "lines": [
+                {
+                  "speaker": "Verkäufer",
+                  "voice": "m",
+                  "text": "Guten Tag, was bekommen Sie?"
+                },
+                {
+                  "speaker": "Frau",
+                  "voice": "f",
+                  "text": "Ein Kilo Kartoffeln, bitte."
+                },
+                {
+                  "speaker": "Verkäufer",
+                  "voice": "m",
+                  "text": "Kartoffeln habe ich leider keine mehr. Aber die Karotten sind heute ganz frisch."
+                },
+                {
+                  "speaker": "Frau",
+                  "voice": "f",
+                  "text": "Karotten habe ich noch zu Hause. Dann nehme ich Tomaten. Ein Pfund, bitte."
+                }
+              ]
+            },
+            {
+              "id": "h3-t2",
+              "title": "Im Fundbüro",
+              "lines": [
+                {
+                  "speaker": "Angestellte",
+                  "voice": "f",
+                  "text": "Fundbüro der Bahn, guten Tag."
+                },
+                {
+                  "speaker": "Mann",
+                  "voice": "m",
+                  "text": "Guten Tag. Ich habe heute Morgen im Zug aus Bonn etwas vergessen."
+                },
+                {
+                  "speaker": "Angestellte",
+                  "voice": "f",
+                  "text": "Vielleicht einen Regenschirm? Wir haben heute schon fünf bekommen."
+                },
+                {
+                  "speaker": "Mann",
+                  "voice": "m",
+                  "text": "Nein, meine Brille. Ich habe schon in meinem Rucksack gesucht, aber da ist sie nicht."
+                },
+                {
+                  "speaker": "Angestellte",
+                  "voice": "f",
+                  "text": "Einen Moment, ich sehe mal nach."
+                }
+              ]
+            },
+            {
+              "id": "h3-t3",
+              "title": "Zu Hause",
+              "lines": [
+                {
+                  "speaker": "Frau",
+                  "voice": "f",
+                  "text": "Fahren wir im August wieder ans Meer?"
+                },
+                {
+                  "speaker": "Mann",
+                  "voice": "m",
+                  "text": "Da waren wir doch schon zweimal, und dir war es immer zu heiß."
+                },
+                {
+                  "speaker": "Frau",
+                  "voice": "f",
+                  "text": "Stimmt. Dann vielleicht eine Reise in eine große Stadt, nach Wien oder Prag?"
+                },
+                {
+                  "speaker": "Mann",
+                  "voice": "m",
+                  "text": "Ich möchte lieber wandern. In den Bergen ist es auch im Sommer nicht so heiß."
+                },
+                {
+                  "speaker": "Frau",
+                  "voice": "f",
+                  "text": "Gut, einverstanden. Und Wien machen wir dann nächstes Jahr."
+                }
+              ]
+            },
+            {
+              "id": "h3-t4",
+              "title": "Vor der Reise",
+              "lines": [
+                {
+                  "speaker": "Frau",
+                  "voice": "f",
+                  "text": "Hast du jetzt alles für morgen?"
+                },
+                {
+                  "speaker": "Mann",
+                  "voice": "m",
+                  "text": "Fast. Der Koffer ist schon gepackt, und die Kamera bringt mir Olaf heute Abend."
+                },
+                {
+                  "speaker": "Frau",
+                  "voice": "f",
+                  "text": "Und die Fahrkarten?"
+                },
+                {
+                  "speaker": "Mann",
+                  "voice": "m",
+                  "text": "Die muss ich noch am Bahnhof abholen. Der Schalter hat bis vier Uhr geöffnet."
+                },
+                {
+                  "speaker": "Frau",
+                  "voice": "f",
+                  "text": "Dann aber schnell, es ist schon halb vier!"
+                }
+              ]
+            },
+            {
+              "id": "h3-t5",
+              "title": "An der Haltestelle",
+              "lines": [
+                {
+                  "speaker": "Frau",
+                  "voice": "f",
+                  "text": "Entschuldigung, fährt hier der Bus zum Flughafen ab?"
+                },
+                {
+                  "speaker": "Mann",
+                  "voice": "m",
+                  "text": "Normalerweise ja, aber heute ist die Straße gesperrt. Nehmen Sie doch die S-Bahn, die fährt alle zehn Minuten."
+                },
+                {
+                  "speaker": "Frau",
+                  "voice": "f",
+                  "text": "Mit drei schweren Koffern auf der Treppe? Nein, dann rufe ich lieber ein Taxi."
+                },
+                {
+                  "speaker": "Mann",
+                  "voice": "m",
+                  "text": "Das ist aber teuer."
+                },
+                {
+                  "speaker": "Frau",
+                  "voice": "f",
+                  "text": "Das ist mir egal. Mein Flug geht schon um zwei."
+                }
+              ]
+            }
+          ],
+          "items": [
+            {
+              "id": "h3-1",
+              "textId": "h3-t1",
+              "prompt": "Was kauft die Frau?",
+              "options": [
+                {
+                  "id": "a",
+                  "icon": "🥔",
+                  "alt": "Kartoffeln"
+                },
+                {
+                  "id": "b",
+                  "icon": "🥕",
+                  "alt": "Karotten"
+                },
+                {
+                  "id": "c",
+                  "icon": "🍅",
+                  "alt": "Tomaten"
+                }
+              ],
+              "answer": "c",
+              "evidence": "Dann nehme ich Tomaten.",
+              "trap": "Potatoes are what she wanted, but there are none left. She still has carrots at home."
+            },
+            {
+              "id": "h3-2",
+              "textId": "h3-t2",
+              "prompt": "Was hat der Mann im Zug vergessen?",
+              "options": [
+                {
+                  "id": "a",
+                  "icon": "👓",
+                  "alt": "eine Brille"
+                },
+                {
+                  "id": "b",
+                  "icon": "🌂",
+                  "alt": "einen Regenschirm"
+                },
+                {
+                  "id": "c",
+                  "icon": "🎒",
+                  "alt": "einen Rucksack"
+                }
+              ],
+              "answer": "a",
+              "evidence": "Nein, meine Brille.",
+              "trap": "The woman guesses an umbrella, and he says no. He still has the rucksack, because he has looked inside it."
+            },
+            {
+              "id": "h3-3",
+              "textId": "h3-t3",
+              "prompt": "Wo machen die beiden im August Urlaub?",
+              "options": [
+                {
+                  "id": "a",
+                  "icon": "🏖️",
+                  "alt": "am Meer"
+                },
+                {
+                  "id": "b",
+                  "icon": "🏔️",
+                  "alt": "in den Bergen"
+                },
+                {
+                  "id": "c",
+                  "icon": "🏙️",
+                  "alt": "in einer großen Stadt"
+                }
+              ],
+              "answer": "b",
+              "evidence": [
+                "In den Bergen ist es auch im Sommer nicht so heiß.",
+                "Gut, einverstanden."
+              ],
+              "trap": "Vienna is the last place you hear, but that is for next year. \"Einverstanden\" is her yes to the mountains."
+            },
+            {
+              "id": "h3-4",
+              "textId": "h3-t4",
+              "prompt": "Was muss der Mann noch abholen?",
+              "options": [
+                {
+                  "id": "a",
+                  "icon": "🧳",
+                  "alt": "den Koffer"
+                },
+                {
+                  "id": "b",
+                  "icon": "📷",
+                  "alt": "die Kamera"
+                },
+                {
+                  "id": "c",
+                  "icon": "🎫",
+                  "alt": "die Fahrkarten"
+                }
+              ],
+              "answer": "c",
+              "evidence": "Die muss ich noch am Bahnhof abholen.",
+              "trap": "The camera is missing too, but Olaf brings it. He only has to collect the tickets."
+            },
+            {
+              "id": "h3-5",
+              "textId": "h3-t5",
+              "prompt": "Wie kommt die Frau zum Flughafen?",
+              "options": [
+                {
+                  "id": "a",
+                  "icon": "🚌",
+                  "alt": "mit dem Bus"
+                },
+                {
+                  "id": "b",
+                  "icon": "🚕",
+                  "alt": "mit dem Taxi"
+                },
+                {
+                  "id": "c",
+                  "icon": "🚆",
+                  "alt": "mit der S-Bahn"
+                }
+              ],
+              "answer": "b",
+              "evidence": "dann rufe ich lieber ein Taxi",
+              "trap": "The bus is not running and the S-Bahn is only the man's suggestion. \"lieber\" shows her own choice."
+            }
+          ]
+        },
+        {
+          "id": "h4",
+          "type": "yes_no",
+          "instructions": "Sie hören ein Interview. Sie hören den Text zweimal. Wählen Sie für die Aufgaben 16 bis 20 Ja oder Nein.",
+          "texts": [
+            {
+              "id": "h4-t1",
+              "title": "Radio-Interview mit Herbert Wolf",
+              "lines": [
+                {
+                  "speaker": "Moderatorin",
+                  "voice": "f",
+                  "text": "Willkommen bei „Menschen am Mittag“! Heute ist Herbert Wolf bei uns. Herr Wolf, Sie sind 71 Jahre alt und spielen seit sechs Jahren Klavier. Warum haben Sie so spät angefangen?"
+                },
+                {
+                  "speaker": "Herr Wolf",
+                  "voice": "m",
+                  "text": "Ich habe immer viel gearbeitet, als Elektriker. Für ein Hobby hatte ich nie Zeit, und Musik habe ich nur im Radio gehört. Als ich dann in Rente war, war mir oft langweilig."
+                },
+                {
+                  "speaker": "Moderatorin",
+                  "voice": "f",
+                  "text": "Und dann haben Sie sich ein Klavier gekauft?"
+                },
+                {
+                  "speaker": "Herr Wolf",
+                  "voice": "m",
+                  "text": "Nein, da hatte ich Glück. Unsere Nachbarin ist umgezogen, und in ihrer neuen Wohnung war kein Platz dafür. Da hat sie es mir geschenkt."
+                },
+                {
+                  "speaker": "Moderatorin",
+                  "voice": "f",
+                  "text": "Und wer hat Ihnen gezeigt, wie man spielt?"
+                },
+                {
+                  "speaker": "Herr Wolf",
+                  "voice": "m",
+                  "text": "Zuerst habe ich es allein versucht, mit Videos aus dem Internet. Aber das hat nicht funktioniert. Dann hat mir meine Enkelin geholfen. Sie war damals erst zwölf, aber sie konnte schon sehr gut spielen."
+                },
+                {
+                  "speaker": "Moderatorin",
+                  "voice": "f",
+                  "text": "War sie eine gute Lehrerin?"
+                },
+                {
+                  "speaker": "Herr Wolf",
+                  "voice": "m",
+                  "text": "O ja, aber auch streng! Ich musste jeden Tag üben. Heute gehe ich einmal in der Woche in die Musikschule."
+                },
+                {
+                  "speaker": "Moderatorin",
+                  "voice": "f",
+                  "text": "Kann man Sie auch einmal hören?"
+                },
+                {
+                  "speaker": "Herr Wolf",
+                  "voice": "m",
+                  "text": "Ja, jeden ersten Sonntag im Monat spiele ich im Krankenhaus für die Patienten. Viele singen mit, und danach gibt es Kaffee und Kuchen. Geld nehme ich dafür nicht."
+                },
+                {
+                  "speaker": "Moderatorin",
+                  "voice": "f",
+                  "text": "Und was wünschen Sie sich noch?"
+                },
+                {
+                  "speaker": "Herr Wolf",
+                  "voice": "m",
+                  "text": "Mein Wunsch wird bald wahr: Im Dezember gibt die Musikschule ein Konzert. Da sitzen meine Enkelin und ich zusammen am Klavier!"
+                },
+                {
+                  "speaker": "Moderatorin",
+                  "voice": "f",
+                  "text": "Dann viel Erfolg, Herr Wolf! Schön, dass Sie bei uns waren."
+                }
+              ]
+            }
+          ],
+          "items": [
+            {
+              "id": "h4-1",
+              "textId": "h4-t1",
+              "prompt": "Herr Wolf hat schon als junger Mann Klavier gespielt.",
+              "answer": "nein",
+              "evidence": "Für ein Hobby hatte ich nie Zeit, und Musik habe ich nur im Radio gehört.",
+              "trap": "He is 71 and has played for six years, so he started at 65."
+            },
+            {
+              "id": "h4-2",
+              "textId": "h4-t1",
+              "prompt": "Er hat das Klavier von einer Nachbarin bekommen.",
+              "answer": "ja",
+              "evidence": "Da hat sie es mir geschenkt.",
+              "trap": "\"sie\" is the neighbour and \"es\" is the piano. The presenter's \"gekauft?\" is only a question, and he says no."
+            },
+            {
+              "id": "h4-3",
+              "textId": "h4-t1",
+              "prompt": "Seine Enkelin hat ihm beim Lernen geholfen.",
+              "answer": "ja",
+              "evidence": "Dann hat mir meine Enkelin geholfen.",
+              "trap": "First he tried it alone with videos, but listen on: \"Dann …\" brings the granddaughter."
+            },
+            {
+              "id": "h4-4",
+              "textId": "h4-t1",
+              "prompt": "Im Krankenhaus verdient er mit seiner Musik Geld.",
+              "answer": "nein",
+              "evidence": "Geld nehme ich dafür nicht.",
+              "trap": "All he gets is coffee and cake."
+            },
+            {
+              "id": "h4-5",
+              "textId": "h4-t1",
+              "prompt": "Im Dezember spielt er zusammen mit seiner Enkelin in einem Konzert.",
+              "answer": "ja",
+              "evidence": [
+                "Im Dezember gibt die Musikschule ein Konzert.",
+                "Da sitzen meine Enkelin und ich zusammen am Klavier!"
+              ],
+              "trap": "\"Da\" means at the concert. His wish comes true (\"wird bald wahr\")."
+            }
+          ]
+        }
+      ]
+    },
+    "lesen": {
+      "parts": [
+        {
+          "id": "l1",
+          "type": "multiple_choice",
+          "instructions": "Sie lesen in einer Zeitung diesen Text. Wählen Sie für die Aufgaben 1 bis 5 die richtige Lösung a, b oder c.",
+          "texts": [
+            {
+              "id": "l1-t1",
+              "title": "Mit dem Bücherbus aufs Land",
+              "body": "Montags fährt Nadja Köster nach Altdorf, dienstags nach Weilbach: Fast jeden Tag steht ihr blauer Bus in einem anderen Dorf. Aber mitfahren kann man nicht. In dem Bus sind 3.000 Bücher, Filme und Spiele. Wer möchte, kann sie für vier Wochen ausleihen. Das kostet nichts, man braucht nur einen Ausweis von der Bibliothek.\n\nNadja Köster wurde 1979 in Kassel geboren. Nach der Schule machte sie eine Ausbildung in einem Buchladen. Die Arbeit gefiel ihr, aber nach zehn Jahren musste das Geschäft schließen. Danach fuhr sie in der Stadt einen Linienbus. „Das war ein sicherer Job, aber mit den Menschen konnte ich nur selten sprechen“, erzählt sie. Dann las sie in der Zeitung: Die Stadtbibliothek sucht eine Fahrerin für den Bücherbus. Sie rief sofort an.\n\nHeute kennt sie viele Kunden mit Namen. Besonders gern kommen ältere Leute, denn in ihren Dörfern gibt es oft kein Geschäft und kein Café mehr. „Manche nehmen gar kein Buch mit. Sie wollen nur ein bisschen reden“, sagt Nadja Köster und lacht. Für sie ist das kein Problem.\n\nIm Sommer bekommt sie Hilfe: Dann liest ein Student im Bus Geschichten für Kinder vor. Einen zweiten Bus möchte die Stadt aber nicht kaufen. Das ist zu teuer."
+            }
+          ],
+          "items": [
+            {
+              "id": "l1-1",
+              "textId": "l1-t1",
+              "prompt": "Im Bus von Nadja Köster kann man …",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "in ein anderes Dorf fahren."
+                },
+                {
+                  "id": "b",
+                  "text": "günstig Bücher kaufen."
+                },
+                {
+                  "id": "c",
+                  "text": "Bücher und Spiele leihen."
+                }
+              ],
+              "answer": "c",
+              "evidence": "Wer möchte, kann sie für vier Wochen ausleihen.",
+              "trap": "It is a real bus, but \"mitfahren kann man nicht\". And \"das kostet nichts\" means you borrow; nothing is sold."
+            },
+            {
+              "id": "l1-2",
+              "textId": "l1-t1",
+              "prompt": "Nadja Köster hat im Buchladen aufgehört, weil …",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "es das Geschäft nicht mehr gab."
+                },
+                {
+                  "id": "b",
+                  "text": "ihr die Arbeit nicht gefallen hat."
+                },
+                {
+                  "id": "c",
+                  "text": "sie lieber Bus fahren wollte."
+                }
+              ],
+              "answer": "a",
+              "evidence": "nach zehn Jahren musste das Geschäft schließen",
+              "trap": "She liked the job (\"Die Arbeit gefiel ihr\"). Driving came only after the shop closed."
+            },
+            {
+              "id": "l1-3",
+              "textId": "l1-t1",
+              "prompt": "Als Busfahrerin in der Stadt …",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "hatte sie Angst um ihre Stelle."
+                },
+                {
+                  "id": "b",
+                  "text": "hatte sie wenig Kontakt zu den Menschen."
+                },
+                {
+                  "id": "c",
+                  "text": "musste sie zu lange arbeiten."
+                }
+              ],
+              "answer": "b",
+              "evidence": "mit den Menschen konnte ich nur selten sprechen",
+              "trap": "\"nur selten\" means hardly ever. The job was safe (\"ein sicherer Job\"), and nothing is said about long hours."
+            },
+            {
+              "id": "l1-4",
+              "textId": "l1-t1",
+              "prompt": "Einige Leute kommen zum Bus und möchten dort …",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "einen Kaffee trinken."
+                },
+                {
+                  "id": "b",
+                  "text": "etwas einkaufen."
+                },
+                {
+                  "id": "c",
+                  "text": "sich unterhalten."
+                }
+              ],
+              "answer": "c",
+              "evidence": "Sie wollen nur ein bisschen reden",
+              "trap": "\"reden\" and \"sich unterhalten\" mean the same. Shop and café are in the text, but as things the villages no longer have."
+            },
+            {
+              "id": "l1-5",
+              "textId": "l1-t1",
+              "prompt": "Dieser Text informiert über …",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "eine Frau und ihre Arbeit."
+                },
+                {
+                  "id": "b",
+                  "text": "einen neuen Buchladen."
+                },
+                {
+                  "id": "c",
+                  "text": "Ferien auf dem Land."
+                }
+              ],
+              "answer": "a",
+              "evidence": [
+                "Die Stadtbibliothek sucht eine Fahrerin für den Bücherbus.",
+                "Heute kennt sie viele Kunden mit Namen."
+              ],
+              "trap": "Questions like this ask about the whole text. The bookshop is only one step in her life, and the villages are where she works, not a holiday tip."
+            }
+          ]
+        },
+        {
+          "id": "l2",
+          "type": "multiple_choice",
+          "instructions": "Sie lesen die Informationstafel in einem Bürgerzentrum. Lesen Sie die Aufgaben 6 bis 10 und den Text. In welchen Stock gehen Sie? Wählen Sie die richtige Lösung a, b oder c.",
+          "texts": [
+            {
+              "id": "l2-t1",
+              "title": "Bürgerzentrum Lindenhof",
+              "body": "4. Stock: Musikschule, Tanzstudio, Theatergruppe, Raum für Feste und Feiern\n\n3. Stock: Volkshochschule: Anmeldung und Beratung, Sprachkurse, Computerkurse, Kochkurse, Malkurse\n\n2. Stock: Stadtbibliothek: Bücher, Zeitungen, Filme, Kopierer, Arbeitsplätze mit Internet\n\n1. Stock: Ausweise und Pässe, Führerschein, An- und Abmeldung der Wohnung, Kindergartenplätze\n\nEG: Information, Fundbüro, Hausmeister, Karten für Theater und Konzerte, Geldautomat, Café, WC\n\nUG: Schwimmbad, Fitnessraum, Fahrradwerkstatt, Parkplätze"
+            }
+          ],
+          "items": [
+            {
+              "id": "l2-1",
+              "textId": "l2-t1",
+              "prompt": "Sie haben Ihren Schlüssel verloren und hoffen, dass ihn jemand abgegeben hat.",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "EG"
+                },
+                {
+                  "id": "b",
+                  "text": "1. Stock"
+                },
+                {
+                  "id": "c",
+                  "text": "anderer Stock"
+                }
+              ],
+              "answer": "a",
+              "evidence": "Fundbüro",
+              "trap": "Lost things are handed in at the \"Fundbüro\". The first floor is for papers such as passports."
+            },
+            {
+              "id": "l2-2",
+              "textId": "l2-t1",
+              "prompt": "Sie sind umgezogen und möchten Ihre neue Adresse melden.",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "EG"
+                },
+                {
+                  "id": "b",
+                  "text": "1. Stock"
+                },
+                {
+                  "id": "c",
+                  "text": "anderer Stock"
+                }
+              ],
+              "answer": "b",
+              "evidence": "An- und Abmeldung der Wohnung",
+              "trap": "A new address means \"Anmeldung der Wohnung\". The \"Anmeldung\" on the third floor is only for courses."
+            },
+            {
+              "id": "l2-3",
+              "textId": "l2-t1",
+              "prompt": "Sie möchten am Samstag in ein Konzert gehen und brauchen noch eine Karte.",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "2. Stock"
+                },
+                {
+                  "id": "b",
+                  "text": "4. Stock"
+                },
+                {
+                  "id": "c",
+                  "text": "anderer Stock"
+                }
+              ],
+              "answer": "c",
+              "evidence": "Karten für Theater und Konzerte",
+              "trap": "The music school is on the fourth floor, but tickets are sold on the ground floor (EG)."
+            },
+            {
+              "id": "l2-4",
+              "textId": "l2-t1",
+              "prompt": "Sie möchten lernen, wie man italienisches Essen macht.",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "EG"
+                },
+                {
+                  "id": "b",
+                  "text": "3. Stock"
+                },
+                {
+                  "id": "c",
+                  "text": "anderer Stock"
+                }
+              ],
+              "answer": "b",
+              "evidence": "Kochkurse",
+              "trap": "In the café you can eat, but you learn to cook in a \"Kochkurs\"."
+            },
+            {
+              "id": "l2-5",
+              "textId": "l2-t1",
+              "prompt": "An Ihrem Fahrrad funktioniert das Licht nicht mehr.",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "UG"
+                },
+                {
+                  "id": "b",
+                  "text": "1. Stock"
+                },
+                {
+                  "id": "c",
+                  "text": "anderer Stock"
+                }
+              ],
+              "answer": "a",
+              "evidence": "Fahrradwerkstatt",
+              "trap": "A \"Werkstatt\" repairs things. The \"Führerschein\" on the first floor is a driving licence."
+            }
+          ]
+        },
+        {
+          "id": "l3",
+          "type": "multiple_choice",
+          "instructions": "Sie lesen eine E-Mail. Wählen Sie für die Aufgaben 11 bis 15 die richtige Lösung a, b oder c.",
+          "texts": [
+            {
+              "id": "l3-t1",
+              "title": "E-Mail von Mirko",
+              "body": "Liebe Ines,\n\nentschuldige, dass ich erst jetzt schreibe. Vor sechs Wochen habe ich in Leipzig meine Ausbildung zum Krankenpfleger angefangen, und ich habe wirklich viel zu tun!\n\nVor dem ersten Tag hatte ich große Angst, dass ich die Ärzte nicht verstehe. Aber alle sprechen langsam mit mir, und wenn ich etwas nicht weiß, frage ich einfach. Schwierig ist für mich nur das Schreiben. Jeden Tag muss ich notieren, wie es den Patienten geht. Meine Kollegin Britta liest meine Texte und korrigiert die Fehler. Das ist sehr nett von ihr.\n\nDrei Tage in der Woche arbeite ich im Krankenhaus, an den anderen zwei Tagen gehe ich in die Berufsschule. Im Krankenhaus muss ich schon um sechs Uhr anfangen. Du kennst mich ja: Früher bin ich nie vor neun aufgestanden! Aber dafür habe ich am Nachmittag frei, und das finde ich toll.\n\nIm Moment wohne ich in einem Studentenwohnheim. Mein Zimmer ist billig und liegt direkt neben dem Krankenhaus. Aber wir sind zwölf Leute und haben nur eine Küche! Das ist mir zu viel, deshalb suche ich jetzt eine kleine Wohnung. Mein Onkel will mir ein paar Möbel schenken.\n\nDu hast gefragt, ob du mich im Oktober besuchen kannst. Leider habe ich da eine Prüfung und muss viel lernen. Komm doch lieber im November! Dann habe ich mehr Zeit für dich, und abends machen wir zusammen Musik. Vergiss also deine Gitarre nicht!\n\nBis bald und liebe Grüße\nMirko"
+            }
+          ],
+          "items": [
+            {
+              "id": "l3-1",
+              "textId": "l3-t1",
+              "prompt": "Am Anfang hatte Mirko Angst, dass er …",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "die Ärzte nicht versteht."
+                },
+                {
+                  "id": "b",
+                  "text": "keine Freunde findet."
+                },
+                {
+                  "id": "c",
+                  "text": "zu spät zur Arbeit kommt."
+                }
+              ],
+              "answer": "a",
+              "evidence": "hatte ich große Angst, dass ich die Ärzte nicht verstehe",
+              "trap": "Getting up early is in the email too, but he never says he was afraid of being late."
+            },
+            {
+              "id": "l3-2",
+              "textId": "l3-t1",
+              "prompt": "Britta …",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "ist Lehrerin an der Berufsschule."
+                },
+                {
+                  "id": "b",
+                  "text": "schreibt die Texte für Mirko."
+                },
+                {
+                  "id": "c",
+                  "text": "hilft Mirko beim Schreiben."
+                }
+              ],
+              "answer": "c",
+              "evidence": "Meine Kollegin Britta liest meine Texte und korrigiert die Fehler.",
+              "trap": "Mirko writes the texts himself; Britta only corrects them. She is a colleague at the hospital, not a teacher."
+            },
+            {
+              "id": "l3-3",
+              "textId": "l3-t1",
+              "prompt": "Mirko findet es gut, dass er …",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "nachmittags nicht arbeiten muss."
+                },
+                {
+                  "id": "b",
+                  "text": "nur drei Tage in der Woche arbeitet."
+                },
+                {
+                  "id": "c",
+                  "text": "später aufstehen kann als früher."
+                }
+              ],
+              "answer": "a",
+              "evidence": "Aber dafür habe ich am Nachmittag frei, und das finde ich toll.",
+              "trap": "The three days are true, but \"das finde ich toll\" is about the free afternoons. He now gets up earlier than before."
+            },
+            {
+              "id": "l3-4",
+              "textId": "l3-t1",
+              "prompt": "Mirko sucht eine Wohnung, weil …",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "das Krankenhaus zu weit weg ist."
+                },
+                {
+                  "id": "b",
+                  "text": "zu viele Leute eine Küche benutzen."
+                },
+                {
+                  "id": "c",
+                  "text": "sein Zimmer zu viel kostet."
+                }
+              ],
+              "answer": "b",
+              "evidence": "Aber wir sind zwölf Leute und haben nur eine Küche!",
+              "trap": "The room is cheap and right next to the hospital. \"deshalb\" points back to the sentence about the kitchen."
+            },
+            {
+              "id": "l3-5",
+              "textId": "l3-t1",
+              "prompt": "Ines soll …",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "im Oktober zu Mirko kommen."
+                },
+                {
+                  "id": "b",
+                  "text": "mit Mirko für die Prüfung lernen."
+                },
+                {
+                  "id": "c",
+                  "text": "ein Instrument mitbringen."
+                }
+              ],
+              "answer": "c",
+              "evidence": "Vergiss also deine Gitarre nicht!",
+              "trap": "October is what Ines asked for, but Mirko says November. \"Vergiss … nicht\" means she should bring it."
+            }
+          ]
+        },
+        {
+          "id": "l4",
+          "type": "matching",
+          "noneOption": true,
+          "instructions": "Fünf Personen suchen im Internet eine Unterkunft. Lesen Sie die Aufgaben 16 bis 20 und die Anzeigen a bis f. Welche Anzeige passt zu welcher Person? Für eine Aufgabe gibt es keine Lösung.",
+          "options": [
+            {
+              "id": "a",
+              "title": "www.hof-sonnenberg.de",
+              "text": "Ferien auf dem Bauernhof! Zwei große Ferienwohnungen für vier bis sechs Personen. Kinder dürfen reiten und uns bei der Arbeit mit den Kühen und Hühnern helfen. Frische Milch und Eier direkt vom Hof. Hunde können Sie leider nicht mitbringen."
+            },
+            {
+              "id": "b",
+              "title": "www.stadthotel-krone.de",
+              "text": "Modernes Hotel, nur drei Minuten vom Hauptbahnhof. 60 ruhige Einzel- und Doppelzimmer mit schnellem Internet, drei Räume für Besprechungen. Frühstück schon ab 5.30 Uhr."
+            },
+            {
+              "id": "c",
+              "title": "www.camping-blausee.de",
+              "text": "Machen Sie Urlaub direkt am Wasser! Platz für 80 Zelte und Wohnmobile. Kein Zelt? Sie können bei uns eins mieten. Mit Kiosk und kleinem Strand. Hunde sind willkommen. Geöffnet von Mai bis September."
+            },
+            {
+              "id": "d",
+              "title": "www.berghotel-adler.de",
+              "text": "Morgens aufstehen und gleich auf die Ski! Unser Hotel liegt auf 1.600 Metern. Mit Skischule, Sauna und Restaurant. Geöffnet von Dezember bis April. Bei uns finden Erwachsene Ruhe: Gäste ab 16 Jahren."
+            },
+            {
+              "id": "e",
+              "title": "www.gaestehaus-am-hafen.de",
+              "text": "Günstig schlafen mitten in Hamburg: Bett im Vier- oder Sechsbettzimmer ab 24 Euro, mit Frühstück. Gemeinsame Küche und Raum zum Spielen. Gern auch Gruppen bis 50 Personen."
+            },
+            {
+              "id": "f",
+              "title": "www.kurhotel-rosenbad.de",
+              "text": "Endlich Zeit für sich! Bei uns gibt es Massagen, Yoga und gesundes Essen, auch vegetarisch. Schöne Einzelzimmer mit Blick auf den Park. Bitte lassen Sie Ihr Handy zu Hause!"
+            }
+          ],
+          "items": [
+            {
+              "id": "l4-1",
+              "prompt": "Frau Kurz ist Lehrerin. Sie möchte mit 25 Schülern eine große Stadt besuchen und sucht billige Zimmer.",
+              "answer": "e",
+              "evidence": [
+                "Günstig schlafen mitten in Hamburg",
+                "Gern auch Gruppen bis 50 Personen."
+              ],
+              "trap": "The Stadthotel is also in a city, but it offers single and double rooms for business guests. Look for \"günstig\" and \"Gruppen\"."
+            },
+            {
+              "id": "l4-2",
+              "prompt": "Paula hat im Juli Urlaub. Sie möchte jeden Tag baden, und ihr Hund soll mitkommen.",
+              "answer": "c",
+              "evidence": [
+                "direkt am Wasser",
+                "Hunde sind willkommen."
+              ],
+              "trap": "The farm mentions dogs as well, but there you cannot bring them."
+            },
+            {
+              "id": "l4-3",
+              "prompt": "Jan und Mia möchten im Februar mit ihrer siebenjährigen Tochter Ski fahren.",
+              "answer": "none",
+              "evidence": "Gäste ab 16 Jahren",
+              "trap": "Ad d looks perfect: ski, a ski school, open in February. But guests must be at least 16, so the daughter cannot stay."
+            },
+            {
+              "id": "l4-4",
+              "prompt": "Familie Aydin hat drei Kinder. Sie lieben Tiere und möchten auf dem Land Urlaub machen.",
+              "answer": "a",
+              "evidence": [
+                "Ferien auf dem Bauernhof!",
+                "Kinder dürfen reiten"
+              ],
+              "trap": "The campsite also welcomes animals, but those are the guests' own dogs. Children who love animals fit the farm."
+            },
+            {
+              "id": "l4-5",
+              "prompt": "Herr Novak kommt mit dem Zug und hat am nächsten Morgen um sieben Uhr einen Geschäftstermin.",
+              "answer": "b",
+              "evidence": [
+                "nur drei Minuten vom Hauptbahnhof",
+                "Frühstück schon ab 5.30 Uhr."
+              ],
+              "trap": "The Kurhotel has single rooms too, but asks you to leave your phone at home. Train and early breakfast point to b."
+            }
+          ]
+        }
+      ]
+    },
+    "schreiben": {
+      "parts": [
+        {
+          "id": "s1",
+          "type": "writing",
+          "situations": [
+            "mail",
+            "ask"
+          ],
+          "instructions": "Schreiben Sie eine SMS mit 20 bis 30 Wörtern. Schreiben Sie zu allen drei Punkten.",
+          "prompt": "Sie besuchen gerade Ihre Schwester und bleiben länger als geplant. Schreiben Sie eine SMS an Ihren Mitbewohner Nico.",
+          "points": [
+            "Schreiben Sie, wann Sie nach Hause kommen.",
+            "Erklären Sie, warum Sie länger bleiben.",
+            "Bitten Sie Nico um Hilfe in der Wohnung."
+          ],
+          "sample": "Hallo Nico, ich komme erst am Dienstag nach Hause. Meine Schwester ist krank und ich helfe ihr mit den Kindern. Kannst du bitte meine Blumen gießen? Danke! Alex"
+        },
+        {
+          "id": "s2",
+          "type": "writing",
+          "situations": [
+            "mail",
+            "plan",
+            "ask"
+          ],
+          "instructions": "Schreiben Sie eine E-Mail mit 30 bis 40 Wörtern. Schreiben Sie zu allen drei Punkten.",
+          "prompt": "Ihre Sprachschule macht ein Sommerfest. Die Leiterin, Frau Reuter, sucht noch Helfer. Schreiben Sie Frau Reuter eine E-Mail.",
+          "points": [
+            "Sagen Sie, dass Sie gern helfen und was Sie machen können.",
+            "Informieren Sie Frau Reuter, wann Sie Zeit haben.",
+            "Fragen Sie, wo sich die Helfer treffen."
+          ],
+          "sample": "Sehr geehrte Frau Reuter,\n\nich helfe gern beim Sommerfest. Ich kann Getränke verkaufen oder einen Salat mitbringen. Am Samstag habe ich ab zehn Uhr Zeit. Wo treffen sich die Helfer?\n\nMit freundlichen Grüßen\nAlex Moreno"
+        }
+      ]
+    },
+    "sprechen": {
+      "parts": [
+        {
+          "id": "p1",
+          "type": "speaking",
+          "situations": [
+            "greet",
+            "home",
+            "like"
+          ],
+          "instructions": "Teil 1: Fragen zur Person.",
+          "prompt": "Auf jeder Karte steht ein Wort. Fragen Sie Ihren Partner oder Ihre Partnerin etwas zu diesem Wort. Danach werden Sie gefragt und antworten. In der Prüfung hat jede Person vier Karten.",
+          "points": [
+            "Stellen Sie zu jeder Karte eine Frage.",
+            "Antworten Sie mit ein bis zwei Sätzen."
+          ],
+          "topics": [
+            {
+              "title": "Fragen zur Person",
+              "cards": [
+                {
+                  "id": "p1-1",
+                  "text": "Familie?",
+                  "question": "Wo lebt deine Familie?",
+                  "reply": "Meine Eltern leben in Porto, aber mein Bruder wohnt auch in Deutschland."
+                },
+                {
+                  "id": "p1-2",
+                  "text": "Sprachen?",
+                  "question": "Welche Sprachen sprichst du?",
+                  "reply": "Ich spreche Portugiesisch und Englisch, und seit einem Jahr lerne ich Deutsch."
+                },
+                {
+                  "id": "p1-3",
+                  "text": "Lieblingsessen?",
+                  "question": "Was isst du am liebsten?",
+                  "reply": "Am liebsten esse ich Fisch mit Kartoffeln. Das hat meine Oma oft gekocht."
+                },
+                {
+                  "id": "p1-4",
+                  "text": "Urlaub?",
+                  "question": "Wohin fährst du gern in den Urlaub?",
+                  "reply": "Ich fahre gern ans Meer. Letztes Jahr war ich in Italien."
+                },
+                {
+                  "id": "p1-5",
+                  "text": "Wohnung?",
+                  "question": "Wie gefällt dir deine Wohnung?",
+                  "reply": "Sie ist klein, aber sehr hell. Nur die Straße ist ein bisschen laut."
+                },
+                {
+                  "id": "p1-6",
+                  "text": "Schule?",
+                  "question": "Was war in der Schule dein Lieblingsfach?",
+                  "reply": "Ich habe Mathematik gemocht, weil unser Lehrer sehr lustig war."
+                },
+                {
+                  "id": "p1-7",
+                  "text": "Musik?",
+                  "question": "Was für Musik hörst du gern?",
+                  "reply": "Ich höre gern Rockmusik, besonders beim Kochen."
+                },
+                {
+                  "id": "p1-8",
+                  "text": "Freunde?",
+                  "question": "Wie oft triffst du deine Freunde?",
+                  "reply": "Meistens am Wochenende. Dann gehen wir essen oder spielen Fußball."
+                }
+              ]
+            }
+          ],
+          "phrases": [
+            "Wo / Wann / Wie oft / Was für ...?",
+            "Am liebsten ... ich ...",
+            "Das gefällt mir, weil ...",
+            "Und du?",
+            "Kannst du die Frage bitte wiederholen?"
+          ]
+        },
+        {
+          "id": "p2",
+          "type": "speaking",
+          "situations": [
+            "work",
+            "like",
+            "home"
+          ],
+          "instructions": "Teil 2: Von sich erzählen.",
+          "prompt": "Wählen Sie eine Karte. Darauf stehen eine Frage und vier Stichwörter. Erzählen Sie von sich. Danach stellen die Prüfer noch ein bis zwei Fragen.",
+          "points": [
+            "Sprechen Sie zu allen vier Stichwörtern auf Ihrer Karte.",
+            "Sagen Sie auch, warum."
+          ],
+          "choose": {
+            "count": 1,
+            "options": [
+              {
+                "id": "p2-a",
+                "title": "Was machen Sie für Ihre Gesundheit? (Sport? · Essen? · Schlafen? · Stress?)",
+                "question": "Waren Sie früher sportlicher als heute?",
+                "sample": "Für meine Gesundheit mache ich nicht so viel, aber ich fahre jeden Tag mit dem Fahrrad zur Arbeit. Am Mittwoch gehe ich schwimmen, weil das gut für meinen Rücken ist. Ich esse viel Obst und Gemüse, aber ich mag auch Schokolade! In der Woche schlafe ich nur sechs Stunden, das ist zu wenig. Deshalb schlafe ich am Sonntag lange. Wenn ich Stress habe, höre ich Musik oder telefoniere mit meiner Freundin."
+              },
+              {
+                "id": "p2-b",
+                "title": "Wie lernen Sie Deutsch? (Wo? · Mit wem? · Filme, Musik? · Was ist schwierig?)",
+                "question": "Warum lernen Sie Deutsch?",
+                "sample": "Ich lerne seit einem Jahr Deutsch. Zweimal in der Woche gehe ich in einen Kurs. Dort lerne ich mit zwölf anderen Leuten, und wir lachen viel. Zu Hause lerne ich allein mit dem Handy, meistens im Bus. Ich sehe auch gern deutsche Filme, aber ich verstehe noch nicht alles. Schwierig sind für mich die Artikel, weil es in meiner Sprache keine gibt. Aber Sprechen macht mir Spaß."
+              }
+            ]
+          },
+          "phrases": [
+            "Ich ... jeden Tag / einmal in der Woche.",
+            "Das mache ich, weil ...",
+            "Wenn ich Zeit habe, ...",
+            "Früher habe ich ..., aber jetzt ...",
+            "Besonders gern ... ich ..."
+          ]
+        },
+        {
+          "id": "p3",
+          "type": "speaking",
+          "situations": [
+            "plan",
+            "sorry"
+          ],
+          "instructions": "Teil 3: Gemeinsam etwas planen.",
+          "prompt": "Sie möchten am Samstag zusammen eine Ausstellung im Stadtmuseum besuchen. Das Museum hat von 10 bis 18 Uhr geöffnet, und Sie brauchen circa zwei Stunden. Finden Sie einen Termin.",
+          "points": [
+            "Machen Sie Vorschläge.",
+            "Sagen Sie, warum etwas nicht geht.",
+            "Einigen Sie sich auf eine Uhrzeit und einen Treffpunkt."
+          ],
+          "texts": [
+            {
+              "id": "p3-t1",
+              "title": "Ihr Kalender: Samstag, 12. Juni",
+              "body": "8.00 joggen\n9.00–11.00 Großeinkauf\n12.30–14.00 Mittagessen bei den Eltern\n14.00–17.00 frei\n17.00 Friseur\n20.00 Kino mit Lara"
+            }
+          ],
+          "partner": {
+            "calendar": "10.00–12.00 Wohnung putzen\n12.00–14.00 frei\n14.00–15.00 der Nachbarin im Garten helfen\n15.00–18.00 frei\n18.00–22.00 im Café arbeiten",
+            "lines": [
+              {
+                "question": "Passt es dir um zwölf Uhr? Dann bin ich mit dem Putzen fertig.",
+                "reply": "Um zwölf ist es leider schlecht. Um halb eins esse ich bei meinen Eltern."
+              },
+              {
+                "question": "Und was hast du am Nachmittag vor?",
+                "reply": "Von zwei bis fünf Uhr habe ich Zeit. Wollen wir uns um zwei treffen?"
+              },
+              {
+                "question": "Um zwei helfe ich meiner Nachbarin im Garten. Geht es auch eine Stunde später?",
+                "reply": "Ja, um drei Uhr geht es. Dann haben wir genau zwei Stunden, denn um fünf muss ich zum Friseur."
+              },
+              {
+                "question": "Super! Und wo treffen wir uns?",
+                "reply": "Am besten direkt vor dem Museum."
+              },
+              {
+                "question": "Gut. Gehen wir danach noch zusammen etwas essen?",
+                "reply": "Das geht leider nicht, da bin ich beim Friseur. Vielleicht am Sonntag?"
+              }
+            ]
+          },
+          "phrases": [
+            "Hast du am ... um ... Uhr Zeit?",
+            "Wie wäre es mit ...?",
+            "Da kann ich leider nicht, weil ...",
+            "Das passt mir gut.",
+            "Wollen wir uns ... treffen?",
+            "Dann treffen wir uns um ... vor ..."
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -64,6 +64,9 @@ mark { background: var(--mark); color: inherit; border-radius: 3px; padding: 1px
 /* ---------- pictures ---------------------------------------------------- */
 .choice.picture { flex-direction: column; gap: 4px; min-width: 76px; padding: 8px 10px; }
 .choice-icon { font-size: 42px; line-height: 1.15; }
+.compact { gap: 6px; }
+.compact .choice.picture { flex-direction: column; gap: 0; min-width: 0; width: calc((100% - 24px) / 5); max-width: 76px; padding: 5px 2px; }
+.compact .choice-icon { font-size: 32px; }
 .adverts .source { padding: 14px 16px; }
 .adverts .source-body { font-size: 15px; line-height: 1.55; }
 .pick-pictures { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }

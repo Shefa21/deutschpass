@@ -8,7 +8,7 @@
   var REGIONS = { AT: 'Österreich', CH: 'Schweiz', DE: 'Deutschland' };
 
   function choices(part, item) {
-    if (item.options) return item.options.map(function (o) { return { id: o.id, text: o.text, textId: o.textId }; });
+    if (item.options) return item.options.map(function (o) { return { id: o.id, text: o.text || o.alt, icon: o.icon, textId: o.textId }; });
     if (part.type === 'true_false') return [{ id: 'richtig', text: 'Richtig' }, { id: 'falsch', text: 'Falsch' }];
     if (part.type === 'yes_no') return [{ id: 'ja', text: 'Ja' }, { id: 'nein', text: 'Nein' }];
     if (part.options) {
@@ -45,7 +45,10 @@
   /* The text an item's evidence comes from. */
   function sourceOf(part, item) {
     if (item.textId) return textById(part, item.textId);
-    var advert = adverts(part).filter(function (o) { return o.id === item.answer; })[0];
+    var advert = adverts(part).filter(function (o) {
+      /* No ad fits: show the one that seemed to. */
+      return item.answer === 'none' ? o.text.indexOf([].concat(item.evidence)[0]) !== -1 : o.id === item.answer;
+    })[0];
     if (advert) return { title: advert.id + ') ' + advert.title, body: advert.text };
     var right = (item.options || []).filter(function (o) { return o.id === item.answer; })[0];
     return right && right.textId ? textById(part, right.textId) : null;
@@ -112,7 +115,8 @@
 
     var multi = part.type === 'grid_multi';
     var websites = list.some(function (c) { return c.textId; });
-    var row = el('div', websites ? 'sites' : 'choices');
+    /* Many pictures stay small: the text may play only once, so little scrolling. */
+    var row = el('div', websites ? 'sites' : 'choices' + (list.length > 6 && list[0].icon ? ' compact' : ''));
     var buttons = [];
     function paint() {
       var v = opts.value(item.id);

@@ -335,6 +335,7 @@ export function validateExam(test, specs, fileName) {
     }
     if (part.situations !== undefined && (!list(part.situations).length || !part.situations.every(filled))) err(at, '"situations" must list groups of useful phrases');
     checkChoice(part, at, m);
+    if (part.partner && (!list(part.partner.lines).length || part.partner.lines.some(l => !filled(l?.question) || !filled(l?.reply)))) err(at, '"partner" needs "lines" with "question" and "reply"');
     if (!filled(part.prompt)) err(at, '"prompt" is missing');
     if (!list(part.points).length || !part.points.every(filled)) err(at, '"points" must list what to cover');
     if (part.type === 'writing' && !filled(part.sample)) err(at, '"sample" answer is missing');

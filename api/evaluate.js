@@ -84,7 +84,7 @@ function check(body) {
   return out;
 }
 
-/* { rubric, official, notRated }. Only text arrives here, so pronunciation is left out. */
+/* { rubric, target, official, notRated }. Only text arrives here, so pronunciation is left out. */
 function rubricFor({ exam, level, type, part }) {
   let spec = specs.exams[`${exam}-${level.toLowerCase()}`];
   if (spec && spec.sameAs) spec = { ...specs.exams[spec.sameAs], ...spec };
@@ -100,6 +100,8 @@ function rubricFor({ exam, level, type, part }) {
       criteria: full.criteria.filter(c => c.id !== 'pronunciation'),
       max: full.max - dropped.reduce((n, c) => n + Math.max(...c.steps), 0)
     },
+    /* The word count the task asks for, where a text can be too short to count. */
+    target: rule && rule.id === part ? (rule.words || {}).target : undefined,
     official: !!found,
     notRated: dropped.map(c => c.label)
   };
@@ -157,7 +159,7 @@ function replyText(data) {
 }
 
 /* Points are moved to the nearest allowed step and added up here, not by the model. */
-function resultFrom(text, task, { rubric, official, notRated }) {
+function resultFrom(text, task, { rubric, target, official, notRated }) {
   let raw;
   try { raw = JSON.parse(text.replace(/^\s*```(?:json)?|```\s*$/g, '')); } catch { throw unreadable(); }
   const say = (v, max = 1500) => (typeof v === 'string' ? v.trim().slice(0, max) : '');
@@ -171,8 +173,7 @@ function resultFrom(text, task, { rubric, official, notRated }) {
       : c.steps.reduce((best, s) => (Math.abs(s - got.points) < Math.abs(best - got.points) ? s : best));
     return { id: c.id, label: c.label, points: rated[c.id], reason: say(got.reason, 400) };
   });
-  const score = rubric.zeroIfZero && rated[rubric.zeroIfZero] === 0 ? 0
-    : Score.rubricPoints(rubric, id => rated[id], task.type === 'schreiben' ? task.userText : undefined);
+  const score = Score.rubricPoints(rubric, id => rated[id], task.type === 'schreiben' ? task.userText : undefined, target);
   return {
     score, maxScore: rubric.max, justification: say(raw.justification, 600),
     corrections: array(raw.corrections).map(c => ({

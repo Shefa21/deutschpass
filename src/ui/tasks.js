@@ -109,7 +109,7 @@
     right.appendChild(area);
     right.appendChild(count);
     right.appendChild(button('Bewertungsbogen drucken', 'btn ghost sm self-start', function () {
-      printSheet(part, o.rubrics[(o.rule.score || {}).rubric], area.value);
+      printSheet(part, o.rubrics[(o.rule.score || {}).rubric], area.value, target);
     }));
     split.appendChild(left);
     split.appendChild(right);
@@ -262,12 +262,31 @@
       var list = picked(o, part).filter(function (x) { return x.question; });
       clear(asked);
       asked.hidden = o.prep || !list.length;
-      asked.appendChild(el('div', 'source-title', 'Das fragt deine Gesprächspartnerin vielleicht'));
+      asked.appendChild(el('div', 'source-title', part.choose.count === 1 ? 'Die Prüfer fragen danach' : 'Das fragt deine Gesprächspartnerin vielleicht'));
       list.forEach(function (x) { asked.appendChild(listen(x.question)); });
     }
     card.appendChild(chooser(part, o, paint));
     paint();
     card.appendChild(asked);
+  }
+
+  /* What the other person says, heard line by line and not shown. */
+  function partnerLines(box, title, lines) {
+    box.appendChild(el('div', 'source-title', title));
+    lines.forEach(function (l, i) {
+      var b = listen(l.question);
+      b.textContent = '🔊 ' + (i + 1) + '. Satz';
+      box.appendChild(b);
+    });
+    return box;
+  }
+
+  /* Planning together: the learner's own calendar, and a partner with another one. */
+  function planning(card, part) {
+    var split = el('div', 'split');
+    (part.texts || []).forEach(function (t) { split.appendChild(GG.Parts.source(t)); });
+    if (part.partner) split.appendChild(partnerLines(el('div', 'deck'), 'Dein Partner sagt: höre und antworte', part.partner.lines));
+    if (split.children.length) card.appendChild(split);
   }
 
   /* The role play belongs to the picture chosen in the part before. */
@@ -290,14 +309,7 @@
       split.appendChild(img);
       var side = el('div', 'deck');
       side.appendChild(el('p', '', scene.situation));
-      if (!o.prep) {
-        side.appendChild(el('div', 'source-title', 'Deine Gesprächspartnerin sagt: höre und antworte'));
-        scene.lines.forEach(function (l, i) {
-          var b = listen(l.question);
-          b.textContent = '🔊 ' + (i + 1) + '. Satz';
-          side.appendChild(b);
-        });
-      }
+      if (!o.prep) partnerLines(side, 'Deine Gesprächspartnerin sagt: höre und antworte', scene.lines);
       split.appendChild(side);
       box.appendChild(split);
     }
@@ -366,6 +378,7 @@
     card.appendChild(points(part.points));
     if (part.choose) choosing(card, part, o);
     if (part.scenes) scenes(card, part, o);
+    planning(card, part);
     cards(card, part, o);
     if (o.prep) return;
     card.appendChild(recorder(part, o));
@@ -384,15 +397,16 @@
     return num(c.steps[i]) + (name ? gap + name : '');
   }
 
-  function lengthNote(rubric, text) {
-    var len = GG.Score.length(rubric, text);
+  function countsWords(rubric) { return !!(rubric.lengthDeductions || rubric.failBelowWordShare); }
+  function lengthNote(rubric, text, target) {
+    var len = GG.Score.length(rubric, text, target);
     return 'Textlänge: ' + len.words + (len.words === 1 ? ' Wort' : ' Wörter') + (len.fail
-      ? '. Unter ' + rubric.failBelowWords + ' Wörtern gibt es 0 Punkte.'
+      ? '. Unter ' + len.min + ' Wörtern gibt es 0 Punkte.'
       : len.points ? ', das kostet ' + num(-len.points) + (len.points === -1 ? ' Punkt.' : ' Punkte.') : ', kein Abzug.');
   }
 
   /* ---------- printable rubric ------------------------------------------ */
-  function printSheet(part, rubric, text) {
+  function printSheet(part, rubric, text, target) {
     var old = document.querySelector('.print-sheet');
     if (old) old.remove();
     var sheet = el('div', 'print-sheet');
@@ -413,7 +427,7 @@
         table.appendChild(tr);
       });
       sheet.appendChild(table);
-      if (rubric.lengthDeductions) sheet.appendChild(el('p', '', lengthNote(rubric, text)));
+      if (countsWords(rubric)) sheet.appendChild(el('p', '', lengthNote(rubric, text, target)));
       sheet.appendChild(el('p', '', 'Summe: ______ / ' + num(rubric.max)));
     }
     document.body.appendChild(sheet);
@@ -488,6 +502,7 @@
       d.appendChild(el('b', '', s.situation));
       s.lines.forEach(function (l) { d.appendChild(el('p', '', l.question + ' – ' + l.reply)); });
     });
+    if (part.partner) part.partner.lines.forEach(function (l) { d.appendChild(el('p', '', l.question + ' – ' + l.reply)); });
     (part.phrases || []).forEach(function (p) { d.appendChild(el('p', '', p)); });
     return d;
   }
@@ -503,6 +518,7 @@
       box.appendChild(el('div', 'question', 'Teil ' + (n + 1)));
       var rule = o.spec.modules[m].parts.filter(function (r) { return r.id === part.id; })[0] || { score: {} };
       var rubric = o.rubrics[rule.score.rubric];
+      var target = (rule.words || {}).target;
       var value = answers[part.id] ? answers[part.id].value : '';
 
       if (part.type === 'form') {
@@ -525,14 +541,15 @@
         split.appendChild(sample);
         box.appendChild(split);
         if (rubric && value) {
-          if (rubric.lengthDeductions) box.appendChild(el('p', 'length-note', lengthNote(rubric, value)));
-          if (!GG.Score.length(rubric, value).fail) {
+          if (countsWords(rubric)) box.appendChild(el('p', 'length-note', lengthNote(rubric, value, target)));
+          if (!GG.Score.length(rubric, value, target).fail) {
+            if (rubric.zeroIfZero) box.appendChild(el('p', 'muted sm', '0 Punkte für die Aufgabenerfüllung heißt: Der ganze Text bekommt 0 Punkte.'));
             criteria(box, part.id, rubric, o);
             box.appendChild(aiPanel(o, part.id, [part], value));
           }
         }
         box.appendChild(button('Bewertungsbogen drucken', 'btn ghost sm self-start', function () {
-          printSheet(part, rubric, value);
+          printSheet(part, rubric, value, target);
         }));
       } else {
         box.appendChild(el('p', '', part.prompt));
@@ -550,7 +567,9 @@
       var all = el('div', 'question-box');
       all.appendChild(el('div', 'question', 'Bewertung für alle Aufgaben zusammen'));
       criteria(all, m, sheet, o);
-      all.appendChild(aiPanel(o, m, o.test.modules[m].parts));
+      /* Only text is sent, so a sheet for pronunciation alone stays with the learner. */
+      if (sheet.criteria.some(function (c) { return c.id !== 'pronunciation'; })) all.appendChild(aiPanel(o, m, o.test.modules[m].parts));
+      else all.appendChild(el('p', 'muted sm', 'Die KI hört deine Aussprache nicht. Hör dir deine Aufnahmen an und bewerte sie selbst.'));
       card.appendChild(all);
     }
     return card;
