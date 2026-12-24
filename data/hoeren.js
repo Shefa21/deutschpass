@@ -161,7 +161,7 @@ GG.data.hoeren = [
  ]},
 
 /* ========================= B2 ========================================== */
-{l:"B2",teil:"Teil 1",typ:"Multiple Choice",sprecher:"Radiobeitrag",
+{l:"B2",id:"Teil 1:B2:5",teil:"Teil 4",typ:"Multiple Choice",sprecher:"Radiobeitrag",
  text:"Wer in diesen Wochen versucht, einen Handwerker zu finden, braucht Geduld — und oft mehr als das. Die Wartezeiten liegen im Bundesdurchschnitt bei etwa drei Monaten, in ländlichen Regionen teilweise deutlich darüber. Interessant ist dabei, dass es nicht in erster Linie an der Auftragslage liegt. Die ist zwar gut, aber nicht außergewöhnlich. Das eigentliche Problem sitzt eine Ebene tiefer: Es fehlen die Auszubildenden. Auf hundert offene Ausbildungsplätze im Bauhandwerk kommen derzeit rund sechzig Bewerbungen. Die Betriebe reagieren unterschiedlich. Manche zahlen inzwischen Prämien für die erfolgreiche Vermittlung neuer Lehrlinge durch die eigene Belegschaft. Andere setzen darauf, Quereinsteiger nachzuqualifizieren, was jedoch Zeit kostet, die man eigentlich nicht hat. Ökonomen warnen davor, allein auf höhere Löhne zu setzen. Entscheidend sei, ob es gelingt, das Image dieser Berufe zu verändern — und das dauert erfahrungsgemäß eine Generation.",
  fragen:[
   {q:"Worin liegt laut Beitrag die Hauptursache der langen Wartezeiten?",opts:["in einer außergewöhnlich guten Auftragslage","im Mangel an Auszubildenden","in gestiegenen Materialpreisen"],a:"im Mangel an Auszubildenden",why:"\"Das eigentliche Problem ... Es fehlen die Auszubildenden.\" Die Auftragslage sei \"gut, aber nicht außergewöhnlich\"."},
@@ -171,7 +171,7 @@ GG.data.hoeren = [
   {q:"Wovor warnen Ökonomen?",opts:["davor, sich allein auf höhere Löhne zu verlassen","davor, das Image der Berufe zu verändern","davor, Prämien zu zahlen"],a:"davor, sich allein auf höhere Löhne zu verlassen",why:"\"Ökonomen warnen davor, allein auf höhere Löhne zu setzen.\""}
  ]},
 
-{l:"B2",teil:"Teil 4",typ:"Wer sagt was?",sprecher:"Diskussion: Moderatorin, Herr Falk, Frau Doreen",
+{l:"B2",id:"Teil 4:B2:5",teil:"Teil 3",typ:"Wer sagt was?",sprecher:"Diskussion: Moderatorin, Herr Falk, Frau Doreen",
  text:"Moderatorin: Herr Falk, Sie fordern kostenlosen Nahverkehr. Warum? — Herr Falk: Weil wir seit Jahren über Verkehrswende reden und trotzdem kaum jemand umsteigt. Solange die Fahrkarte teurer ist als das Benzin für dieselbe Strecke, wird sich daran nichts ändern. — Frau Doreen: Das klingt gut, greift aber zu kurz. In meiner Region fährt der Bus dreimal am Tag. Ob der nun kostenlos ist oder nicht, ist völlig gleichgültig — er ist einfach nicht da, wenn man ihn braucht. Erst das Angebot, dann der Preis. — Herr Falk: Aber das eine schließt das andere doch nicht aus. — Frau Doreen: In der Theorie nicht. In der Praxis konkurrieren beide um dasselbe Budget, und ich habe erlebt, wohin das führt: Nulltarif in der Stadt, während auf dem Land die letzte Linie gestrichen wird. — Moderatorin: Herr Falk, ein Einwand dazu? — Herr Falk: Nur der, dass ich die Finanzierung nicht aus dem Verkehrsetat nehmen würde, sondern aus der Pendlerpauschale. Dann entfällt der Konflikt.",
  fragen:[
   {q:"Wer nennt den Preisvergleich mit dem Auto als zentrales Argument?",opts:["Herr Falk","Frau Doreen","beide"],a:"Herr Falk",why:"\"Solange die Fahrkarte teurer ist als das Benzin für dieselbe Strecke ...\""},

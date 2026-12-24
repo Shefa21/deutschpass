@@ -16,7 +16,8 @@
     var out = [part.instructions || '', part.prompt || ''];
     (part.texts || []).forEach(function (t) { out.push((t.title ? t.title + '\n' : '') + t.body); });
     if (part.choose) out.push('The candidate chooses ' + part.choose.count + ' of: ' +
-      part.choose.options.map(function (o) { return o.title + (o.alt ? ' (' + o.alt + ')' : ''); }).join('; '));
+      part.choose.options.map(function (o) { return o.title + (o.alt ? ' (' + o.alt + ')' : '') + (o.question ? ' [asked afterwards: ' + o.question + ']' : '');
+      }).join('; '));
     if (part.scenes) out.push('Role plays, one of them:\n' + part.scenes.map(function (s) { return '- ' + s.situation; }).join('\n'));
     if (part.points) out.push('Points to cover:\n' + part.points.map(function (p) { return '- ' + p; }).join('\n'));
     /* Speaking cards: the learner drew some of these. */

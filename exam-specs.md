@@ -13,7 +13,7 @@ preparation time, and ÖSD's pass mark is **not** 60% at every level.
 |---|---|---|---|
 | Goethe A1 | 60 of 100 overall, all parts taken | none | [G1] |
 | Goethe A2 | written 45 of 75 **and** oral 15 of 25 | none | [G2] |
-| Goethe B1, B2 | 60 of 100 in **each** module, no compensation | n/a | [G3] |
+| Goethe B1, B2 | 60 of 100 in **each** module, no compensation | n/a | [G3] [G5] |
 | ÖSD A1 | written 38 of 75 **and** oral 12 of 25 | Lesen 6/30, Hören 6/30, Schreiben 4/15 | [O1] [O2] |
 | ÖSD A2 | written 35 of 70 **and** oral 10 of 20 | Lesen 5/25, Hören 6/30, Schreiben 3/15 | [O3] [O4] |
 | ÖSD B1 | 60 of 100 in **each** module | n/a | [O5] [O6] |
@@ -38,7 +38,7 @@ Minutes. Hören and Sprechen times are approximate in the regulations.
 | Goethe A2 | 30 | 30 | 30 | 15, pair | 0 | no |
 | B1 (both) | 65 | 40 | 60 | 15, pair | 15 | no |
 | ÖSD B1 Österreich | 90 (with Sprachbausteine) | 30 | 40 | 15, pair or individual | 10 | no |
-| Goethe B2 | 65 | 40 | 75 | 15, pair | 15 | not confirmed |
+| Goethe B2 | 65 | 40 | 75 | 15, pair (10 individual) | 15 | no |
 | ÖSD A1 | 25 | 10 | 20 | 10, individual | 10 | no |
 | ÖSD A2 | 30 | 15 | 30 | 10, pair or individual | 10 | no |
 | ÖSD B2 | 90 | 30 | 90 | 20, pair (15 individual) | 15 | **yes**, general mono- or bilingual |
@@ -134,8 +134,25 @@ Written: 105 + 75 + 45 = 225. The two modules can be taken and repeated separate
 
 ### Goethe B2 (Lesen and Hören: 30 items × 3.33)
 
-Confirmed: Lesen has 5 parts, Hören 4, Schreiben 2 and Sprechen 2 (talk with questions, then
-discussion). The split of items is **not confirmed** and is left empty.
+From the Goethe model paper [G4] and the rules of September 2025 [G5].
+
+| Part | Task | Items | Official minutes |
+|---|---|---|---|
+| Lesen 1 | Forum: match statements to 4 people; each can be used more than once | 9 | 18 |
+| Lesen 2 | Article with gaps: 8 sentences for 6 gaps | 6 | 12 |
+| Lesen 3 | a-b-c on a newspaper article | 6 | 12 |
+| Lesen 4 | Match opinions to headings: 8 opinions, one is the example, one is left over | 6 | 12 |
+| Lesen 5 | Match headings to paragraphs of rules: 8 headings, one is the example, four are left over | 3 | 6 |
+| Hören 1 | Five short texts, each one Richtig-Falsch and one a-b-c. Played **once**, 15 seconds to read the example | 10 | |
+| Hören 2 | a-b-c on a radio interview with an expert. Played **twice**, 90 seconds to read | 6 | |
+| Hören 3 | Radio discussion, "Wer sagt das?": presenter and two guests. Played **once**, 60 seconds to read | 6 | |
+| Hören 4 | a-b-c on a short talk. Played **twice**, 90 seconds to read | 8 | |
+| Schreiben 1 / 2 | Forum post, 4 points, about 150 words / message, 4 points in your own order, about 100 words | 60 / 40 points | 50 / 25 |
+| Sprechen 1 / 2 | Talk on one of two topics, then questions / discussion of a yes-or-no question | 44 / 40 points, plus 16 for pronunciation | 4 each / 5 together |
+
+Lesen and Hören include about 5 minutes for copying the answers. Notes from the preparation may be used in
+Sprechen. The opening chat (about 1 minute) is not marked. Grades for each module: 90 sehr gut, 80 gut,
+70 befriedigend, 60 ausreichend.
 
 ### ÖSD A1
 
@@ -192,7 +209,7 @@ Hören 2 is first counted in measuring points: a written cell is worth 1, a tick
 | B1 (both) | Tables below. 0 for Erfüllung makes the whole task 0 | Tables below, plus Aussprache 16 for the module |
 | ÖSD B1 Österreich [O13] [O14] | Task (0 to −4), text type 3, coherence 2, vocabulary 5, accuracy 5; total × 3. Off topic, or 0 in one of the last four: everything 0 | One sheet: task 1 3, task 2 4, task 3 4, vocabulary 7, clarity 5, accuracy 7; total × 2.5 |
 | ÖSD B2 [O15] [O16] | Task (0 to −3), then for text 1 / 2: text type 3 / 2, coherence 2 / 3, vocabulary 5, accuracy 5. Off topic, or 0 in one of the last four: 0. Under half the words scores 0 for text 2 only | One sheet: tasks 1–3 3 each, vocabulary 7, clarity 7, accuracy 7. 0 in one of the last three fails the oral exam |
-| Goethe B2 | point totals known, criteria not confirmed | point totals known, criteria not confirmed |
+| Goethe B2 [G4] | Tables below. 0 for Erfüllung makes the whole task 0 | Tables below, plus Aussprache 16 for the module |
 
 ### B1 (Goethe and ÖSD), points per criterion
 
@@ -207,6 +224,18 @@ Hören 2 is first counted in measuring points: a written cell is worth 1, a tick
 
 Each step stands for A to E. For Erfüllung in Schreiben, A means all content points done well in content
 and length, and E means under half the words or off topic.
+
+### Goethe B2, points per criterion
+
+| Task | Erfüllung | Kohärenz / Interaktion | Wortschatz | Strukturen | Total |
+|---|---|---|---|---|---|
+| Schreiben 1 | 14 / 10.5 / 7 / 3.5 / 0 | 14 / 10.5 / 7 / 3.5 / 0 | 16 / 12 / 8 / 4 / 0 | 16 / 12 / 8 / 4 / 0 | 60 |
+| Schreiben 2 | 10 / 7.5 / 5 / 2.5 / 0 | 10 / 7.5 / 5 / 2.5 / 0 | 10 / 7.5 / 5 / 2.5 / 0 | 10 / 7.5 / 5 / 2.5 / 0 | 40 |
+| Sprechen 1 | 8 / 6 / 4 / 2 / 0 | 8 / 6 / 4 / 2 / 0 | 8 / 6 / 4 / 2 / 0 | 8 / 6 / 4 / 2 / 0 | 44, with 12 / 9 / 6 / 3 / 0 for the answers to questions |
+| Sprechen 2 | 10 / 7.5 / 5 / 2.5 / 0 | 10 / 7.5 / 5 / 2.5 / 0 | 10 / 7.5 / 5 / 2.5 / 0 | 10 / 7.5 / 5 / 2.5 / 0 | 40 |
+| Aussprache, whole module | 16 / 12 / 8 / 4 / 0 | | | | 16 |
+
+Under half the words, or off topic, is E for Erfüllung, and then the text gets 0 points.
 
 ## Language
 
@@ -224,11 +253,10 @@ anything on this list affects it.
 
 | Exam | Missing |
 |---|---|
-| Goethe B2 | Item split in all modules; marking criteria; dictionary rule |
 | Goethe A2 | Whether there are breaks |
 
-Every other exam here has complete rules **and** a model test: Goethe A1, A2 and B1, and ÖSD A1, A2,
-B1, B1 Österreich and B2. Goethe B1 and ÖSD B1 share one test, because it is the same paper.
+Every exam here has a model test, and apart from the line above complete rules: Goethe A1, A2, B1 and B2,
+and ÖSD A1, A2, B1, B1 Österreich and B2. Goethe B1 and ÖSD B1 share one test, because it is the same paper.
 
 ## C1 and C2, for later
 
@@ -268,7 +296,7 @@ sheets, and the Goethe C1 and C2 papers are still missing.
   separate preparation, so the app uses 0 minutes.
 - **Goethe regional German.** "Standard German only" comes from the project brief, not from a
   regulation.
-- **Part time limits.** Only B1 publishes minutes per part. Elsewhere the exam times the whole
+- **Part time limits.** Only B1, Goethe B2 and ÖSD B1 Österreich publish minutes per part. Elsewhere the exam times the whole
   module, so the app's part targets are its own, shared out by points.
 
 ## Reference papers
@@ -279,6 +307,8 @@ C1 and C2. It is git-ignored because the papers are copyrighted. Practice items 
 [G1]: https://lansad.unistra.fr/websites/lge/LANSAD/CERTIFICATIONS/Cellule_de_certifications_en_langues/Durchfuehrungsbestimmungen_A1_Start_Deutsch_1.pdf
 [G2]: https://goethe.szczecin.pl/wp-content/uploads/2019/01/A2_Modellsatz_Erwachsene.pdf
 [G3]: https://www.unifr.ch/centredelangues/fr/assets/public/documents/Goethe/DFB_Sept25_DE_FR.pdf
+[G4]: https://www.goethe.de/pro/relaunch/prf/materialien/B2/b2_modellsatz_erwachsene.pdf
+[G5]: https://www.goethe.de/pro/relaunch/prf/de/Durchfuehrungsbestimmungen_B2.pdf
 [O1]: https://osd.at/wp-content/uploads/2026/08/ZA1-GB_Ver.3.0_05_06_26.pdf
 [O2]: https://www.osd.at/wp-content/uploads/2023/09/ZA1-Durchfuhrungsbestimmungen_10_2023.pdf
 [O3]: https://osd.at/wp-content/uploads/2026/08/ZA2-GB_Ver.3.0_05_06_26.pdf

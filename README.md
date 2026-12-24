@@ -47,8 +47,8 @@ word or test shows up there by itself.
   and Swiss words after you answer.
 
 **Current coverage:** the exam rules in [`src/data/specs.json`](src/data/specs.json) span Goethe and
-ÖSD A1–B2. There are **model tests for every exam except Goethe B2**: Goethe A1, A2 and B1,
-and ÖSD A1, A2, B1, B1 Österreich and B2. Goethe B1 and ÖSD B1 are the same paper. Goethe B2 has the drills only.
+ÖSD A1–B2. There is a **model test for every exam**: Goethe A1, A2, B1 and B2, and
+ÖSD A1, A2, B1, B1 Österreich and B2. Goethe B1 and ÖSD B1 are the same paper.
 See [`exam-specs.md`](exam-specs.md) for the rules and their sources.
 
 The time targets per part are the app's own estimate where the exam does not set them.
@@ -65,9 +65,9 @@ All headwords of the official Goethe A1, A2 and B1 lists in 17 topics. A1 has 79
 A2 adds the 673 words that are new at that level, plus 21 extras. B1 adds another 1,820, plus 10 extras,
 and marks the words used only in Austria or Switzerland.
 
-The Goethe-Institut publishes no list for B2. The B2 set has 259 cards: the words of a B2 theme list that are not
+The Goethe-Institut publishes no list for B2. The B2 set has 419 cards: the words of a B2 theme list that are not
 already taught at A1 to B1, its noun-verb combinations (*in Anspruch nehmen*) and phrases for arguing
-(*meines Erachtens*), plus 26 useful extras.
+(*meines Erachtens*), plus 185 useful extras.
 
 Levels are never mixed on their own: at A1 you only see A1 words. Each word appears once, at the lowest level
 that has it, so to practise everything the B1 exam expects, turn on A1, A2 and B1 together under ⚙.
@@ -135,15 +135,15 @@ than one under ⚙.
 
 | | A1 | A2 | B1 | B2 |
 |---|---|---|---|---|
-| Wörter | 810 | 694 | 1,830 | 259 |
-| Verben | 34 | 14 | 4 | 12 |
-| Grammatik | 13 | 26 | 20 | 15 |
-| Lesetexte | 4 | 3 | 5 | 3 |
-| Hörtexte | 3 | 3 | 3 | 2 |
-| Prüfungsaufgaben | 4 | 5 | 9 | 6 |
+| Wörter | 810 | 694 | 1,830 | 419 |
+| Verben | 34 | 24 | 55 | 28 |
+| Grammatik | 13 | 30 | 37 | 24 |
+| Lesetexte | 4 | 7 | 9 | 3 |
+| Hörtexte | 3 | 7 | 7 | 2 |
+| Prüfungsaufgaben | 15 | 8 | 14 | 10 |
 
-3,380 words, 64 verbs, 74 grammar items, 26 reading and listening texts carrying
-104 comprehension questions, 24 speaking and writing tasks.
+3,753 words, 141 verbs, 104 grammar items, 42 reading and listening texts carrying
+179 comprehension questions, 47 speaking and writing tasks.
 
 ## Running it locally
 
@@ -212,8 +212,8 @@ Until then the button answers that AI grading is not switched on yet. All visito
 that one key. A copy of the app at another address works by itself; for a plain local server on port 8765,
 the app uses the live function.
 
-Goethe and ÖSD A1 and A2 use the points tables in `specs.json`. B1 and B2 have no confirmed table there, so
-they get practice points: four criteria, 0 to 5 each. Pronunciation is never rated, because only text is sent.
+Every exam uses the official points table in `specs.json`, including the word minimums and the cases that
+score 0. Pronunciation is never rated, because only text is sent.
 
 > **Before you share it:** [Google's terms](https://ai.google.dev/gemini-api/terms) require users to be 18 or over,
 > and allow only a paid key for apps offered to people in the EEA, the UK or Switzerland.

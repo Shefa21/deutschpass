@@ -92,6 +92,12 @@
         schreiben: ['Read both options and write only one email. All four points, a greeting, an introduction and an ending count.'],
         sprechen: ['You get 10 minutes to prepare all three tasks.', 'You need 45 of 75 points here and 135 of 225 in the written exam.']
       },
+      'goethe-b2': {
+        lesen: ['Official times for parts 1 to 5: 18, 12, 12, 12 and 6 minutes. The last 5 minutes are for the answer sheet.', 'Part 1: each person can be the answer more than once. In part 2 two sentences are left over, in part 4 one opinion and in part 5 four headings.', 'In part 2 look at the words that point back, such as "so", "die beiden" or "deshalb".'],
+        hoeren: ['Parts 1 and 3 play only once, parts 2 and 4 twice.', 'You get 90 seconds to read the questions of parts 2 and 4, and 60 seconds for part 3. Mark the key words.', 'In part 3 you decide who says it: the presenter or one of two guests.'],
+        schreiben: ['Two texts: a forum post of about 150 words (60 points) and a message of about 100 words (40 points). Plan 50 and 25 minutes.', 'Write about all four points. In the message you choose the order yourself, so do not simply follow the task.', 'Under half the words, or off topic, means 0 points for that text.'],
+        sprechen: ['You get 15 minutes to prepare alone. Notes are allowed, reading them out is not.', 'Choose one of two topics and talk for about 4 minutes: several options, one in detail, pros and cons. The answers to the questions afterwards bring 12 of the 44 points.', 'In the discussion react to what your partner says, and at the end say clearly whether you are for or against.']
+      },
       'oesd-b2': {
         lesen: ['Task 3 is a badly copied text: write only the missing letters at the end of each line.', 'You need at least 10 of 20 points here and in Hören, and 15 of 30 in Schreiben.'],
         hoeren: ['Task 1 plays twice. Never answer everything the same way: that scores 0.', 'Task 2 plays once. Fill in the table while you listen, row by row.'],

@@ -8,6 +8,8 @@
     "goethe-a1-dfb": { "title": "Durchführungsbestimmungen Start Deutsch 1", "date": "2025-09-01", "url": "https://lansad.unistra.fr/websites/lge/LANSAD/CERTIFICATIONS/Cellule_de_certifications_en_langues/Durchfuehrungsbestimmungen_A1_Start_Deutsch_1.pdf" },
     "goethe-a2-ms": { "title": "Goethe-Zertifikat A2, Modellsatz Erwachsene", "date": "2015-2016", "url": "https://goethe.szczecin.pl/wp-content/uploads/2019/01/A2_Modellsatz_Erwachsene.pdf" },
     "goethe-b-dfb": { "title": "Durchführungsbestimmungen Goethe-Zertifikat B1 und B2", "date": "2025-09-01", "url": "https://www.unifr.ch/centredelangues/fr/assets/public/documents/Goethe/DFB_Sept25_DE_FR.pdf" },
+    "goethe-b2-ms": { "title": "Goethe-Zertifikat B2, Modellsatz Erwachsene, Vs1.5", "date": "2026-04-16", "url": "https://www.goethe.de/pro/relaunch/prf/materialien/B2/b2_modellsatz_erwachsene.pdf" },
+    "goethe-b2-dfb": { "title": "Durchführungsbestimmungen Goethe-Zertifikat B2", "date": "2025-09-01", "url": "https://www.goethe.de/pro/relaunch/prf/de/Durchfuehrungsbestimmungen_B2.pdf" },
     "oesd-a1-br": { "title": "ÖSD Zertifikat A1, Modellsatzbroschüre", "date": "2024", "url": "https://www.osd.at/wp-content/uploads/2024/09/ZA1-Modellsatzbroschure_WEB.pdf" },
     "oesd-a1-gb": { "title": "ÖSD Zertifikat A1, Gesamtbogen Vers. 3.0", "date": "2026-06-05", "url": "https://osd.at/wp-content/uploads/2026/08/ZA1-GB_Ver.3.0_05_06_26.pdf" },
     "oesd-a1-dfb": { "title": "Durchführungsbestimmungen ÖSD Zertifikat A1", "date": "2023-10", "url": "https://www.osd.at/wp-content/uploads/2023/09/ZA1-Durchfuhrungsbestimmungen_10_2023.pdf" },
@@ -160,6 +162,49 @@
       "max": 16, "source": "ref-b1",
       "criteria": [
         { "id": "pronunciation", "label": "Aussprache", "steps": [16, 12, 8, 4, 0], "note": "16: sounds, word stress and melody are clear, an accent is fine. 8: the listener has to concentrate. 0: hardly understandable." }
+      ]
+    },
+    "goethe-b2-writing-1": {
+      "max": 60, "source": "goethe-b2-ms", "zeroIfZero": "task", "failBelowWordShare": 0.5,
+      "criteria": [
+        { "id": "task", "label": "Erfüllung", "steps": [14, 10.5, 7, 3.5, 0], "note": "Content, length and the right tone for the reader. 14: all four points covered well. 10.5: three covered well, or two well and two in part. 7: two well and one in part, or all of them only in part. 3.5: one point, or little that fits. 0: off topic, or under half of the words." },
+        { "id": "coherence", "label": "Kohärenz", "steps": [14, 10.5, 7, 3.5, 0], "note": "The build of the text (beginning, ending, logic) and the links between sentences. Highest: clear all the way through. Second: mostly. Middle: only in places. Lowest: hardly any." },
+        { "id": "vocabulary", "label": "Wortschatz", "steps": [16, 12, 8, 4, 0], "note": "Highest: varied words, single slips never get in the way. Second: mostly fitting, several slips that do not disturb. Middle: a limited choice, slips disturb in places. Fourth: hardly any range, hard to understand. 0: unsuitable throughout." },
+        { "id": "structures", "label": "Strukturen", "steps": [16, 12, 8, 4, 0], "note": "Highest: varied sentences, single mistakes never get in the way. Second: mostly fitting, several mistakes that do not disturb. Middle: a limited range, mistakes disturb in places. Fourth: hardly any range, hard to understand. 0: unsuitable throughout." }
+      ]
+    },
+    "goethe-b2-writing-2": {
+      "max": 40, "source": "goethe-b2-ms", "zeroIfZero": "task", "failBelowWordShare": 0.5,
+      "criteria": [
+        { "id": "task", "label": "Erfüllung", "steps": [10, 7.5, 5, 2.5, 0], "note": "Content, length and the right tone for the reader. 10: all four points covered well. 7.5: three covered well, or two well and two in part. 5: two well and one in part, or all of them only in part. 2.5: one point, or little that fits. 0: off topic, or under half of the words." },
+        { "id": "coherence", "label": "Kohärenz", "steps": [10, 7.5, 5, 2.5, 0], "note": "The build of the text (beginning, ending, logic) and the links between sentences. Highest: clear all the way through. Second: mostly. Middle: only in places. Lowest: hardly any." },
+        { "id": "vocabulary", "label": "Wortschatz", "steps": [10, 7.5, 5, 2.5, 0], "note": "Highest: varied words, single slips never get in the way. Second: mostly fitting, several slips that do not disturb. Middle: a limited choice, slips disturb in places. Fourth: hardly any range, hard to understand. 0: unsuitable throughout." },
+        { "id": "structures", "label": "Strukturen", "steps": [10, 7.5, 5, 2.5, 0], "note": "Highest: varied sentences, single mistakes never get in the way. Second: mostly fitting, several mistakes that do not disturb. Middle: a limited range, mistakes disturb in places. Fourth: hardly any range, hard to understand. 0: unsuitable throughout." }
+      ]
+    },
+    "goethe-b2-speaking-1": {
+      "max": 44, "source": "goethe-b2-ms", "zeroIfZero": "task",
+      "criteria": [
+        { "id": "task", "label": "Erfüllung", "steps": [8, 6, 4, 2, 0], "note": "The talk: several options, one in detail, pros and cons with an opinion. 8: all of it, with enough content. 6: most of it. 4: only in part. 2: hardly any. 0: no talk on the topic." },
+        { "id": "coherence", "label": "Kohärenz", "steps": [8, 6, 4, 2, 0], "note": "Linked sentences and a natural flow. 8: linked well, natural pace. 6: mostly linked, a little slow. 4: hesitant, hard to follow in places. 2: hesitant, hard to follow." },
+        { "id": "vocabulary", "label": "Wortschatz", "steps": [8, 6, 4, 2, 0], "note": "Highest: varied words, single slips never get in the way. Second: mostly fitting, several slips that do not disturb. Middle: a limited choice, slips disturb in places. Fourth: hardly any range, hard to understand. 0: unsuitable throughout." },
+        { "id": "structures", "label": "Strukturen", "steps": [8, 6, 4, 2, 0], "note": "Highest: varied sentences, single mistakes never get in the way. Second: mostly fitting, several mistakes that do not disturb. Middle: a limited range, mistakes disturb in places. Fourth: hardly any range, hard to understand. 0: unsuitable throughout." },
+        { "id": "questions", "label": "Fragen und Antworten", "steps": [12, 9, 6, 3, 0], "note": "Answers to the questions after the talk, in content and language. 12: they fit. 9: mostly. 6: in part. 3: hardly. 0: no answer that fits." }
+      ]
+    },
+    "goethe-b2-speaking-2": {
+      "max": 40, "source": "goethe-b2-ms", "zeroIfZero": "task",
+      "criteria": [
+        { "id": "task", "label": "Erfüllung", "steps": [10, 7.5, 5, 2.5, 0], "note": "Giving a view and reasons, reacting to the partner's arguments, summing up for or against. 10: all of it. 7.5: most of it. 5: only in part. 2.5: hardly any. 0: no discussion of the question." },
+        { "id": "interaction", "label": "Interaktion", "steps": [10, 7.5, 5, 2.5, 0], "note": "Starting, keeping up and ending the discussion, reacting to the partner, and du or Sie used in the right way." },
+        { "id": "vocabulary", "label": "Wortschatz", "steps": [10, 7.5, 5, 2.5, 0], "note": "Highest: varied words, single slips never get in the way. Second: mostly fitting, several slips that do not disturb. Middle: a limited choice, slips disturb in places. Fourth: hardly any range, hard to understand. 0: unsuitable throughout." },
+        { "id": "structures", "label": "Strukturen", "steps": [10, 7.5, 5, 2.5, 0], "note": "Highest: varied sentences, single mistakes never get in the way. Second: mostly fitting, several mistakes that do not disturb. Middle: a limited range, mistakes disturb in places. Fourth: hardly any range, hard to understand. 0: unsuitable throughout." }
+      ]
+    },
+    "goethe-b2-pronunciation": {
+      "max": 16, "source": "goethe-b2-ms",
+      "criteria": [
+        { "id": "pronunciation", "label": "Aussprache", "steps": [16, 12, 8, 4, 0], "note": "16: sounds, word stress and melody are clear, a slight accent is fine. 12: you notice differences, but they do not disturb. 8: hard to understand in places. 4: hard to understand most of the time." }
       ]
     },
     "oesd-b1-at-writing": {
@@ -320,9 +365,9 @@
     "goethe-b2": {
       "body": "goethe", "level": "B2", "name": "Goethe-Zertifikat B2",
       "order": ["lesen", "hoeren", "schreiben", "sprechen"],
-      "sources": ["goethe-b-dfb"],
-      "dictionary": null, "regionalGerman": false,
-      "unverified": ["dictionary", "modules.lesen.parts", "modules.hoeren.parts", "modules.schreiben.parts", "modules.sprechen.parts"],
+      "sources": ["goethe-b2-ms", "goethe-b2-dfb", "goethe-b-dfb"],
+      "dictionary": false, "regionalGerman": false,
+      "unverified": [],
       "groups": [
         { "id": "lesen", "label": "Modul Lesen", "modules": ["lesen"], "max": 100, "pass": 60, "rounding": "nearest" },
         { "id": "hoeren", "label": "Modul Hören", "modules": ["hoeren"], "max": 100, "pass": 60, "rounding": "nearest" },
@@ -330,10 +375,27 @@
         { "id": "sprechen", "label": "Modul Sprechen", "modules": ["sprechen"], "max": 100, "pass": 60, "rounding": "nearest" }
       ],
       "modules": {
-        "lesen": { "minutes": 65, "rawMax": 30, "factor": 3.33, "min": 0, "partCount": 5, "parts": null },
-        "hoeren": { "minutes": 40, "rawMax": 30, "factor": 3.33, "min": 0, "partCount": 4, "parts": null },
-        "schreiben": { "minutes": 75, "rawMax": 100, "factor": 1, "min": 0, "partCount": 2, "parts": null },
-        "sprechen": { "minutes": 15, "prepMinutes": 15, "setting": "pair", "rawMax": 100, "factor": 1, "min": 0, "partCount": 2, "parts": null }
+        "lesen": { "minutes": 65, "transferMinutes": 5, "rawMax": 30, "factor": 3.33, "min": 0, "parts": [
+          { "id": "l1", "type": "grid_single", "items": 9, "options": 4, "minutes": 18, "score": { "kind": "perItem", "points": 1 } },
+          { "id": "l2", "type": "matching", "items": 6, "options": 8, "minutes": 12, "score": { "kind": "perItem", "points": 1 } },
+          { "id": "l3", "type": "multiple_choice", "items": 6, "options": 3, "minutes": 12, "score": { "kind": "perItem", "points": 1 } },
+          { "id": "l4", "type": "matching", "items": 6, "options": 8, "minutes": 12, "score": { "kind": "perItem", "points": 1 } },
+          { "id": "l5", "type": "matching", "items": 3, "options": 8, "minutes": 6, "score": { "kind": "perItem", "points": 1 } }
+        ] },
+        "hoeren": { "minutes": 40, "transferMinutes": 5, "rawMax": 30, "factor": 3.33, "min": 0, "parts": [
+          { "id": "h1", "type": "mixed", "items": 10, "options": 3, "plays": 1, "readSeconds": 15, "score": { "kind": "perItem", "points": 1 } },
+          { "id": "h2", "type": "multiple_choice", "items": 6, "options": 3, "plays": 2, "readSeconds": 90, "score": { "kind": "perItem", "points": 1 } },
+          { "id": "h3", "type": "grid_single", "items": 6, "options": 3, "plays": 1, "readSeconds": 60, "score": { "kind": "perItem", "points": 1 } },
+          { "id": "h4", "type": "multiple_choice", "items": 8, "options": 3, "plays": 2, "readSeconds": 90, "score": { "kind": "perItem", "points": 1 } }
+        ] },
+        "schreiben": { "minutes": 75, "rawMax": 100, "factor": 1, "min": 0, "parts": [
+          { "id": "s1", "type": "writing", "words": { "target": 150 }, "minutes": 50, "score": { "kind": "rubric", "rubric": "goethe-b2-writing-1" } },
+          { "id": "s2", "type": "writing", "words": { "target": 100 }, "minutes": 25, "score": { "kind": "rubric", "rubric": "goethe-b2-writing-2" } }
+        ] },
+        "sprechen": { "minutes": 15, "prepMinutes": 15, "setting": "pair", "rawMax": 100, "factor": 1, "min": 0, "moduleRubric": "goethe-b2-pronunciation", "parts": [
+          { "id": "p1", "type": "speaking", "minutes": 4, "score": { "kind": "rubric", "rubric": "goethe-b2-speaking-1" } },
+          { "id": "p2", "type": "speaking", "minutes": 5, "score": { "kind": "rubric", "rubric": "goethe-b2-speaking-2" } }
+        ] }
       }
     },
     "oesd-a1": {

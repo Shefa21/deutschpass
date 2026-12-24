@@ -99,7 +99,14 @@ mark { background: var(--mark); color: inherit; border-radius: 3px; padding: 1px
 .word-bank { display: flex; flex-wrap: wrap; gap: 6px; }
 .bank-word { background: var(--card2); border: 1px solid var(--line); border-radius: 8px; padding: 4px 10px; font-size: 14.5px; }
 .bank-word b { color: var(--muted); margin-right: 3px; }
-.bank-word.used { opacity: 0.45; text-decoration: line-through; }
+.bank-word.used { color: var(--muted); border-style: dashed; text-decoration: line-through; }
+.sentences .bank-word.used { text-decoration: none; }
+.sentences .bank-word.used b { text-decoration: line-through; }
+.gap-box.long { position: relative; display: inline-block; max-width: 100%; min-width: 72px; white-space: normal; line-height: 1.5; margin: 3px 0; padding: 4px 10px; border: 1px solid color-mix(in srgb, var(--muted) 60%, transparent); border-radius: 8px; }
+.gap-box.long .gap-sentence { padding-right: 4px; }
+.gap-box.long.filled { border-color: var(--accent); }
+.exam .gap-box.long .gap-pick { position: absolute; inset: 0; width: 100%; max-width: none; height: 100%; opacity: 0; cursor: pointer; }
+.gap-box.long:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
 
 .offers { display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
 .offer-row { display: grid; grid-template-columns: 128px repeat(var(--cols), minmax(0, 1fr)); gap: 10px; padding: 10px 14px; border-top: 1px solid var(--line); align-items: start; }

@@ -283,8 +283,10 @@
   /* A text with gaps: answered right in the text, by typing or from a list. */
   function cloze(card, part, opts) {
     var short = part.type === 'gap_text' && part.items.every(function (i) { return i.answer.every(function (a) { return a.length <= 4; }); });
+    /* Whole sentences to choose from: a list box would cut them off. */
+    var long = (part.options || []).some(function (o) { return o.text.length > 30; });
     if (part.options) {
-      var bank = el('div', 'word-bank');
+      var bank = el('div', 'word-bank' + (long ? ' sentences' : ''));
       part.options.forEach(function (o) {
         var w = el('span', 'bank-word');
         w.appendChild(el('b', '', o.id));
@@ -312,6 +314,21 @@
       });
       return s;
     }
+    /* The chosen sentence stands in the text; the list lies invisibly on top of it. */
+    function sentence(gap, item) {
+      var s = picker(item), shown = el('span', 'gap-sentence');
+      function paint() {
+        var o = part.options.filter(function (x) { return x.id === s.value; })[0];
+        shown.textContent = o ? o.text : '… ▾';
+        gap.classList.toggle('filled', !!o);
+      }
+      shown.setAttribute('aria-hidden', 'true');
+      s.addEventListener('change', paint);
+      gap.classList.add('long');
+      gap.appendChild(shown);
+      gap.appendChild(s);
+      paint();
+    }
     part.texts.forEach(function (t) {
       var box = el('div', 'source'), body = el('div', 'source-body cloze' + (short ? ' cut' : ''));
       if (t.title) box.appendChild(el('div', 'source-title', t.title));
@@ -319,7 +336,8 @@
         var item = part.items.filter(function (i) { return piece === '{' + i.id + '}'; })[0];
         if (!item) return body.appendChild(document.createTextNode(piece));
         var gap = el('span', 'gap-box');
-        gap.appendChild(part.type === 'gap_text' ? field(item, opts, short ? 'gap-short' : 'gap-word') : picker(item));
+        if (long) sentence(gap, item);
+        else gap.appendChild(part.type === 'gap_text' ? field(item, opts, short ? 'gap-short' : 'gap-word') : picker(item));
         /* Behind the box, so that it never looks like a part of the word. */
         gap.appendChild(el('sup', 'gap-no', String(part.items.indexOf(item) + 1)));
         body.appendChild(gap);

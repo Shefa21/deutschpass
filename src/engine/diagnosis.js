@@ -6,7 +6,7 @@
   var NAMES = { hoeren: 'Hören', lesen: 'Lesen', schreiben: 'Schreiben', sprechen: 'Sprechen' };
   var TYPES = {
     true_false: 'Richtig/Falsch', yes_no: 'Ja/Nein', multiple_choice: 'Multiple choice', matching: 'Matching',
-    grid_single: 'Matching', grid_multi: 'Grid', multi_select: 'Multiple selection', notes: 'Note taking', form: 'Form filling',
+    grid_single: 'Matching people', grid_multi: 'Grid', multi_select: 'Multiple selection', notes: 'Note taking', form: 'Form filling',
     mixed: 'Short texts', gap_text: 'Gap text', offers: 'Comparing offers'
   };
   var PACE = { slow: 'Too Slow', rushing: 'Rushing', skipped: 'Parts skipped', ok: 'Balanced', balanced: 'Balanced' };

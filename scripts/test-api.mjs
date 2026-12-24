@@ -73,13 +73,13 @@ await it('speaking is graded from text, without pronunciation', async () => {
   assert.deepEqual([body.score, body.maxScore, body.notRated.length], [21, 21, 1]);
   assert.ok(!sent.body.input.includes('pronunciation:'));
 });
-await it('every level and exam can be graded; without an official table it says so', async () => {
-  says(answer({ task: 5, coherence: 4, vocabulary: 3, structures: 2, language: 5, form: 1, accuracy: 4, interaction: 3, point1: 3, point2: 3, point3: 3, task1: 1, task2: 1, task3: 1 }));
+await it('every level and exam is graded by its official table', async () => {
+  says(answer({ task: 5, coherence: 4, vocabulary: 3, structures: 2, language: 5, form: 1, accuracy: 4, interaction: 3, point1: 3, point2: 3, point3: 3, task1: 1, task2: 1, task3: 1, questions: 9 }));
   for (const exam of ['goethe', 'oesd']) for (const level of ['A1', 'A2', 'B1', 'B2']) for (const type of ['schreiben', 'sprechen']) {
     const { statusCode, body } = await call({ ...task, exam, level, type, part: '' });
     assert.equal(statusCode, 200, `${exam} ${level} ${type}`);
     assert.ok(body.score >= 0 && body.score <= body.maxScore);
-    assert.equal(body.official, exam !== 'goethe' || level !== 'B2', `${exam} ${level} ${type}`);
+    assert.equal(body.official, true, `${exam} ${level} ${type}`);
   }
 });
 const words = n => Array(n).fill('Wort').join(' ');
@@ -97,12 +97,21 @@ await it('B1 uses the official points of each task, for Goethe and ÖSD alike', 
 await it('the word counts of the exams are enforced and told to the examiner', async () => {
   says(answer(full));
   const score = async (exam, level, part, n) => (await call({ ...task, exam, level, part, userText: words(n) })).body.score;
-  for (const [exam, level, part, min, points] of [['goethe', 'B1', 's1', 40, 40], ['oesd', 'B1', 's2', 40, 40], ['goethe', 'B1', 's3', 20, 20], ['oesd', 'B2', 's2', 60, 15]]) {
+  for (const [exam, level, part, min, points] of [['goethe', 'B1', 's1', 40, 40], ['oesd', 'B1', 's2', 40, 40], ['goethe', 'B1', 's3', 20, 20], ['oesd', 'B2', 's2', 60, 15], ['goethe', 'B2', 's1', 75, 60], ['goethe', 'B2', 's2', 50, 40]]) {
     assert.deepEqual([await score(exam, level, part, min - 1), await score(exam, level, part, min)], [0, points], exam + level + part);
   }
   assert.equal(await score('oesd', 'B2', 's1', 59), 15, 'the ÖSD sheet has this rule for the second text only');
   await score('oesd', 'B2', 's2', 60);
   assert.match(sent.body.input, /asks for about 120 words; the text has 60/);
+});
+await it('Goethe B2 speaking: the talk has points for the answers, the discussion for interaction', async () => {
+  says(answer({ ...full, questions: 99 }));
+  const b2 = async part => (await call({ ...task, type: 'sprechen', level: 'B2', part })).body;
+  const talk = await b2('p1'), debate = await b2('p2');
+  assert.deepEqual([talk.maxScore, talk.score, talk.criteria.map(c => c.id)], [44, 44, ['task', 'coherence', 'vocabulary', 'structures', 'questions']]);
+  assert.deepEqual([debate.maxScore, debate.score, debate.criteria[1].id], [40, 40, 'interaction']);
+  says(answer({ ...full, questions: 99, task: 0 }));
+  assert.equal((await b2('p1')).score, 0);
 });
 await it('ÖSD B1 Österreich has its own table and no word count', async () => {
   says(answer(full));

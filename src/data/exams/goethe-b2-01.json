@@ -1,0 +1,1549 @@
+{
+  "id": "goethe-b2-01",
+  "title": "Goethe B2 Model Test 1",
+  "body": "goethe",
+  "level": "B2",
+  "modules": {
+    "lesen": {
+      "parts": [
+        {
+          "id": "l1",
+          "type": "grid_single",
+          "instructions": "Teil 1: In einem Forum schreiben vier Personen darüber, wie wichtig es ihnen ist, immer erreichbar zu sein. Zu wem passen die Aussagen 1 bis 9? Jede Person kann mehrmals vorkommen. Beispiel: „Wer meint, dass die Menschen selbst das Problem sind und nicht die Technik?“ Lösung: b (Leyla). Arbeitszeit: 18 Minuten.",
+          "options": [
+            {
+              "id": "a",
+              "text": "Tobias"
+            },
+            {
+              "id": "b",
+              "text": "Leyla"
+            },
+            {
+              "id": "c",
+              "text": "Henrik"
+            },
+            {
+              "id": "d",
+              "text": "Ines"
+            }
+          ],
+          "texts": [
+            {
+              "id": "l1-t1",
+              "title": "a Tobias",
+              "body": "Mein Smartphone habe ich vor zwei Jahren verkauft. Seitdem besitze ich nur noch ein altes Tastenhandy, und das liegt meistens zu Hause in der Schublade. Wer etwas von mir will, kann mir einen Brief schreiben oder an der Tür klingeln. Viele halten das für verrückt, aber ich vermisse nichts. Im Zug schaue ich aus dem Fenster, statt Nachrichten zu lesen, und ich komme mit Menschen ins Gespräch, die ich sonst nie bemerkt hätte. Natürlich hat das auch Folgen: Meine Fußballmannschaft verabredet sich über eine Chatgruppe, und so stand ich schon zweimal allein auf dem Platz. Damit kann ich leben. In meiner Werkstatt gibt es ein Festnetztelefon, das reicht den Kunden völlig. Seit mich nicht mehr ständig etwas unterbricht, schlafe ich übrigens auch wieder besser."
+            },
+            {
+              "id": "l1-t2",
+              "title": "b Leyla",
+              "body": "Ich verstehe die ganze Aufregung nicht. Mein Handy ist für mich so selbstverständlich wie mein Schlüssel: Ohne gehe ich nicht aus dem Haus. Als freie Fotografin lebe ich davon, dass ich schnell reagiere. Wer mir am Sonntagabend schreibt, bekommt noch am selben Abend eine Antwort, und ich bekomme dafür den Auftrag, während die Konkurrenz noch Wochenende macht. Außerdem ist meine Familie auf drei Kontinente verteilt. Dass ich meiner Großmutter in Izmir morgens beim Kochen zusehen kann, hätte sich früher niemand vorstellen können. Stress macht mir das alles nicht. Stress hätte ich, wenn ich nicht wüsste, was ich gerade verpasse. Wer über sein Handy klagt, hat meiner Meinung nach ein ganz anderes Problem: Er kann nicht Nein sagen. Das Gerät ist daran nicht schuld."
+            },
+            {
+              "id": "l1-t3",
+              "title": "c Henrik",
+              "body": "Ich bin Krankenpfleger, da gehört es eigentlich dazu, dass man einspringt, wenn jemand ausfällt. Früher klingelte mein Telefon deshalb auch an freien Tagen, und ich bin jedes Mal rangegangen. Irgendwann konnte ich nicht einmal mehr einen Film zu Ende sehen, ohne auf das Display zu schauen. Als ich dann mit starken Kopfschmerzen beim Arzt saß, riet er mir, klare Grenzen zu ziehen. Heute habe ich zwei Geräte: Das dienstliche schalte ich nach der Schicht aus, das private bleibt an. Meine Chefin war anfangs nicht begeistert, inzwischen macht sie es genauso. Ich finde aber, dass man das nicht jedem Einzelnen überlassen darf. In einigen Ländern gibt es bereits ein Recht darauf, nach Feierabend nicht zu antworten. So ein Gesetz brauchen wir hier auch."
+            },
+            {
+              "id": "l1-t4",
+              "title": "d Ines",
+              "body": "Bei uns zu Hause gibt es eine einfache Regel: Ab 20 Uhr liegen alle Handys in einem Korb im Flur, auch meins. Am Anfang haben meine Söhne laut protestiert, heute holen sie oft selbst ein Kartenspiel aus dem Schrank. Grundsätzlich bin ich froh, dass es die Technik gibt. Als mein Jüngster letztes Jahr mit dem Rad gestürzt ist, konnte er mich sofort anrufen. Ganz auf das Handy zu verzichten, käme für mich also nicht infrage. Was mich stört, sind die Erwartungen der anderen. Eine Freundin war neulich ernsthaft beleidigt, weil ich ihr erst nach drei Stunden geantwortet habe. Drei Stunden! Früher hat man auf einen Brief zwei Wochen gewartet und war trotzdem befreundet. Und im Büro? Da beantworte ich E-Mails zweimal am Tag, um elf und um vier. Beschwert hat sich darüber noch niemand."
+            }
+          ],
+          "items": [
+            {
+              "id": "l1-1",
+              "prompt": "Wer hat durch seine Erreichbarkeit berufliche Vorteile?",
+              "answer": "b",
+              "evidence": "und ich bekomme dafür den Auftrag, während die Konkurrenz noch Wochenende macht",
+              "trap": "Tobias, Henrik and Ines also mention work, but only Leyla earns money by answering fast."
+            },
+            {
+              "id": "l1-2",
+              "prompt": "Wer hat eine Information nicht bekommen, weil er oder sie kein modernes Handy benutzt?",
+              "answer": "a",
+              "evidence": "so stand ich schon zweimal allein auf dem Platz",
+              "trap": "Leyla uses the word \"verpassen\", but she says that it does not happen to her."
+            },
+            {
+              "id": "l1-3",
+              "prompt": "Wer wünscht sich eine Regelung durch den Staat?",
+              "answer": "c",
+              "evidence": "So ein Gesetz brauchen wir hier auch.",
+              "trap": "Ines has a rule too, but only for her own family."
+            },
+            {
+              "id": "l1-4",
+              "prompt": "Wen ärgert es, dass andere so schnell mit einer Antwort rechnen?",
+              "answer": "d",
+              "evidence": "Was mich stört, sind die Erwartungen der anderen.",
+              "trap": "Leyla also talks about quick answers, but she likes them."
+            },
+            {
+              "id": "l1-5",
+              "prompt": "Wer nutzt das Handy, um mit Verwandten im Ausland Kontakt zu halten?",
+              "answer": "b",
+              "evidence": "Dass ich meiner Großmutter in Izmir morgens beim Kochen zusehen kann",
+              "trap": "Ines mentions her family as well, but her sons live with her."
+            },
+            {
+              "id": "l1-6",
+              "prompt": "Wer hat sein Verhalten auf medizinischen Rat geändert?",
+              "answer": "c",
+              "evidence": "riet er mir, klare Grenzen zu ziehen",
+              "trap": "Tobias sleeps better now, but that was a result, not the reason, and no doctor was involved."
+            },
+            {
+              "id": "l1-7",
+              "prompt": "Wer hat erlebt, dass ein Handy im Notfall hilft?",
+              "answer": "d",
+              "evidence": "Als mein Jüngster letztes Jahr mit dem Rad gestürzt ist, konnte er mich sofort anrufen.",
+              "trap": "Henrik works in a hospital, but he does not describe an emergency."
+            },
+            {
+              "id": "l1-8",
+              "prompt": "Wer liest berufliche Nachrichten nur zu festen Zeiten?",
+              "answer": "d",
+              "evidence": "Da beantworte ich E-Mails zweimal am Tag, um elf und um vier.",
+              "trap": "Henrik switches his work phone off after the shift. He does not name fixed times for reading."
+            },
+            {
+              "id": "l1-9",
+              "prompt": "Wer kommt seit der Umstellung leichter mit Fremden in Kontakt?",
+              "answer": "a",
+              "evidence": "ich komme mit Menschen ins Gespräch, die ich sonst nie bemerkt hätte",
+              "trap": "\"Fremde\" are people he does not know: the passengers on the train."
+            }
+          ]
+        },
+        {
+          "id": "l2",
+          "type": "matching",
+          "instructions": "Teil 2: In einer Zeitschrift lesen Sie einen Artikel über die Geschichte der Uhrzeit. In jede Lücke gehört einer der Sätze a bis h. Zwei Sätze bleiben übrig. Beispiel: Der letzte Satz im ersten Absatz wurde schon eingesetzt. Arbeitszeit: 12 Minuten.",
+          "options": [
+            {
+              "id": "a",
+              "text": "Begeistert waren davon allerdings nicht alle."
+            },
+            {
+              "id": "b",
+              "text": "Dafür brauchte man damals noch keine Fahrkarte."
+            },
+            {
+              "id": "c",
+              "text": "Wer die beiden verwechselte, sah unter Umständen nur noch das Ende seines Zuges."
+            },
+            {
+              "id": "d",
+              "text": "Man wollte die hellen Abende nutzen und auf diese Weise Energie sparen."
+            },
+            {
+              "id": "e",
+              "text": "So waren die Uhren in Berlin denen in München um etwa sieben Minuten voraus."
+            },
+            {
+              "id": "f",
+              "text": "Seitdem bleibt es im Winter abends länger hell."
+            },
+            {
+              "id": "g",
+              "text": "Die einzelnen Länder konnten sich bisher jedoch nicht einigen, welche Zeit dann gelten soll."
+            },
+            {
+              "id": "h",
+              "text": "Aber nach welcher Uhr sollte man einen Fahrplan schreiben?"
+            }
+          ],
+          "texts": [
+            {
+              "id": "l2-t1",
+              "title": "Als jede Stadt ihre eigene Zeit hatte",
+              "body": "Wer heute wissen möchte, wie spät es ist, wirft einen Blick auf sein Handy. In Hamburg zeigt es dieselbe Zeit an wie in Stuttgart. Das kommt uns selbstverständlich vor. Dabei ist es noch gar nicht so lange her, dass jeder Ort seine eigene Uhrzeit hatte.\n\nÜber Jahrhunderte richteten sich die Menschen nach der Sonne. Wenn sie am höchsten stand, war es zwölf Uhr mittags. Da die Sonne aber im Osten früher aufgeht als im Westen, war nicht überall gleichzeitig Mittag. {l2-1} Gestört hat das niemanden, denn wer mit der Kutsche reiste, war ohnehin tagelang unterwegs.\n\nZum Problem wurde die Ortszeit erst, als die Eisenbahn kam. Plötzlich konnte man an einem einzigen Tag durch viele Städte fahren. {l2-2} Manche Bahngesellschaften führten deshalb eine eigene Eisenbahnzeit ein. An einigen Bahnhöfen hingen sogar zwei Uhren nebeneinander: eine für die Züge und eine für die Stadt. {l2-3}\n\nAm 1. April 1893 war Schluss mit dem Durcheinander. Seit diesem Tag gilt in ganz Deutschland per Gesetz die gleiche Zeit. {l2-4} Vor allem ganz im Westen, wo die Uhren um rund eine halbe Stunde vorgestellt werden mussten, war es morgens nun länger dunkel.\n\nKaum hatte man sich daran gewöhnt, kam die nächste Veränderung: 1916, mitten im Ersten Weltkrieg, wurde zum ersten Mal die Sommerzeit eingeführt. {l2-5} Nach wenigen Jahren verschwand sie wieder, kehrte später mehrmals zurück, und seit 1980 werden die Uhren in Deutschland jedes Jahr umgestellt.\n\nOb das sinnvoll ist, wird seit Langem diskutiert. Fachleute halten den Nutzen inzwischen für sehr gering, und viele Menschen schlafen in den Tagen nach der Umstellung schlecht. 2019 stimmte das Europäische Parlament dafür, die Zeitumstellung abzuschaffen. {l2-6} Bis das geklärt ist, drehen wir weiter zweimal im Jahr an der Uhr, falls sie das nicht längst von allein macht."
+            }
+          ],
+          "items": [
+            {
+              "id": "l2-1",
+              "textId": "l2-t1",
+              "prompt": "Lücke 1: nach „war nicht überall gleichzeitig Mittag“",
+              "answer": "e",
+              "trap": "\"So\" introduces an example of what was just said: noon came earlier in the east."
+            },
+            {
+              "id": "l2-2",
+              "textId": "l2-t1",
+              "prompt": "Lücke 2: nach „durch viele Städte fahren“",
+              "answer": "h",
+              "trap": "The next sentence says \"deshalb\": some companies made their own railway time. So a problem with the time must come first."
+            },
+            {
+              "id": "l2-3",
+              "textId": "l2-t1",
+              "prompt": "Lücke 3: nach „eine für die Züge und eine für die Stadt“",
+              "answer": "c",
+              "trap": "\"Die beiden\" refers to the two clocks."
+            },
+            {
+              "id": "l2-4",
+              "textId": "l2-t1",
+              "prompt": "Lücke 4: nach „gilt in ganz Deutschland per Gesetz die gleiche Zeit“",
+              "answer": "a",
+              "trap": "The next sentence describes a disadvantage, so \"allerdings nicht alle\" prepares it."
+            },
+            {
+              "id": "l2-5",
+              "textId": "l2-t1",
+              "prompt": "Lücke 5: nach „wurde zum ersten Mal die Sommerzeit eingeführt“",
+              "answer": "d",
+              "trap": "The gap needs the reason for summer time. Sentence f sounds similar, but summer time does not change the winter."
+            },
+            {
+              "id": "l2-6",
+              "textId": "l2-t1",
+              "prompt": "Lücke 6: nach „die Zeitumstellung abzuschaffen“",
+              "answer": "g",
+              "trap": "\"Bis das geklärt ist\" shows that something is still open."
+            }
+          ]
+        },
+        {
+          "id": "l3",
+          "type": "multiple_choice",
+          "instructions": "Teil 3: Sie lesen einen Zeitungsartikel über Hunde am Arbeitsplatz. Entscheiden Sie bei jeder Aufgabe: a, b oder c? Arbeitszeit: 12 Minuten.",
+          "texts": [
+            {
+              "id": "l3-t1",
+              "title": "Der Kollege unter dem Schreibtisch",
+              "body": "Wenn Jana Petersen morgens ins Büro kommt, wird sie von vier Pfoten begrüßt. Oskar, ein brauner Mischling, gehört einem Kollegen aus der Buchhaltung und ist seit drei Jahren fast jeden Tag dabei. Damit ist die Hamburger Softwarefirma keine Ausnahme mehr: Immer mehr Betriebe erlauben ihren Angestellten, den Hund mitzubringen.\n\nDie Gründe dafür sind selten romantisch. Vor allem kleinere Unternehmen, die keine Spitzengehälter zahlen können, müssen sich etwas einfallen lassen, um für Fachkräfte interessant zu sein. „In Vorstellungsgesprächen werden wir inzwischen häufiger nach dem Hund gefragt als nach dem Dienstwagen“, sagt Geschäftsführer Malte Brückner. Zwei seiner besten Programmiererinnen hätten sich nur deshalb beworben.\n\nDass Tiere dem Menschen guttun, ist bekannt: Wer einen Hund streichelt, wird meistens ruhiger. Ob deshalb auch besser gearbeitet wird, lässt sich dagegen kaum messen. Die Arbeitspsychologin Renate Fuhrmann hat Beschäftigte in zwölf Betrieben befragt und dabei etwas anderes beobachtet: Der Hund bringt Leute miteinander ins Gespräch, die sonst nur aneinander vorbeilaufen. „Wer gemeinsam mit Oskar um den Block geht, löst unterwegs oft ein Problem, für das man sonst drei E-Mails geschrieben hätte“, so Fuhrmann.\n\nNicht alle sind davon begeistert. Manche Menschen reagieren allergisch, andere haben seit ihrer Kindheit Angst vor Hunden. Fuhrmann warnt davor, solche Einwände nicht ernst zu nehmen: „Oft traut sich niemand, etwas zu sagen, weil alle den Hund so süß finden. Die Leitung muss deshalb nachfragen, und zwar unter vier Augen.“ Einen Anspruch darauf, sein Tier mitzubringen, gibt es in Deutschland übrigens normalerweise nicht. Darüber entscheidet der Arbeitgeber, und aus einem guten Grund kann er eine Erlaubnis auch wieder zurücknehmen.\n\nIn Brückners Firma gelten deshalb klare Regeln. In die Küche und die Besprechungsräume dürfen die Hunde nicht, und mehr als zwei sind nie gleichzeitig im Haus. Wer sein Tier zum ersten Mal mitbringt, vereinbart eine Probezeit von vier Wochen. Einmal ging das schief: Ein junger Schäferhund bellte bei jedem Telefonat und musste nach wenigen Tagen wieder zu Hause bleiben.\n\nUnd was hat der Hund davon? Nicht immer viel, meint die Tierärztin Samira Haddad. Ein Großraumbüro mit klingelnden Telefonen und ständig neuen Gesichtern sei für viele Tiere anstrengend. „Ein Hund, der den ganzen Tag unter dem Schreibtisch liegt, ist nicht unbedingt zufrieden. Manche ziehen sich einfach zurück, weil ihnen alles zu viel ist.“ Ihr Rat: ein fester Platz, an dem es ruhig ist, und mindestens zwei richtige Spaziergänge am Tag."
+            }
+          ],
+          "items": [
+            {
+              "id": "l3-1",
+              "textId": "l3-t1",
+              "prompt": "Kleinere Firmen erlauben Hunde vor allem deshalb, …",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "weil sie dadurch Geld für Dienstwagen sparen."
+                },
+                {
+                  "id": "b",
+                  "text": "weil sie auf diese Weise leichter Personal finden."
+                },
+                {
+                  "id": "c",
+                  "text": "weil die Geschäftsführer selbst Hunde haben."
+                }
+              ],
+              "answer": "b",
+              "evidence": "müssen sich etwas einfallen lassen, um für Fachkräfte interessant zu sein",
+              "trap": "The company car is only a comparison: applicants ask about the dog more often."
+            },
+            {
+              "id": "l3-2",
+              "textId": "l3-t1",
+              "prompt": "Was hat Renate Fuhrmann bei ihrer Befragung festgestellt?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Mit einem Hund wird schneller gearbeitet."
+                },
+                {
+                  "id": "b",
+                  "text": "Die Angestellten schreiben zu viele E-Mails."
+                },
+                {
+                  "id": "c",
+                  "text": "Der Kontakt unter den Kollegen wird enger."
+                }
+              ],
+              "answer": "c",
+              "evidence": "Der Hund bringt Leute miteinander ins Gespräch, die sonst nur aneinander vorbeilaufen.",
+              "trap": "The text says that better work can hardly be measured, so a is not what she found."
+            },
+            {
+              "id": "l3-3",
+              "textId": "l3-t1",
+              "prompt": "Fuhrmann rät der Leitung, …",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "einzeln mit den Beschäftigten zu sprechen."
+                },
+                {
+                  "id": "b",
+                  "text": "alle über den Hund abstimmen zu lassen."
+                },
+                {
+                  "id": "c",
+                  "text": "Allergiker in anderen Räumen arbeiten zu lassen."
+                }
+              ],
+              "answer": "a",
+              "evidence": "Die Leitung muss deshalb nachfragen, und zwar unter vier Augen.",
+              "trap": "\"Unter vier Augen\" means: only two people, in private."
+            },
+            {
+              "id": "l3-4",
+              "textId": "l3-t1",
+              "prompt": "Wer seinen Hund mit zur Arbeit nehmen möchte, …",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "braucht die Zustimmung aller Kollegen."
+                },
+                {
+                  "id": "b",
+                  "text": "ist auf die Erlaubnis des Arbeitgebers angewiesen."
+                },
+                {
+                  "id": "c",
+                  "text": "darf das nach einer Erlaubnis für immer tun."
+                }
+              ],
+              "answer": "b",
+              "evidence": "Darüber entscheidet der Arbeitgeber",
+              "trap": "c is wrong because the employer can take the permission back."
+            },
+            {
+              "id": "l3-5",
+              "textId": "l3-t1",
+              "prompt": "In Malte Brückners Firma …",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "sind höchstens vier Hunde gleichzeitig erlaubt."
+                },
+                {
+                  "id": "b",
+                  "text": "dürfen Hunde bei Besprechungen dabei sein."
+                },
+                {
+                  "id": "c",
+                  "text": "müssen neue Hunde erst einmal getestet werden."
+                }
+              ],
+              "answer": "c",
+              "evidence": "Wer sein Tier zum ersten Mal mitbringt, vereinbart eine Probezeit von vier Wochen.",
+              "trap": "The number four belongs to the weeks. The limit is two dogs."
+            },
+            {
+              "id": "l3-6",
+              "textId": "l3-t1",
+              "prompt": "Die Tierärztin Samira Haddad meint, dass …",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "ein Büro für viele Hunde Stress bedeutet."
+                },
+                {
+                  "id": "b",
+                  "text": "ein ruhiger Hund ein zufriedener Hund ist."
+                },
+                {
+                  "id": "c",
+                  "text": "Hunde nicht ins Büro gehören."
+                }
+              ],
+              "answer": "a",
+              "evidence": "sei für viele Tiere anstrengend",
+              "trap": "She is critical, but she does not say no: she gives advice on how it can work."
+            }
+          ]
+        },
+        {
+          "id": "l4",
+          "type": "matching",
+          "instructions": "Teil 4: In einer Zeitschrift äußern sich Leserinnen und Leser zu der Frage „Brauchen wir noch Hausaufgaben?“. Welche Äußerung gehört zu welcher Überschrift? Eine Äußerung bleibt übrig. Beispiel: „Eltern werden zu Hilfslehrern“, Lösung: a. Die Äußerung a ist damit vergeben. Arbeitszeit: 12 Minuten.",
+          "options": [
+            {
+              "id": "a",
+              "title": "Karin, Kassel",
+              "text": "Jeden Nachmittag das gleiche Theater: Ich sitze bis zum Abendessen neben meiner Tochter und erkläre ihr Bruchrechnung. Dafür bin ich nicht ausgebildet, und am Ende streiten wir uns nur. Unterricht gehört in die Schule."
+            },
+            {
+              "id": "b",
+              "title": "Goran, Bregenz",
+              "text": "Mein Sohn hat erst um vier Uhr Schulschluss. Danach noch eine Stunde am Schreibtisch? Er spielt Trompete, ist im Schwimmverein und möchte auch einmal einfach nichts tun. Auch das gehört dazu, wenn man gesund groß werden will."
+            },
+            {
+              "id": "c",
+              "title": "Frau Neumann, Lehrerin, Jena",
+              "text": "Wenn ich am Morgen in die Hefte schaue, weiß ich sofort, was ich noch einmal erklären muss. Hat die halbe Klasse denselben Fehler gemacht, lag es wohl eher an mir als an den Kindern. Sonst würde ich das erst bei der nächsten Klassenarbeit merken."
+            },
+            {
+              "id": "d",
+              "title": "Elif, 17, Mannheim",
+              "text": "An meiner Schule wurden die Hausaufgaben vor drei Jahren abgeschafft. Die Noten sind dadurch weder besser noch schlechter geworden. Mich wundert, dass trotzdem immer noch so heftig darüber gestritten wird."
+            },
+            {
+              "id": "e",
+              "title": "Herr Albrecht, Lehrer, Basel",
+              "text": "In meiner Klasse gibt es Kinder mit eigenem Zimmer und Eltern, die jede Aufgabe kontrollieren. Andere sitzen am Küchentisch, während nebenan der Fernseher läuft und die kleinen Geschwister toben. Verglichen werden sie am nächsten Tag trotzdem miteinander. Gerecht ist das nicht."
+            },
+            {
+              "id": "f",
+              "title": "Lukas, 24, Rostock",
+              "text": "Im Unterricht nicken alle, wenn die Lehrerin die Regel erklärt. Ob man sie wirklich verstanden hat, zeigt sich aber erst, wenn man ohne Hilfe vor dem leeren Blatt sitzt. Beim Klavier ist es doch genauso: Vom Zuhören allein hat es noch niemand gelernt."
+            },
+            {
+              "id": "g",
+              "title": "Dr. Weiler, Trier",
+              "text": "Zwanzig gleiche Rechenaufgaben bringen gar nichts. Wer es kann, langweilt sich, und wer es nicht kann, macht zwanzigmal denselben Fehler. Eine einzige Aufgabe, über die man wirklich nachdenken muss, ist mehr wert als drei volle Seiten."
+            },
+            {
+              "id": "h",
+              "title": "Svenja, Ausbilderin, Kiel",
+              "text": "Spätestens in der Ausbildung sagt einem niemand mehr, wann man sich hinsetzen soll. Wer nie gelernt hat, sich die Zeit selbst einzuteilen, hat dann ein Problem. Das muss man über Jahre trainieren, und am besten fängt man damit klein an."
+            }
+          ],
+          "items": [
+            {
+              "id": "l4-1",
+              "prompt": "Nur wer selbst übt, lernt wirklich etwas",
+              "answer": "f",
+              "evidence": "wenn man ohne Hilfe vor dem leeren Blatt sitzt",
+              "trap": "Opinion h is about planning your own time, not about understanding a rule."
+            },
+            {
+              "id": "l4-2",
+              "prompt": "Nicht alle haben zu Hause die gleichen Bedingungen",
+              "answer": "e",
+              "evidence": "Gerecht ist das nicht.",
+              "trap": "In a, parents help too, but Karin complains about her own role, not about fairness."
+            },
+            {
+              "id": "l4-3",
+              "prompt": "Kinder brauchen auch Zeit für anderes",
+              "answer": "b",
+              "evidence": "möchte auch einmal einfach nichts tun",
+              "trap": "The hobbies are the key: trumpet and swimming."
+            },
+            {
+              "id": "l4-4",
+              "prompt": "Auf die Qualität kommt es an, nicht auf die Menge",
+              "answer": "g",
+              "evidence": "ist mehr wert als drei volle Seiten",
+              "trap": "Goran in b also wants less, but he does not talk about how good the tasks are."
+            },
+            {
+              "id": "l4-5",
+              "prompt": "Hausaufgaben helfen auch den Lehrkräften",
+              "answer": "c",
+              "evidence": "weiß ich sofort, was ich noch einmal erklären muss",
+              "trap": "Two teachers write here. Herr Albrecht in e sees a problem, Frau Neumann sees a use."
+            },
+            {
+              "id": "l4-6",
+              "prompt": "Selbstständigkeit lernt man nicht von heute auf morgen",
+              "answer": "h",
+              "evidence": "Das muss man über Jahre trainieren",
+              "trap": "\"Nicht von heute auf morgen\" means that it takes a long time."
+            }
+          ]
+        },
+        {
+          "id": "l5",
+          "type": "matching",
+          "instructions": "Teil 5: Sie ziehen in ein Wohnheim für Studierende und lesen die Hausordnung. Welche Überschrift aus dem Inhaltsverzeichnis gehört zu welchem Paragrafen? Vier Überschriften bleiben übrig. Beispiel: § 2 („Zwischen 22 und 6 Uhr ist jeder Lärm zu vermeiden, der andere stört.“), Lösung: b. Arbeitszeit: 6 Minuten.",
+          "options": [
+            {
+              "id": "a",
+              "text": "Gäste und Übernachtungen"
+            },
+            {
+              "id": "b",
+              "text": "Ruhezeiten"
+            },
+            {
+              "id": "c",
+              "text": "Reinigung der Gemeinschaftsräume"
+            },
+            {
+              "id": "d",
+              "text": "Schäden und Reparaturen"
+            },
+            {
+              "id": "e",
+              "text": "Auszug und Rückgabe des Zimmers"
+            },
+            {
+              "id": "f",
+              "text": "Fahrräder und Fahrzeuge"
+            },
+            {
+              "id": "g",
+              "text": "Brandschutz"
+            },
+            {
+              "id": "h",
+              "text": "Miete und Nebenkosten"
+            }
+          ],
+          "texts": [
+            {
+              "id": "l5-t1",
+              "title": "§ 4",
+              "body": "(1) Ist in einem Zimmer oder in einem gemeinsam genutzten Raum etwas defekt, ist dies der Hausverwaltung unverzüglich zu melden, am besten über das Formular auf der Internetseite des Wohnheims.\n(2) Elektrische Geräte, Heizkörper und Wasserleitungen dürfen von den Bewohnerinnen und Bewohnern nicht selbst instand gesetzt werden.\n(3) Wer einen Mangel verursacht hat, trägt die Kosten. Dies gilt auch dann, wenn ein Gast dafür verantwortlich ist."
+            },
+            {
+              "id": "l5-t2",
+              "title": "§ 7",
+              "body": "(1) Flure und Treppenhäuser sind Fluchtwege und müssen jederzeit frei bleiben. Schuhregale, Wäscheständer und Fahrräder dürfen dort nicht abgestellt werden.\n(2) Das Rauchen sowie das Anzünden von Kerzen sind im gesamten Gebäude untersagt.\n(3) Eingeschaltete Herdplatten in den Gemeinschaftsküchen dürfen nicht unbeaufsichtigt bleiben.\n(4) Die Rauchmelder in den Zimmern werden einmal im Jahr geprüft. Sie dürfen weder abgedeckt noch entfernt werden."
+            },
+            {
+              "id": "l5-t3",
+              "title": "§ 9",
+              "body": "(1) Das Mietverhältnis endet jeweils zum Ende eines Semesters. Die Kündigung muss spätestens drei Monate vorher schriftlich vorliegen.\n(2) Für die Übergabe ist rechtzeitig ein Termin zu vereinbaren. Das Zimmer muss vollständig geräumt und gereinigt sein. Alle Schlüssel sind abzugeben.\n(3) Die Kaution wird innerhalb von acht Wochen zurückgezahlt, sofern keine Mängel festgestellt wurden und alle Rechnungen beglichen sind."
+            }
+          ],
+          "items": [
+            {
+              "id": "l5-1",
+              "textId": "l5-t1",
+              "prompt": "§ 4",
+              "answer": "d",
+              "evidence": "nicht selbst instand gesetzt werden",
+              "trap": "A guest is mentioned, but only as someone who may have broken something."
+            },
+            {
+              "id": "l5-2",
+              "textId": "l5-t2",
+              "prompt": "§ 7",
+              "answer": "g",
+              "evidence": "Flure und Treppenhäuser sind Fluchtwege",
+              "trap": "Bikes and shared kitchens appear here, but everything is about preventing fire."
+            },
+            {
+              "id": "l5-3",
+              "textId": "l5-t3",
+              "prompt": "§ 9",
+              "answer": "e",
+              "evidence": "Alle Schlüssel sind abzugeben.",
+              "trap": "\"Mietverhältnis\" and \"Rechnungen\" suggest heading h, but the paragraph explains how you leave."
+            }
+          ]
+        }
+      ]
+    },
+    "hoeren": {
+      "parts": [
+        {
+          "id": "h1",
+          "type": "mixed",
+          "instructions": "Teil 1: Fünf kurze Texte, jeder läuft nur einmal. Zu jedem Text gehören zwei Aufgaben: zuerst Richtig oder Falsch, dann a, b oder c.",
+          "texts": [
+            {
+              "id": "h1-t1",
+              "title": "Text 1",
+              "lines": [
+                {
+                  "speaker": "Meral",
+                  "voice": "f",
+                  "text": "Sag mal, Jonas, kommst du morgen auch zur Laufgruppe? Wir treffen uns um halb eins am Haupteingang."
+                },
+                {
+                  "speaker": "Jonas",
+                  "voice": "m",
+                  "text": "In der Mittagspause? Ich habe es einmal versucht. Danach war ich so müde, dass ich am Nachmittag kaum noch eine E-Mail schreiben konnte."
+                },
+                {
+                  "speaker": "Meral",
+                  "voice": "f",
+                  "text": "Komisch, bei mir ist es genau umgekehrt. Seit ich mitlaufe, brauche ich nach dem Essen keinen Kaffee mehr. Und man lernt Leute aus anderen Abteilungen kennen."
+                },
+                {
+                  "speaker": "Jonas",
+                  "voice": "m",
+                  "text": "Das glaube ich dir. Aber wenn ihr nach Feierabend laufen würdet, wäre ich sofort dabei."
+                },
+                {
+                  "speaker": "Meral",
+                  "voice": "f",
+                  "text": "Da muss ich meine Tochter abholen. Frag doch mal in der Personalabteilung, die suchen sowieso jemanden für eine zweite Gruppe."
+                }
+              ]
+            },
+            {
+              "id": "h1-t2",
+              "title": "Text 2",
+              "lines": [
+                {
+                  "speaker": "Reporter",
+                  "voice": "m",
+                  "text": "In der Stadtbücherei von Bad Sonnfeld kann man seit Kurzem nicht nur Bücher mitnehmen, sondern auch Samen für Tomaten, Bohnen und Salat. Das Prinzip ist einfach: Man holt sich im Frühjahr ein Tütchen, pflanzt das Gemüse im Garten oder auf dem Balkon an und bringt im Herbst Samen von den eigenen Pflanzen zurück. Das Ganze kostet nichts, nicht einmal einen Büchereiausweis braucht man. Der Bücherei geht es darum, alte Sorten zu erhalten, die man in keinem Supermarkt mehr findet. Mit so vielen Interessenten hatte allerdings niemand gerechnet: Nach nur drei Wochen waren alle vierhundert Tütchen weg."
+                }
+              ]
+            },
+            {
+              "id": "h1-t3",
+              "title": "Text 3",
+              "lines": [
+                {
+                  "speaker": "Paul",
+                  "voice": "m",
+                  "text": "Und, wie war die Wohnungsbesichtigung?"
+                },
+                {
+                  "speaker": "Nele",
+                  "voice": "f",
+                  "text": "Die Wohnung selbst war ein Traum: hell, ruhig, sogar mit einem kleinen Garten. Ich hätte am liebsten gleich unterschrieben."
+                },
+                {
+                  "speaker": "Paul",
+                  "voice": "m",
+                  "text": "Aber?"
+                },
+                {
+                  "speaker": "Nele",
+                  "voice": "f",
+                  "text": "Na ja, mit mir standen noch dreißig andere im Treppenhaus. Und dann wollte der Vermieter wissen, ob ich in den nächsten Jahren Kinder möchte!"
+                },
+                {
+                  "speaker": "Paul",
+                  "voice": "m",
+                  "text": "Das geht ihn doch gar nichts an!"
+                },
+                {
+                  "speaker": "Nele",
+                  "voice": "f",
+                  "text": "Eben. Das habe ich ihm auch gesagt, und da hat er nur komisch gelächelt. Jetzt hoffe ich fast, dass er absagt. Bei so jemandem möchte ich nicht wohnen, auch wenn die Miete wirklich in Ordnung war."
+                },
+                {
+                  "speaker": "Paul",
+                  "voice": "m",
+                  "text": "Dann such lieber weiter. Meine Schwester zieht übrigens im Mai aus. Soll ich sie mal fragen?"
+                }
+              ]
+            },
+            {
+              "id": "h1-t4",
+              "title": "Text 4",
+              "lines": [
+                {
+                  "speaker": "Schlafexpertin",
+                  "voice": "f",
+                  "text": "Viele glauben, man könne den Schlaf, der einem unter der Woche fehlt, am Wochenende einfach nachholen. Ganz falsch ist das nicht: Wer am Samstag länger schläft, fühlt sich tatsächlich erholter. Das Problem kommt am Sonntagabend. Dann liegt man wach, weil der Körper noch gar nicht müde ist, und startet unausgeschlafen in die neue Woche. Ich empfehle deshalb, am Wochenende höchstens eine Stunde später aufzustehen als sonst. Wer dann immer noch müde ist, legt sich lieber mittags zwanzig Minuten hin. Länger sollte es allerdings nicht sein, sonst kommt man danach schwer wieder in Gang."
+                }
+              ]
+            },
+            {
+              "id": "h1-t5",
+              "title": "Text 5",
+              "lines": [
+                {
+                  "speaker": "Aylin",
+                  "voice": "f",
+                  "text": "Du, wegen unserer Präsentation am Donnerstag: Hast du die Umfrage schon ausgewertet?"
+                },
+                {
+                  "speaker": "Moritz",
+                  "voice": "m",
+                  "text": "Ja, gestern Abend. Von den achtzig Fragebogen sind nur fünfundfünfzig zurückgekommen, aber Professor Arndt meinte, das reicht."
+                },
+                {
+                  "speaker": "Aylin",
+                  "voice": "f",
+                  "text": "Super. Dann fehlen uns nur noch die Folien. Ich könnte sie heute Abend machen."
+                },
+                {
+                  "speaker": "Moritz",
+                  "voice": "m",
+                  "text": "Lass uns das lieber zusammen machen, sonst passt am Ende nichts zueinander. Morgen ab zwei in der Bibliothek?"
+                },
+                {
+                  "speaker": "Aylin",
+                  "voice": "f",
+                  "text": "Morgen arbeite ich bis fünf. Mittwoch früh?"
+                },
+                {
+                  "speaker": "Moritz",
+                  "voice": "m",
+                  "text": "Das ist knapp, aber gut. Und wer hält den Vortrag, wir beide?"
+                },
+                {
+                  "speaker": "Aylin",
+                  "voice": "f",
+                  "text": "Ja, du den ersten Teil mit der Umfrage, ich den Rest. Aber sprich diesmal bitte langsamer als beim letzten Mal!"
+                }
+              ]
+            }
+          ],
+          "items": [
+            {
+              "id": "h1-1",
+              "textId": "h1-t1",
+              "prompt": "Meral fühlt sich durch das Laufen am Nachmittag fitter.",
+              "answer": "richtig",
+              "evidence": "Seit ich mitlaufe, brauche ich nach dem Essen keinen Kaffee mehr.",
+              "trap": "Jonas gets tired from it. For Meral it is \"genau umgekehrt\", the opposite."
+            },
+            {
+              "id": "h1-2",
+              "textId": "h1-t1",
+              "prompt": "Jonas würde mitlaufen, wenn die Gruppe …",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "zu einer anderen Zeit laufen würde."
+                },
+                {
+                  "id": "b",
+                  "text": "langsamer laufen würde."
+                },
+                {
+                  "id": "c",
+                  "text": "aus Leuten seiner Abteilung bestehen würde."
+                }
+              ],
+              "answer": "a",
+              "evidence": "wenn ihr nach Feierabend laufen würdet, wäre ich sofort dabei",
+              "trap": "\"Nach Feierabend\" = after work, instead of at lunchtime."
+            },
+            {
+              "id": "h1-3",
+              "textId": "h1-t2",
+              "prompt": "Um die Samen zu bekommen, muss man in der Bücherei angemeldet sein.",
+              "answer": "falsch",
+              "evidence": "nicht einmal einen Büchereiausweis braucht man",
+              "trap": "\"Nicht einmal\" makes it stronger: you do not even need a card."
+            },
+            {
+              "id": "h1-4",
+              "textId": "h1-t2",
+              "prompt": "Die Bücherei möchte mit dem Angebot …",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "neue Leser gewinnen."
+                },
+                {
+                  "id": "b",
+                  "text": "seltene Pflanzen bewahren."
+                },
+                {
+                  "id": "c",
+                  "text": "Geld für Bücher sammeln."
+                }
+              ],
+              "answer": "b",
+              "evidence": "alte Sorten zu erhalten, die man in keinem Supermarkt mehr findet",
+              "trap": "Many people came, but that was a surprise and not the aim."
+            },
+            {
+              "id": "h1-5",
+              "textId": "h1-t3",
+              "prompt": "Nele hat die Wohnung gut gefallen.",
+              "answer": "richtig",
+              "evidence": "Die Wohnung selbst war ein Traum",
+              "trap": "\"Die Wohnung selbst\": the flat was fine, the problem was something else."
+            },
+            {
+              "id": "h1-6",
+              "textId": "h1-t3",
+              "prompt": "Nele möchte dort nicht einziehen, weil …",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "die Wohnung zu teuer ist."
+                },
+                {
+                  "id": "b",
+                  "text": "es zu viele Bewerber gibt."
+                },
+                {
+                  "id": "c",
+                  "text": "ihr der Vermieter unangenehm ist."
+                }
+              ],
+              "answer": "c",
+              "evidence": "Bei so jemandem möchte ich nicht wohnen",
+              "trap": "There were thirty others, but that is not the reason why she hopes for a no."
+            },
+            {
+              "id": "h1-7",
+              "textId": "h1-t4",
+              "prompt": "Die Expertin sagt, dass langes Schlafen am Wochenende gar nichts bringt.",
+              "answer": "falsch",
+              "evidence": "Wer am Samstag länger schläft, fühlt sich tatsächlich erholter.",
+              "trap": "\"Ganz falsch ist das nicht\" means that it is partly true."
+            },
+            {
+              "id": "h1-8",
+              "textId": "h1-t4",
+              "prompt": "Sie rät müden Menschen, …",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "am Sonntag früher ins Bett zu gehen."
+                },
+                {
+                  "id": "b",
+                  "text": "tagsüber kurz zu schlafen."
+                },
+                {
+                  "id": "c",
+                  "text": "immer zur gleichen Zeit aufzustehen."
+                }
+              ],
+              "answer": "b",
+              "evidence": "legt sich lieber mittags zwanzig Minuten hin",
+              "trap": "c is close, but at the weekend she allows one hour more."
+            },
+            {
+              "id": "h1-9",
+              "textId": "h1-t5",
+              "prompt": "Aylin und Moritz müssen noch mehr Leute befragen.",
+              "answer": "falsch",
+              "evidence": "aber Professor Arndt meinte, das reicht",
+              "trap": "\"Nur fünfundfünfzig\" sounds like too few, but the professor accepts it."
+            },
+            {
+              "id": "h1-10",
+              "textId": "h1-t5",
+              "prompt": "Am Mittwoch wollen die beiden …",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "zusammen die Folien vorbereiten."
+                },
+                {
+                  "id": "b",
+                  "text": "den Vortrag üben."
+                },
+                {
+                  "id": "c",
+                  "text": "die Fragebogen auswerten."
+                }
+              ],
+              "answer": "a",
+              "evidence": "Dann fehlen uns nur noch die Folien.",
+              "trap": "The survey is finished. They only talk about who speaks, not about practising."
+            }
+          ]
+        },
+        {
+          "id": "h2",
+          "type": "multiple_choice",
+          "instructions": "Teil 2: Im Radio hören Sie ein Interview mit einer Wissenschaftlerin. Es läuft zweimal. Entscheiden Sie bei jeder Aufgabe: a, b oder c?",
+          "texts": [
+            {
+              "id": "h2-t1",
+              "title": "Interview: Was unsere Nase kann",
+              "lines": [
+                {
+                  "speaker": "Moderator",
+                  "voice": "m",
+                  "text": "Unsere Nase arbeitet Tag und Nacht, und trotzdem denken wir kaum über sie nach. Bei mir im Studio ist heute Professorin Thea Brandes. Seit zwanzig Jahren erforscht sie unseren Geruchssinn. Frau Brandes, wie sind Sie ausgerechnet auf dieses Thema gekommen?"
+                },
+                {
+                  "speaker": "Thea Brandes",
+                  "voice": "f",
+                  "text": "Durch einen Zufall. Eigentlich wollte ich meine Doktorarbeit über das Hören schreiben. Dann bekam ich eine starke Grippe und konnte fast drei Monate lang nichts riechen. Das Essen schmeckte nach nichts, und ich fühlte mich in meiner eigenen Wohnung fremd. Da habe ich gemerkt, wie wenig wir über diesen Sinn wissen."
+                },
+                {
+                  "speaker": "Moderator",
+                  "voice": "m",
+                  "text": "Warum ist das so? Über das Sehen gibt es doch ganze Bibliotheken."
+                },
+                {
+                  "speaker": "Thea Brandes",
+                  "voice": "f",
+                  "text": "Er galt lange als unwichtig, als etwas für Tiere. Und er ist schwer zu beschreiben. Für Farben haben wir Namen: rot, blau, gelb. Für Gerüche haben wir so etwas kaum. Wir sagen dann: Es riecht nach Zitrone oder nach Keller. Wir nennen also immer nur das, woher der Geruch kommt."
+                },
+                {
+                  "speaker": "Moderator",
+                  "voice": "m",
+                  "text": "Manche Gerüche bringen einen sofort zurück in die Kindheit. Wie kommt das?"
+                },
+                {
+                  "speaker": "Thea Brandes",
+                  "voice": "f",
+                  "text": "Das liegt an dem Weg, den die Information nimmt. Was wir sehen oder hören, wird im Gehirn zuerst an einer Art Schaltstelle sortiert. Gerüche dagegen gelangen fast direkt dorthin, wo Gefühle und Erinnerungen entstehen. Deshalb spüren Sie beim Geruch von Kreide vielleicht wieder die Angst vor der Mathearbeit, noch bevor Sie wissen, woran er Sie erinnert."
+                },
+                {
+                  "speaker": "Moderator",
+                  "voice": "m",
+                  "text": "Das nutzen doch auch Geschäfte aus. Ich denke an den Duft von frischem Brot im Supermarkt."
+                },
+                {
+                  "speaker": "Thea Brandes",
+                  "voice": "f",
+                  "text": "Ja, das ist weit verbreitet, aber die Wirkung wird überschätzt. Ein angenehmer Duft kann dafür sorgen, dass Kunden etwas länger bleiben. Dass sie deshalb Dinge kaufen, die sie gar nicht wollen, ist nicht bewiesen. Und wenn der Duft zu stark ist, gehen die Leute sogar früher."
+                },
+                {
+                  "speaker": "Moderator",
+                  "voice": "m",
+                  "text": "Sie sagen, man kann das Riechen trainieren wie einen Muskel."
+                },
+                {
+                  "speaker": "Thea Brandes",
+                  "voice": "f",
+                  "text": "Im Grunde schon. Wir lassen Patienten, die nach einer Infektion nichts mehr riechen, zweimal am Tag an vier verschiedenen Düften riechen, zum Beispiel an Rose und Zitrone. Dafür braucht man keine teuren Geräte und keine Medikamente. Es dauert allerdings mehrere Monate, und viele geben zu früh auf. Wer durchhält, hat gute Chancen, dass es besser wird."
+                },
+                {
+                  "speaker": "Moderator",
+                  "voice": "m",
+                  "text": "Und was raten Sie Menschen mit einer gesunden Nase?"
+                },
+                {
+                  "speaker": "Thea Brandes",
+                  "voice": "f",
+                  "text": "Nehmen Sie sich Zeit! Riechen Sie an Ihrem Kaffee, bevor Sie ihn trinken. Versuchen Sie, auf dem Weg zur Arbeit drei Gerüche zu erkennen. Wer das regelmäßig macht, nimmt seine Umgebung viel genauer wahr. Und noch etwas: Wenn jemand das Essen plötzlich zu stark salzt oder nicht merkt, dass die Milch schlecht ist, sollte er zum Arzt gehen. Das wird oft nicht ernst genommen."
+                },
+                {
+                  "speaker": "Moderator",
+                  "voice": "m",
+                  "text": "Frau Professorin Brandes, herzlichen Dank für das Gespräch."
+                },
+                {
+                  "speaker": "Thea Brandes",
+                  "voice": "f",
+                  "text": "Sehr gern."
+                }
+              ]
+            }
+          ],
+          "items": [
+            {
+              "id": "h2-1",
+              "textId": "h2-t1",
+              "prompt": "Thea Brandes begann sich für das Riechen zu interessieren, …",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "als sie an ihrer Doktorarbeit über das Hören schrieb."
+                },
+                {
+                  "id": "b",
+                  "text": "weil sie es selbst eine Zeit lang nicht konnte."
+                },
+                {
+                  "id": "c",
+                  "text": "weil ein Patient ihr davon erzählte."
+                }
+              ],
+              "answer": "b",
+              "evidence": "konnte fast drei Monate lang nichts riechen",
+              "trap": "She only planned to write about hearing. The flu changed that."
+            },
+            {
+              "id": "h2-2",
+              "textId": "h2-t1",
+              "prompt": "Gerüche sind schwer zu beschreiben, weil …",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "jeder Mensch sie anders wahrnimmt."
+                },
+                {
+                  "id": "b",
+                  "text": "sie so schnell wieder verschwinden."
+                },
+                {
+                  "id": "c",
+                  "text": "es dafür fast keine eigenen Wörter gibt."
+                }
+              ],
+              "answer": "c",
+              "evidence": "Für Gerüche haben wir so etwas kaum.",
+              "trap": "\"So etwas\" refers to names, like the names for colours."
+            },
+            {
+              "id": "h2-3",
+              "textId": "h2-t1",
+              "prompt": "Warum lösen Gerüche so schnell Gefühle aus?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Sie werden im Gehirn anders verarbeitet als Bilder und Töne."
+                },
+                {
+                  "id": "b",
+                  "text": "Man erinnert sich zuerst an die Situation."
+                },
+                {
+                  "id": "c",
+                  "text": "Kinder riechen besser als Erwachsene."
+                }
+              ],
+              "answer": "a",
+              "evidence": "Gerüche dagegen gelangen fast direkt dorthin, wo Gefühle und Erinnerungen entstehen.",
+              "trap": "It is the other way round in b: the feeling comes before the memory."
+            },
+            {
+              "id": "h2-4",
+              "textId": "h2-t1",
+              "prompt": "Ein angenehmer Duft im Geschäft kann bewirken, dass Kunden …",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "mehr kaufen, als sie wollen."
+                },
+                {
+                  "id": "b",
+                  "text": "mehr Zeit dort verbringen."
+                },
+                {
+                  "id": "c",
+                  "text": "schneller eine Entscheidung treffen."
+                }
+              ],
+              "answer": "b",
+              "evidence": "dass Kunden etwas länger bleiben",
+              "trap": "Many people believe a, but she says that it has not been proved."
+            },
+            {
+              "id": "h2-5",
+              "textId": "h2-t1",
+              "prompt": "Für das Riechtraining braucht man vor allem …",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "ein gutes Gerät."
+                },
+                {
+                  "id": "b",
+                  "text": "das richtige Medikament."
+                },
+                {
+                  "id": "c",
+                  "text": "Geduld."
+                }
+              ],
+              "answer": "c",
+              "evidence": "Es dauert allerdings mehrere Monate, und viele geben zu früh auf.",
+              "trap": "Devices and medicine are mentioned, but with \"keine\"."
+            },
+            {
+              "id": "h2-6",
+              "textId": "h2-t1",
+              "prompt": "Gesunden Menschen empfiehlt Thea Brandes, …",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "bewusster auf Gerüche zu achten."
+                },
+                {
+                  "id": "b",
+                  "text": "weniger Salz zu essen."
+                },
+                {
+                  "id": "c",
+                  "text": "ihre Nase regelmäßig untersuchen zu lassen."
+                }
+              ],
+              "answer": "a",
+              "evidence": "Versuchen Sie, auf dem Weg zur Arbeit drei Gerüche zu erkennen.",
+              "trap": "The salt is a warning sign. Only then should you see a doctor."
+            }
+          ]
+        },
+        {
+          "id": "h3",
+          "type": "grid_single",
+          "instructions": "Teil 3: In der Radiosendung „Stadtgespräch“ geht es um Kinder, die mit dem Auto zur Schule gebracht werden. Die Moderatorin spricht mit dem Vater Sven Lorenz und der Schulleiterin Gül Aksoy. Die Sendung läuft nur einmal. Von wem kommen die Aussagen? Beispiel: „Viele Kinder wohnen ganz in der Nähe der Schule.“ Lösung: c.",
+          "options": [
+            {
+              "id": "a",
+              "text": "Moderatorin"
+            },
+            {
+              "id": "b",
+              "text": "Sven Lorenz"
+            },
+            {
+              "id": "c",
+              "text": "Gül Aksoy"
+            }
+          ],
+          "texts": [
+            {
+              "id": "h3-t1",
+              "title": "Stadtgespräch: Mit dem Auto bis vor die Schultür?",
+              "lines": [
+                {
+                  "speaker": "Moderatorin",
+                  "voice": "f",
+                  "text": "Willkommen beim „Stadtgespräch“. Jeden Morgen kurz vor acht das gleiche Bild: Vor der Grundschule stauen sich die Autos, Türen gehen auf, Kinder springen heraus. Müssen Eltern ihre Kinder wirklich bis vor die Schultür fahren? Darüber spreche ich mit Sven Lorenz, Vater von zwei Kindern, und mit Gül Aksoy, die eine Grundschule leitet. Herr Lorenz, Sie fahren Ihre Tochter jeden Tag. Warum?"
+                },
+                {
+                  "speaker": "Sven Lorenz",
+                  "voice": "m",
+                  "text": "Guten Tag. Ganz einfach: Wir wohnen am Stadtrand, und der Bus fährt nur alle vierzig Minuten. Wenn Mia den nimmt, steht sie eine halbe Stunde vor der verschlossenen Schule."
+                },
+                {
+                  "speaker": "Gül Aksoy",
+                  "voice": "f",
+                  "text": "Bei Ihnen kann ich das verstehen. Aber die meisten Familien an unserer Schule wohnen keinen Kilometer entfernt. Und ausgerechnet die vielen Autos machen den Schulweg gefährlich. Vor zwei Wochen wäre fast ein Kind angefahren worden, von einer Mutter, die es eilig hatte."
+                },
+                {
+                  "speaker": "Moderatorin",
+                  "voice": "f",
+                  "text": "Ich muss zugeben: Als mein Sohn in die erste Klasse kam, bin ich in den ersten Wochen heimlich hinter ihm hergegangen. Er hat es natürlich gemerkt."
+                },
+                {
+                  "speaker": "Sven Lorenz",
+                  "voice": "m",
+                  "text": "Das kenne ich! Man macht sich eben Sorgen. Wobei ich sagen muss: Zu meiner Zeit war das kein Thema. Ich bin mit sechs Jahren allein durch die halbe Stadt gelaufen, und niemand hat sich etwas dabei gedacht."
+                },
+                {
+                  "speaker": "Gül Aksoy",
+                  "voice": "f",
+                  "text": "Und genau das fehlt vielen Kindern heute. Unsere Lehrkräfte merken sofort, wer zu Fuß gekommen ist. Diese Kinder sind wach und können sich in der ersten Stunde viel besser konzentrieren. Die anderen sitzen da und gähnen."
+                },
+                {
+                  "speaker": "Moderatorin",
+                  "voice": "f",
+                  "text": "Und was tut Ihre Schule dagegen, Frau Aksoy? Verbieten Sie es den Eltern?"
+                },
+                {
+                  "speaker": "Gül Aksoy",
+                  "voice": "f",
+                  "text": "Mit Verboten haben wir schlechte Erfahrungen gemacht. Nach zwei Wochen hält sich niemand mehr daran. Wir haben jetzt feste Treffpunkte im Viertel. Von dort gehen die Kinder in Gruppen, und abwechselnd läuft eine Mutter oder ein Vater mit."
+                },
+                {
+                  "speaker": "Sven Lorenz",
+                  "voice": "m",
+                  "text": "Die Idee gefällt mir. Ich würde Mia gern ein Stück vorher aussteigen lassen, zum Beispiel am Schwimmbad. Dann könnte sie die letzten zehn Minuten mit den anderen gehen."
+                },
+                {
+                  "speaker": "Gül Aksoy",
+                  "voice": "f",
+                  "text": "Das ist sicher möglich, der Parkplatz dort ist morgens leer. Nur muss jemand die Gruppe begleiten."
+                },
+                {
+                  "speaker": "Sven Lorenz",
+                  "voice": "m",
+                  "text": "Montags könnte ich das übernehmen, da fange ich später an."
+                },
+                {
+                  "speaker": "Moderatorin",
+                  "voice": "f",
+                  "text": "Da ist ja gerade etwas entstanden, wie schön! In manchen Städten geht man übrigens noch weiter: Dort dürfen vor Schulbeginn überhaupt keine Autos mehr in die Straße vor der Schule. Ich finde, das sollte man bei uns auch einmal ausprobieren."
+                },
+                {
+                  "speaker": "Gül Aksoy",
+                  "voice": "f",
+                  "text": "Dagegen hätte ich nichts. Aber das entscheidet die Stadt, nicht ich, und so etwas dauert."
+                },
+                {
+                  "speaker": "Moderatorin",
+                  "voice": "f",
+                  "text": "Dann bleiben wir dran. Ihnen beiden vielen Dank, und Ihnen zu Hause einen sicheren Schulweg!"
+                }
+              ]
+            }
+          ],
+          "items": [
+            {
+              "id": "h3-1",
+              "textId": "h3-t1",
+              "prompt": "Der Bus ist für uns keine gute Lösung.",
+              "answer": "b",
+              "evidence": "der Bus fährt nur alle vierzig Minuten",
+              "trap": "Gül Aksoy says that she understands him, but the problem with the bus is his."
+            },
+            {
+              "id": "h3-2",
+              "textId": "h3-t1",
+              "prompt": "Ich habe mein Kind auf dem Schulweg beobachtet.",
+              "answer": "a",
+              "evidence": "bin ich in den ersten Wochen heimlich hinter ihm hergegangen",
+              "trap": "You expect this from the father. He only answers \"Das kenne ich!\"."
+            },
+            {
+              "id": "h3-3",
+              "textId": "h3-t1",
+              "prompt": "Früher waren Kinder selbstständiger unterwegs.",
+              "answer": "b",
+              "evidence": "Ich bin mit sechs Jahren allein durch die halbe Stadt gelaufen",
+              "trap": "Gül Aksoy agrees with \"genau das fehlt vielen Kindern\", but he says it first and from his own life."
+            },
+            {
+              "id": "h3-4",
+              "textId": "h3-t1",
+              "prompt": "Kinder, die zu Fuß kommen, passen im Unterricht besser auf.",
+              "answer": "c",
+              "evidence": "können sich in der ersten Stunde viel besser konzentrieren",
+              "trap": "She knows it from the teachers at her school."
+            },
+            {
+              "id": "h3-5",
+              "textId": "h3-t1",
+              "prompt": "Verbote wirken nur kurze Zeit.",
+              "answer": "c",
+              "evidence": "Nach zwei Wochen hält sich niemand mehr daran.",
+              "trap": "The presenter says the word \"verbieten\" first, but only as a question."
+            },
+            {
+              "id": "h3-6",
+              "textId": "h3-t1",
+              "prompt": "Man sollte die Straße vor der Schule morgens für Autos sperren.",
+              "answer": "a",
+              "evidence": "Ich finde, das sollte man bei uns auch einmal ausprobieren.",
+              "trap": "Gül Aksoy has nothing against it, but it is not her suggestion."
+            }
+          ]
+        },
+        {
+          "id": "h4",
+          "type": "multiple_choice",
+          "instructions": "Teil 4: Ein Psychologe hält einen Vortrag zum Thema „Warum Langeweile nützlich ist“. Der Vortrag läuft zweimal. Entscheiden Sie bei jeder Aufgabe: a, b oder c?",
+          "texts": [
+            {
+              "id": "h4-t1",
+              "title": "Vortrag: Warum Langeweile nützlich ist",
+              "lines": [
+                {
+                  "speaker": "Emil Sandner",
+                  "voice": "m",
+                  "text": "Guten Abend, meine Damen und Herren, und herzlich willkommen. Mein Name ist Emil Sandner, ich bin Psychologe, und ich möchte heute etwas verteidigen, das einen schlechten Ruf hat: die Langeweile."
+                },
+                {
+                  "speaker": "Emil Sandner",
+                  "voice": "m",
+                  "text": "Wann haben Sie sich zuletzt richtig gelangweilt? Vermutlich fällt Ihnen nichts ein. An der Haltestelle, im Wartezimmer, sogar im Aufzug holen wir das Handy heraus. Kaum entsteht eine Pause, füllen wir sie."
+                },
+                {
+                  "speaker": "Emil Sandner",
+                  "voice": "m",
+                  "text": "In einem bekannten Experiment saßen Versuchspersonen bis zu einer Viertelstunde allein in einem leeren Raum. Sie konnten einfach nachdenken, oder sie konnten sich auf Knopfdruck selbst einen leichten Stromschlag geben. Erstaunlich viele drückten auf den Knopf. Offenbar war ihnen sogar der Schmerz lieber als das Nichtstun."
+                },
+                {
+                  "speaker": "Emil Sandner",
+                  "voice": "m",
+                  "text": "Was ist Langeweile überhaupt? Viele verwechseln sie mit Faulheit oder mit Erholung. Aber wer am Strand liegt und das Meer genießt, langweilt sich nicht. Langeweile heißt: Ich möchte etwas tun, aber ich weiß nicht, was. Sie ist also ein Signal, so wie Hunger. Sie sagt uns: Das, was du gerade machst, passt nicht zu dir."
+                },
+                {
+                  "speaker": "Emil Sandner",
+                  "voice": "m",
+                  "text": "Und dieses Signal ist nützlich. In einer Studie mussten die Teilnehmenden zuerst eine Viertelstunde lang Nummern aus einem Telefonbuch abschreiben. Danach sollten sie überlegen, was man mit einem Plastikbecher alles machen kann. Sie hatten mehr Ideen als die Gruppe, die sofort damit beginnen durfte. Wenn von außen nichts kommt, fängt das Gehirn nämlich an, selbst etwas zu erfinden."
+                },
+                {
+                  "speaker": "Emil Sandner",
+                  "voice": "m",
+                  "text": "Das gilt besonders für Kinder. Viele Eltern fühlen sich verpflichtet, jeden Nachmittag zu planen: Montag Geige, Dienstag Judo, Mittwoch Englisch. Das ist gut gemeint. Aber wenn Ihr Kind sagt „Mir ist langweilig“, dann müssen Sie nicht sofort einen Vorschlag machen. Warten Sie einfach ab. Nach zehn Minuten wird aus dem Wäschekorb ein Schiff."
+                },
+                {
+                  "speaker": "Emil Sandner",
+                  "voice": "m",
+                  "text": "Natürlich hat das Ganze auch eine Grenze. Wer jeden Tag acht Stunden lang eine Arbeit macht, die ihn nicht fordert, wird davon nicht kreativ. Im Gegenteil: Auf Dauer kann das sogar krank machen. Hier hilft kein Abwarten, hier hilft nur ein offenes Gespräch mit der Chefin oder dem Chef."
+                },
+                {
+                  "speaker": "Emil Sandner",
+                  "voice": "m",
+                  "text": "Was können Sie also tun? Ich verlange nicht, dass Sie Ihr Handy wegwerfen. Fangen Sie mit kleinen Lücken an. Lassen Sie es auf dem Weg zum Bäcker zu Hause. Stehen Sie in der Schlange und schauen Sie sich die Leute an. Am Anfang ist das unangenehm, aber das geht vorbei. Ich selbst fahre seit einem Jahr ohne Musik und ohne Podcast Zug. Die Idee zu diesem Vortrag kam mir übrigens kurz vor Kassel, als ich aus dem Fenster geschaut habe."
+                },
+                {
+                  "speaker": "Emil Sandner",
+                  "voice": "m",
+                  "text": "Und sollten Sie sich heute Abend bei mir gelangweilt haben, dann wissen Sie jetzt: Es war nicht umsonst. Vielen Dank."
+                }
+              ]
+            }
+          ],
+          "items": [
+            {
+              "id": "h4-1",
+              "textId": "h4-t1",
+              "prompt": "Emil Sandner meint, dass wir heute …",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "jede freie Minute mit etwas füllen."
+                },
+                {
+                  "id": "b",
+                  "text": "uns viel öfter langweilen als früher."
+                },
+                {
+                  "id": "c",
+                  "text": "zu wenige Pausen machen dürfen."
+                }
+              ],
+              "answer": "a",
+              "evidence": "Kaum entsteht eine Pause, füllen wir sie.",
+              "trap": "There are pauses. The point is what we do with them."
+            },
+            {
+              "id": "h4-2",
+              "textId": "h4-t1",
+              "prompt": "Das Experiment im leeren Raum zeigt, dass viele Menschen …",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "am besten nachdenken können, wenn sie allein sind."
+                },
+                {
+                  "id": "b",
+                  "text": "Schmerzen gut aushalten."
+                },
+                {
+                  "id": "c",
+                  "text": "es schlecht ertragen, nichts zu tun."
+                }
+              ],
+              "answer": "c",
+              "evidence": "Offenbar war ihnen sogar der Schmerz lieber als das Nichtstun.",
+              "trap": "Pain is mentioned, but only as the thing people preferred to doing nothing."
+            },
+            {
+              "id": "h4-3",
+              "textId": "h4-t1",
+              "prompt": "Langeweile ist für ihn …",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "eine besonders angenehme Form der Erholung."
+                },
+                {
+                  "id": "b",
+                  "text": "ein Zeichen dafür, dass etwas nicht passt."
+                },
+                {
+                  "id": "c",
+                  "text": "eine Folge von Faulheit."
+                }
+              ],
+              "answer": "b",
+              "evidence": "Sie ist also ein Signal, so wie Hunger.",
+              "trap": "Erholung and Faulheit are what people confuse it with."
+            },
+            {
+              "id": "h4-4",
+              "textId": "h4-t1",
+              "prompt": "Die Teilnehmenden, die zuerst Nummern abschrieben, …",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "waren danach einfallsreicher."
+                },
+                {
+                  "id": "b",
+                  "text": "waren danach zu müde für neue Ideen."
+                },
+                {
+                  "id": "c",
+                  "text": "konnten sich die Nummern gut merken."
+                }
+              ],
+              "answer": "a",
+              "evidence": "Sie hatten mehr Ideen als die Gruppe, die sofort damit beginnen durfte.",
+              "trap": "\"Einfallsreich\" = having many ideas."
+            },
+            {
+              "id": "h4-5",
+              "textId": "h4-t1",
+              "prompt": "Wenn sich ein Kind langweilt, sollten Eltern …",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "ihm ein Spiel vorschlagen."
+                },
+                {
+                  "id": "b",
+                  "text": "ein passendes Hobby suchen."
+                },
+                {
+                  "id": "c",
+                  "text": "ihm Zeit lassen."
+                }
+              ],
+              "answer": "c",
+              "evidence": "Warten Sie einfach ab.",
+              "trap": "He mentions suggestions and hobbies only to say that they are not needed."
+            },
+            {
+              "id": "h4-6",
+              "textId": "h4-t1",
+              "prompt": "Eine Arbeit, die langweilig ist, …",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "macht mit der Zeit kreativ."
+                },
+                {
+                  "id": "b",
+                  "text": "kann der Gesundheit schaden."
+                },
+                {
+                  "id": "c",
+                  "text": "sollte man sofort kündigen."
+                }
+              ],
+              "answer": "b",
+              "evidence": "Auf Dauer kann das sogar krank machen.",
+              "trap": "His advice is a talk with the boss, not leaving the job."
+            },
+            {
+              "id": "h4-7",
+              "textId": "h4-t1",
+              "prompt": "Emil Sandner empfiehlt, …",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "das Handy für immer in der Schublade zu lassen."
+                },
+                {
+                  "id": "b",
+                  "text": "ab und zu auf das Handy zu verzichten."
+                },
+                {
+                  "id": "c",
+                  "text": "im Zug Podcasts zu hören."
+                }
+              ],
+              "answer": "b",
+              "evidence": "Fangen Sie mit kleinen Lücken an.",
+              "trap": "\"Ich verlange nicht, dass Sie Ihr Handy wegwerfen\" excludes a."
+            },
+            {
+              "id": "h4-8",
+              "textId": "h4-t1",
+              "prompt": "Die Idee zu seinem Vortrag hatte er …",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "beim Lesen einer Studie."
+                },
+                {
+                  "id": "b",
+                  "text": "im Gespräch mit Eltern."
+                },
+                {
+                  "id": "c",
+                  "text": "auf einer Reise."
+                }
+              ],
+              "answer": "c",
+              "evidence": "Die Idee zu diesem Vortrag kam mir übrigens kurz vor Kassel",
+              "trap": "You only hear \"kurz vor Kassel\": he was sitting on the train."
+            }
+          ]
+        }
+      ]
+    },
+    "schreiben": {
+      "parts": [
+        {
+          "id": "s1",
+          "type": "writing",
+          "instructions": "Teil 1: Ein Forumsbeitrag mit circa 150 Wörtern. Arbeitszeit: 50 Minuten.",
+          "prompt": "In einem Forum wird darüber diskutiert, wie sich das Einkaufen verändert. Schreiben Sie einen Beitrag zum Thema „Onlinekauf oder Geschäft um die Ecke?“. Ihr Text braucht eine Einleitung und einen Schluss.",
+          "points": [
+            "Sagen Sie, was Sie selbst vom Einkaufen im Internet halten.",
+            "Erklären Sie, warum so viele Menschen online einkaufen.",
+            "Schlagen Sie vor, wie Geschäfte in der Stadt wieder attraktiver werden könnten.",
+            "Beschreiben Sie, welche Vorteile das für die Menschen in der Stadt hätte."
+          ],
+          "sample": "In meiner Straße haben in den letzten zwei Jahren drei Läden geschlossen, und deshalb beschäftigt mich dieses Thema sehr.\n\nIch selbst bestelle zwar manchmal im Internet, sehe die Entwicklung aber kritisch. Kleidung zum Beispiel kaufe ich lieber im Geschäft, weil ich sie dort anprobieren kann und nichts zurückschicken muss.\n\nDass so viele Menschen online einkaufen, hat verständliche Gründe. Man kann rund um die Uhr bestellen, die Preise leicht vergleichen und muss nichts nach Hause tragen. Vor allem für Berufstätige und für Menschen auf dem Land ist das praktisch.\n\nMeiner Meinung nach sollten Geschäfte etwas bieten, was das Internet nicht kann: eine gute Beratung, Reparaturen oder kleine Veranstaltungen. Außerdem könnten sie an einem Abend pro Woche länger öffnen.\n\nDavon würden alle profitieren. Einerseits blieben Arbeitsplätze erhalten, andererseits wäre in der Innenstadt wieder mehr los, sodass man sich dort gern trifft. Besonders ältere Menschen, die nicht im Internet einkaufen, hätten weiterhin kurze Wege.\n\nLetztlich entscheiden wir mit jedem Einkauf selbst, wie unsere Städte in Zukunft aussehen. Wie seht ihr das?"
+        },
+        {
+          "id": "s2",
+          "type": "writing",
+          "situations": [
+            "mail",
+            "sorry",
+            "time"
+          ],
+          "instructions": "Teil 2: Eine Nachricht mit circa 100 Wörtern. Arbeitszeit: 25 Minuten.",
+          "prompt": "Sie arbeiten in einem Reisebüro. Ihre Chefin, Frau Lindner, hat Sie für eine zweitägige Fortbildung in der nächsten Woche angemeldet. An einem der beiden Tage haben Sie aber einen wichtigen privaten Termin, den Sie nicht verschieben können. Schreiben Sie Frau Lindner eine Nachricht. Bringen Sie die Punkte in eine sinnvolle Reihenfolge und denken Sie an Anrede und Gruß.",
+          "points": [
+            "Machen Sie einen Vorschlag, wie Sie die Inhalte trotzdem lernen können.",
+            "Zeigen Sie, dass Ihnen die Fortbildung wichtig ist.",
+            "Bitten Sie um Verständnis.",
+            "Erklären Sie, warum Sie an einem Tag nicht teilnehmen können."
+          ],
+          "sample": "Sehr geehrte Frau Lindner,\n\nvielen Dank, dass Sie mich für die Fortbildung in der nächsten Woche angemeldet haben. Ich habe mich sehr darüber gefreut, denn mit dem neuen Buchungsprogramm werde ich künftig jeden Tag arbeiten.\n\nLeider kann ich am Donnerstag nicht teilnehmen. An diesem Tag wird mein Vater operiert, und ich habe ihm versprochen, ihn ins Krankenhaus zu begleiten. Der Termin steht seit Monaten fest und lässt sich nicht verschieben. Ich hoffe, Sie haben dafür Verständnis.\n\nAm Mittwoch bin ich selbstverständlich dabei. Wäre es möglich, dass ich die Unterlagen vom zweiten Tag bekomme? Frau Keller nimmt ebenfalls teil und könnte mir am Freitag das Wichtigste zeigen. Falls Sie eine bessere Lösung haben, richte ich mich gern danach.\n\nMit freundlichen Grüßen\nDaria Kovač"
+        }
+      ]
+    },
+    "sprechen": {
+      "parts": [
+        {
+          "id": "p1",
+          "type": "speaking",
+          "instructions": "Teil 1: Einen Vortrag halten und Fragen dazu beantworten. Dauer: circa vier Minuten pro Person.",
+          "prompt": "Für ein Seminar bereiten Sie einen kurzen Vortrag vor. Nehmen Sie eines der zwei Themen. Ihr Vortrag braucht eine Einleitung, einen Hauptteil und einen Schluss. Danach bekommen Sie Fragen.",
+          "points": [
+            "Stellen Sie mehrere Möglichkeiten vor.",
+            "Gehen Sie auf eine davon näher ein.",
+            "Vergleichen Sie Vor- und Nachteile und sagen Sie, was Sie davon halten.",
+            "Antworten Sie auf die Fragen zu Ihrem Vortrag."
+          ],
+          "choose": {
+            "count": 1,
+            "options": [
+              {
+                "id": "p1-a",
+                "title": "Thema 1: Eine neue Sprache lernen",
+                "question": "Vielen Dank für den Vortrag. Was würden Sie jemandem raten, der nach ein paar Wochen die Lust verliert?",
+                "sample": "Guten Tag, ich möchte heute über das Thema „Eine neue Sprache lernen“ sprechen. Zuerst stelle ich verschiedene Möglichkeiten vor, danach gehe ich auf eine davon genauer ein, und zum Schluss sage ich Ihnen meine Meinung.\n\nWer eine Sprache lernen möchte, hat heute viele Wege. Man kann einen Kurs besuchen, mit einer App üben, ein Tandem machen oder für einige Zeit im Ausland leben.\n\nGenauer beschreiben möchte ich das Tandem. Dabei treffen sich zwei Menschen, die jeweils die Sprache des anderen lernen. Die eine Hälfte der Zeit spricht man die eine Sprache, die andere Hälfte die andere. Ich selbst habe ein Jahr lang jeden Dienstag mit einem Studenten aus Bremen geübt, und wir sind bis heute befreundet.\n\nDer größte Vorteil ist, dass man echte Gespräche führt und nichts dafür bezahlt. Außerdem traut man sich mehr, weil beide Fehler machen. Ein Nachteil ist, dass der Partner die Grammatik meistens nicht erklären kann. Ein Kurs bietet dagegen eine klare Struktur, kostet aber Geld und findet zu festen Zeiten statt. Apps sind praktisch für unterwegs, allerdings lernt man damit kaum frei zu sprechen.\n\nMeiner Ansicht nach ist eine Mischung am besten: ein Kurs für die Grundlagen und ein Tandem für das Sprechen.\n\nDamit bin ich am Ende meines Vortrags. Vielen Dank für Ihre Aufmerksamkeit. Haben Sie Fragen?"
+              },
+              {
+                "id": "p1-b",
+                "title": "Thema 2: Umweltbewusst reisen",
+                "question": "Danke, das war sehr interessant. Aber ist umweltbewusstes Reisen nicht etwas für Leute mit viel Zeit und Geld?",
+                "sample": "Guten Tag, das Thema meines Vortrags lautet „Umweltbewusst reisen“. Ich nenne zunächst einige Möglichkeiten, dann beschreibe ich eine davon genauer, und am Ende ziehe ich ein kurzes Fazit.\n\nWer beim Reisen auf die Umwelt achten will, kann an verschiedenen Stellen anfangen: bei der Entfernung, beim Verkehrsmittel, bei der Unterkunft oder beim Essen vor Ort.\n\nNäher eingehen möchte ich auf das Verkehrsmittel, und zwar auf die Reise mit dem Zug. Letzten Sommer bin ich mit dem Zug nach Kroatien gefahren statt zu fliegen. Die Fahrt hat fast einen ganzen Tag gedauert, aber ich habe unterwegs die Alpen gesehen und in Zagreb eine Pause gemacht. Der Urlaub fing also schon im Zug an.\n\nFür den Zug spricht, dass er das Klima viel weniger belastet und dass man mitten in der Stadt ankommt. Dagegen spricht, dass man mehr Zeit braucht und die Fahrkarten oft teurer sind als ein Flug. Mit kleinen Kindern kann eine so lange Fahrt außerdem anstrengend werden.\n\nIch persönlich finde, dass man nicht auf jeden Flug verzichten muss. Es wäre schon viel gewonnen, wenn wir seltener, aber dafür länger verreisen würden.\n\nVielen Dank fürs Zuhören. Ich beantworte jetzt gern Ihre Fragen."
+              }
+            ]
+          },
+          "phrases": [
+            "Ich möchte heute über das Thema ... sprechen.",
+            "Zunächst stelle ich ... vor, danach gehe ich auf ... ein.",
+            "Näher eingehen möchte ich auf ...",
+            "Für ... spricht, dass ... Dagegen spricht, dass ...",
+            "Zusammenfassend lässt sich sagen, dass ...",
+            "Das ist eine interessante Frage. Ich denke, ..."
+          ]
+        },
+        {
+          "id": "p2",
+          "type": "speaking",
+          "instructions": "Teil 2: Diskutieren. Dauer: circa fünf Minuten für beide zusammen.",
+          "prompt": "In einem Debattierclub diskutieren Sie zu zweit über die Frage: „Sollte der Eintritt in Museen für alle kostenlos sein?“",
+          "points": [
+            "Vertreten Sie Ihre Meinung und begründen Sie sie.",
+            "Gehen Sie auf die Argumente der anderen Person ein.",
+            "Sagen Sie am Schluss noch einmal kurz, ob Sie dafür oder dagegen sind.",
+            "Ideen: Wer bezahlt dann? Kommen wirklich mehr Menschen? Ist Kultur nur etwas wert, wenn sie etwas kostet?"
+          ],
+          "partner": {
+            "lines": [
+              {
+                "question": "Also, ich bin der Meinung, dass Museen Eintritt verlangen sollten. Irgendwer muss die Gebäude und das Personal ja bezahlen. Wie siehst du das?",
+                "reply": "Natürlich entstehen Kosten, das bestreite ich nicht. Aber Bibliotheken bezahlen wir auch gemeinsam über die Steuern. Warum sollte das bei Museen anders sein?"
+              },
+              {
+                "question": "Weil viele Menschen nie ins Museum gehen. Ich finde es ungerecht, wenn sie trotzdem dafür zahlen müssen.",
+                "reply": "Das ist ein berechtigter Einwand. Allerdings gehen viele gerade deshalb nicht hin, weil es für eine Familie schnell vierzig Euro kostet. Wäre der Eintritt frei, würden sie es vielleicht einmal ausprobieren."
+              },
+              {
+                "question": "Glaubst du wirklich, dass es am Geld liegt? Wer sich nicht für Kunst interessiert, kommt auch kostenlos nicht.",
+                "reply": "Da hast du zum Teil recht, der Preis ist nicht der einzige Grund. Trotzdem sollte er niemanden abhalten. Außerdem könnten die Museen durch das Café und den Laden mehr einnehmen, wenn mehr Besucher kommen."
+              },
+              {
+                "question": "Und wenn man nur einen Tag im Monat kostenlos macht? Dann hätten alle eine Chance, und die Museen verlieren nicht zu viel Geld.",
+                "reply": "Als erster Schritt gefällt mir das. An diesem Tag wird es aber wahrscheinlich sehr voll sein. Ich würde deshalb zumindest für alle unter 25 Jahren den Eintritt ganz abschaffen."
+              },
+              {
+                "question": "Damit könnte ich leben. Fassen wir zusammen: Bist du nun dafür oder dagegen?",
+                "reply": "Ich bleibe dabei, dass ich grundsätzlich dafür bin, denn Kultur sollte allen offenstehen. Aber ich sehe ein, dass man die Finanzierung vorher klären muss."
+              }
+            ]
+          },
+          "phrases": [
+            "Ich bin der Meinung, dass ...",
+            "Das ist ein berechtigter Einwand. Allerdings ...",
+            "Da hast du zum Teil recht, trotzdem ...",
+            "Was hältst du davon, wenn ...?",
+            "Ich bleibe dabei, dass ...",
+            "Fassen wir zusammen: ..."
+          ]
+        }
+      ]
+    }
+  }
+}
