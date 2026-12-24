@@ -15,9 +15,10 @@ const Score = loadScore();
 const SITE = 'https://deutschpass-red.vercel.app';
 /* The last two: running the app locally with the live grading. */
 const ORIGINS = [SITE, 'http://localhost:8765', 'http://127.0.0.1:8765'];
-/* Asked in this order: the next one steps in when one is slow, busy or out of free requests.
+/* Asked in this order. The first answered in about 3 seconds when tried live, the second
+   often needed more than 28. The next one steps in when one is slow, busy or out of free requests.
    Both limits together stay under maxDuration in vercel.json. */
-const MODELS = [{ id: 'gemini-3.8-flash', ms: 28000 }, { id: 'gemini-3.5-flash-lite', ms: 24000 }];
+const MODELS = [{ id: 'gemini-3.5-flash-lite', ms: 20000 }, { id: 'gemini-3.8-flash', ms: 32000 }];
 const API = 'https://generativelanguage.googleapis.com/v1beta/interactions';
 const LIMITS = { prompt: 6000, userText: 4000 };
 const PER_VISITOR = { requests: 12, ms: 10 * 60 * 1000 };
@@ -120,7 +121,7 @@ function promptFor(task, rubric) {
     writing ? '' : 'The transcript was made by automatic speech recognition. Ignore spelling, capital letters and punctuation, and do not judge pronunciation. ' +
       'Only the candidate\'s side of a conversation is in it.',
     [
-      'Answer with:',
+      'Speak to the candidate as "you", never as "the candidate", "he" or "she". Answer with:',
       '- criteria: for each criterion its id, the points and a one-sentence reason in simple English.',
       '- justification: the overall result in at most two short sentences of simple English.',
       `- corrections: the real language mistakes, at most 10, most important first. original = the candidate's exact words, corrected = correct German, explanation = a short reason in simple English. An empty list if there are none.`,
