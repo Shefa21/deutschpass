@@ -15,7 +15,7 @@ const test = JSON.parse(read('src/data/exams/goethe-a1-01.json'));
 const window = { GG: {} };
 const sandbox = { window, localStorage: { getItem: () => null, setItem() {} } };
 vm.createContext(sandbox);
-for (const f of ['js/core.js', 'src/lib/words.js', 'src/ui/umlaut.js', 'src/ui/wordcard.js', 'src/engine/pacing.js', 'src/engine/session.js', 'src/engine/score.js', 'src/engine/diagnosis.js', 'src/engine/predict.js', 'src/ui/juice.js', 'src/ui/path.js', 'src/data/help.js', 'src/ui/help.js', 'src/lib/ai.js', 'src/lib/weather.js', 'src/data/guide.js', 'src/data/guide-a1.js', 'src/ui/phrases.js', 'src/ui/drawer.js', 'src/ui/overview.js', 'src/lib/audio.js']) vm.runInContext(read(f), sandbox);
+for (const f of ['js/core.js', 'src/lib/words.js', 'src/ui/umlaut.js', 'src/ui/wordcard.js', 'src/engine/pacing.js', 'src/engine/session.js', 'src/engine/score.js', 'src/engine/diagnosis.js', 'src/engine/predict.js', 'src/ui/juice.js', 'src/ui/path.js', 'src/data/help.js', 'src/ui/help.js', 'src/lib/ai.js', 'src/lib/weather.js', 'src/data/guide.js', 'src/data/guide-a1.js', 'src/ui/phrases.js', 'src/ui/drawer.js', 'src/ui/overview.js', 'src/ui/herofx.js', 'src/lib/audio.js']) vm.runInContext(read(f), sandbox);
 const { Session: S, Pacing: P, Score: G } = window.GG;
 
 const oesd = JSON.parse(read('src/data/exams/oesd-a1-01.json'));
@@ -888,6 +888,45 @@ it('modules that share a clock are one entry of the timetable, but only in a ful
 });
 it('the footer links to the public profile', () => {
   assert.ok(read('js/app.js').includes("link.href = 'https://github.com/Shefa21';"));
+});
+
+// ---- the hero particles ----
+const HAND_OFF = { x: 0, y: 0, vx: 0, vy: 0, on: 0 };
+const KINDS = ['winter', 'spring', 'summer', 'autumn', 'rain'];
+it('hero particles: few enough on phones and desktops', () => {
+  for (const kind of KINDS) {
+    const desktop = window.GG.HeroFx.count(kind, 1200), phone = window.GG.HeroFx.count(kind, 343);
+    assert.ok(desktop >= 30 && desktop <= 45 && phone >= 20 && phone <= 25, kind);
+  }
+});
+it('hero particles: a hand pushes them away, then they return to their natural fall', () => {
+  const { make, step } = window.GG.HeroFx;
+  for (const kind of KINDS) {
+    const at = () => Object.assign(make(kind, 0, 1, 800, 400, () => 0.5), { x: 430, y: 200 });
+    const free = at(), pushed = at(), hand = { x: 400, y: 200, vx: 0, vy: 0, on: 1 };
+    for (let i = 0; i < 12; i++) { step(kind, free, 1 / 60, i / 60, HAND_OFF, 800, 400); step(kind, pushed, 1 / 60, i / 60, hand, 800, 400); }
+    assert.ok(pushed.x > free.x + 3, kind + ' moves away');
+    assert.ok(Math.hypot(pushed.vx, pushed.vy) < 460, kind + ' stays gentle');
+    for (let i = 0; i < 240; i++) step(kind, pushed, 1 / 60, i / 60, HAND_OFF, 800, 400);
+    assert.ok(Math.hypot(pushed.vx, pushed.vy) < 1, kind + ' calms down');
+  }
+});
+it('hero particles: a tap pushes outward, and nothing is ever lost', () => {
+  const { make, step, gust } = window.GG.HeroFx;
+  for (const kind of KINDS) {
+    const list = Array.from({ length: 30 }, (_, i) => make(kind, i, 30, 800, 400, Math.random));
+    gust(list, 400, 200);
+    for (const p of list) {
+      const dx = p.x - 400, dy = p.y - 200;
+      if (Math.hypot(dx, dy) < 270) assert.ok(dx * p.vx + dy * p.vy >= 0, 'outward');
+    }
+    for (let i = 0; i < 1800; i++) {
+      for (const p of list) {
+        step(kind, p, 0.05, i * 0.05, i < 200 ? { x: 300, y: 100, vx: 900, vy: -900, on: 1 } : HAND_OFF, 800, 400);
+        assert.ok(p.x >= -27 && p.x <= 827 && p.y >= -27 && p.y <= 427, kind + ' stays near the hero');
+      }
+    }
+  }
 });
 
 console.log(`\n${count} tests passed`);

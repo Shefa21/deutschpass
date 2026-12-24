@@ -34,6 +34,7 @@
   }
 
   function view(name) {
+    if (name !== 'home') GG.HeroFx.stop();
     var c = document.body.classList;
     c.toggle('view-home', name === 'home');
     c.toggle('view-exam', name === 'exam' || name === 'focus');

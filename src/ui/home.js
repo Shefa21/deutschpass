@@ -91,22 +91,6 @@
     return box;
   }
 
-  function particles(season) {
-    var box = el('div', 'fx fx-' + season);
-    box.setAttribute('aria-hidden', 'true');
-    var count = season === 'rain' ? 46 : 22;
-    for (var i = 0; i < count; i++) {
-      var p = el('i');
-      /* Spread evenly, then jitter, so they never clump. */
-      p.style.left = ((i * 100 / count + Math.random() * 4) % 100) + '%';
-      p.style.animationDelay = (-Math.random() * 14) + 's';
-      p.style.animationDuration = (season === 'rain' ? 0.8 + Math.random() * 0.6 : 9 + Math.random() * 9) + 's';
-      p.style.setProperty('--size', (5 + Math.random() * 8).toFixed(1) + 'px');
-      box.appendChild(p);
-    }
-    return box;
-  }
-
   function greeting(now) {
     var h = now.getHours();
     var hello = h < 11 ? 'Guten Morgen' : h < 18 ? 'Guten Tag' : 'Guten Abend';
@@ -169,7 +153,6 @@
       var sky = GG.Weather.current();
       var look = LOOK[sky] || window.GGTheme.season();
       var h = el('section', 'hero' + (sky ? ' sky-' + sky : ''));
-      h.appendChild(particles(look));
       var heap = pile(look);
       if (heap) h.appendChild(heap);
 
@@ -196,6 +179,7 @@
       float.appendChild(track);
       float.appendChild(el('div', 'muted sm', n >= goal ? 'Daily goal reached ✓' : (goal - n) + ' answers to your daily goal'));
       h.appendChild(float);
+      GG.HeroFx.start(h, look);
       return h;
     }
 
@@ -420,7 +404,8 @@
     /* Swap only the hero, so nothing else on the page jumps. */
     GG.Weather.refresh(function () {
       var old = root.querySelector('.hero');
-      if (old) root.replaceChild(hero(), old);
+      /* The weather can arrive after this page was left. */
+      if (old && old.isConnected) root.replaceChild(hero(), old);
     });
   };
   GG.ExamNames = NAMES;

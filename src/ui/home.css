@@ -46,27 +46,12 @@ body.view-home .stage, body.view-exam .stage { min-height: 0; }
 .float-num { font-size: 30px; font-weight: 750; font-variant-numeric: tabular-nums; }
 @keyframes float { 50% { transform: translateY(-8px); } }
 
-/* ---------- particles: snow, blossom, sun motes, leaves ---------------- */
-.fx { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
-.fx i { position: absolute; top: -20px; width: var(--size); height: var(--size); background: var(--sa); opacity: 0.55;
-  animation: fall linear infinite; }
-.fx-winter i { border-radius: 50%; background: var(--sa); box-shadow: 0 0 6px var(--sa); }
-.fx-spring i { border-radius: 80% 0 80% 50%; }
-.fx-autumn i { width: calc(var(--size) * 1.4); border-radius: 0 100% 0 100%; opacity: 0.7; animation-name: drift; }
-.fx-summer i { top: auto; bottom: -20px; border-radius: 50%; opacity: 0; box-shadow: 0 0 12px 2px var(--sa); animation-name: rise; }
-@keyframes fall { to { transform: translate3d(30px, 520px, 0) rotate(220deg); } }
-@keyframes drift {
-  30% { transform: translate3d(45px, 150px, 0) rotate(120deg); }
-  65% { transform: translate3d(-20px, 320px, 0) rotate(250deg); }
-  100% { transform: translate3d(35px, 520px, 0) rotate(420deg); }
-}
-@keyframes rise { 30% { opacity: 0.6; } 100% { transform: translate3d(20px, -420px, 0); opacity: 0; } }
+/* ---------- the canvas with snow, petals, motes, leaves or rain (herofx.js) */
+.fx { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
+
 /* ---------- weather ----------------------------------------------------- */
 .hero.sky-cloudy, .hero.sky-rain { --s1: #2a3142; --s2: #1b1f2b; --sa: #9db4cf; }
 :root[data-theme="light"] .hero.sky-cloudy, :root[data-theme="light"] .hero.sky-rain { --s1: #c3cfe2; --s2: #dde5f0; --sa: #56789c; }
-.fx-rain i { width: 1.5px; height: calc(var(--size) * 1.8); border-radius: 2px; opacity: 0.5; }
-@keyframes fall-rain { to { transform: translate3d(-12px, 620px, 0); } }
-.fx-rain i { animation-name: fall-rain; }
 
 /* ---------- what piles up at the bottom, capped at 32px ------------------ */
 .pile { position: absolute; left: 0; right: 0; bottom: 0; height: 32px; max-height: 32px; overflow: hidden; z-index: -1; pointer-events: none; }
@@ -83,13 +68,11 @@ body.view-home .stage, body.view-exam .stage { min-height: 0; }
 @keyframes ripple { 0% { transform: scale(0.15); opacity: 1; } 70%, 100% { transform: scale(1); opacity: 0; } }
 
 @media (prefers-reduced-motion: reduce) {
-  .fx i, .float-card { animation: none; }
-  .fx, .pile { display: none; }
+  .float-card, .pile i { animation: none; }
 }
 
 /* ---------- light theme: depth ------------------------------------------- */
 :root[data-theme="light"] .hero { border-color: var(--edge); }
-:root[data-theme="light"] .fx-winter i { background: #fff; opacity: 0.9; box-shadow: 0 0 0 1px rgba(73, 80, 184, 0.16), 0 1px 6px rgba(73, 80, 184, 0.4); }
 :root[data-theme="light"] .btn.glass { background: rgba(255, 255, 255, 0.82); border-color: color-mix(in srgb, var(--accent) 38%, transparent); color: #3a41a0;
   box-shadow: 0 3px 0 color-mix(in srgb, var(--accent) 26%, transparent); }
 :root[data-theme="light"] .btn.glass:hover { background: #fff; border-color: var(--accent); }
