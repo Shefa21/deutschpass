@@ -1,0 +1,709 @@
+{
+  "id": "goethe-a1-01",
+  "title": "Goethe A1 Model Test 1",
+  "body": "goethe",
+  "level": "A1",
+  "modules": {
+    "hoeren": {
+      "parts": [
+        {
+          "id": "h1",
+          "type": "multiple_choice",
+          "instructions": "Was ist richtig? Wählen Sie a, b oder c. Sie hören jeden Text zweimal.",
+          "texts": [
+            {
+              "id": "h1-t1",
+              "title": "In der Sprachschule",
+              "lines": [
+                { "speaker": "Frau", "voice": "f", "text": "Guten Tag. Ich mache ab Montag den Deutschkurs hier. Beginnt der um acht Uhr?" },
+                { "speaker": "Mann", "voice": "m", "text": "Moment, bitte. Nein, um acht Uhr öffnet die Schule. Ihr Kurs beginnt um halb neun." },
+                { "speaker": "Frau", "voice": "f", "text": "Um halb neun. Gut, vielen Dank." }
+              ]
+            },
+            {
+              "id": "h1-t2",
+              "title": "Unter Freunden",
+              "lines": [
+                { "speaker": "Mann", "voice": "m", "text": "Du, Maria hat morgen Geburtstag. Kaufen wir Blumen?" },
+                { "speaker": "Frau", "voice": "f", "text": "Blumen bringt schon Peter mit. Vielleicht ein Buch?" },
+                { "speaker": "Mann", "voice": "m", "text": "Ach nein, sie liest nicht gern. Aber sie braucht eine neue Tasche." },
+                { "speaker": "Frau", "voice": "f", "text": "Gute Idee! Das machen wir." }
+              ]
+            },
+            {
+              "id": "h1-t3",
+              "title": "Im Büro",
+              "lines": [
+                { "speaker": "Mann", "voice": "m", "text": "Frau Berger, ist Ihr Auto immer noch kaputt?" },
+                { "speaker": "Frau", "voice": "f", "text": "Ja, leider. Heute Morgen bin ich mit dem Fahrrad gekommen." },
+                { "speaker": "Mann", "voice": "m", "text": "Aber jetzt regnet es." },
+                { "speaker": "Frau", "voice": "f", "text": "Ja, das Fahrrad bleibt heute hier. Ich nehme den Bus. Der hält direkt vor meinem Haus." }
+              ]
+            },
+            {
+              "id": "h1-t4",
+              "title": "Auf der Straße",
+              "lines": [
+                { "speaker": "Frau", "voice": "f", "text": "Entschuldigung, gibt es hier eine Apotheke? Im Bahnhof vielleicht?" },
+                { "speaker": "Mann", "voice": "m", "text": "Nein, im Bahnhof nicht. Gehen Sie hier geradeaus bis zur Post und dann links. Da ist ein Supermarkt, und die Apotheke ist direkt daneben." },
+                { "speaker": "Frau", "voice": "f", "text": "Also bei der Post links. Vielen Dank!" }
+              ]
+            },
+            {
+              "id": "h1-t5",
+              "title": "Auf einer Party",
+              "lines": [
+                { "speaker": "Frau", "voice": "f", "text": "Herr Kaya, Ihre Frau ist Lehrerin, oder? Sind Sie auch Lehrer?" },
+                { "speaker": "Mann", "voice": "m", "text": "Nein, nein. Ich fahre Taxi, hier in Köln." },
+                { "speaker": "Frau", "voice": "f", "text": "Ach so. Und Ihr Sohn?" },
+                { "speaker": "Mann", "voice": "m", "text": "Der studiert noch. Er möchte Arzt werden." }
+              ]
+            },
+            {
+              "id": "h1-t6",
+              "title": "Am Telefon",
+              "lines": [
+                { "speaker": "Mann", "voice": "m", "text": "Und du, Julia, was machst du am Wochenende? Fährst du wieder zu deinen Eltern?" },
+                { "speaker": "Frau", "voice": "f", "text": "Nein, die sind gerade in Spanien." },
+                { "speaker": "Mann", "voice": "m", "text": "Dann komm doch mit uns ins Schwimmbad!" },
+                { "speaker": "Frau", "voice": "f", "text": "Das geht leider nicht. Meine Kollegin ist krank, und ich muss am Samstag und am Sonntag arbeiten." }
+              ]
+            }
+          ],
+          "items": [
+            {
+              "id": "h1-1",
+              "textId": "h1-t1",
+              "prompt": "Wann beginnt der Deutschkurs?",
+              "options": [
+                { "id": "a", "text": "Um 8.00 Uhr." },
+                { "id": "b", "text": "Um 8.30 Uhr." },
+                { "id": "c", "text": "Um 9.30 Uhr." }
+              ],
+              "answer": "b",
+              "evidence": "Ihr Kurs beginnt um halb neun.",
+              "trap": "\"Halb neun\" means half an hour before nine, so 8.30, not 9.30. At 8.00 only the school opens."
+            },
+            {
+              "id": "h1-2",
+              "textId": "h1-t2",
+              "prompt": "Was schenken die Freunde Maria?",
+              "options": [
+                { "id": "a", "text": "Blumen." },
+                { "id": "b", "text": "Ein Buch." },
+                { "id": "c", "text": "Eine Tasche." }
+              ],
+              "answer": "c",
+              "evidence": ["Aber sie braucht eine neue Tasche.", "Gute Idee! Das machen wir."],
+              "trap": "You hear all three presents. Peter is bringing flowers and Maria doesn't like reading; only the bag gets a \"Gute Idee!\"."
+            },
+            {
+              "id": "h1-3",
+              "textId": "h1-t3",
+              "prompt": "Wie kommt Frau Berger heute nach Hause?",
+              "options": [
+                { "id": "a", "text": "Mit dem Bus." },
+                { "id": "b", "text": "Mit dem Auto." },
+                { "id": "c", "text": "Mit dem Fahrrad." }
+              ],
+              "answer": "a",
+              "evidence": "Ich nehme den Bus.",
+              "trap": "The bicycle was this morning, on the way to work (\"bin ... gekommen\"). The question asks about the way home."
+            },
+            {
+              "id": "h1-4",
+              "textId": "h1-t4",
+              "prompt": "Wo ist die Apotheke?",
+              "options": [
+                { "id": "a", "text": "Im Bahnhof." },
+                { "id": "b", "text": "Neben der Post." },
+                { "id": "c", "text": "Neben dem Supermarkt." }
+              ],
+              "answer": "c",
+              "evidence": "Da ist ein Supermarkt, und die Apotheke ist direkt daneben.",
+              "trap": "At the post office you only turn left. \"Daneben\" refers to the place named just before it, the supermarket."
+            },
+            {
+              "id": "h1-5",
+              "textId": "h1-t5",
+              "prompt": "Was ist Herr Kaya von Beruf?",
+              "options": [
+                { "id": "a", "text": "Lehrer." },
+                { "id": "b", "text": "Taxifahrer." },
+                { "id": "c", "text": "Arzt." }
+              ],
+              "answer": "b",
+              "evidence": "Ich fahre Taxi, hier in Köln.",
+              "trap": "All three jobs belong to the family: his wife teaches and his son wants to be a doctor. Check who each job is about."
+            },
+            {
+              "id": "h1-6",
+              "textId": "h1-t6",
+              "prompt": "Was macht Julia am Wochenende?",
+              "options": [
+                { "id": "a", "text": "Sie arbeitet." },
+                { "id": "b", "text": "Sie besucht ihre Eltern." },
+                { "id": "c", "text": "Sie geht schwimmen." }
+              ],
+              "answer": "a",
+              "evidence": "ich muss am Samstag und am Sonntag arbeiten",
+              "trap": "The man suggests the other two, and Julia turns both down (\"Nein\", \"Das geht leider nicht\"). Wait for her own plan."
+            }
+          ]
+        },
+        {
+          "id": "h2",
+          "type": "true_false",
+          "instructions": "Wählen Sie: Richtig oder Falsch. Sie hören jeden Text einmal.",
+          "texts": [
+            {
+              "id": "h2-t1",
+              "title": "Im Kaufhaus",
+              "lines": [
+                { "speaker": "Durchsage", "voice": "f", "text": "Liebe Kundinnen und Kunden, es ist jetzt Viertel vor acht. Wir schließen um acht Uhr. Bitte gehen Sie zur Kasse. Morgen sind wir ab neun Uhr wieder für Sie da. Vielen Dank und auf Wiedersehen." }
+              ]
+            },
+            {
+              "id": "h2-t2",
+              "title": "Im Bus",
+              "lines": [
+                { "speaker": "Durchsage", "voice": "m", "text": "Liebe Fahrgäste, dieser Bus fährt heute nur bis zum Rathaus. Möchten Sie zum Flughafen? Dann nehmen Sie am Rathaus bitte die Linie zwölf." }
+              ]
+            },
+            {
+              "id": "h2-t3",
+              "title": "Im Museum",
+              "lines": [
+                { "speaker": "Durchsage", "voice": "f", "text": "Liebe Besucherinnen und Besucher, unser Restaurant im Erdgeschoss ist heute leider geschlossen. Kaffee und Kuchen bekommen Sie aber im zweiten Stock. Das Museum ist bis achtzehn Uhr geöffnet." }
+              ]
+            },
+            {
+              "id": "h2-t4",
+              "title": "Im Möbelhaus",
+              "lines": [
+                { "speaker": "Durchsage", "voice": "m", "text": "Der kleine Paul sucht seine Mutter. Er ist vier Jahre alt und hat eine rote Jacke an. Frau Winter, bitte kommen Sie zur Information im ersten Stock. Paul wartet dort auf Sie." }
+              ]
+            }
+          ],
+          "items": [
+            {
+              "id": "h2-7",
+              "textId": "h2-t1",
+              "prompt": "Die Kunden können noch eine Stunde einkaufen.",
+              "answer": "falsch",
+              "evidence": ["es ist jetzt Viertel vor acht", "Wir schließen um acht Uhr."],
+              "trap": "\"Viertel vor acht\" is 7.45, so only 15 minutes are left. You need both times to answer."
+            },
+            {
+              "id": "h2-8",
+              "textId": "h2-t2",
+              "prompt": "Die Fahrgäste zum Flughafen müssen am Rathaus umsteigen.",
+              "answer": "richtig",
+              "evidence": "Dann nehmen Sie am Rathaus bitte die Linie zwölf.",
+              "trap": "You never hear \"umsteigen\". Taking a different line at the Rathaus means the same thing."
+            },
+            {
+              "id": "h2-9",
+              "textId": "h2-t3",
+              "prompt": "Die Besucher können heute im Museum nichts essen.",
+              "answer": "falsch",
+              "evidence": "Kaffee und Kuchen bekommen Sie aber im zweiten Stock.",
+              "trap": "\"Restaurant ... geschlossen\" sounds like \"richtig\". The word \"aber\" tells you that something different follows."
+            },
+            {
+              "id": "h2-10",
+              "textId": "h2-t4",
+              "prompt": "Frau Winter soll in den ersten Stock kommen.",
+              "answer": "richtig",
+              "evidence": "Frau Winter, bitte kommen Sie zur Information im ersten Stock.",
+              "trap": "The announcement starts with Paul, but the request is for his mother. The place comes only once, so listen right to the end."
+            }
+          ]
+        },
+        {
+          "id": "h3",
+          "type": "multiple_choice",
+          "instructions": "Was ist richtig? Wählen Sie a, b oder c. Sie hören jeden Text zweimal.",
+          "texts": [
+            {
+              "id": "h3-t1",
+              "title": "Nachricht am Telefon",
+              "lines": [
+                { "speaker": "Mann", "voice": "m", "text": "Guten Tag, Herr Öztürk, hier ist Möbel Lorenz. Ihr Tisch ist da! Am Dienstag können wir ihn leider nicht bringen. Unser Fahrer kommt am Donnerstag zu Ihnen. Am Freitag haben wir geschlossen. Auf Wiederhören." }
+              ]
+            },
+            {
+              "id": "h3-t2",
+              "title": "Nachricht am Telefon",
+              "lines": [
+                { "speaker": "Mann", "voice": "m", "text": "Hallo Lena, hier ist Tim. Wir machen heute Abend zusammen Pizza. Käse und Tomaten habe ich schon gekauft. Aber wir haben nichts zu trinken. Kannst du bitte Saft mitbringen? Bis später!" }
+              ]
+            },
+            {
+              "id": "h3-t3",
+              "title": "Nachricht am Telefon",
+              "lines": [
+                { "speaker": "Frau", "voice": "f", "text": "Guten Tag, hier ist Claudia Sommer. Ich habe eine neue Handynummer. Bitte schreiben Sie: null eins sieben sechs, fünfundvierzig, achtunddreißig, zwanzig. Vielen Dank und auf Wiederhören." }
+              ]
+            },
+            {
+              "id": "h3-t4",
+              "title": "Nachricht am Telefon",
+              "lines": [
+                { "speaker": "Mann", "voice": "m", "text": "Hallo Jonas, hier ist Mehmet. Du, das Kino ist heute geschlossen! Wir gehen jetzt ins Café am Markt. Komm bitte direkt ins Café, nicht zu mir nach Hause. Bis gleich!" }
+              ]
+            },
+            {
+              "id": "h3-t5",
+              "title": "Nachricht am Telefon",
+              "lines": [
+                { "speaker": "Frau", "voice": "f", "text": "Guten Tag, Frau Petrova, hier ist Wagner. Das Zimmer ist noch frei. Es hat achtzehn Quadratmeter und kostet dreihundertachtzig Euro im Monat. Möchten Sie es morgen sehen? Dann rufen Sie mich bitte an." }
+              ]
+            }
+          ],
+          "items": [
+            {
+              "id": "h3-11",
+              "textId": "h3-t1",
+              "prompt": "Wann bekommt Herr Öztürk den Tisch?",
+              "options": [
+                { "id": "a", "text": "Am Dienstag." },
+                { "id": "b", "text": "Am Freitag." },
+                { "id": "c", "text": "Am Donnerstag." }
+              ],
+              "answer": "c",
+              "evidence": "Unser Fahrer kommt am Donnerstag zu Ihnen.",
+              "trap": "Tuesday comes with \"leider nicht\" and on Friday the shop is closed. Dienstag and Donnerstag also sound alike."
+            },
+            {
+              "id": "h3-12",
+              "textId": "h3-t2",
+              "prompt": "Was soll Lena mitbringen?",
+              "options": [
+                { "id": "a", "text": "Saft." },
+                { "id": "b", "text": "Käse." },
+                { "id": "c", "text": "Tomaten." }
+              ],
+              "answer": "a",
+              "evidence": "Kannst du bitte Saft mitbringen?",
+              "trap": "Tim already has the cheese and the tomatoes (\"schon gekauft\"). Listen for the request with \"Kannst du bitte\"."
+            },
+            {
+              "id": "h3-13",
+              "textId": "h3-t3",
+              "prompt": "Wie ist die neue Nummer von Frau Sommer?",
+              "options": [
+                { "id": "a", "text": "0176 54 38 20" },
+                { "id": "b", "text": "0176 45 38 20" },
+                { "id": "c", "text": "0176 45 83 20" }
+              ],
+              "answer": "b",
+              "evidence": "null eins sieben sechs, fünfundvierzig, achtunddreißig, zwanzig",
+              "trap": "German says the ones before the tens: \"fünfundvierzig\" is 45, not 54, and \"achtunddreißig\" is 38, not 83."
+            },
+            {
+              "id": "h3-14",
+              "textId": "h3-t4",
+              "prompt": "Wohin soll Jonas kommen?",
+              "options": [
+                { "id": "a", "text": "Ins Café." },
+                { "id": "b", "text": "Ins Kino." },
+                { "id": "c", "text": "Zu Mehmet nach Hause." }
+              ],
+              "answer": "a",
+              "evidence": "Komm bitte direkt ins Café, nicht zu mir nach Hause.",
+              "trap": "The cinema was the old plan and is closed. In the last sentence, \"nicht\" rules out Mehmet's home."
+            },
+            {
+              "id": "h3-15",
+              "textId": "h3-t5",
+              "prompt": "Was kostet das Zimmer im Monat?",
+              "options": [
+                { "id": "a", "text": "308 Euro." },
+                { "id": "b", "text": "318 Euro." },
+                { "id": "c", "text": "380 Euro." }
+              ],
+              "answer": "c",
+              "evidence": "kostet dreihundertachtzig Euro im Monat",
+              "trap": "\"Achtzehn\" (18) is the size in square metres. The price ends in \"-achtzig\" (80), not \"-acht\" (8) or \"-achtzehn\" (18)."
+            }
+          ]
+        }
+      ]
+    },
+    "lesen": {
+      "parts": [
+        {
+          "id": "l1",
+          "type": "true_false",
+          "instructions": "Lesen Sie die beiden Texte und die Aufgaben 1 bis 5. Wählen Sie: Richtig oder Falsch.",
+          "texts": [
+            {
+              "id": "l1-t1",
+              "title": "E-Mail von Sofia",
+              "body": "Hallo Nina,\n\nam Freitag fahre ich für eine Woche zu meiner Schwester nach Wien. Kannst du bitte jeden Abend zu meiner Katze gehen? Ihr Essen steht in der Küche. Den Schlüssel bekommst du von Herrn Vogel, meinem Nachbarn. Er ist immer ab 17 Uhr zu Hause.\n\nVielen Dank!\nDeine Sofia"
+            },
+            {
+              "id": "l1-t2",
+              "title": "E-Mail von Daniel",
+              "body": "Liebe Kolleginnen und Kollegen,\n\nam 1. März ist mein letzter Arbeitstag in unserer Firma. Dann beginnt meine neue Arbeit in Hamburg. Vorher möchte ich mit euch essen gehen: am Donnerstag um 12.30 Uhr im Restaurant „Adria“. Das Essen bezahle ich, nur die Getränke bezahlt bitte jeder selbst.\nKönnt ihr kommen? Schreibt mir bitte bis Dienstag eine E-Mail.\n\nViele Grüße\nDaniel"
+            }
+          ],
+          "items": [
+            {
+              "id": "l1-1",
+              "textId": "l1-t1",
+              "prompt": "Sofias Schwester kommt am Freitag zu Besuch.",
+              "answer": "falsch",
+              "evidence": "am Freitag fahre ich für eine Woche zu meiner Schwester nach Wien",
+              "trap": "The day and the sister are both in the text, but the direction is wrong: Sofia travels to her sister."
+            },
+            {
+              "id": "l1-2",
+              "textId": "l1-t1",
+              "prompt": "Nina kann den Schlüssel um 18 Uhr bei Herrn Vogel holen.",
+              "answer": "richtig",
+              "evidence": ["Den Schlüssel bekommst du von Herrn Vogel, meinem Nachbarn.", "Er ist immer ab 17 Uhr zu Hause."],
+              "trap": "18 Uhr isn't in the text. \"Ab 17 Uhr\" means from 5 p.m. onwards, so 6 p.m. is fine."
+            },
+            {
+              "id": "l1-3",
+              "textId": "l1-t2",
+              "prompt": "Daniel arbeitet jetzt schon in Hamburg.",
+              "answer": "falsch",
+              "evidence": ["am 1. März ist mein letzter Arbeitstag in unserer Firma", "Dann beginnt meine neue Arbeit in Hamburg."],
+              "trap": "Hamburg is his next job. \"Dann\" shows the order: first the last day here, then Hamburg."
+            },
+            {
+              "id": "l1-4",
+              "textId": "l1-t2",
+              "prompt": "Die Kollegen müssen ihre Getränke bezahlen.",
+              "answer": "richtig",
+              "evidence": "nur die Getränke bezahlt bitte jeder selbst",
+              "trap": "Don't stop at \"Das Essen bezahle ich\". The exception after \"nur\" is what the question is about."
+            },
+            {
+              "id": "l1-5",
+              "textId": "l1-t2",
+              "prompt": "Die Kollegen sollen Daniel am Donnerstag schreiben.",
+              "answer": "falsch",
+              "evidence": "Schreibt mir bitte bis Dienstag eine E-Mail.",
+              "trap": "Thursday is the day of the meal. The answer is due by Tuesday (\"bis Dienstag\")."
+            }
+          ]
+        },
+        {
+          "id": "l2",
+          "type": "multiple_choice",
+          "instructions": "Lesen Sie die Texte und die Aufgaben 6 bis 10. Wo finden Sie Informationen? Wählen Sie a oder b.",
+          "texts": [
+            { "id": "l2-t6a", "title": "www.fahrrad-krause-linden.de", "body": "Fahrrad Krause\nNeue Fahrräder für Kinder und Erwachsene\nIhr Fahrrad ist kaputt? Wir helfen schnell!\nMontag bis Samstag, 9–18 Uhr" },
+            { "id": "l2-t6b", "title": "www.stadtrad-linden.de", "body": "Stadtrad Linden\nFahrräder für einen Tag oder eine Woche\n12 Euro pro Tag\nauch am Samstag und Sonntag" },
+            { "id": "l2-t7a", "title": "www.hotel-seeblick-arbeit.de", "body": "Hotel Seeblick\nWir suchen Kellner und Kellnerinnen\nMontag bis Freitag, 17–22 Uhr\nBitte rufen Sie an!" },
+            { "id": "l2-t7b", "title": "www.baeckerei-holm-team.de", "body": "Bäckerei Holm\nWir suchen Verkäufer und Verkäuferinnen\nMontag bis Freitag, 6–12 Uhr\nBitte schreiben Sie uns!" },
+            { "id": "l2-t8a", "title": "www.schwimmschule-delfin-nord.de", "body": "Schwimmschule Delfin\nKurse für Kinder ab 5 Jahren\nKleine Gruppen, nette Lehrer\nJetzt anmelden!" },
+            { "id": "l2-t8b", "title": "www.sportbad-nord.de", "body": "Sportbad Nord\nSonntag ist Familientag: Kinder frei!\nSchwimmkurse nur für Erwachsene\nPreise und Öffnungszeiten" },
+            { "id": "l2-t9a", "title": "www.wohnen-mit-brandt.de", "body": "Möbelhaus Brandt\nNeue Möbel aus Italien\nSofas ab 1.900 Euro\nGroßes Haus mit Café und Parkplatz" },
+            { "id": "l2-t9b", "title": "www.moebel-zweite-hand.de", "body": "Zweite Hand\nAlte Tische, Stühle und Schränke\nAlles unter 50 Euro!\nJeden Samstag, 10–14 Uhr" },
+            { "id": "l2-t10a", "title": "www.praxis-hahn-linden.de", "body": "Dr. Eva Hahn, Ärztin\nMontag, Dienstag, Donnerstag: 8–18 Uhr\nMittwoch und Freitag: 8–13 Uhr" },
+            { "id": "l2-t10b", "title": "www.praxis-yilmaz-linden.de", "body": "Dr. Emre Yilmaz, Arzt\nMontag bis Donnerstag: 10–19 Uhr\nFreitag: 8–12 Uhr" }
+          ],
+          "items": [
+            {
+              "id": "l2-6",
+              "prompt": "Sie haben am Sonntag Besuch und brauchen für einen Tag zwei Fahrräder.",
+              "options": [
+                { "id": "a", "text": "www.fahrrad-krause-linden.de", "textId": "l2-t6a" },
+                { "id": "b", "text": "www.stadtrad-linden.de", "textId": "l2-t6b" }
+              ],
+              "answer": "b",
+              "evidence": ["Fahrräder für einen Tag oder eine Woche", "auch am Samstag und Sonntag"],
+              "trap": "Both sites are about bicycles. Krause sells and repairs them and is closed on Sunday; you only need them for one day."
+            },
+            {
+              "id": "l2-7",
+              "prompt": "Sie haben am Vormittag Deutschkurs und suchen eine Arbeit.",
+              "options": [
+                { "id": "a", "text": "www.hotel-seeblick-arbeit.de", "textId": "l2-t7a" },
+                { "id": "b", "text": "www.baeckerei-holm-team.de", "textId": "l2-t7b" }
+              ],
+              "answer": "a",
+              "evidence": "Montag bis Freitag, 17–22 Uhr",
+              "trap": "Both are looking for staff, so the times decide. The bakery's 6–12 Uhr clashes with your course."
+            },
+            {
+              "id": "l2-8",
+              "prompt": "Ihr Sohn ist sechs Jahre alt und möchte schwimmen lernen.",
+              "options": [
+                { "id": "a", "text": "www.schwimmschule-delfin-nord.de", "textId": "l2-t8a" },
+                { "id": "b", "text": "www.sportbad-nord.de", "textId": "l2-t8b" }
+              ],
+              "answer": "a",
+              "evidence": "Kurse für Kinder ab 5 Jahren",
+              "trap": "\"Kinder frei!\" on site b only means free entry on Sunday. Its courses are \"nur für Erwachsene\"."
+            },
+            {
+              "id": "l2-9",
+              "prompt": "Sie brauchen einen Tisch, aber Sie haben nicht viel Geld.",
+              "options": [
+                { "id": "a", "text": "www.wohnen-mit-brandt.de", "textId": "l2-t9a" },
+                { "id": "b", "text": "www.moebel-zweite-hand.de", "textId": "l2-t9b" }
+              ],
+              "answer": "b",
+              "evidence": ["Alte Tische, Stühle und Schränke", "Alles unter 50 Euro!"],
+              "trap": "Both sell furniture. Compare the prices: under 50 Euro against 1.900 Euro and more."
+            },
+            {
+              "id": "l2-10",
+              "prompt": "Es ist Mittwoch. Sie arbeiten bis 16 Uhr und möchten danach zum Arzt gehen.",
+              "options": [
+                { "id": "a", "text": "www.praxis-hahn-linden.de", "textId": "l2-t10a" },
+                { "id": "b", "text": "www.praxis-yilmaz-linden.de", "textId": "l2-t10b" }
+              ],
+              "answer": "b",
+              "evidence": "Montag bis Donnerstag: 10–19 Uhr",
+              "trap": "\"Montag bis Donnerstag\" includes Wednesday, even though Mittwoch isn't written there. Dr. Hahn closes at 13 Uhr on Wednesdays."
+            }
+          ]
+        },
+        {
+          "id": "l3",
+          "type": "true_false",
+          "instructions": "Lesen Sie die Texte und die Aufgaben 11 bis 15. Wählen Sie: Richtig oder Falsch.",
+          "texts": [
+            { "id": "l3-t11", "title": "In der Sprachschule", "body": "Frau Keller ist heute krank.\nDer Kurs A1 ist heute bei Herrn Wolf in Raum 12." },
+            { "id": "l3-t12", "title": "Vor dem Supermarkt", "body": "Parkplatz nur für Kunden\nmaximal 1 Stunde" },
+            { "id": "l3-t13", "title": "Im Schwimmbad", "body": "Kinder bis 5 Jahre: frei\nKinder von 6 bis 14 Jahren: 2,50 Euro\nErwachsene: 5,00 Euro" },
+            { "id": "l3-t14", "title": "Beim Friseur", "body": "Wir machen Urlaub\nvom 1. bis 14. August.\nAb 15. August sind wir wieder für Sie da!" },
+            { "id": "l3-t15", "title": "Im Hotel", "body": "Frühstück im Erdgeschoss\nMontag bis Freitag: 6.30–10.00 Uhr\nSamstag und Sonntag: 7.30–11.00 Uhr" }
+          ],
+          "items": [
+            {
+              "id": "l3-11",
+              "textId": "l3-t11",
+              "prompt": "Sie sind im Kurs A1. Sie haben heute Unterricht.",
+              "answer": "richtig",
+              "evidence": "Der Kurs A1 ist heute bei Herrn Wolf in Raum 12.",
+              "trap": "\"Krank\" makes you expect no class. Read the second sentence: another teacher takes the course."
+            },
+            {
+              "id": "l3-12",
+              "textId": "l3-t12",
+              "prompt": "Sie können Ihr Auto hier den ganzen Tag parken.",
+              "answer": "falsch",
+              "evidence": "maximal 1 Stunde",
+              "trap": "Customers may park here, but not all day. \"Maximal\" sets the limit at one hour."
+            },
+            {
+              "id": "l3-13",
+              "textId": "l3-t13",
+              "prompt": "Ihre Tochter ist acht Jahre alt. Sie bezahlen für sie nichts.",
+              "answer": "falsch",
+              "evidence": "Kinder von 6 bis 14 Jahren: 2,50 Euro",
+              "trap": "\"Frei\" is only for children up to 5. Find the line that matches her age."
+            },
+            {
+              "id": "l3-14",
+              "textId": "l3-t14",
+              "prompt": "Der Friseur ist im August zwei Wochen geschlossen.",
+              "answer": "richtig",
+              "evidence": "vom 1. bis 14. August",
+              "trap": "Neither \"zwei Wochen\" nor \"geschlossen\" is on the sign. You work both out from the dates and \"Urlaub\"."
+            },
+            {
+              "id": "l3-15",
+              "textId": "l3-t15",
+              "prompt": "Am Sonntag können Sie um halb elf frühstücken.",
+              "answer": "richtig",
+              "evidence": "Samstag und Sonntag: 7.30–11.00 Uhr",
+              "trap": "\"Halb elf\" is 10.30. That is too late on weekdays but fine on Sunday, so check the right line."
+            }
+          ]
+        }
+      ]
+    },
+    "schreiben": {
+      "parts": [
+        {
+          "id": "s1",
+          "type": "form",
+          "instructions": "In dem Formular fehlen fünf Informationen. Helfen Sie Ihrer Freundin und ergänzen Sie das Formular.",
+          "texts": [
+            {
+              "id": "s1-t1",
+              "title": "Ihre Freundin",
+              "body": "Ihre Freundin, Lucía Moreno, kommt aus Spanien. Seit zwei Monaten wohnt sie in Bremen, in der Gartenstraße 15. Sie arbeitet als Köchin in einem Restaurant.\nSie möchte im Sportverein schwimmen. Von Montag bis Donnerstag arbeitet sie am Abend, aber am Freitagabend hat sie frei. Sie möchte jeden Monat bezahlen."
+            }
+          ],
+          "form": {
+            "title": "Sportverein Bremen-Süd: Anmeldung",
+            "rows": [
+              { "label": "Familienname, Vorname", "value": "Moreno, Lucía" },
+              { "label": "Straße, Hausnummer", "value": "Gartenstraße 15" },
+              { "itemId": "s1-1" },
+              { "itemId": "s1-2" },
+              { "itemId": "s1-3" },
+              { "label": "Kurszeiten", "value": "Mittwoch und Freitag, 19–20 Uhr" },
+              { "itemId": "s1-4" },
+              { "itemId": "s1-5" },
+              { "label": "Unterschrift", "value": "Lucía Moreno" }
+            ]
+          },
+          "items": [
+            {
+              "id": "s1-1",
+              "textId": "s1-t1",
+              "prompt": "Wohnort",
+              "answer": ["Bremen"],
+              "evidence": "Seit zwei Monaten wohnt sie in Bremen",
+              "trap": "\"Wohnort\" is the town where she lives now, not the country she comes from."
+            },
+            {
+              "id": "s1-2",
+              "textId": "s1-t1",
+              "prompt": "Beruf",
+              "answer": ["Köchin"],
+              "evidence": "Sie arbeitet als Köchin in einem Restaurant.",
+              "trap": "Write the job, not the workplace. Lucía is a woman, so it is \"Köchin\", not \"Koch\"."
+            },
+            {
+              "id": "s1-3",
+              "textId": "s1-t1",
+              "prompt": "Sportart",
+              "answer": ["Schwimmen"],
+              "evidence": "Sie möchte im Sportverein schwimmen.",
+              "trap": "One word is enough. As the name of a sport it is a noun, so it has a capital letter: Schwimmen."
+            },
+            {
+              "id": "s1-4",
+              "textId": "s1-t1",
+              "prompt": "Kurstag",
+              "answer": ["Freitag", "Freitags", "Fr", "Fr.", "Freitagabend"],
+              "evidence": "Von Montag bis Donnerstag arbeitet sie am Abend, aber am Freitagabend hat sie frei.",
+              "trap": "The form offers Wednesday and Friday evening. She works on Wednesday evening, so only Friday is possible."
+            },
+            {
+              "id": "s1-5",
+              "textId": "s1-t1",
+              "prompt": "Zahlung",
+              "options": [
+                { "id": "a", "text": "monatlich" },
+                { "id": "b", "text": "einmal im Jahr" }
+              ],
+              "answer": "a",
+              "evidence": "Sie möchte jeden Monat bezahlen.",
+              "trap": "The form uses a different word: \"monatlich\" means \"jeden Monat\"."
+            }
+          ]
+        },
+        {
+          "id": "s2",
+          "type": "writing",
+          "instructions": "Schreiben Sie zu jedem Punkt ein bis zwei Sätze (circa 30 Wörter). Vergessen Sie Anrede und Gruß nicht.",
+          "prompt": "Sie können am Montag nicht zum Deutschkurs kommen. Schreiben Sie eine E-Mail an Ihre Lehrerin, Frau Schubert.",
+          "points": [
+            "Warum schreiben Sie?",
+            "Fragen Sie: Hausaufgaben?",
+            "Bitten Sie: ein Gespräch am Mittwoch."
+          ],
+          "sample": "Liebe Frau Schubert,\n\nam Montag kann ich leider nicht zum Deutschkurs kommen. Ich habe einen Termin beim Arzt. Welche Hausaufgaben soll ich machen? Können wir bitte am Mittwoch kurz sprechen?\n\nViele Grüße\nAna Costa"
+        }
+      ]
+    },
+    "sprechen": {
+      "parts": [
+        {
+          "id": "p1",
+          "type": "speaking",
+          "instructions": "Teil 1: Sich vorstellen.",
+          "prompt": "Stellen Sie sich vor. Sagen Sie etwas zu jedem Wort.",
+          "points": ["Name", "Alter", "Land", "Wohnort", "Sprachen", "Beruf", "Hobby"],
+          "followUps": [
+            "Buchstabieren Sie bitte Ihren Familiennamen.",
+            "Wie ist Ihre Postleitzahl?"
+          ],
+          "phrases": [
+            "Mein Name ist ...",
+            "Ich bin ... Jahre alt.",
+            "Ich komme aus ... und wohne jetzt in ...",
+            "Ich spreche ... und ein bisschen Deutsch.",
+            "Ich arbeite als ... / Ich bin Student/Studentin.",
+            "In meiner Freizeit ... ich gern."
+          ]
+        },
+        {
+          "id": "p2",
+          "type": "speaking",
+          "instructions": "Teil 2: Um Informationen bitten und Informationen geben.",
+          "prompt": "Nehmen Sie zu jedem Thema eine Karte. Stellen Sie mit dem Wort eine Frage. Antworten Sie dann auf eine Frage.",
+          "points": [
+            "Stellen Sie eine Frage zum Thema.",
+            "Antworten Sie in einem ganzen Satz."
+          ],
+          "topics": [
+            {
+              "title": "Wohnen",
+              "cards": [
+                { "id": "p2-w1", "text": "Zimmer", "question": "Wie viele Zimmer hat Ihre Wohnung?", "reply": "Meine Wohnung hat zwei Zimmer." },
+                { "id": "p2-w2", "text": "Küche", "question": "Ist Ihre Küche groß?", "reply": "Nein, meine Küche ist klein, aber schön." },
+                { "id": "p2-w3", "text": "Nachbarn", "question": "Sind Ihre Nachbarn nett?", "reply": "Ja, meine Nachbarn sind sehr nett." },
+                { "id": "p2-w4", "text": "Garten", "question": "Haben Sie einen Garten?", "reply": "Nein, ich habe leider keinen Garten." },
+                { "id": "p2-w5", "text": "Straße", "question": "In welcher Straße wohnen Sie?", "reply": "Ich wohne in der Schillerstraße." },
+                { "id": "p2-w6", "text": "Miete", "question": "Wie hoch ist Ihre Miete?", "reply": "Ich bezahle 500 Euro im Monat." }
+              ]
+            },
+            {
+              "title": "Freizeit",
+              "cards": [
+                { "id": "p2-f1", "text": "Musik", "question": "Welche Musik hören Sie gern?", "reply": "Ich höre gern Popmusik." },
+                { "id": "p2-f2", "text": "Sport", "question": "Machen Sie gern Sport?", "reply": "Ja, ich spiele jeden Samstag Fußball." },
+                { "id": "p2-f3", "text": "Kino", "question": "Wann gehen Sie ins Kino?", "reply": "Ich gehe oft am Freitagabend ins Kino." },
+                { "id": "p2-f4", "text": "Freunde", "question": "Was machen Sie mit Ihren Freunden?", "reply": "Wir kochen oft zusammen." },
+                { "id": "p2-f5", "text": "Abend", "question": "Was machen Sie heute Abend?", "reply": "Heute Abend lerne ich Deutsch." },
+                { "id": "p2-f6", "text": "Reisen", "question": "Wohin reisen Sie gern?", "reply": "Ich reise gern nach Österreich." }
+              ]
+            }
+          ],
+          "phrases": [
+            "Haben Sie ...?",
+            "Wo / Wann / Was / Wie ...?",
+            "Und Sie? Was machen Sie ...?",
+            "Ja, sehr gern. / Nein, nicht so gern.",
+            "Entschuldigung, können Sie das bitte wiederholen?"
+          ]
+        },
+        {
+          "id": "p3",
+          "type": "speaking",
+          "instructions": "Teil 3: Bitten formulieren und darauf reagieren.",
+          "prompt": "Nehmen Sie eine Karte. Formulieren Sie zu dem Bild eine Bitte. Reagieren Sie dann auf eine andere Bitte.",
+          "points": [
+            "Formulieren Sie eine höfliche Bitte.",
+            "Reagieren Sie auf die Bitte."
+          ],
+          "cards": [
+            { "id": "p3-1", "icon": "🪟", "alt": "Fenster", "question": "Können Sie bitte das Fenster öffnen?", "reply": "Ja, natürlich." },
+            { "id": "p3-2", "icon": "🚪", "alt": "Tür", "question": "Machen Sie bitte die Tür zu.", "reply": "Ja, gern." },
+            { "id": "p3-3", "icon": "🔑", "alt": "Schlüssel", "question": "Können Sie mir bitte den Schlüssel geben?", "reply": "Ja, hier bitte." },
+            { "id": "p3-4", "icon": "☕", "alt": "Kaffee", "question": "Ich möchte bitte einen Kaffee.", "reply": "Gern. Mit Milch und Zucker?" },
+            { "id": "p3-5", "icon": "📞", "alt": "Telefon", "question": "Kann ich bitte kurz telefonieren?", "reply": "Ja, kein Problem." },
+            { "id": "p3-6", "icon": "☂️", "alt": "Regenschirm", "question": "Es regnet. Können Sie mir bitte Ihren Regenschirm geben?", "reply": "Tut mir leid, ich brauche ihn selbst." },
+            { "id": "p3-7", "icon": "💡", "alt": "Lampe", "question": "Können Sie bitte das Licht anmachen?", "reply": "Ja, sofort." },
+            { "id": "p3-8", "icon": "📷", "alt": "Kamera", "question": "Können Sie bitte ein Foto von uns machen?", "reply": "Ja, gern." },
+            { "id": "p3-9", "icon": "🧳", "alt": "Koffer", "question": "Können Sie mir bitte mit dem Koffer helfen?", "reply": "Ja, natürlich. Wohin möchten Sie?" },
+            { "id": "p3-10", "icon": "🧂", "alt": "Salz", "question": "Geben Sie mir bitte das Salz?", "reply": "Ja, hier bitte." },
+            { "id": "p3-11", "icon": "🚕", "alt": "Taxi", "question": "Rufen Sie mir bitte ein Taxi?", "reply": "Ja, einen Moment, bitte." },
+            { "id": "p3-12", "icon": "💻", "alt": "Computer", "question": "Mein Computer ist kaputt. Können Sie mir bitte helfen?", "reply": "Tut mir leid, ich habe jetzt keine Zeit." }
+          ],
+          "phrases": [
+            "Können Sie bitte ...?",
+            "Geben Sie mir bitte ...",
+            "Kann ich bitte ...?",
+            "Ja, natürlich. / Ja, gern.",
+            "Tut mir leid, das geht leider nicht."
+          ]
+        }
+      ]
+    }
+  }
+}

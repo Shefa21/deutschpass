@@ -177,6 +177,7 @@ export function validateExam(test, specs, fileName) {
         if (!lines.length || lines.some(l => !filled(l?.speaker) || !filled(l?.text))) {
           err(`${at} text ${t?.id}`, 'needs "lines", each with "speaker" and "text"');
         }
+        if (lines.some(l => !['f', 'm'].includes(l?.voice))) err(`${at} text ${t?.id}`, 'every line needs "voice": "f" or "m"');
         body = lines.map(l => l?.text ?? '').join('\n');
       } else if (!filled(body)) err(`${at} text ${t?.id}`, '"body" is missing');
       texts.set(t?.id, squash(body ?? ''));
@@ -203,6 +204,17 @@ export function validateExam(test, specs, fileName) {
       checkAnswer(item, part, rule, options, used, ia);
       checkFeedback(item, m, texts, ia);
     }
+    if (part.type === 'form') checkForm(part, items, at);
+  }
+
+  // The form shows filled-in rows and gaps together; every gap must appear once.
+  function checkForm(part, items, at) {
+    const rows = list(part.form?.rows);
+    if (!filled(part.form?.title) || !rows.length) return err(at, '"form" needs a "title" and "rows"');
+    if (rows.some(r => !filled(r?.itemId) && !(filled(r?.label) && filled(r?.value)))) err(at, 'every form row needs "itemId", or "label" and "value"');
+    const gaps = rows.map(r => r?.itemId).filter(filled).sort().join(', ');
+    const want = items.map(i => i?.id).sort().join(', ');
+    if (gaps !== want) err(at, `form gaps [${gaps}] do not match the items [${want}]`);
   }
 
   function checkOptions(opts, at, count) {
@@ -252,7 +264,11 @@ export function validateExam(test, specs, fileName) {
     if (item.textId !== undefined && !texts.has(item.textId)) err(at, `textId "${item.textId}" does not exist in this part`);
     if (required && !quotes.length) err(at, '"evidence" is missing');
     if (required && !filled(item.trap)) err(at, '"trap" is missing');
-    const pool = texts.has(item.textId) ? [texts.get(item.textId)] : [...texts.values()];
+    // When each option has its own text (two websites), the evidence must come from the correct one.
+    const linked = list(item.options).filter(o => o?.textId !== undefined);
+    for (const o of linked) if (!texts.has(o.textId)) err(at, `option ${o.id}: textId "${o.textId}" does not exist in this part`);
+    const source = item.textId ?? linked.find(o => o.id === item.answer)?.textId;
+    const pool = texts.has(source) ? [texts.get(source)] : [...texts.values()];
     for (const q of quotes) {
       if (!filled(q)) err(at, 'evidence is empty');
       else if (!pool.some(t => t.includes(squash(q)))) err(at, `evidence is not word for word in the text: "${q}"`);
@@ -272,6 +288,14 @@ export function validateExam(test, specs, fileName) {
     if (!list(part.points).length || !part.points.every(filled)) err(at, '"points" must list what to cover');
     if (part.type === 'writing' && !filled(part.sample)) err(at, '"sample" answer is missing');
     if (part.type === 'speaking' && (!list(part.phrases).length || !part.phrases.every(filled))) err(at, '"phrases" is missing');
+    const topics = list(part.topics);
+    if (topics.some(t => !filled(t?.title) || !list(t?.cards).length)) err(at, 'every topic needs a "title" and "cards"');
+    for (const c of [...topics.flatMap(t => list(t?.cards)), ...list(part.cards)]) {
+      const ca = `${at} card ${c?.id ?? '?'}`;
+      claim(c?.id, ca);
+      if (!filled(c?.text) && !(filled(c?.icon) && filled(c?.alt))) err(ca, 'needs "text", or "icon" and "alt"');
+      if (!filled(c?.question) || !filled(c?.reply)) err(ca, 'needs a sample "question" and "reply"');
+    }
   }
 }
 
