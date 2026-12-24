@@ -498,16 +498,26 @@ it('every model test instruction has English help', () => {
   }
 });
 
-// ---- the A1, A2 and B1 word lists ----
+// ---- the word lists ----
 const a1 = JSON.parse(read('src/data/words/a1.json'));
 const a2 = JSON.parse(read('src/data/words/a2.json'));
 const b1 = JSON.parse(read('src/data/words/b1.json'));
-const every = [...a1.words, ...a2.words, ...b1.words];
+const b2 = JSON.parse(read('src/data/words/b2.json'));
+const every = [...a1.words, ...a2.words, ...b1.words, ...b2.words];
+// B2 words of earlier versions: their progress keys must stay.
+const OLD_B2 = [
+  'Auseinandersetzung', 'Wahrnehmung', 'Zusammenhalt', 'Nachhaltigkeit', 'Erkenntnis', 'Vermutung', 'Widerspruch',
+  'Einschränkung', 'Ausmaß', 'Aufwand', 'Ertrag', 'Belastung', 'Zunahme', 'Rückgang', 'Maßnahme', 'Ansatz', 'Vielfalt',
+  'Verzicht', 'Vorurteil', 'Anforderung', 'Zuständigkeit', 'Verlauf', 'Bereitschaft', 'voraussetzen', 'einräumen',
+  'bezweifeln', 'nachvollziehen', 'beitragen', 'scheitern', 'bewältigen', 'veranlassen', 'gewährleisten', 'in Kauf nehmen',
+  'sich durchsetzen', 'nachvollziehbar', 'maßgeblich', 'erheblich', 'geringfügig', 'unzureichend', 'umstritten', 'voreilig',
+  'aufwendig', 'vorausgesetzt', 'hingegen', 'ohnehin', 'keineswegs'
+];
 const key = v => v.id ?? v.w;
 const list = (words, bad) => assert.deepEqual(words.filter(bad).map(key), []);
 const filled = v => typeof v === 'string' && v.trim() !== '';
 
-for (const { level, words } of [a1, a2, b1]) {
+for (const { level, words } of [a1, a2, b1, b2]) {
   const ofPos = pos => words.filter(v => v.pos === pos);
 
   it(`${level} words: every entry has a meaning, an example, a known topic and type`, () => {
@@ -515,7 +525,8 @@ for (const { level, words } of [a1, a2, b1]) {
     list(words, v => !filled(v.w) || !filled(v.en) || !filled(v.ex) || !filled(v.exEn) || v.l !== level);
     list(words, v => !topics.has(v.t) || !['noun', 'verb', 'adjective', 'other'].includes(v.pos));
     list(words, v => window.GG.Words.kind(v) !== v.pos);
-    for (const t of topics) assert.ok(words.some(v => v.t === t), `empty topic ${t}`);
+    // The B2 list has no words for food, for example.
+    if (level !== 'B2') for (const t of topics) assert.ok(words.some(v => v.t === t), `empty topic ${t}`);
   });
 
   it(`${level} nouns: article, plural (or a reason for none), genitive, rule and trick`, () => {
@@ -541,18 +552,18 @@ for (const { level, words } of [a1, a2, b1]) {
   });
 }
 
-it('A1, A2 and B1 verbs agree with the conjugation tables', () => {
+it('the verbs of all levels agree with the conjugation tables', () => {
   vm.runInContext('window.GG.data = {}; var GG = window.GG;' + read('data/verben.js'), sandbox);
   for (const t of window.GG.data.verben) {
     const v = every.find(x => x.pos === 'verb' && x.w === t.inf);
     if (!v) continue;
-    assert.equal(v.forms.perf, `${t.aux === 'sein' ? 'ist' : 'hat'} ${t.pp}`, v.w);
+    assert.equal(v.forms.perf.replace(' sich ', ' '), `${t.aux === 'sein' ? 'ist' : 'hat'} ${t.pp}`, v.w);
     assert.equal(v.forms.er, t.pres[2], v.w);
     if (t.prat) assert.equal(v.forms.praet, t.prat[2], v.w);
   }
 });
 
-it('A1, A2 and B1 words: no duplicate keys, meanings or examples, also across the lists', () => {
+it('words of all levels: no duplicate keys, meanings or examples, also across the lists', () => {
   const none = (name, of) => {
     const seen = new Set();
     list(every, v => seen.size === seen.add(of(v)).size);
@@ -564,9 +575,8 @@ it('A1, A2 and B1 words: no duplicate keys, meanings or examples, also across th
 
 it('the word lists replace the same word at other levels and keep progress keys', () => {
   vm.runInContext(read('data/vokabeln.js'), sandbox);
-  const rest = window.GG.data.vokabeln;
-  assert.ok(rest.every(v => v.l === 'B2'));
-  const all = window.GG.Words.merge(rest, every);
+  const rest = [{ w: 'Neuwort', a: 'das', p: 'n', l: 'B2' }];
+  const all = window.GG.Words.merge([...rest, { ...a1.words[0], l: 'B2' }], every);
   assert.equal(all.length, rest.length + every.length, 'a word is at two levels');
   list([...rest], v => every.some(x => key(x) === key(v)));
   // Keys saved by earlier versions.
@@ -575,6 +585,7 @@ it('the word lists replace the same word at other levels and keep progress keys'
     'entscheiden', 'funktionieren', 'gemütlich', 'ähnlich', 'trotzdem', 'ungefähr', 'sich beschweren', 'kostenlos']) assert.ok(a2.words.some(v => key(v) === w), w);
   for (const w of ['Voraussetzung', 'Verantwortung', 'Ausbildungsstelle', 'Arbeitgeber', 'Vertrauen', 'sich gewöhnen', 'sich verhalten', 'berücksichtigen',
     'zusammenfassen', 'zuverlässig', 'umweltfreundlich', 'allerdings', 'jedenfalls', 'Auswahl', 'Gewohnheit', 'hinweisen']) assert.ok(b1.words.some(v => key(v) === w), w);
+  for (const w of OLD_B2) assert.ok(b2.words.some(v => key(v) === w), w);
 });
 
 it('vocabulary stays at the chosen level, even when a list did not load', () => {
@@ -585,7 +596,9 @@ it('vocabulary stays at the chosen level, even when a list did not load', () => 
   assert.equal(window.GG.levelWords().length, a1.words.length);
   setLevels(['B1']);
   assert.equal(window.GG.levelWords().length, b1.words.length);
-  setLevels(['A1', 'A2', 'B1']);
+  setLevels(['B2']);
+  assert.equal(window.GG.levelWords().length, b2.words.length);
+  setLevels(['A1', 'A2', 'B1', 'B2']);
   assert.equal(window.GG.levelWords().length, every.length);
   window.GG.data.vokabeln = rest;
   setLevels(['A1']);
@@ -850,14 +863,13 @@ it('the browser bar colour matches the page background in both themes', () => {
 it('the overview counts words, mocks, topics and phrases from the data itself', () => {
   const GG = window.GG, before = GG.data.vokabeln, guide = GG.guide;
   vm.runInContext(read('data/vokabeln.js'), sandbox);
-  const lists = ['a1', 'a2', 'b1'].map(l => JSON.parse(read(`src/data/words/${l}.json`)).words);
+  const lists = ['a1', 'a2', 'b1', 'b2'].map(l => JSON.parse(read(`src/data/words/${l}.json`)).words);
   GG.data.vokabeln = GG.Words.merge(GG.data.vokabeln, lists.flat());
   const lib = { specs, tests: JSON.parse(read('src/data/exams/index.json')).tests.map(f => JSON.parse(read('src/data/exams/' + f))) };
   try {
     const f = GG.Overview.facts(lib);
     const count = Object.fromEntries(f.levels.map(l => [l.level, l.count]));
-    assert.deepEqual([count.A1, count.A2, count.B1], lists.map(l => l.length));
-    assert.ok(count.B2 > 0);
+    assert.deepEqual([count.A1, count.A2, count.B1, count.B2], lists.map(l => l.length));
     assert.equal(f.total, count.A1 + count.A2 + count.B1 + count.B2, 'the levels add up to the total');
     assert.deepEqual(f.mocks.map(m => [m.name, m.minutes, m.modules]).sort(), [['Goethe A1', 80, 4], ['ÖSD A1', 75, 4]]);
     assert.equal(f.grammar, guide.a1grammar.length);

@@ -1,4 +1,4 @@
-/* words.js - loads the A1, A2 and B1 word lists and puts them in front of the B2 words.
+/* words.js - loads the word lists, A1 to B2, and puts them in front of data/vokabeln.js.
    Everything else keeps reading GG.data.vokabeln. */
 (function (GG) {
   'use strict';
@@ -20,7 +20,7 @@
   }
 
   function load() {
-    return Promise.all(['a1', 'a2', 'b1'].map(function (level) {
+    return Promise.all(['a1', 'a2', 'b1', 'b2'].map(function (level) {
       return fetch('src/data/words/' + level + '.json').then(function (r) {
         if (!r.ok) throw new Error('words ' + level + ': HTTP ' + r.status);
         return r.json();

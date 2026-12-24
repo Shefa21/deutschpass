@@ -4,7 +4,7 @@
   'use strict';
   var el = GG.el;
 
-  /* For nouns without their own note (B2). */
+  /* For nouns without their own note, such as words added in data/vokabeln.js. */
   var ENDINGS = [
     [/(ung|heit|keit|schaft|tät)$/, 'die', 'are always die'], [/(ion|ik|ur|enz|anz|ei)$/, 'die', 'are nearly always die'],
     [/(chen|lein)$/, 'das', 'are always das'], [/(um|ment)$/, 'das', 'are nearly always das'],
