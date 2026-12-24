@@ -4,6 +4,7 @@
   "buildCommand": null,
   "installCommand": null,
   "outputDirectory": ".",
+  "functions": { "api/evaluate.js": { "maxDuration": 60 } },
   "headers": [
     {
       "source": "/(.*)",

@@ -1,10 +1,9 @@
 /* recorder.js - one microphone recording per speaking part. Recordings stay in
-   this tab's memory: never uploaded, gone after a reload. */
+   this tab's memory and are gone after a reload. */
 (function (GG) {
   'use strict';
 
   var clips = {};           // key -> object URL
-  var blobs = {};           // key -> Blob, for grading
   var active = null;        // { key, rec }
   var wanted = 0;           // bumped by stop(), so a late permission is dropped
   var listeners = {};
@@ -15,14 +14,16 @@
 
   function stop() {
     wanted++;
+    GG.Dictation.stop();
     if (!active) return;
     var rec = active.rec;
     active = null;
     if (rec.state !== 'inactive') rec.stop();
   }
 
-  /* done(true) once recording, done(false) if the microphone was refused. */
-  function start(key, done) {
+  /* done(true) once recording, done(false) if the microphone was refused.
+     hear(text): what is being said, where the browser can write it down meanwhile. */
+  function start(key, done, hear) {
     stop();
     var ticket = wanted;
     navigator.mediaDevices.getUserMedia({ audio: true }).then(function (stream) {
@@ -33,12 +34,12 @@
       rec.onstop = function () {
         release();
         if (clips[key]) URL.revokeObjectURL(clips[key]);
-        blobs[key] = new Blob(chunks, { type: rec.mimeType });
-        clips[key] = URL.createObjectURL(blobs[key]);
+        clips[key] = URL.createObjectURL(new Blob(chunks, { type: rec.mimeType }));
         if (listeners[key]) listeners[key](clips[key]);
       };
       rec.start();
       active = { key: key, rec: rec };
+      if (hear && GG.Dictation.withRecording()) GG.Dictation.start(hear);
       done(true);
     }).catch(function () { if (ticket === wanted) done(false); });
   }
@@ -53,13 +54,11 @@
     stop();
     Object.keys(clips).forEach(function (k) { URL.revokeObjectURL(clips[k]); });
     clips = {};
-    blobs = {};
     listeners = {};
   }
 
   GG.Recorder = {
     supported: supported, start: start, stop: stop, watch: watch, reset: reset,
-    blob: function (key) { return blobs[key] || null; },
     recording: function (key) { return !!active && active.key === key; }
   };
 })(window.GG);

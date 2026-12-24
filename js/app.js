@@ -172,7 +172,7 @@
       ' · ' + dueCount() + ' Karten fällig';
     box.appendChild(stats);
 
-    if (GG.AiUI) GG.AiUI.settings(box);
+    renderBackup(box);
     renderAccount(box, panel);
 
     var reset = el('button', 'btn ghost sm danger', 'Fortschritt löschen');
@@ -190,6 +190,60 @@
     });
     box.appendChild(reset);
     panel.appendChild(box);
+  }
+
+  /* Progress as a file: to keep, or to move to another browser. */
+  function renderBackup(box) {
+    box.appendChild(el('div', 'sep'));
+    box.appendChild(el('h3', '', 'Backup'));
+    var part = el('div', 'backup');
+    part.lang = 'en';
+    part.appendChild(el('div', 'muted sm', 'Save your progress as a file, or load it in another browser.'));
+    var note = el('div', 'muted sm');
+    note.setAttribute('role', 'status');
+    var row = el('div', 'row gap wrap');
+    var out = el('button', 'btn ghost sm', 'Export progress');
+    out.addEventListener('click', function () {
+      var data = GG.Backup.make(localStorage, Date.now());
+      var url = URL.createObjectURL(new Blob([JSON.stringify(data)], { type: 'application/json' }));
+      var a = el('a');
+      a.href = url;
+      a.download = 'deutschpass-backup-' + data.at.slice(0, 10) + '.json';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(function () { URL.revokeObjectURL(url); }, 10000);
+      note.textContent = 'Saved to your downloads.';
+    });
+    var file = el('input');
+    file.type = 'file';
+    file.accept = '.json,application/json';
+    file.hidden = true;
+    file.addEventListener('change', function () {
+      var chosen = file.files[0];
+      file.value = '';
+      if (!chosen) return;
+      chosen.text().then(function (text) {
+        var backup = GG.Backup.read(text);
+        var day = new Date(backup.at).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+        if (!confirm('Load the backup from ' + day + '?\n\nIt replaces the progress in this browser.')) return;
+        /* Leaving an exam or a sync under way saves what is in memory: do that first, and
+           leave nothing old in memory. */
+        go('exam');
+        GG.Backup.restore(localStorage, backup.data);
+        Store.progress = JSON.parse(backup.data['gg.progress.v1'] || '{}');
+        Store.stats = JSON.parse(backup.data['gg.stats.v2'] || '{"days":{},"best":{}}');
+        location.reload();
+      }).catch(function (e) { note.textContent = e.message; });
+    });
+    var load = el('button', 'btn ghost sm', 'Import progress');
+    load.addEventListener('click', function () { file.click(); });
+    row.appendChild(out);
+    row.appendChild(load);
+    part.appendChild(row);
+    part.appendChild(file);
+    part.appendChild(note);
+    box.appendChild(part);
   }
 
   /* Which German voice reads aloud. Everything here comes from the browser. */

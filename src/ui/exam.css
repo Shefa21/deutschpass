@@ -126,6 +126,20 @@ mark { background: var(--mark); color: inherit; border-radius: 3px; padding: 1px
 .ai-card del { color: var(--no); }
 .ai-card ins { color: var(--ok); text-decoration: none; }
 .ai-text { white-space: pre-wrap; }
+.ai-note:empty { display: none; }
+.ai-top { display: flex; align-items: center; gap: 16px; }
+.ai-score { flex: none; font-size: 32px; font-weight: 750; line-height: 1.1; color: var(--accent); font-variant-numeric: tabular-nums; }
+.ai-score span { font-size: 17px; font-weight: 600; color: var(--muted); }
+.ai-why { min-width: 0; }
+.ai-criteria { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.ai-criteria li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; padding: 9px 0; border-bottom: 1px solid var(--line); }
+.ai-criteria .muted { grid-column: 1 / -1; }
+.ai-points { font-weight: 700; font-variant-numeric: tabular-nums; }
+.ai-block { display: flex; flex-direction: column; gap: 8px; }
+.ai-fix { overflow-wrap: anywhere; }
+.ai-better, .ai-tip { background: var(--card); border: 1px solid var(--line); border-left: 4px solid var(--ok); border-radius: 10px; padding: 12px 14px; }
+.ai-tip { border-left-color: var(--accent); }
+.transcript textarea { width: 100%; resize: vertical; font-family: inherit; line-height: 1.55; }
 
 /* ---------- roadmap ----------------------------------------------------- */
 .table-wrap { overflow-x: auto; }

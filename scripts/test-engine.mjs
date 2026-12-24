@@ -15,7 +15,7 @@ const test = JSON.parse(read('src/data/exams/goethe-a1-01.json'));
 const window = { GG: {} };
 const sandbox = { window, localStorage: { getItem: () => null, setItem() {} } };
 vm.createContext(sandbox);
-for (const f of ['js/core.js', 'src/lib/words.js', 'src/ui/umlaut.js', 'src/ui/wordcard.js', 'src/engine/pacing.js', 'src/engine/session.js', 'src/engine/score.js', 'src/engine/diagnosis.js', 'src/engine/predict.js', 'src/ui/juice.js', 'src/ui/path.js', 'src/data/help.js', 'src/ui/help.js', 'src/lib/ai.js', 'src/lib/weather.js', 'src/data/guide.js', 'src/data/guide-a1.js', 'src/ui/phrases.js', 'src/ui/drawer.js', 'src/ui/overview.js', 'src/ui/herofx.js', 'src/lib/audio.js']) vm.runInContext(read(f), sandbox);
+for (const f of ['js/core.js', 'src/lib/words.js', 'src/ui/umlaut.js', 'src/ui/wordcard.js', 'src/engine/pacing.js', 'src/engine/session.js', 'src/engine/score.js', 'src/engine/diagnosis.js', 'src/engine/predict.js', 'src/ui/juice.js', 'src/ui/path.js', 'src/data/help.js', 'src/ui/help.js', 'src/lib/ai.js', 'src/lib/backup.js', 'src/lib/weather.js', 'src/data/guide.js', 'src/data/guide-a1.js', 'src/ui/phrases.js', 'src/ui/drawer.js', 'src/ui/overview.js', 'src/ui/herofx.js', 'src/lib/audio.js']) vm.runInContext(read(f), sandbox);
 const { Session: S, Pacing: P, Score: G } = window.GG;
 
 const oesd = JSON.parse(read('src/data/exams/oesd-a1-01.json'));
@@ -316,42 +316,53 @@ it('a fully rated mock can pass', () => {
 });
 
 const AI = window.GG.AI;
-const writingTask = () => ({
-  exam: 'Goethe A1', part: test.modules.schreiben.parts[1],
-  rubric: ctx.rubrics['goethe-a1-writing'], text: 'Liebe Frau Schubert'
+it('a grading request names the task, never a key, and fits the server limits', () => {
+  for (const t of [test, oesd]) {
+    const spec = S.resolveSpec(specs, `${t.body}-a1`);
+    for (const type of ['schreiben', 'sprechen']) {
+      const all = t.modules[type].parts.filter(p => p.type !== 'form');
+      for (const parts of spec.modules[type].moduleRubric ? [all] : all.map(p => [p])) {
+        const body = AI.request({ type, test: t, parts, texts: parts.map(() => 'Hallo') });
+        assert.deepEqual(Object.keys(body).sort(), ['exam', 'level', 'part', 'prompt', 'type', 'userText']);
+        assert.ok(body.prompt.length > 40 && body.prompt.length <= 6000, `${t.id} ${type}: ${body.prompt.length}`);
+        assert.ok(body.userText.includes('Hallo'));
+        assert.equal(AI.request({ type, test: t, parts, texts: parts.map(() => '') }).userText, '', 'nothing said is empty');
+      }
+    }
+  }
+});
+it('grading goes to our own function; only the plain local server borrows the live one', () => {
+  assert.equal(AI.address('deutschpass-red.vercel.app'), '/api/evaluate');
+  assert.equal(AI.address('localhost:8765'), 'https://deutschpass-red.vercel.app/api/evaluate');
+  assert.equal(AI.usable({ points: 5, max: 10, criteria: [] }), false, 'a result from an older version');
+  assert.equal(AI.usable({ score: 5, maxScore: 10, criteria: [] }), true);
+});
+it('no page file talks to Google\'s API or asks for a key', () => {
+  for (const f of ['src/lib/ai.js', 'src/ui/aiui.js', 'src/ui/tasks.js', 'src/ui/roadmap.js', 'src/ui/home.js', 'js/app.js', 'js/modes.js', 'index.html']) {
+    assert.ok(!/generativelanguage|x-goog-api-key|AIza|aistudio/i.test(read(f)), f);
+  }
 });
 
-it('the grading request is JSON-schema output, not stored, with no key inside', () => {
-  const body = AI.gradingRequest(writingTask());
-  assert.equal(body.store, false);
-  assert.equal(body.response_format.mime_type, 'application/json');
-  assert.ok(body.input[0].text.includes('Liebe Frau Schubert'));
-  assert.ok(body.input[0].text.includes('point1'));
-  assert.ok(!/key/i.test(Object.keys(body).join()));
+const box = (start = {}) => {
+  const m = new Map(Object.entries(start));
+  return { m, getItem: k => m.has(k) ? m.get(k) : null, setItem: (k, v) => m.set(k, v), removeItem: k => m.delete(k) };
+};
+it('a backup carries the progress over, but no login or device id', () => {
+  const B = window.GG.Backup;
+  const from = box({ 'gg.progress.v1': '{"v:Haus":{"due":1}}', 'gg.settings.v1': '{"levels":["A2"]}', 'gg.theme.v1': 'dark', 'gg.session': '{"access_token":"x"}', 'gg.device': 'd1' });
+  const text = JSON.stringify(B.make(from, 0));
+  assert.ok(!text.includes('access_token') && !text.includes('gg.device'));
+  const to = box({ 'gg.progress.v1': '{}', 'gg.drafts': '{"a":1}', 'gg.device': 'd2', 'gg.session': 's' });
+  B.restore(to, B.read(text).data);
+  assert.deepEqual([...to.m].sort(), [['gg.device', 'd2'], ['gg.progress.v1', '{"v:Haus":{"due":1}}'], ['gg.session', 's'], ['gg.settings.v1', '{"levels":["A2"]}'], ['gg.theme.v1', 'dark']]);
 });
-
-it('a recording is attached as inline audio', () => {
-  const part = test.modules.sprechen.parts[1];
-  const body = AI.gradingRequest({ exam: 'Goethe A1', part, rubric: ctx.rubrics['goethe-a1-speaking-23'] },
-    { data: 'QUJD', mime: 'audio/webm' });
-  assert.deepEqual({ ...body.input[1] }, { type: 'audio', data: 'QUJD', mime_type: 'audio/webm' });
-  assert.ok(body.response_format.schema.required.includes('pronunciation'));
-});
-
-it('a reply is read from the model_output step; points are snapped and added up', () => {
-  const answer = JSON.stringify({
-    criteria: [{ id: 'point1', points: 3 }, { id: 'point2', points: 1.4 }, { id: 'point3', points: 9 }, { id: 'form', points: 1 }]
-  });
-  const text = AI.replyText({ status: 'completed', steps: [{ type: 'thought' }, { type: 'model_output', content: [{ type: 'text', text: answer }] }] });
-  const card = AI.scorecard(text, ctx.rubrics['goethe-a1-writing']);
-  assert.equal(card.points, 8.5);
-  assert.throws(() => AI.scorecard('{"criteria":[]}', ctx.rubrics['goethe-a1-writing']));
-  assert.throws(() => AI.replyText({ status: 'failed' }));
-});
-
-it('key and quota errors get plain messages', () => {
-  assert.match(AI.errorMessage(400, [{ error: { message: 'API key not valid.' } }]), /rejected the key/);
-  assert.match(AI.errorMessage(429, {}), /limit/);
+it('a wrong, damaged or too large backup changes nothing', () => {
+  const B = window.GG.Backup, file = data => JSON.stringify({ app: 'deutschpass', v: 1, at: '', data });
+  for (const bad of ['nope', '{}', file({}), file({ 'gg.session': '{}' }), file({ 'gg.progress.v1': '{oops' }), file({ 'gg.settings.v1': '{}' })]) assert.throws(() => B.read(bad));
+  const full = box({ 'gg.progress.v1': '{"old":1}' }), set = full.setItem;
+  full.setItem = (k, v) => { if (v.includes('new')) throw new Error('quota'); set(k, v); };
+  assert.throws(() => B.restore(full, { 'gg.progress.v1': '{"new":1}' }), /space/);
+  assert.equal(full.getItem('gg.progress.v1'), '{"old":1}');
 });
 
 it('weather codes map to the four looks', () => {
@@ -389,14 +400,6 @@ it('the offline plan puts the weakest module first and stays within 20-45 minute
   for (const d of plan.days) assert.ok(d.minutes >= 20 && d.minutes <= 45, `day ${d.day}: ${d.minutes}`);
   assert.ok(plan.speed[0].startsWith('Hören Teil 1'));
   assert.ok(plan.milestones.some(m => m.includes('27 days left')));
-});
-
-it('a Gemini plan is cleaned: unknown actions dropped, empty plans refused', () => {
-  const plan = Dx.parsePlan(JSON.stringify({ days: [{ tasks: [{ text: 'x', minutes: 500, action: 'delete' }] }] }));
-  assert.equal(plan.days[0].tasks[0].action, null);
-  assert.equal(plan.days[0].tasks[0].minutes, 45);
-  assert.throws(() => Dx.parsePlan('{"days":[]}'));
-  assert.throws(() => Dx.parsePlan('nope'));
 });
 
 it('the drawer is locked during a timed mock and open everywhere else', () => {
@@ -725,15 +728,11 @@ it('ÖSD regional words are explained in reading and in listening', () => {
   assert.ok(notes('lesen').concat(notes('hoeren')).every(r => r.en));
 });
 
-it('the speaking sheet is graded in one request, with three recordings', () => {
-  const o = { exam: 'ÖSD', parts: oesd.modules.sprechen.parts, part: oesd.modules.sprechen.parts[0], rubric: specs.rubrics['oesd-a1-speaking'] };
-  const body = AI.gradingRequest(o, [1, 2, 3].map(n => ({ data: 'x' + n, mime: 'audio/webm' })));
-  assert.equal(body.input.filter(x => x.type === 'audio').length, 3);
-  assert.ok(/TASK 3/.test(body.input[0].text));
-  const w = specs.rubrics['oesd-a1-writing'];
-  const reply = task => JSON.stringify({ criteria: w.criteria.map(c => ({ id: c.id, points: c.id === 'task' ? task : c.steps[0] })) });
-  assert.equal(AI.scorecard(reply(0), w, wordsOf(22)).points, 9);
-  assert.equal(AI.scorecard(reply(-99), w, wordsOf(30)).points, 0);
+it('the speaking sheet is graded in one request, with what was said in each task', () => {
+  const body = AI.request({ type: 'sprechen', test: oesd, parts: oesd.modules.sprechen.parts, texts: ['Ich heiße Ana.', '', 'Gern.'] });
+  assert.equal(body.part, '');
+  assert.ok(/Task 3:/.test(body.prompt));
+  assert.equal(body.userText, 'Task 1:\nIch heiße Ana.\n\nTask 2:\n(nothing said)\n\nTask 3:\nGern.');
 });
 
 it('a finished ÖSD mock gives a diagnosis without broken numbers', () => {

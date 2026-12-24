@@ -393,8 +393,8 @@
       side.appendChild(retryPanel());
       top.appendChild(side);
       root.appendChild(top);
-      var fine = el('p', 'fineprint', 'Privacy: your progress is saved in this browser, and in your account if you sign in. An optional Gemini API key stays in this ' +
-        'browser\'s localStorage and is sent only to Google, when you ask for AI feedback. DeutschPass is an independent practice ' +
+      var fine = el('p', 'fineprint', 'Privacy: your progress is saved in this browser, and in your account if you sign in. When you press "Evaluate with AI", ' +
+        'that task and your text go to Google Gemini. DeutschPass is an independent practice ' +
         'tool, not affiliated with the Goethe-Institut or ÖSD; predicted scores are estimates.');
       fine.lang = 'en';
       root.appendChild(fine);

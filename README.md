@@ -26,6 +26,9 @@ word or test shows up there by itself.
   cards, microphone recording, and self-assessment against the rubric.
 - **Mark it later:** the **Last mock** card on the home page reopens your newest full mock, to rate
   Schreiben and Sprechen or look at the answers again. Recordings are gone after a reload.
+- **Evaluate with AI:** a score by the official criteria, corrections, a better answer and one tip for
+  Schreiben and Sprechen, in the drills and after an exam. Learners need no key. It is locked while a
+  mock's clock runs.
 - **Diagnosis and study roadmap** after a timed full mock: score, pacing per part, weak areas, and a
   daily plan with tasks you can tick off.
 - **Grammar & Strategy drawer:** exam tips, grammar and useful phrases (Redemittel). A1 grammar is
@@ -157,10 +160,14 @@ confirmation emails will link to the old one. GitHub Pages works too: **Settings
 
 ## Tests
 
-Both need [Node.js](https://nodejs.org) and no packages:
+They need [Node.js](https://nodejs.org) and no packages:
 
 ```bash
 node scripts/test-engine.mjs
+```
+
+```bash
+node scripts/test-api.mjs
 ```
 
 ```bash
@@ -174,22 +181,38 @@ node scripts/validate-exams.mjs
 | Hören audio | Speech synthesis with a German voice | Practice cannot play the text |
 | Speaking recording | Microphone permission | Mark the part done without a recording |
 | Live weather on the home page | Location already allowed for the site | The season's look. The app never asks |
-| AI grading and plans | Your own Gemini API key | Self-assessment and a rule-based plan |
+| Speech to text (Sprechen) | Chrome or Edge | Type what you said |
+| AI grading | The site's grading function, see below | Self-assessment |
 
 ⚙ → **Deutsche Stimme** lists the German voices your browser has, natural ones first, or explains how to get
 one. On Windows, add one under *Settings → Time & language → Speech*. Edge has natural ones built in. Recordings
 stay in the open tab and are gone after a reload.
 
-## Privacy and the optional Gemini key
+## AI grading
 
-Add a key under ⚙ (get one at <https://aistudio.google.com/apikey>). It is stored only in this
-browser's `localStorage`, is sent only to Google, and is not part of account sync.
+[`api/evaluate.js`](api/evaluate.js) runs on Vercel and asks Google Gemini. To switch it on:
 
-- Nothing goes to Google until you press a button: your text or recording when you ask for grading,
-  the question and passage for "explain further", your scores, timings and exam date for a plan.
-- On the free tier Google may use what you send to improve its products, and people may review it.
-- Google's terms require users to be 18 or over, and paid access for apps offered to users in the
-  EEA, UK or Switzerland. Check the current terms before you share the app.
+1. Create a free key at <https://aistudio.google.com/apikey>.
+2. In Vercel, open the project → **Settings → Environment Variables**. Add `GEMINI_API_KEY` with the key as
+   its value. Never put the key into a file of this project.
+3. **Deployments → ⋯ → Redeploy**, because a new variable only counts from the next deployment.
+
+Until then the button answers that AI grading is not switched on yet. All visitors share the free limit of
+that one key. A copy of the app at another address works by itself; for a plain local server on port 8765,
+the app uses the live function.
+
+Goethe and ÖSD A1 and A2 use the points tables in `specs.json`. B1 and B2 have no confirmed table there, so
+they get practice points: four criteria, 0 to 5 each. Pronunciation is never rated, because only text is sent.
+
+> **Before you share it:** [Google's terms](https://ai.google.dev/gemini-api/terms) require users to be 18 or over,
+> and allow only a paid key for apps offered to people in the EEA, the UK or Switzerland.
+
+## Privacy
+
+- Nothing goes to Google until you press **Evaluate with AI**: then the task and your text do, through the
+  site's own function, which stores neither. Recordings never leave the tab.
+- On the free tier Google may use what is sent to improve its products, and people may review it.
+- Speech to text is done by the browser. Chrome and Edge use a Google or Microsoft service for it.
 - With live weather, your position (rounded to about 1 km) is sent to
   [Open-Meteo](https://open-meteo.com).
 
@@ -342,7 +365,8 @@ is what removes the whole class of "which device's XP is right?" conflicts. One 
 of upgrading: your XP number is recomputed from your day records, so it may shift slightly
 the first time you open this version.
 
-Exam sittings, mistakes, diagnoses, plans and the Gemini key stay on the device; they are not synced.
+Exam sittings, mistakes, diagnoses and plans stay on the device; they are not synced. **⚙ → Backup** saves
+everything as one file and loads it in another browser.
 
 Syncing happens on sign-in, four seconds after your last answer, and when you close the tab.
 "Fortschritt löschen" while signed in overwrites the server too, rather than merging — you

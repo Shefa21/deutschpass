@@ -185,7 +185,7 @@
     });
   }
 
-  /* ---------- for Gemini, or for pasting into any assistant --------------- */
+  /* ---------- for pasting into any AI chat -------------------------------- */
   function report(p, targetDate, now) {
     var left = daysUntil(targetDate, now);
     return ['Exam: ' + (p.body === 'oesd' ? 'ÖSD' : 'Goethe') + ' ' + p.level,
@@ -205,27 +205,8 @@
     ].join('\n\n');
   }
 
-  function planSchema() {
-    var str = { type: 'string' };
-    var strings = { type: 'array', items: str };
-    function object(props) { return { type: 'object', properties: props, required: Object.keys(props) }; }
-    return object({
-      summary: str,
-      priorities: { type: 'array', items: object({ module: str, reason: str }) },
-      speed: strings, targets: strings, milestones: strings,
-      days: { type: 'array', items: object({ tasks: { type: 'array', items: object({ text: str, minutes: { type: 'integer' }, action: str }) } }) }
-    });
-  }
-
-  function parsePlan(text) {
-    var plan;
-    try { plan = JSON.parse(text.replace(/^\s*```(?:json)?|```\s*$/g, '')); }
-    catch (e) { throw new Error('Gemini\'s plan could not be read.'); }
-    return normalise(plan);
-  }
-
   GG.Diagnosis = {
     NAMES: NAMES, PACE: PACE, clock: clock, profile: profile, rulePlan: rulePlan,
-    report: report, planPrompt: planPrompt, planSchema: planSchema, parsePlan: parsePlan, daysUntil: daysUntil
+    report: report, planPrompt: planPrompt, daysUntil: daysUntil
   };
 })(window.GG);

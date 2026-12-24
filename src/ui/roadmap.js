@@ -84,7 +84,6 @@
 
   function show(root, on) {
     var p = GG.ExamStore.diagnosis();
-    var message = '', busy = false;
 
     function open(action) {
       if (action === 'retry') return on.retry();
@@ -98,24 +97,8 @@
     }
 
     function generate(target) {
-      var now = Date.now();
-      var opts = { now: now, targetDate: target, mistakes: GG.ExamStore.mistakes().length };
-      function offline(note) {
-        keep(GG.Diagnosis.rulePlan(p, opts), 'rules', target);
-        message = note;
-        busy = false;
-        if (root.contains(holder)) draw();
-      }
-      if (!GG.AI.getKey()) return offline('No Gemini key saved, so this plan comes from fixed rules.');
-      busy = true;
-      message = 'Gemini is writing your plan … this can take a minute.';
+      keep(GG.Diagnosis.rulePlan(p, { now: Date.now(), targetDate: target, mistakes: GG.ExamStore.mistakes().length }), 'rules', target);
       draw();
-      GG.AI.ask(GG.Diagnosis.planPrompt(p, target, now), GG.Diagnosis.planSchema()).then(function (text) {
-        keep(GG.Diagnosis.parsePlan(text), 'gemini', target);
-        message = '';
-        busy = false;
-        if (root.contains(holder)) draw();
-      }).catch(function (e) { offline(e.message + ' Showing the rule-based plan instead.'); });
     }
 
     function planCards(saved) {
@@ -188,8 +171,7 @@
         if (saved && Object.keys(saved.done).length && !confirm('The ticks in your current plan will be lost. Continue?')) return;
         generate(date.value);
       });
-      go.disabled = busy;
-      var note = el('div', 'muted sm', message);
+      var note = el('div', 'muted sm');
       note.setAttribute('role', 'status');
       row.appendChild(go);
       row.appendChild(button('Copy Diagnostic Report for AI', 'btn ghost', function () {
@@ -206,7 +188,7 @@
         navigator.clipboard.writeText(text).then(function () { note.textContent = 'Copied. Paste it into any AI assistant.'; }, byHand);
       }));
       make.appendChild(row);
-      make.appendChild(el('div', 'muted xs', 'With a Gemini key saved, your scores and timings (no texts, no recordings) are sent to Google when you press Generate.'));
+      make.appendChild(el('div', 'muted xs', 'The plan is made on this device from your scores and timings. For a more personal one, copy the report into any AI chat.'));
       make.appendChild(note);
       holder.appendChild(make);
       if (saved) planCards(saved);

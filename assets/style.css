@@ -121,6 +121,7 @@ html, body {
   color: var(--muted);
 }
 .settings-box h3:first-child { margin-top: 0; }
+.backup { display: flex; flex-direction: column; gap: 10px; margin-bottom: 12px; }
 
 /* ---------- nav --------------------------------------------------------- */
 /* Drill pages: same outer width as the home page, content as wide as the exam. */

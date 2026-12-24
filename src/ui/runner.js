@@ -19,6 +19,8 @@
   function names(modules) { return modules.map(function (m) { return GG.ExamNames[m]; }).join(' + '); }
   /* A finished mock has its own place, apart from the sitting in progress. */
   function closedMock(session) { return session.phase === 'finished' && session.mode === 'mock'; }
+  /* For words that can still arrive after the sitting was left. */
+  function saver(sitting) { return function () { if (s === sitting) save(); }; }
   function save() { if (closedMock(s)) Store.saveLastMock(s); else Store.saveSession(s); }
   /* Leaves the results. A mock's answers stay saved for marking later. */
   function close() { if (!closedMock(s)) Store.clearSession(); s = null; }
@@ -267,7 +269,7 @@
 
   function taskOptions(m, part, more) {
     var o = {
-      session: s, value: value, put: put, save: save, progress: function () {},
+      session: s, value: value, put: put, save: saver(s), progress: function () {},
       /* Model phrases are help, so a mock keeps them locked. */
       locked: s.mode === 'mock',
       parts: ctx.test.modules[m].parts,
@@ -571,7 +573,7 @@
     redraw();
   }
 
-  /* A Gemini answer can arrive late: keep it only if this sitting is still open. */
+  /* The AI's answer can arrive late: keep it only if this sitting is still open. */
   function keeper(sitting) {
     function same(x) { return !!x && x.historyAt === sitting.historyAt && x.testId === sitting.testId; }
     return function (partId, result, node) {
@@ -605,7 +607,8 @@
         session: s, test: ctx.test, spec: ctx.spec, rubrics: ctx.rubrics, module: m,
         rate: function (key, points) { var one = {}; one[key] = points; apply(one); },
         apply: apply,
-        keep: keeper(s)
+        keep: keeper(s),
+        save: saver(s)
       }));
     });
     if (!reveal) root.appendChild(el('p', 'muted sm center-text', 'Lösungen und Punkte siehst du nach dem letzten Modul.'));

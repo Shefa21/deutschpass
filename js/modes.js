@@ -867,7 +867,7 @@
       this.root = root;
       this.next();
     },
-    unmount: function () { clearInterval(this.timer); this.timer = null; },
+    unmount: function () { clearInterval(this.timer); this.timer = null; GG.Dictation.stop(); },
 
     /* Only this skill. If the chosen levels have no such task, fall back to
        every level rather than showing an empty screen. */
@@ -879,6 +879,7 @@
     },
     next: function () {
       clearInterval(this.timer); this.timer = null;
+      GG.Dictation.stop();
       var pool = this.pool();
       var prev = this.task;
       this.task = pool.length > 1
@@ -889,6 +890,8 @@
       this.started = false;
       this.recorded = false;
       this.showRedemittel = false;
+      this.heard = '';
+      this.evaluated();
       this.render();
     },
 
@@ -961,6 +964,7 @@
       this.doneNote = el('div', 'muted sm center-text');
       c.appendChild(button('Fertig ✓', 'btn primary wide', function () { self.finish(); }));
       c.appendChild(this.doneNote);
+      c.appendChild(this.aiNode);
       c.appendChild(button('Neue Aufgabe  (N)', 'btn wide', function () { self.next(); }));
       root.appendChild(c);
     },
@@ -968,6 +972,27 @@
     fmt: function (s) {
       var m = Math.floor(s / 60), r = s % 60;
       return m + ':' + String(r).padStart(2, '0');
+    },
+
+    /* The AI part keeps its node while the rest is drawn again, so that a text
+       being spoken or graded is not lost. */
+    evaluated: function (result) {
+      var self = this, t = this.task, spoken = t.skill === 'Sprechen';
+      var node = GG.AiUI.panel({
+        id: 'drill:' + t.task,
+        result: result,
+        spoken: spoken ? [{ label: 'What you said', get: function () { return self.heard; }, set: function (v) { if (self.task === t) self.heard = v; } }] : null,
+        request: function () {
+          return {
+            type: t.skill.toLowerCase(), exam: 'goethe', level: t.l, part: (spoken ? 'p' : 's') + (t.teil.match(/\d/) || [''])[0],
+            prompt: t.teil + '\n' + t.task + '\n' + t.bullets.map(function (b) { return '- ' + b; }).join('\n') + (t.words ? '\nAbout ' + t.words + ' words.' : ''),
+            userText: (spoken ? self.heard : self.draft(t)) || ''
+          };
+        },
+        keep: function (r) { if (self.task === t) self.evaluated(r); }
+      });
+      if (this.aiNode && this.aiNode.parentNode) this.aiNode.parentNode.replaceChild(node, this.aiNode);
+      this.aiNode = node;
     },
     /* Drafts carry a timestamp so sync can tell which device edited last.
        Older saves were bare strings; read those too. */
@@ -1023,6 +1048,7 @@
         return;
       }
       clearInterval(this.timer); this.timer = null; this.running = false;
+      GG.Dictation.stop();
       this.credit();
       var r = GG.Juice.round(1);
       r.xp = 10;

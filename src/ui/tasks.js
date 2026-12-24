@@ -319,6 +319,12 @@
     var box = el('div', 'recorder');
     var key = clipKey(o.session, part.id);
     var note = el('div', 'muted sm');
+    /* Shown only after the exam, to be checked and graded. */
+    function hear(text) {
+      o.session.heard = o.session.heard || {};
+      o.session.heard[part.id] = text;
+      o.save();
+    }
     function mark(v) { o.put(part.id, v); o.progress(); done.classList.toggle('on', !!v); done.textContent = v ? 'Erledigt ✓' : 'Ohne Aufnahme erledigt'; }
 
     var done = button('', 'chip toggle', function () { mark(o.value(part.id) ? '' : 'done'); });
@@ -336,8 +342,9 @@
         if (!ok) { note.textContent = 'Kein Zugriff auf das Mikrofon. Erlaube ihn im Browser oder sprich ohne Aufnahme.'; return; }
         rec.textContent = '■ Stopp';
         note.textContent = 'Aufnahme läuft …';
+        hear('');
         mark('recorded');
-      });
+      }, hear);
     });
     var row = el('div', 'row gap wrap');
     if (GG.Recorder.supported()) row.appendChild(rec);
@@ -346,7 +353,8 @@
     box.appendChild(row);
     box.appendChild(note);
     box.appendChild(player(key));
-    box.appendChild(el('div', 'muted xs', 'Die Aufnahme bleibt nur in diesem Tab und ist nach dem Neuladen weg.'));
+    box.appendChild(el('div', 'muted xs', 'Die Aufnahme bleibt nur in diesem Tab und ist nach dem Neuladen weg.' +
+      (GG.Dictation.withRecording() ? ' Dein Browser schreibt beim Sprechen mit; Chrome und Edge nutzen dafür einen Dienst von Google oder Microsoft.' : '')));
     var v = o.value(part.id);
     done.classList.toggle('on', !!v);
     done.textContent = v ? 'Erledigt ✓' : 'Ohne Aufnahme erledigt';
@@ -434,15 +442,25 @@
   }
 
   /* tasks: one part, or every part of a module marked on one sheet. */
-  function aiPanel(o, id, tasks, rubric, text) {
+  function aiPanel(o, id, tasks, text) {
     var result = (o.session.ai || {})[id];
     var group = o.spec.groups.filter(function (g) { return g.modules.indexOf(o.module) !== -1; })[0];
+    var speaking = o.module === 'sprechen';
+    function heard(p) { return (o.session.heard || {})[p.id] || ''; }
     return GG.AiUI.panel({
       id: o.session.testId + ':' + id,
       result: result,
       pass: group ? Math.round(100 * group.pass / group.max) : 0,
-      request: { exam: o.spec.name, part: tasks[0], parts: tasks.length > 1 ? tasks : null, rubric: rubric, text: text },
-      blobs: tasks.map(function (p) { return GG.Recorder.blob(clipKey(o.session, p.id)); }),
+      spoken: speaking ? tasks.map(function (p, i) {
+        return {
+          label: tasks.length > 1 ? 'What you said in task ' + (i + 1) : 'What you said',
+          get: function () { return heard(p); },
+          set: function (v) { o.session.heard = o.session.heard || {}; o.session.heard[p.id] = v; o.save(); }
+        };
+      }) : null,
+      request: function () {
+        return GG.AI.request({ type: o.module, test: o.test, parts: tasks, texts: speaking ? tasks.map(heard) : [text] });
+      },
       keep: function (r, node) { o.keep(id, r, node); },
       apply: function () {
         var points = {};
@@ -510,7 +528,7 @@
           if (rubric.lengthDeductions) box.appendChild(el('p', 'length-note', lengthNote(rubric, value)));
           if (!GG.Score.length(rubric, value).fail) {
             criteria(box, part.id, rubric, o);
-            box.appendChild(aiPanel(o, part.id, [part], rubric, value));
+            box.appendChild(aiPanel(o, part.id, [part], value));
           }
         }
         box.appendChild(button('Bewertungsbogen drucken', 'btn ghost sm self-start', function () {
@@ -522,7 +540,7 @@
         box.appendChild(model(part, o));
         if (rubric) {
           criteria(box, part.id, rubric, o);
-          box.appendChild(aiPanel(o, part.id, [part], rubric, ''));
+          box.appendChild(aiPanel(o, part.id, [part]));
         }
       }
       card.appendChild(box);
@@ -532,7 +550,7 @@
       var all = el('div', 'question-box');
       all.appendChild(el('div', 'question', 'Bewertung für alle Aufgaben zusammen'));
       criteria(all, m, sheet, o);
-      all.appendChild(aiPanel(o, m, o.test.modules[m].parts, sheet, ''));
+      all.appendChild(aiPanel(o, m, o.test.modules[m].parts));
       card.appendChild(all);
     }
     return card;

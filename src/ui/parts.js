@@ -190,7 +190,7 @@
       if (r.en) { var en = el('span', 'muted', ' · ' + r.en); en.lang = 'en'; callout.appendChild(en); }
       box.appendChild(callout);
     });
-    if (!ok) box.appendChild(GG.AiUI.explainButton(explainPrompt(part, item, value, text)));
+    if (!ok) box.appendChild(GG.AiUI.copyButton(explainPrompt(part, item, value, text)));
     return box;
   }
 
