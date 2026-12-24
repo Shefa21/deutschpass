@@ -3,7 +3,7 @@
 (function (GG) {
   'use strict';
   var KEY = {
-    session: 'gg.exam.session.v1', config: 'gg.exam.config.v1',
+    session: 'gg.exam.session.v1', lastMock: 'gg.exam.lastmock.v1', config: 'gg.exam.config.v1',
     mistakes: 'gg.exam.mistakes.v1', history: 'gg.exam.history.v1',
     diagnosis: 'gg.exam.diagnosis.v1', plan: 'gg.exam.plan.v1'
   };
@@ -38,6 +38,19 @@
     session: function () { var s = read(KEY.session, null); return s && s.v === 1 ? s : null; },
     saveSession: function (s) { GG.saveRaw(KEY.session, s); },
     clearSession: function () { try { localStorage.removeItem(KEY.session); } catch (e) {} },
+    /* The newest finished mock with all its answers, so it can still be marked
+       later. In its own place: a new sitting does not overwrite it. */
+    lastMock: function () {
+      var old = this.session();
+      /* Mocks finished before this place existed. */
+      if (old && old.phase === 'finished' && old.mode === 'mock' && old.historyAt) {
+        this.saveLastMock(old);
+        this.clearSession();
+      }
+      var s = read(KEY.lastMock, null);
+      return s && s.v === 1 ? s : null;
+    },
+    saveLastMock: function (s) { GG.saveRaw(KEY.lastMock, s); },
     config: function () {
       var c = read(KEY.config, {});
       return {

@@ -305,7 +305,7 @@
     card.appendChild(box);
   }
 
-  function clipKey(session, partId) { return session.testId + ':' + partId; }
+  function clipKey(session, partId) { return session.testId + ':' + session.mode + ':' + partId; }
 
   function player(key) {
     var audio = el('audio', 'clip');

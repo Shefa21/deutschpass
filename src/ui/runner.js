@@ -17,7 +17,11 @@
   }
   function name() { return names(GG.Session.block(s, ctx)); }
   function names(modules) { return modules.map(function (m) { return GG.ExamNames[m]; }).join(' + '); }
-  function save() { Store.saveSession(s); }
+  /* A finished mock has its own place, apart from the sitting in progress. */
+  function closedMock(session) { return session.phase === 'finished' && session.mode === 'mock'; }
+  function save() { if (closedMock(s)) Store.saveLastMock(s); else Store.saveSession(s); }
+  /* Leaves the results. A mock's answers stay saved for marking later. */
+  function close() { if (!closedMock(s)) Store.clearSession(); s = null; }
 
   function context(session) {
     var test = lib.tests.filter(function (t) { return t.id === session.testId; })[0];
@@ -55,6 +59,12 @@
         if (!ctx) { alert('Der Test zu dieser Prüfung fehlt.'); Store.clearSession(); return home(); }
         GG.Session.resume(s, Date.now());
         save(); draw(); window.scrollTo(0, 0);
+      },
+      openMock: function () {
+        s = Store.lastMock();
+        ctx = s && context(s);
+        if (!ctx) return home();
+        draw(); window.scrollTo(0, 0);
       },
       roadmap: function () { roadmap(home); },
       retry: function () {
@@ -562,15 +572,17 @@
 
   /* A Gemini answer can arrive late: keep it only if this sitting is still open. */
   function keeper(sitting) {
+    function same(x) { return !!x && x.historyAt === sitting.historyAt && x.testId === sitting.testId; }
     return function (partId, result, node) {
-      var stored = Store.session();
-      if (s !== sitting) {
-        if (!stored || stored.historyAt !== sitting.historyAt || stored.testId !== sitting.testId) return;
-      }
-      sitting.ai = sitting.ai || {};
-      sitting.ai[partId] = result;
-      Store.saveSession(sitting);
-      if (s === sitting && node.isConnected) redraw();
+      /* The results may have been left or opened again meanwhile: add to the
+         newest copy, so that later ratings are not lost. */
+      var mock = closedMock(sitting);
+      var target = same(s) ? s : mock ? Store.lastMock() : Store.session();
+      if (!same(target)) return;
+      target.ai = target.ai || {};
+      target.ai[partId] = result;
+      if (mock) Store.saveLastMock(target); else Store.saveSession(target);
+      if (target === s && (node.isConnected || root.querySelector('.ai-panel'))) redraw();
     };
   }
 
@@ -602,13 +614,16 @@
       }));
       var open = Store.mistakes().length;
       if (open && finished) root.appendChild(button('Fehler wiederholen (' + open + ')', 'btn wide', function () {
-        Store.clearSession(); s = null; view('exam'); GG.Review.retry(root, lib, home);
+        close(); view('exam'); GG.Review.retry(root, lib, home);
       }));
     }
     var label = finished ? 'Zur Übersicht' : s.index + 1 < s.modules.length ? 'Nächstes Modul' : 'Gesamtergebnis';
     root.appendChild(button(label, 'btn primary wide', function () {
-      if (finished) { Store.clearSession(); return home(); }
-      GG.Session.next(s); save(); draw(); window.scrollTo(0, 0);
+      if (finished) { close(); home(); window.scrollTo(0, 0); return; }
+      GG.Session.next(s);
+      save();
+      if (closedMock(s)) Store.clearSession();
+      draw(); window.scrollTo(0, 0);
     }));
   }
 

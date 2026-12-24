@@ -21,6 +21,8 @@ your browser. An account and AI grading are both optional.
   an explanation of the trap, and a **Retry mistakes** queue.
 - **Schreiben and Sprechen:** editor with word count and umlaut keys, printable rubric, speaking
   cards, microphone recording, and self-assessment against the rubric.
+- **Mark it later:** the **Last mock** card on the home page reopens your newest full mock, to rate
+  Schreiben and Sprechen or look at the answers again. Recordings are gone after a reload.
 - **Diagnosis and study roadmap** after a timed full mock: score, pacing per part, weak areas, and a
   daily plan with tasks you can tick off.
 - **Grammar & Strategy drawer:** exam tips, grammar and useful phrases (Redemittel). A1 grammar is

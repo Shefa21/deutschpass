@@ -60,7 +60,7 @@
   /* o: {id, result, pass, request: {exam, part or parts, rubric, text}, blobs (one per task),
          keep(result, node), apply()} */
   function panel(o) {
-    var box = el('div', 'stack');
+    var box = el('div', 'stack ai-panel');
     var speaking = !!o.request.parts || o.request.part.type === 'speaking';
     var note = el('div', 'muted sm');
     note.setAttribute('role', 'status');

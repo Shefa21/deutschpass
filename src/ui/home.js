@@ -1,5 +1,5 @@
 /* home.js - the landing page: seasonal hero, exam picker, progress and the skill path.
-   GG.ExamHome(root, lib, { start(test, cfg), resume(), retry(), roadmap() }) */
+   GG.ExamHome(root, lib, { start(test, cfg), resume(), openMock(), retry(), roadmap() }) */
 (function (GG) {
   'use strict';
   var el = GG.el, clear = GG.clear;
@@ -321,6 +321,17 @@
       p.appendChild(el('div', 'muted sm', slow.length
         ? 'Too slow in: ' + slow.map(function (m) { return NAMES[m]; }).join(', ')
         : 'No part ran over time.'));
+      var saved = GG.ExamStore.lastMock();
+      if (!saved || saved.historyAt !== last.at || !lib.tests.some(function (t) { return t.id === saved.testId; })) return p;
+      var open = GG.Session.ORDER.filter(function (m) {
+        var r = last.modules[m];
+        return r && !r.total && typeof r.points !== 'number';
+      }).map(function (m) { return NAMES[m]; });
+      var now = running(), locked = !!now && now.mode === 'mock';
+      if (locked) p.appendChild(el('p', 'muted sm', 'Results are locked while a mock is running.'));
+      var b = button(open.length ? 'Rate ' + open.join(' and ') : 'Open results', 'btn wide' + (open.length ? ' primary' : ''), on.openMock);
+      b.disabled = locked;
+      p.appendChild(b);
       return p;
     }
 
@@ -366,6 +377,7 @@
       row.appendChild(button('Discard', 'btn ghost danger', function () {
         if (!confirm('Discard this exam?')) return;
         GG.ExamStore.clearSession();
+        GG.Recorder.reset();
         draw();
       }));
       p.appendChild(row);

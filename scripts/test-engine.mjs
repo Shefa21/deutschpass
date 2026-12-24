@@ -786,4 +786,28 @@ it('a word is weak after a mistake until it is remembered for a week', () => {
   assert.equal(weak({ lapses: 2, ivl: 7 }), false);
 });
 
+// ---- the last mock ----
+it('the last mock stays saved while other sittings come and go', () => {
+  const kept = {}, before = { ...sandbox.localStorage };
+  Object.assign(sandbox.localStorage, {
+    getItem: k => kept[k] ?? null, setItem: (k, v) => { kept[k] = String(v); }, removeItem: k => { delete kept[k]; }
+  });
+  try {
+    vm.runInContext(read('src/lib/examstore.js'), sandbox);
+    const E = window.GG.ExamStore;
+    assert.equal(E.lastMock(), null);
+    const mock = { ...S.create(oesd, { mode: 'mock', spec: oesdSpec }), phase: 'finished', historyAt: 5 };
+    E.saveLastMock(mock);
+    E.saveSession(S.create(oesd, { mode: 'practice', module: 'lesen' }));
+    assert.equal(E.lastMock().historyAt, 5);
+    assert.equal(E.session().mode, 'practice', 'the sitting in progress is untouched');
+    E.clearSession();
+    assert.equal(E.lastMock().historyAt, 5);
+    // A mock finished before the last mock had its own place moves there.
+    E.saveSession({ ...mock, historyAt: 9 });
+    assert.equal(E.lastMock().historyAt, 9);
+    assert.equal(E.session(), null);
+  } finally { delete sandbox.localStorage.removeItem; Object.assign(sandbox.localStorage, before); }
+});
+
 console.log(`\n${count} tests passed`);
