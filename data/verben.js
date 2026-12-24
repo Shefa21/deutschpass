@@ -1,6 +1,8 @@
 /* Verbtabellen. Präsens is stored in full (ich, du, er/sie/es, wir, ihr, sie/Sie).
    Präteritum is only stored for the verbs the Goethe exams actually expect in that
    tense (sein, haben, werden, Modalverben) - everything else is drilled in Perfekt.
+   At B1 the irregular verbs have it too, as they come up in texts and stories.
+   third: only makes sense with er/sie/es and sie.
    Separable verbs keep the prefix in the stored form: "rufe an".                   */
 window.GG = window.GG || {}; GG.data = GG.data || {};
 GG.data.verben = [
@@ -20,7 +22,7 @@ GG.data.verben = [
 {inf:"laufen",en:"to run, walk",l:"A1",aux:"sein",pp:"gelaufen",pres:["laufe","läufst","läuft","laufen","lauft","laufen"],prat:null},
 {inf:"bleiben",en:"to stay",l:"A1",aux:"sein",pp:"geblieben",pres:["bleibe","bleibst","bleibt","bleiben","bleibt","bleiben"],prat:null},
 {inf:"fliegen",en:"to fly",l:"A2",aux:"sein",pp:"geflogen",pres:["fliege","fliegst","fliegt","fliegen","fliegt","fliegen"],prat:null},
-{inf:"passieren",en:"to happen",l:"A2",aux:"sein",pp:"passiert",pres:["passiere","passierst","passiert","passieren","passiert","passieren"],prat:null},
+{inf:"passieren",en:"to happen",l:"A2",third:true,aux:"sein",pp:"passiert",pres:["passiere","passierst","passiert","passieren","passiert","passieren"],prat:null},
 
 {inf:"machen",en:"to do, make",l:"A1",aux:"haben",pp:"gemacht",pres:["mache","machst","macht","machen","macht","machen"],prat:null},
 {inf:"sagen",en:"to say",l:"A1",aux:"haben",pp:"gesagt",pres:["sage","sagst","sagt","sagen","sagt","sagen"],prat:null},
@@ -58,7 +60,34 @@ GG.data.verben = [
 {inf:"umziehen",en:"to move house",l:"A2",aux:"sein",pp:"umgezogen",pres:["ziehe um","ziehst um","zieht um","ziehen um","zieht um","ziehen um"],prat:null,sep:true},
 {inf:"vorschlagen",en:"to suggest",l:"A2",aux:"haben",pp:"vorgeschlagen",pres:["schlage vor","schlägst vor","schlägt vor","schlagen vor","schlagt vor","schlagen vor"],prat:null,sep:true},
 {inf:"teilnehmen",en:"to take part",l:"B1",aux:"haben",pp:"teilgenommen",pres:["nehme teil","nimmst teil","nimmt teil","nehmen teil","nehmt teil","nehmen teil"],prat:null,sep:true},
-{inf:"stattfinden",en:"to take place",l:"B1",aux:"haben",pp:"stattgefunden",pres:["finde statt","findest statt","findet statt","finden statt","findet statt","finden statt"],prat:null,sep:true},
+{inf:"stattfinden",en:"to take place",l:"B1",third:true,aux:"haben",pp:"stattgefunden",pres:["finde statt","findest statt","findet statt","finden statt","findet statt","finden statt"],prat:null,sep:true},
+
+{inf:"annehmen",en:"to accept, assume",l:"B1",aux:"haben",pp:"angenommen",pres:["nehme an","nimmst an","nimmt an","nehmen an","nehmt an","nehmen an"],prat:["nahm an","nahmst an","nahm an","nahmen an","nahmt an","nahmen an"],sep:true},
+{inf:"aufgeben",en:"to give up",l:"B1",aux:"haben",pp:"aufgegeben",pres:["gebe auf","gibst auf","gibt auf","geben auf","gebt auf","geben auf"],prat:["gab auf","gabst auf","gab auf","gaben auf","gabt auf","gaben auf"],sep:true},
+{inf:"nachdenken",en:"to think, reflect",l:"B1",aux:"haben",pp:"nachgedacht",pres:["denke nach","denkst nach","denkt nach","denken nach","denkt nach","denken nach"],prat:["dachte nach","dachtest nach","dachte nach","dachten nach","dachtet nach","dachten nach"],sep:true},
+{inf:"zunehmen",en:"to gain weight, increase",l:"B1",aux:"haben",pp:"zugenommen",pres:["nehme zu","nimmst zu","nimmt zu","nehmen zu","nehmt zu","nehmen zu"],prat:["nahm zu","nahmst zu","nahm zu","nahmen zu","nahmt zu","nahmen zu"],sep:true},
+{inf:"abbiegen",en:"to turn (left or right)",l:"B1",aux:"sein",pp:"abgebogen",pres:["biege ab","biegst ab","biegt ab","biegen ab","biegt ab","biegen ab"],prat:["bog ab","bogst ab","bog ab","bogen ab","bogt ab","bogen ab"],sep:true},
+{inf:"ablehnen",en:"to refuse, turn down",l:"B1",aux:"haben",pp:"abgelehnt",pres:["lehne ab","lehnst ab","lehnt ab","lehnen ab","lehnt ab","lehnen ab"],prat:null,sep:true},
+{inf:"zustimmen",en:"to agree",l:"B1",aux:"haben",pp:"zugestimmt",pres:["stimme zu","stimmst zu","stimmt zu","stimmen zu","stimmt zu","stimmen zu"],prat:null,sep:true},
+{inf:"beschließen",en:"to decide, resolve",l:"B1",aux:"haben",pp:"beschlossen",pres:["beschließe","beschließt","beschließt","beschließen","beschließt","beschließen"],prat:["beschloss","beschlossest","beschloss","beschlossen","beschlosst","beschlossen"]},
+{inf:"erfahren",en:"to find out",l:"B1",aux:"haben",pp:"erfahren",pres:["erfahre","erfährst","erfährt","erfahren","erfahrt","erfahren"],prat:["erfuhr","erfuhrst","erfuhr","erfuhren","erfuhrt","erfuhren"]},
+{inf:"erkennen",en:"to recognise",l:"B1",aux:"haben",pp:"erkannt",pres:["erkenne","erkennst","erkennt","erkennen","erkennt","erkennen"],prat:["erkannte","erkanntest","erkannte","erkannten","erkanntet","erkannten"]},
+{inf:"genießen",en:"to enjoy",l:"B1",aux:"haben",pp:"genossen",pres:["genieße","genießt","genießt","genießen","genießt","genießen"],prat:["genoss","genossest","genoss","genossen","genosst","genossen"]},
+{inf:"unterbrechen",en:"to interrupt",l:"B1",aux:"haben",pp:"unterbrochen",pres:["unterbreche","unterbrichst","unterbricht","unterbrechen","unterbrecht","unterbrechen"],prat:["unterbrach","unterbrachst","unterbrach","unterbrachen","unterbracht","unterbrachen"]},
+{inf:"verbringen",en:"to spend (time)",l:"B1",aux:"haben",pp:"verbracht",pres:["verbringe","verbringst","verbringt","verbringen","verbringt","verbringen"],prat:["verbrachte","verbrachtest","verbrachte","verbrachten","verbrachtet","verbrachten"]},
+{inf:"verlassen",en:"to leave (a place, a person)",l:"B1",aux:"haben",pp:"verlassen",pres:["verlasse","verlässt","verlässt","verlassen","verlasst","verlassen"],prat:["verließ","verließt","verließ","verließen","verließt","verließen"]},
+{inf:"vermeiden",en:"to avoid",l:"B1",aux:"haben",pp:"vermieden",pres:["vermeide","vermeidest","vermeidet","vermeiden","vermeidet","vermeiden"],prat:["vermied","vermiedst","vermied","vermieden","vermiedet","vermieden"]},
+{inf:"verschwinden",en:"to disappear",l:"B1",aux:"sein",pp:"verschwunden",pres:["verschwinde","verschwindest","verschwindet","verschwinden","verschwindet","verschwinden"],prat:["verschwand","verschwandst","verschwand","verschwanden","verschwandet","verschwanden"]},
+{inf:"versprechen",en:"to promise",l:"B1",aux:"haben",pp:"versprochen",pres:["verspreche","versprichst","verspricht","versprechen","versprecht","versprechen"],prat:["versprach","versprachst","versprach","versprachen","verspracht","versprachen"]},
+{inf:"wachsen",en:"to grow",l:"B1",aux:"sein",pp:"gewachsen",pres:["wachse","wächst","wächst","wachsen","wachst","wachsen"],prat:["wuchs","wuchst","wuchs","wuchsen","wuchst","wuchsen"]},
+{inf:"beantragen",en:"to apply for",l:"B1",aux:"haben",pp:"beantragt",pres:["beantrage","beantragst","beantragt","beantragen","beantragt","beantragen"],prat:null},
+{inf:"begegnen",en:"to meet, come across",l:"B1",aux:"sein",pp:"begegnet",pres:["begegne","begegnest","begegnet","begegnen","begegnet","begegnen"],prat:null},
+{inf:"erledigen",en:"to get done, deal with",l:"B1",aux:"haben",pp:"erledigt",pres:["erledige","erledigst","erledigt","erledigen","erledigt","erledigen"],prat:null},
+{inf:"reagieren",en:"to react",l:"B1",aux:"haben",pp:"reagiert",pres:["reagiere","reagierst","reagiert","reagieren","reagiert","reagieren"],prat:null},
+{inf:"überlegen",en:"to think over, consider",l:"B1",aux:"haben",pp:"überlegt",pres:["überlege","überlegst","überlegt","überlegen","überlegt","überlegen"],prat:null},
+{inf:"überzeugen",en:"to convince",l:"B1",aux:"haben",pp:"überzeugt",pres:["überzeuge","überzeugst","überzeugt","überzeugen","überzeugt","überzeugen"],prat:null},
+{inf:"unterstützen",en:"to support",l:"B1",aux:"haben",pp:"unterstützt",pres:["unterstütze","unterstützt","unterstützt","unterstützen","unterstützt","unterstützen"],prat:null},
+{inf:"verhindern",en:"to prevent",l:"B1",aux:"haben",pp:"verhindert",pres:["verhindere","verhinderst","verhindert","verhindern","verhindert","verhindern"],prat:null},
 
 {inf:"beitragen",en:"to contribute",l:"B2",aux:"haben",pp:"beigetragen",pres:["trage bei","trägst bei","trägt bei","tragen bei","tragt bei","tragen bei"],prat:null,sep:true},
 {inf:"einräumen",en:"to concede",l:"B2",aux:"haben",pp:"eingeräumt",pres:["räume ein","räumst ein","räumt ein","räumen ein","räumt ein","räumen ein"],prat:null,sep:true},

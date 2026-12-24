@@ -431,6 +431,32 @@ window.GG = window.GG || {};
 
   GG.el = el; GG.clear = clear; GG.shuffle = shuffle; GG.pick = pick;
   GG.today = today; GG.ymd = ymd; GG.shiftDay = shiftDay;
+  /* ---------- verb drill ------------------------------------------------- */
+  var AUX = {
+    haben: ['habe', 'hast', 'hat', 'haben', 'habt', 'haben'],
+    sein:  ['bin', 'bist', 'ist', 'sind', 'seid', 'sind']
+  };
+  var MYSELF = ['mich', 'dich', 'sich', 'uns', 'euch', 'sich'];
+  /* Verbs whose Präteritum is used with every person; of the others, forms like
+     "du genossest" hardly occur. */
+  var SPOKEN_PAST = ['sein', 'haben', 'werden', 'können', 'müssen', 'wollen', 'sollen', 'dürfen', 'mögen'];
+
+  /* Every sensible question about a verb: { verb, p: person 0-5, tense, answer }. */
+  function verbQuestions(v) {
+    var out = [];
+    function add(tense, persons, form) {
+      persons.forEach(function (p) {
+        if (!v.third || p === 2 || p === 5) out.push({ verb: v, p: p, tense: tense, answer: form(p) });
+      });
+    }
+    var all = [0, 1, 2, 3, 4, 5];
+    add('Präsens', all, function (p) { return v.pres[p]; });
+    add('Perfekt', all, function (p) { return AUX[v.aux][p] + (/^sich /.test(v.inf) ? ' ' + MYSELF[p] : '') + ' ' + v.pp; });
+    if (v.prat) add('Präteritum', SPOKEN_PAST.indexOf(v.inf) !== -1 ? all : [0, 2, 3, 5], function (p) { return v.prat[p]; });
+    return out;
+  }
+
+  GG.verbQuestions = verbQuestions;
   GG.normalize = normalize; GG.answerMatches = answerMatches;
   GG.dayTotals = dayTotals; GG.storageKeys = KEY; GG.saveRaw = save;
   GG.Store = Store; GG.SRS = SRS; GG.Sound = Sound; GG.Speech = Speech;

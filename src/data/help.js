@@ -104,6 +104,27 @@
     'Höfliche Bitte': 'A polite request', 'Reaktion: ja oder nein': 'Respond yes or no', "Immer 'bitte' benutzen": "Always say 'bitte' (please)",
     'Deine Freundin Maria hat Geburtstag. Du kannst nicht zur Party kommen. Schreib ihr eine kurze Nachricht.': "It is your friend Maria's birthday and you cannot come to the party. Write her a short message.",
     'Entschuldige dich.': 'Apologise.', 'Schreib, warum du nicht kommst.': 'Say why you are not coming.', 'Mach einen anderen Vorschlag.': 'Suggest something else.',
+    'Sie haben eine neue Wohnung und machen am Samstag eine Party. Schreiben Sie eine E-Mail an Ihren Freund Paul.': 'You have a new flat and are having a party on Saturday. Email your friend Paul.',
+    'Wann und wo ist die Party?': 'When and where is the party?',
+    'Was soll Paul mitbringen?': 'What should Paul bring?',
+    'Bitten Sie Paul um eine Antwort.': 'Ask Paul to reply.',
+    'Sie haben am Donnerstag einen Termin beim Zahnarzt, aber Sie müssen arbeiten. Schreiben Sie eine E-Mail an die Praxis.': 'You have a dentist\'s appointment on Thursday, but you have to work. Email the practice.',
+    'Warum schreiben Sie?': 'Why are you writing?',
+    'Bitten Sie um einen neuen Termin.': 'Ask for a new appointment.',
+    'Wann haben Sie Zeit?': 'When are you free?',
+    'Sie suchen eine Wohnung. Im Internet finden Sie eine Anzeige von Frau Albers: zwei Zimmer, Küche, Bad. Schreiben Sie eine E-Mail an Frau Albers.': 'You are looking for a flat. Online you find an advert from Ms Albers: two rooms, kitchen, bathroom. Email Ms Albers.',
+    'Wer sind Sie?': 'Who are you?',
+    'Fragen Sie: Miete?': 'Ask about the rent.',
+    'Wann können Sie die Wohnung sehen?': 'When can you see the flat?',
+    'Ihre Freundin Elif ist neu in Ihrer Stadt. Sie schreibt: „Ich möchte gern Sport machen. Welchen Sport machst du? Wann machst du das? Kann ich einmal mitkommen?“ Antworten Sie Elif.': 'Your friend Elif is new in your town. She writes: "I would like to do some sport. What sport do you do? When do you do it? Can I come along some time?" Answer Elif.',
+    'Welchen Sport machen Sie?': 'What sport do you do?',
+    'Wann machen Sie das?': 'When do you do it?',
+    'Kann Elif mitkommen?': 'Can Elif come along?',
+    'Ihr Freund Marek kommt morgen um 15 Uhr mit dem Zug. Er schreibt: „Kannst du mich am Bahnhof abholen? Wie komme ich zu deiner Wohnung? Was machen wir am Abend?“ Sie müssen bis 17 Uhr arbeiten. Antworten Sie Marek.': 'Your friend Marek arrives by train at 3 pm tomorrow. He writes: "Can you pick me up at the station? How do I get to your flat? What are we doing in the evening?" You have to work until 5 pm. Answer Marek.',
+    'Können Sie Marek abholen?': 'Can you pick Marek up?',
+    'Wie kommt Marek zu Ihrer Wohnung?': 'How does Marek get to your flat?',
+    'Was machen Sie zusammen am Abend?': 'What will you do together in the evening?',
+    'Teil 2 - Auf eine Nachricht antworten': 'Answer a message',
     "Stichwortkarte: 'Sport'. Stell deinem Partner eine Frage dazu und beantworte seine Frage zu 'Urlaub'.": "Keyword card: 'sport'. Ask your partner about it, then answer their question about 'holidays'.",
     'Eine klare Frage stellen': 'Ask a clear question', 'Mit Begründung antworten': 'Answer and give a reason', 'Nachfragen': 'Ask a follow-up',
     'Bildkarte: eine Familie beim Frühstück. Erzähl von deinem Alltag am Morgen.': 'Picture card: a family at breakfast. Talk about your mornings.',
@@ -202,6 +223,7 @@
       var rest = m[4];
       return name + ': ' + m[2].replace(',', '.') + ' of ' + m[3] + ' points' + (/nicht bestanden \(Mindest/.test(rest) ? ' · not passed: one part is below its minimum'
         : /nicht bestanden/.test(rest) ? ' · not passed' : /bestanden ✓/.test(rest) ? ' · passed ✓'
+        : /nicht mehr erreichbar/.test(rest) ? ' so far. The pass mark is out of reach now, even with full points in the open parts.'
         : /reicht schon/.test(rest) ? ' so far. That is enough to pass in total, but the parts below still need your rating' + (/Nötig/.test(rest) ? ' and their minimum points.' : '.')
         : ' so far. Rate the open parts below to see whether you pass.');
     }],

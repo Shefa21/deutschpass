@@ -609,6 +609,28 @@ it('the verbs of all levels agree with the conjugation tables', () => {
   }
 });
 
+it('the verb drill asks only forms that exist and are used', () => {
+  vm.runInContext('window.GG.data = {}; var GG = window.GG;' + read('data/verben.js'), sandbox);
+  const verbs = [...window.GG.data.verben], find = inf => verbs.find(v => v.inf === inf);
+  assert.equal(new Set(verbs.map(v => v.inf)).size, verbs.length, 'no verb twice');
+  assert.equal(verbs.filter(v => v.l === 'B1').length, 30);
+  const asks = inf => [...window.GG.verbQuestions(find(inf))].map(q => `${q.tense} ${q.p} ${q.answer}`);
+  assert.ok(asks('sich durchsetzen').includes('Perfekt 0 habe mich durchgesetzt'));
+  assert.ok(asks('sich durchsetzen').includes('Perfekt 4 habt euch durchgesetzt'));
+  for (const inf of ['passieren', 'stattfinden']) assert.ok(asks(inf).every(a => / [25] /.test(a)), inf);
+  assert.deepEqual(asks('genießen').filter(a => a.startsWith('Präteritum')).map(a => a.split(' ')[1]), ['0', '2', '3', '5']);
+  assert.equal(asks('sein').filter(a => a.startsWith('Präteritum')).length, 6);
+  for (const v of verbs) for (const q of window.GG.verbQuestions(v)) assert.ok(q.answer && !/undefined/.test(q.answer), v.inf);
+});
+
+it('every A1 and A2 writing task has English help and enough choice', () => {
+  vm.runInContext(read('data/pruefung.js'), sandbox);
+  const tasks = [...window.GG.data.pruefung].filter(t => t.skill === 'Schreiben');
+  assert.equal(new Set(tasks.map(t => t.task)).size, tasks.length);
+  assert.equal(tasks.filter(t => t.l === 'A1').length, 6);
+  for (const t of tasks.filter(t => /A[12]/.test(t.l))) for (const s of [t.teil, t.task, ...t.bullets]) assert.ok(window.GG.help.translate(s), s);
+});
+
 it('words of all levels: no duplicate keys, meanings or examples, also across the lists', () => {
   const none = (name, of) => {
     const seen = new Set();

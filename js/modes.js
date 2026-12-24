@@ -6,10 +6,6 @@
   var Store = GG.Store, SRS = GG.SRS, Sound = GG.Sound, Speech = GG.Speech;
 
   var PRON = ['ich', 'du', 'er/sie/es', 'wir', 'ihr', 'sie/Sie'];
-  var AUX = {
-    haben: ['habe', 'hast', 'hat', 'haben', 'habt', 'haben'],
-    sein:  ['bin', 'bist', 'ist', 'sind', 'seid', 'sind']
-  };
 
   function card(cls) { return el('div', 'card ' + (cls || '')); }
   function button(label, cls, fn) {
@@ -651,15 +647,9 @@
         return this.render();
       }
       var v = SRS.weightedPick(this.verbs, this.idOf, this.q ? this.idOf(this.q.verb) : null);
-      var tenses = ['praesens', 'perfekt'];
-      if (v.prat) tenses.push('praeteritum');
-      var tense = pick(tenses);
-      var p = Math.floor(Math.random() * 6);
-      var answer, label;
-      if (tense === 'praesens') { answer = v.pres[p]; label = 'Präsens'; }
-      else if (tense === 'praeteritum') { answer = v.prat[p]; label = 'Präteritum'; }
-      else { answer = AUX[v.aux][p] + ' ' + v.pp; label = 'Perfekt'; }
-      this.q = { verb: v, p: p, tense: label, answer: answer };
+      var asks = GG.verbQuestions(v);
+      var tense = pick(asks.map(function (q) { return q.tense; }).filter(function (t, i, all) { return all.indexOf(t) === i; }));
+      this.q = pick(asks.filter(function (q) { return q.tense === tense; }));
       this.state = 'ask';
       this.render();
     },
