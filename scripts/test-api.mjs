@@ -115,6 +115,25 @@ await it('a missing key, a rejected key and the free limit get friendly messages
   assert.deepEqual((await error()).slice(0, 2), [503, 'not_configured']);
   process.env.GEMINI_API_KEY = KEY;
 });
+await it('a second model steps in when the first is slow, busy or used up, but not for a bad key', async () => {
+  const good = () => new Response(JSON.stringify({ status: 'completed', output_text: JSON.stringify(answer(A1)) }));
+  const slow = () => { throw Object.assign(new Error('x'), { name: 'TimeoutError' }); };
+  const fail = (status, message = '') => () => new Response(JSON.stringify({ error: { message } }), { status });
+  const run = async first => {
+    const asked = [];
+    globalThis.fetch = async (url, o) => { const b = JSON.parse(o.body); asked.push(b); return asked.length === 1 ? first() : good(); };
+    return { res: await call(task), asked };
+  };
+  for (const first of [slow, fail(429), fail(503), fail(500)]) {
+    const { res, asked } = await run(first);
+    assert.deepEqual([res.statusCode, asked.length, res.body.model], [200, 2, asked[1].model]);
+    assert.notEqual(asked[0].model, asked[1].model);
+    assert.ok(asked.every(b => b.generation_config.thinking_level === 'low'));
+  }
+  assert.equal((await run(good)).asked.length, 1, 'no second request without need');
+  const { res, asked } = await run(fail(400, 'API key not valid.'));
+  assert.deepEqual([res.body.code, asked.length], ['not_configured', 1]);
+});
 await it('an unreadable answer is an error, not a made-up score', async () => {
   for (const a of [{ criteria: [] }, null, 'x', { criteria: [{ id: 'point1', points: 'three' }] }]) { says(a); assert.equal((await call(task)).body.code, 'bad_answer'); }
   reply({ status: 'incomplete' });

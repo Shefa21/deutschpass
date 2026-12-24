@@ -5,7 +5,7 @@
    Request:  { type: "schreiben" | "sprechen", level, exam: "goethe" | "oesd", part?, prompt, userText }
              part is the task's id in specs.json (s1, p2, ...) and picks its rubric.
    Reply:    { score, maxScore, justification, corrections: [{ original, corrected, explanation }],
-               betterAnswer, tip, criteria: [{ id, label, points, reason }], official, notRated }
+               betterAnswer, tip, criteria: [{ id, label, points, reason }], official, notRated, model }
    Error:    { error, code } */
 'use strict';
 
@@ -15,10 +15,11 @@ const Score = loadScore();
 const SITE = 'https://deutschpass-red.vercel.app';
 /* The last two: running the app locally with the live grading. */
 const ORIGINS = [SITE, 'http://localhost:8765', 'http://127.0.0.1:8765'];
-const MODEL = 'gemini-3.8-flash';
+/* Asked in this order: the next one steps in when one is slow, busy or out of free requests.
+   Both limits together stay under maxDuration in vercel.json. */
+const MODELS = [{ id: 'gemini-3.8-flash', ms: 28000 }, { id: 'gemini-3.5-flash-lite', ms: 24000 }];
 const API = 'https://generativelanguage.googleapis.com/v1beta/interactions';
 const LIMITS = { prompt: 6000, userText: 4000 };
-const TIMEOUT = 50000;
 const PER_VISITOR = { requests: 12, ms: 10 * 60 * 1000 };
 const LEVELS = ['A1', 'A2', 'B1', 'B2'];
 const EXAMS = { goethe: 'Goethe-Zertifikat', oesd: 'ÖSD Zertifikat' };
@@ -179,6 +180,18 @@ function resultFrom(text, task, { rubric, official, notRated }) {
 }
 
 async function askGemini(prompt) {
+  let problem;
+  for (const model of MODELS) {
+    try { return { text: await askModel(model, prompt), model: model.id }; } catch (e) {
+      if (!(e instanceof Problem) || e.code === 'not_configured') throw e;
+      console.error('Gemini', model.id, e.code);
+      problem = e;
+    }
+  }
+  throw problem;
+}
+
+async function askModel(model, prompt) {
   const key = process.env.GEMINI_API_KEY;
   if (!key) throw new Problem(503, 'not_configured', 'AI grading is not switched on yet. Please rate yourself with the criteria for now.');
   let res, data;
@@ -187,12 +200,13 @@ async function askGemini(prompt) {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
       body: JSON.stringify({
-        model: MODEL, input: prompt, store: false,
+        model: model.id, input: prompt, store: false,
+        generation_config: { thinking_level: 'low' },   /* the default is far slower */
         response_format: { type: 'text', mime_type: 'application/json', schema: schema() }
       }),
-      signal: AbortSignal.timeout(TIMEOUT)
+      signal: AbortSignal.timeout(model.ms)
     });
-    data = await res.json().catch(() => null);
+    data = await res.json().catch(e => { if (e.name === 'TimeoutError') throw e; return null; });
   } catch (e) {
     throw e.name === 'TimeoutError'
       ? new Problem(504, 'timeout', 'The AI took too long. Please try again.')
@@ -234,7 +248,8 @@ async function handler(req, res) {
     const task = check(body);
     brake(String(req.headers['x-real-ip'] || req.headers['x-forwarded-for'] || 'unknown').split(',')[0].trim(), Date.now());
     const chosen = rubricFor(task);
-    send(200, resultFrom(await askGemini(promptFor(task, chosen.rubric)), task, chosen));
+    const { text, model } = await askGemini(promptFor(task, chosen.rubric));
+    send(200, { ...resultFrom(text, task, chosen), model });
   } catch (e) {
     if (!(e instanceof Problem)) console.error(e);
     const p = e instanceof Problem ? e : new Problem(500, 'error', 'Something went wrong. Please try again.');
