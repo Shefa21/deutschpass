@@ -288,7 +288,7 @@
     GG.groups.forEach(function (g) {
       var wrap = el('div', 'navgroup');
       wrap.appendChild(el('div', 'navgroup-label', g.label));
-      var nav = el('nav', 'nav');
+      var nav = el('nav', 'nav' + (g.ids.length === 1 ? ' single' : ''));
       g.ids.forEach(function (id) {
         var m = modeById(id);
         var b = el('button', 'nav-btn');
@@ -342,7 +342,7 @@
     };
     if (GG.Sync) GG.Sync.init();
 
-    go(location.hash.replace('#', '') || 'vokabeln');
+    go(location.hash.replace('#', '') || 'exam');
   }
 
   GG.refreshHeader = function () {};   /* replaced on boot */

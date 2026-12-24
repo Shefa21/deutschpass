@@ -1,0 +1,25 @@
+/* Exam screens. Uses the variables from assets/style.css. */
+.exam { display: flex; flex-direction: column; gap: 12px; }
+.exam .navgroup-label { margin: 0 0 -6px; }
+.exam-bar {
+  position: sticky; top: 0; z-index: 2;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 10px 16px;
+}
+.exam-part.over { color: var(--no); opacity: 1; }
+.exam-banner {
+  border: 1px solid var(--no); color: var(--no); border-radius: 10px;
+  padding: 10px 14px; font-weight: 650; text-align: center;
+}
+.exam .tabs { margin: 0; }
+.exam-item { display: flex; flex-direction: column; gap: 7px; padding-top: 10px; border-top: 1px solid var(--line); }
+.exam-nav { gap: 8px; flex-wrap: wrap; }
+.exam-table { width: 100%; border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums; }
+.exam-table th, .exam-table td { text-align: left; padding: 6px 4px; border-bottom: 1px solid var(--line); }
+.flag-slow { color: var(--no); font-weight: 650; }
+.flag-rushing, .flag-skipped { color: var(--accent); font-weight: 650; }
+.flag-ok { color: var(--ok); }
+.nav.single { grid-template-columns: 1fr; }
+/* style.css reuses .gap for the Kasus blank; undo that for button rows here. */
+.exam .row.gap { display: flex; border: 0; min-width: 0; margin: 0; }
