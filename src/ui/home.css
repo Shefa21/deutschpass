@@ -129,7 +129,28 @@ body.view-home .stage, body.view-exam .stage { min-height: 0; }
 .inside-list .inside-icon { width: 28px; height: 28px; border-radius: 9px; }
 .inside-list .inside-icon svg { width: 16px; height: 16px; }
 @media (max-width: 1080px) { .inside-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 620px) { .inside-grid { grid-template-columns: minmax(0, 1fr); gap: 12px; } }
+/* Phones: one tinted band from edge to edge, with the cards side by side to swipe through. */
+.inside-hint, .inside-dots { display: none; }
+@media (max-width: 620px) {
+  .inside { --side: 16px; margin: 12px calc(50% - 50vw); padding: 16px 0 6px; border-block: 1px solid color-mix(in srgb, var(--accent) 24%, transparent);
+    background: color-mix(in srgb, var(--accent) 9%, var(--bg)); }
+  .inside-top { margin: 0 calc(var(--side) + 4px) 2px; }
+  .inside-top h2 { flex: 1; }
+  .inside-top p { order: 1; flex-basis: 100%; }
+  .inside-hint { display: block; font-size: 12px; font-weight: 650; color: var(--accent); transition: opacity 0.3s; }
+  .inside.swiped .inside-hint { opacity: 0; }
+  .inside-grid { display: flex; gap: 12px; padding: 10px var(--side) 12px; overflow-x: auto; overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory; scroll-padding-inline: var(--side); scrollbar-width: none; }
+  .inside-grid::-webkit-scrollbar { display: none; }
+  .inside-grid > .inside-card { flex: 0 0 85vw; min-width: 0; scroll-snap-align: start; }
+  .inside-dots { display: flex; justify-content: center; }
+  .inside-dot { display: grid; place-items: center; width: 28px; height: 28px; padding: 0; border: 0; background: none; cursor: pointer; }
+  .inside-dot::before { content: ""; width: 7px; height: 7px; border-radius: 999px; background: var(--muted); opacity: 0.5; transition: width 0.2s, opacity 0.2s; }
+  .inside-dot[aria-current]::before { width: 18px; background: var(--accent); opacity: 1; }
+}
+@media (max-width: 620px) and (prefers-reduced-motion: reduce) {
+  .inside-hint, .inside-dot::before { transition: none; }
+}
 .label { font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); }
 .panel .chip { padding: 7px 14px; font-size: 13px; }
 

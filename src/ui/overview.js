@@ -81,6 +81,37 @@
     return b;
   }
 
+  /* Phones only (hidden by CSS elsewhere): dots under the cards that follow the swipe. */
+  function dots(box, grid) {
+    var cards = Array.prototype.slice.call(grid.children), bar = el('div', 'inside-dots');
+    var list = cards.map(function (c) {
+      var b = el('button', 'inside-dot');
+      b.type = 'button';
+      b.setAttribute('aria-label', 'Show ' + c.querySelector('h3').textContent);
+      b.addEventListener('click', function () {
+        var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        grid.scrollTo({ left: c.offsetLeft - cards[0].offsetLeft, behavior: still ? 'auto' : 'smooth' });
+      });
+      bar.appendChild(b);
+      return b;
+    });
+    function mark() {
+      var at = nearest(cards.map(function (c) { return c.offsetLeft - grid.offsetLeft + c.offsetWidth / 2; }), grid.scrollLeft + grid.clientWidth / 2);
+      list.forEach(function (b, i) {
+        if (i === at) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current');
+      });
+      if (grid.scrollLeft > 24) box.classList.add('swiped');
+    }
+    grid.addEventListener('scroll', mark, { passive: true });
+    list[0].setAttribute('aria-current', 'true');
+    return bar;
+  }
+
+  /* Which of the centres is closest to x. */
+  function nearest(centres, x) {
+    return centres.reduce(function (best, c, i) { return Math.abs(c - x) < Math.abs(centres[best] - x) ? i : best; }, 0);
+  }
+
   /* on: { level(level), mock(test), guide(tab, button) } */
   function section(f, on) {
     var names = GG.ExamNames;
@@ -92,6 +123,9 @@
     h.id = 'inside-title';
     top.appendChild(h);
     top.appendChild(el('p', 'muted sm', 'Free, in your browser, no account needed.'));
+    var hint = el('span', 'inside-hint', 'Swipe →');
+    hint.setAttribute('aria-hidden', 'true');
+    top.appendChild(hint);
     box.appendChild(top);
     var grid = el('div', 'inside-grid');
 
@@ -146,8 +180,9 @@
     grid.appendChild(tools);
 
     box.appendChild(grid);
+    box.appendChild(dots(box, grid));
     return box;
   }
 
-  GG.Overview = { facts: facts, section: section };
+  GG.Overview = { facts: facts, section: section, nearest: nearest };
 })(window.GG);

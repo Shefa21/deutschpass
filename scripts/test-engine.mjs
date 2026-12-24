@@ -880,6 +880,10 @@ it('the overview counts words, mocks, topics and phrases from the data itself', 
     assert.equal(GG.Overview.facts({ specs, tests: lib.tests.slice(0, 1) }).mocks.length, 1);
   } finally { GG.data.vokabeln = before; }
 });
+it('the dots under the phone carousel follow the card in the middle', () => {
+  const centres = [182, 526, 870, 1214];   // 390 px wide, 85% cards
+  assert.deepEqual([195, 539, 883, 1169].map(x => window.GG.Overview.nearest(centres, x)), [0, 1, 2, 3]);
+});
 it('modules that share a clock are one entry of the timetable, but only in a full mock', () => {
   const list = (key, together) => Array.from(S.timetable(S.resolveSpec(specs, key), together), b => b.modules.join('+') + ' ' + b.prep + '+' + b.minutes);
   assert.deepEqual(list('goethe-a1', true), ['hoeren 0+20', 'lesen+schreiben 0+45', 'sprechen 0+15']);
