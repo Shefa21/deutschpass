@@ -1975,7 +1975,7 @@ it('every question leads to its rule, and every rule only to questions of its ow
   const { LIST, note, place, exercise } = window.GG.Rules, D = window.GG.data;
   for (const r of LIST) for (const n of r.notes) assert.ok(place(n), 'no such rule: ' + n.join(' / '));
   const missing = D.kasus.filter(it => !note('kasus', it)).map(it => it.why);
-  assert.deepEqual([...missing], ['gegenüber + Dativ.'], 'the notes do not explain gegenüber');
+  assert.deepEqual([...missing], []);
   const verbs = D.verben.flatMap(v => [...window.GG.verbQuestions(v)]);
   for (const q of verbs) assert.ok(note('verben', q), q.verb.inf + ' ' + q.tense);
   assert.equal(note('artikel', { w: 'Tisch', a: 'der', l: 'B2' }).title, 'der, die, das');
@@ -1996,6 +1996,7 @@ it('every question leads to its rule, and every rule only to questions of its ow
     if (x.items) assert.ok(x.items.length >= 3 && x.items.every(i => levels.indexOf(i.l || i.verb.l) <= levels.indexOf(l)), l + ' ' + t[0]);
   }
   assert.ok(linked >= 20, String(linked));
+  assert.ok(exercise('A2', 'Prepositions and cases', 'gegenüber: opposite').items.length >= 5);
   // The connectors have enough for a full round, explained in both help languages.
   for (const t of ['als or wenn', 'Contrast: obwohl, trotzdem, trotz', 'Purpose: um … zu and damit']) {
     const { items } = exercise('B1', 'Connectors', t);

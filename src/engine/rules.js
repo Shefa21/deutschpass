@@ -42,8 +42,7 @@
     { drill: 'kasus', is: why(/^Ratschlag/), notes: [['B1', 'Konjunktiv II', 'Suggestions']] },
     { drill: 'kasus', is: why(/^als ob /), notes: [['B2', 'Konjunktiv', 'als ob']] },
     { drill: 'kasus', is: why(/^davon ausgehen/), notes: [['B1', 'Verbs with prepositions', 'darauf, dass …']] },
-    /* "gegenüber" is a preposition like mit, but the notes do not have it. */
-    { drill: 'kasus', is: why(/^gegenüber /), notes: [] },
+    { drill: 'kasus', is: why(/^gegenüber /), notes: [['A2', 'Prepositions and cases', 'gegenüber: opposite']] },
     { drill: 'kasus', is: why(/^(jemanden bitten um|sich freuen|.+ (an|auf|aus|für|gegen|mit|über|um|unter|von|vor) \+ )/), notes: [['A2', 'Useful verbs', 'Verbs with a fixed preposition'], ['B1', 'Verbs with prepositions', 'Common ones']] },
 
     { drill: 'verben', is: verb('Präsens', be), notes: [['A1', 'Verbs in the present', 'sein and haben']] },

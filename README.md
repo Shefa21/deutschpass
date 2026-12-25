@@ -155,7 +155,7 @@ than one under ⚙.
 | Hörtexte | 3 | 7 | 7 | 2 |
 | Prüfungsaufgaben | 15 | 8 | 14 | 10 |
 
-3,753 words, 141 verbs, 129 grammar items, 42 reading and listening texts carrying
+3,753 words, 141 verbs, 134 grammar items, 42 reading and listening texts carrying
 179 comprehension questions, 47 speaking and writing tasks.
 
 ## Running it locally

@@ -45,6 +45,8 @@
       ['Two-way prepositions', 'in, an, auf, über, unter, vor, hinter, neben, zwischen: accusative for a direction (wohin?), dative for a place (wo?).',
         [['Häng das Bild bitte an die Wand!', 'Please hang the picture on the wall!'], ['Das Bild hängt an der Wand.', 'The picture is hanging on the wall.']],
         [['wohin? (accusative)', 'wo? (dative)'], ['Ich gehe in den Garten.', 'Ich bin im Garten.'], ['Er legt das Buch auf den Tisch.', 'Das Buch liegt auf dem Tisch.'], ['Sie setzt sich neben mich.', 'Sie sitzt neben mir.']]],
+      ['gegenüber: opposite', 'It always takes the dative. It can stand before or after a noun: gegenüber dem Rathaus or dem Rathaus gegenüber. A pronoun always comes first: mir gegenüber. When speaking, gegenüber von is common too.',
+        [['Die Apotheke ist gegenüber der Post.', 'The pharmacy is opposite the post office.'], ['Im Kurs sitzt mir Paula gegenüber.', 'In class Paula sits opposite me.']]],
       ['Time with prepositions', 'vor (ago), nach, seit and ab take the dative; um, bis and für take the accusative. in + dative means "from now": in zwei Wochen.',
         [['Vor einem Jahr habe ich hier angefangen.', 'I started here a year ago.'], ['Ab nächster Woche habe ich Urlaub.', 'I am on holiday from next week.']]],
       ['Verbs with two objects', 'geben, schenken, zeigen, schicken, erklären: the person is in the dative, the thing in the accusative. The person usually comes first.',
