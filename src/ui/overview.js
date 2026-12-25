@@ -101,7 +101,7 @@
     [49, 'See why an answer is right'],
     [52.4, 'Write a text and get it graded by AI'],
     [62.8, 'Speak, and the app writes it down'],
-    [66.6, 'See your result and your predicted score'],
+    [66.5, 'See your result and your predicted score'],
     [73.7, 'Look up grammar and phrases any time']
   ];
   function sceneAt(s) { return SCENES.filter(function (x) { return x[0] <= s; }).length - 1; }

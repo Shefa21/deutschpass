@@ -71,10 +71,9 @@ html, body {
 }
 .brand { display: flex; align-items: center; gap: 9px; }
 .logo {
-  width: 36px; height: 24px; flex: none;
-  background: linear-gradient(#000 0 33.3%, #dd0000 33.3% 66.6%, #ffce00 66.6%);
-  border-radius: 5px;
-  box-shadow: 0 0 0 1px var(--line);
+  width: 36px; height: 36px; flex: none;
+  /* The same drawing as the app icon (assets/icon-512.png). */
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3CclipPath id='r'%3E%3Crect width='512' height='512' rx='112'/%3E%3C/clipPath%3E%3Cg clip-path='url(%23r)'%3E%3Cpath fill='%2316171d' d='M0 0h512v171H0z'/%3E%3Cpath fill='%23dd0000' d='M0 171h512v170H0z'/%3E%3Cpath fill='%23ffce00' d='M0 341h512v171H0z'/%3E%3Cpath d='M166 98H302L374 170V386a28 28 0 0 1-28 28H166a28 28 0 0 1-28-28V126a28 28 0 0 1 28-28z' fill='%23fff'/%3E%3Cpath d='M302 98V154a16 16 0 0 0 16 16H374z' fill='%23c3c7dc'/%3E%3Cpath d='M178 156h74M178 200h104' stroke='%23c3c7dc' stroke-width='20' stroke-linecap='round'/%3E%3Cpath d='M190 304l48 50 86-104' fill='none' stroke='%23168a50' stroke-width='42' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/g%3E%3Crect x='8' y='8' width='496' height='496' rx='104' fill='none' stroke='%23fff' stroke-opacity='.3' stroke-width='16'/%3E%3C/svg%3E") center / contain no-repeat;
 }
 .brandname { font-weight: 650; letter-spacing: -0.2px; }
 
@@ -411,7 +410,7 @@ body.view-exam .credit { display: none; }   /* nothing to click away from a runn
 @media (max-width: 480px) {
   :root[data-theme="light"] .header { padding: 9px 10px; }
   :root[data-theme="light"] .header .stats { gap: 8px; }
-  :root[data-theme="light"] .header .logo { width: 30px; height: 20px; }
+  :root[data-theme="light"] .header .logo { width: 32px; height: 32px; }
 }
 
 /* ---------- brand ------------------------------------------------------- */

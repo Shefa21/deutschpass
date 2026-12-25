@@ -123,10 +123,9 @@
     /* header */
     var header = el('header', 'header');
     var brand = el('div', 'brand');
-    var flag = el('span', 'logo');
-    flag.setAttribute('role', 'img');
-    flag.setAttribute('aria-label', 'German flag');
-    brand.appendChild(flag);
+    var logo = el('span', 'logo');
+    logo.setAttribute('aria-hidden', 'true');
+    brand.appendChild(logo);
     var names = el('span', 'brandtext');
     names.appendChild(el('span', 'brandname', 'DeutschPass'));
     names.appendChild(el('span', 'tagline', 'Goethe & ÖSD · A1–C2'));
