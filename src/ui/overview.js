@@ -93,12 +93,18 @@
 
   /* What the film shows from which second on. */
   var SCENES = [
-    [0, 'Learn words with article, plural and example'],
-    [7, 'Sit a mock exam against the clock'],
-    [13, 'Write a text and get it graded by AI'],
-    [22.6, 'See your result and your predicted score']
+    [0, 'Dark or light, with the days until your exam'],
+    [10.6, 'Help in English, Bangla or both'],
+    [19.4, 'Learn words with article, plural and example'],
+    [31.3, 'Practise every skill in short drills'],
+    [37.1, 'Sit a mock exam against the clock'],
+    [48.1, 'See why an answer is right'],
+    [51.5, 'Write a text and get it graded by AI'],
+    [61.9, 'Speak, and the app writes it down'],
+    [65.7, 'See your result and your predicted score'],
+    [72.8, 'Look up grammar and phrases any time']
   ];
-  function sceneAt(s) { return SCENES.filter(function (x) { return x[0] <= s; }).pop()[1]; }
+  function sceneAt(s) { return SCENES.filter(function (x) { return x[0] <= s; }).length - 1; }
 
   /* The film: real screens, no sound. It plays only while it is on screen, and never by
      itself for people who asked for less motion or less data. The home page is drawn again
@@ -108,14 +114,15 @@
     if (film) return film;
     film = el('figure', 'demo');
     var frame = el('div', 'demo-frame'), v = el('video', ''), b = el('button', 'demo-btn'), line = el('figcaption', 'demo-line', SCENES[0][1]);
+    var big = el('button', 'demo-btn demo-big'), bar = el('div', 'demo-bar'), at = 0;
     v.muted = v.loop = v.playsInline = true;
     v.setAttribute('muted', '');
     v.setAttribute('playsinline', '');
     v.preload = 'none';
-    v.width = 960; v.height = 720;
+    v.width = 1200; v.height = 900;
     v.poster = 'assets/demo.webp';
     v.src = 'assets/demo.mp4';
-    v.setAttribute('aria-label', 'Short film of the app without sound: a flashcard, a timed mock exam, a text graded by AI, and the result');
+    v.setAttribute('aria-label', 'Film of the app without sound. The line below says what it shows.');
     b.type = 'button';
     var net = navigator.connection || {};
     var wanted = !window.matchMedia('(prefers-reduced-motion: reduce)').matches && !net.saveData;
@@ -127,7 +134,34 @@
     b.addEventListener('click', function () { wanted = v.paused; if (wanted) play(); else v.pause(); });
     v.addEventListener('play', show);
     v.addEventListener('pause', show);
-    v.addEventListener('timeupdate', function () { var now = sceneAt(v.currentTime); if (line.textContent !== now) line.textContent = now; });
+    /* One piece of the bar per scene: it shows how far the film is, and a tap goes there. */
+    SCENES.forEach(function (x) {
+      var part = el('button', 'demo-part');
+      part.type = 'button';
+      part.title = x[1];
+      part.setAttribute('aria-label', x[1]);
+      part.addEventListener('click', function () { v.currentTime = x[0] + 0.35; mark(); wanted = true; play(); });
+      bar.appendChild(part);
+    });
+    function mark() {
+      var now = sceneAt(v.currentTime), from = SCENES[now][0], to = (SCENES[now + 1] || [v.duration || from + 1])[0];
+      if (now !== at) { at = now; line.textContent = SCENES[now][1]; }
+      Array.prototype.forEach.call(bar.children, function (p, i) {
+        p.style.setProperty('--done', i < now ? 1 : i > now ? 0 : Math.min(1, (v.currentTime - from) / (to - from)));
+        if (i === now) p.setAttribute('aria-current', 'true'); else p.removeAttribute('aria-current');
+      });
+    }
+    v.addEventListener('timeupdate', mark);
+    big.type = 'button';
+    big.title = 'Full screen';
+    big.setAttribute('aria-label', 'Full screen');
+    big.hidden = !(v.requestFullscreen || v.webkitEnterFullscreen);
+    big.addEventListener('click', function () {
+      wanted = true;
+      play();
+      if (v.requestFullscreen) v.requestFullscreen().catch(function () {}); else v.webkitEnterFullscreen();
+    });
+    v.addEventListener('fullscreenchange', function () { v.controls = document.fullscreenElement === v; });
     v.addEventListener('error', function () { film.hidden = true; });
     if (window.IntersectionObserver) {
       new IntersectionObserver(function (list) {
@@ -135,9 +169,12 @@
       }, { threshold: 0.4 }).observe(frame);
     }
     show();
+    mark();
     frame.appendChild(v);
+    frame.appendChild(big);
     frame.appendChild(b);
     film.appendChild(frame);
+    film.appendChild(bar);
     film.appendChild(line);
     return film;
   }
@@ -229,5 +266,5 @@
     return box;
   }
 
-  GG.Overview = { facts: facts, section: section, sceneAt: sceneAt };
+  GG.Overview = { facts: facts, section: section, sceneAt: sceneAt, scenes: SCENES };
 })(window.GG);

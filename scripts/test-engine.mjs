@@ -1768,12 +1768,14 @@ it('the overview counts words, mocks, topics and phrases from the data itself', 
 });
 it('the film is small, starts before it is fully loaded, and its line follows the scenes', () => {
   const film = readFileSync(join(root, 'assets/demo.mp4')), poster = readFileSync(join(root, 'assets/demo.webp'));
-  assert.ok(film.length < 1.6e6 && poster.length < 9e4, `${film.length} ${poster.length}`);
+  assert.ok(film.length < 7e6 && poster.length < 9e4, `${film.length} ${poster.length}`);
   assert.ok(film.indexOf('moov') < film.indexOf('mdat'), 'the index comes first');
-  const at = window.GG.Overview.sceneAt;
-  assert.equal(new Set([0, 7, 13, 22.6].map(at)).size, 4);
-  assert.equal(at(12.9), at(7));
-  assert.match(at(27.4), /result/);
+  const { sceneAt: at, scenes } = window.GG.Overview, starts = Array.from(scenes, s => s[0]);
+  assert.deepEqual(starts.map(at), starts.map((_, i) => i), 'every scene is found by its start');
+  assert.equal(at(starts[2] - 0.1), 1);
+  assert.ok(starts.every((s, i) => !i || s - starts[i - 1] >= 2), 'no scene is too short to read its line');
+  const head = film.indexOf('mvhd'), seconds = film.readUInt32BE(head + 20) / film.readUInt32BE(head + 16);
+  assert.ok(seconds > starts.at(-1) + 2, `the last scene starts at ${starts.at(-1)} of ${seconds} s`);
 });
 it('modules that share a clock are one entry of the timetable, but only in a full mock', () => {
   const list = (key, together) => Array.from(S.timetable(S.resolveSpec(specs, key), together), b => b.modules.join('+') + ' ' + b.prep + '+' + b.minutes);

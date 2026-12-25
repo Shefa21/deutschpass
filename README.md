@@ -10,8 +10,9 @@ your browser. An account and AI grading are both optional.
 
 ## What's in it
 
-The home page sums this up under **Everything for your German exam**: a 27-second film of the app
-(`assets/demo.mp4`, no sound) and four rows that open. The numbers there are counted from the data files,
+The home page sums this up under **Everything for your German exam**: an 83-second film of the app
+(`assets/demo.mp4`, no sound), with a bar that jumps to each part, and four rows that open. The second each
+part starts at is in `SCENES` in `src/ui/overview.js`. The numbers there are counted from the data files,
 so a new word or test shows up by itself. The film is a recording: record it again after a big redesign.
 The skyline in the hero is drawn in code (`src/ui/skyline.js`), without image files.
 
