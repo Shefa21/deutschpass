@@ -1,7 +1,7 @@
 /* menus.js - the English menus, tips and messages in Bangla. The rest of the app writes
    English; this file watches the page and changes what is shown: Bangla instead of the
    English, or a Bangla line under it when the learner chose Both. The texts are in
-   src/data/menu-bn.json, found by the English. In a text, {n} stands for a number, {} for
+   src/data/menu-bn.json, those under the exam answers in hints-bn.json, found by the English. In a text, {n} stands for a number, {} for
    anything that stays as it is, and {t} for a part that is translated too. */
 (function (GG) {
   'use strict';
@@ -9,12 +9,14 @@
   var HOLE = /\{[nt]?\}/;
 
   function add(file) {
-    [file.menu, file.tips].forEach(function (part) {
+    [file.menu, file.tips, file.hints].forEach(function (part) {
       for (var en in part) {
         if (HOLE.test(en)) rules.push(rule(en, part[en])); else texts[en] = part[en];
       }
     });
-    dates = file.dates;
+    if (file.dates) dates = file.dates;
+    /* A regional word: "Jänner = der Januar · January". */
+    for (var word in file.regional) texts['· ' + word] = '· ' + file.regional[word];
     /* The situations of the useful phrases have their Bangla in help-bn.js. */
     GG.guide.phrases.forEach(function (g) { texts[g.title] = GG.help.bn.titles[g.id]; });
     /* The most exact pattern first. */
@@ -103,7 +105,7 @@
       if (now === en) shown.delete(c); else shown.set(c, { en: en, now: now });
     });
     /* Both: the Bangla is a line of its own, drawn by CSS. */
-    set(node, 'data-bn', any && both && !option ? line.replace(/\s+/g, ' ').trim() : null);
+    set(node, 'data-bn', any && both && !option ? line.replace(/\s+/g, ' ').replace(/^ ?· /, '').trim() : null);
     if (any && !both && !node.children.length) { if (node.lang !== 'bn') { node.dataset.was = node.lang; node.lang = 'bn'; } }
     else if (node.dataset.was !== undefined) {
       if (node.dataset.was) node.lang = node.dataset.was; else node.removeAttribute('lang');

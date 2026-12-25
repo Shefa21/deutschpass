@@ -352,6 +352,7 @@
     [/^Bestwert: (\d+)$/, function () { return 'best score'; }, function () { return 'সেরা স্কোর'; }],
     [/^(\d+) Nomen im aktuellen Niveau$/, function (m) { return m[1] + ' nouns at this level'; }, function (m) { return 'এই লেভেলে ' + m[1] + 'টি বিশেষ্য'; }],
     [/^Deine Antwort: /, function () { return 'your answer'; }, function () { return 'আপনার উত্তর'; }],
+    [/^Richtige Antwort: /, function () { return 'correct answer'; }, function () { return 'সঠিক উত্তর'; }],
     [/^Hilfsverb: .+ · Partizip II: /, function () { return 'helper verb · past participle'; }, function () { return 'সহায়ক ক্রিয়া · Partizip II (অতীত রূপ)'; }],
     [/^Tipp: /, function () { return 'hint'; }, function () { return 'সংকেত'; }],
     [/^Frage (\d+) von (\d+)$/, function (m) { return 'Question ' + m[1] + ' of ' + m[2]; }, function (m) { return 'প্রশ্ন ' + m[1] + ', মোট ' + m[2] + 'টি'; }],

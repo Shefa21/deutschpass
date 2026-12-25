@@ -558,7 +558,7 @@ it('every help line, pattern, module text and phrase is there in Bangla too', ()
   }
   for (const k of ['modules', 'start']) assert.deepEqual(keys(help.bn[k]), keys(help.en[k]));
   const samples = ['Level A1 · Nomen', 'Plural: die Häuser', '12 Karten wiederholt.', '40 Punkte · längste Serie 7', 'Bestwert: 40', '99 Nomen im aktuellen Niveau',
-    'Deine Antwort: der', 'Hilfsverb: haben · Partizip II: gemacht', 'Tipp: Haus', 'Frage 2 von 9', '1 von 2 Durchgängen', 'noch 1 von 2 Mal', '3 von 5 beantwortet',
+    'Deine Antwort: der', 'Richtige Antwort: die', 'Hilfsverb: haben · Partizip II: gemacht', 'Tipp: Haus', 'Frage 2 von 9', '1 von 2 Durchgängen', 'noch 1 von 2 Mal', '3 von 5 beantwortet',
     '≈ 30 Wörter', '12 Wörter / Ziel 30', '4 / 5 richtig', 'Fehler wiederholen (3)', 'Restzeit für Teil 1', 'Gesamt: 61,5 von 100 Punkten · befriedigend bestanden',
     'Lesen: 12,5 von 25 Punkten · nicht bestanden', 'Textlänge: 8 Wörter. Unter 10 Wörtern gibt es 0 Punkte.', '0 Punkte bei Aufgabe 1 heißt: insgesamt 0 Punkte.',
     'Note: Ausreichend', '3 von 4 gewählt', 'Lies zuerst die Aufgabe. In der Prüfung hast du dafür 30 Sekunden.'];
@@ -714,8 +714,29 @@ it('every menu text and exam tip has Bangla', () => {
   same('You are offline. Your progress is still saved on this device.', 'আপনি অফলাইনে আছেন। আপনার অগ্রগতি এই ডিভাইসে এখনও সেভ আছে।');
   same('Greeting and introducing', window.GG.help.bn.titles.greet);
   for (const t of ['', '45', 'Weiter →', 'Lesen', 'Modul abgeben', 'Something nobody wrote. Settings']) same(t, '');
+  // The hints under the exam answers and the regional words: exactly those of the exams.
+  const hintsFile = JSON.parse(read('src/data/hints-bn.json')), traps = new Set(), regional = new Set();
+  for (const f of readdirSync(join(root, 'src/data/exams')).filter(f => /-\d+\.json$/.test(f))) (function find(o) {
+    if (!o || typeof o !== 'object') return;
+    if (o.trap) traps.add(o.trap);
+    for (const r of o.regional || []) if (r.en) regional.add(r.en);
+    Object.values(o).forEach(find);
+  })(JSON.parse(read('src/data/exams/' + f)));
+  assert.deepEqual(Object.keys(hintsFile.hints).sort(), [...traps].sort());
+  assert.deepEqual(Object.keys(hintsFile.regional).sort(), [...regional].sort());
+  const meanings = ['"I am asleep"', '"said nothing"', '"almost never"', '"instead of"'];   // English in quotes, not German
+  for (const [en, bn] of [...Object.entries(hintsFile.hints), ...Object.entries(hintsFile.regional)]) {
+    assert.match(bn, bangla, en);
+    assert.doesNotMatch(bn, /[\u0900-\u0963\u0966-\u097F\u09E6-\u09EF]|undefined|^\s|\s$/, en);
+    assert.equal(numbers(bn), numbers(en), en);
+    for (const q of en.match(/"[^"]+"/g) || []) assert.ok(bn.includes(q) || meanings.includes(q), `${q} in: ${en}`);
+  }
+  Menus.add(hintsFile);
+  for (const [en, bn] of Object.entries(hintsFile.hints)) same(en, bn);
+  same('· January', '· জানুয়ারি');
+  same('Wednesday, 3 February 2027', 'বুধবার, 3 ফেব্রুয়ারি 2027');
   // What is read, heard or answered in the exams stays as it is.
-  const walk = o => typeof o === 'string' ? [o] : o && typeof o === 'object' ? Object.entries(o).flatMap(([k, v]) => /^(id|title|en)$/.test(k) ? [] : walk(v)) : [];
+  const walk = o => typeof o === 'string' ? [o] : o && typeof o === 'object' ? Object.entries(o).flatMap(([k, v]) => /^(id|title|en|trap)$/.test(k) ? [] : walk(v)) : [];
   for (const t of [test, oesd, a2test, ...Object.values(newTests)]) for (const s of walk(t.modules)) assert.equal(Menus.bangla(s), '', s);
   Object.assign(Store.settings, { help: true, helpLang: 'both' });
   assert.equal(Menus.say('Discard this exam?'), 'Discard this exam?\n\nএই পরীক্ষাটা বাতিল করবেন?');
