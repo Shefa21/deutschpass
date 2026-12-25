@@ -1,6 +1,6 @@
 /* words.js - loads the word lists, A1 to B2, and puts them in front of data/vokabeln.js.
-   Everything else keeps reading GG.data.vokabeln. The Bangla meanings are in files of
-   their own (bn-a1.json ...), fetched only when the learner chooses Bangla. */
+   Everything else keeps reading GG.data.vokabeln. The Bangla meanings and
+   example sentences are in files of their own (bn-a1.json ...), fetched only when the learner chooses Bangla. */
 (function (GG) {
   'use strict';
   var LEVELS = ['a1', 'a2', 'b1', 'b2'];
@@ -49,8 +49,13 @@
   }
   function addBangla(list, files) {
     var by = {};
-    files.forEach(function (f) { by[f.level] = f.words; });
-    list.forEach(function (v) { if (!v.bn && by[v.l]) v.bn = by[v.l][key(v)]; });
+    files.forEach(function (f) { by[f.level] = f; });
+    list.forEach(function (v) {
+      var f = by[v.l], k = key(v);
+      if (!f) return;
+      if (!v.bn) v.bn = f.words[k];
+      if (!v.exBn) v.exBn = (f.examples || {})[k];
+    });
   }
   /* The learner has just chosen Bangla. */
   function loadBangla() {
@@ -60,8 +65,12 @@
   /* What a word means in the learner's help languages: [language, text]. English
      where there is no Bangla. */
   function meaning(v) {
-    var bn = v.bn || (v.inf && verb(v.inf).bn);
-    return (bn ? GG.Help.langs() : ['en']).map(function (l) { return [l, l === 'bn' ? bn : v.en]; });
+    return inLangs(v.en, v.bn || (v.inf && verb(v.inf).bn));
+  }
+  /* The same for its example sentence. */
+  function example(v) { return inLangs(v.exEn, v.exBn); }
+  function inLangs(en, bn) {
+    return (bn ? GG.Help.langs() : ['en']).map(function (l) { return [l, l === 'bn' ? bn : en]; });
   }
   /* The verbs of the Verben drill (data/verben.js) are all in the lists too. */
   function verb(inf) {
@@ -132,6 +141,6 @@
   /* Missed before, and not yet remembered for a week. c: the saved card or nothing. */
   function weak(c) { return !!c && c.lapses > 0 && c.ivl < 7; }
 
-  GG.Words = { search: search, weak: weak, twin: twin, load: load, loadBangla: loadBangla, addBangla: addBangla, meaning: meaning, merge: merge, pick: pick, kind: kind, key: key, full: full, spoken: spoken,
+  GG.Words = { search: search, weak: weak, twin: twin, load: load, loadBangla: loadBangla, addBangla: addBangla, meaning: meaning, example: example, merge: merge, pick: pick, kind: kind, key: key, full: full, spoken: spoken,
     topics: function () { return topics; } };
 })(window.GG);

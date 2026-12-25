@@ -27,15 +27,17 @@
   }
 
   /* What the word means, in the help languages. It follows a change of language. */
-  function meaning(v, cls, tag) {
+  function meaning(v, cls, tag) { return told(GG.Words.meaning, v, cls, tag); }
+  function told(tell, v, cls, tag) {
     var box = el(tag || 'div', 'meaning ' + cls);
     box.word = v;
+    box.tell = tell;
     fill(box);
     return box;
   }
   function fill(box) {
     GG.clear(box);
-    GG.Words.meaning(box.word).forEach(function (m) {
+    box.tell(box.word).forEach(function (m) {
       var s = el('span', '', m[1]);
       s.lang = m[0];
       box.appendChild(s);
@@ -129,7 +131,7 @@
     de.lang = 'de';
     de.appendChild(speaker(v.ex, 'Listen to the example'));
     ex.appendChild(de);
-    ex.appendChild(el('div', 'muted sm center-text', v.exEn));
+    ex.appendChild(told(GG.Words.example, v, 'word-ex-tr muted sm center-text'));
     box.appendChild(ex);
 
     var list = rows(v);

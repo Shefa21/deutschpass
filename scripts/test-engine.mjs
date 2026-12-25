@@ -607,13 +607,14 @@ it('every model test instruction has English help', () => {
   }
 });
 
-it('every word card has a Bangla meaning, and it follows the help language', () => {
+it('every word card has a Bangla meaning and example, and they follow the help language', () => {
   const { Words, Store } = window.GG, before = { ...Store.settings }, had = window.GG.data;
   const data = window.GG.data = {}, toPlain = x => JSON.parse(JSON.stringify(x));
   const files = ['a1', 'a2', 'b1', 'b2'].map(l => JSON.parse(read(`src/data/words/bn-${l}.json`)));
   const lists = ['a1', 'a2', 'b1', 'b2'].map(l => JSON.parse(read(`src/data/words/${l}.json`)).words);
   lists.forEach((words, i) => {
     assert.deepEqual(Object.keys(files[i].words).sort(), words.map(w => Words.key(w)).sort());
+    assert.deepEqual(Object.keys(files[i].examples).sort(), words.map(w => Words.key(w)).sort());
     const seen = {};
     for (const w of words) {
       const bn = files[i].words[Words.key(w)];
@@ -623,6 +624,12 @@ it('every word card has a Bangla meaning, and it follows the help language', () 
       // Two cards of one level must not look the same.
       assert.equal(seen[w.p + bn], undefined, `${w.w} and ${seen[w.p + bn]}: ${bn}`);
       seen[w.p + bn] = w.w;
+      const ex = files[i].examples[Words.key(w)], numbers = s => (s.match(/\d+/g) || []).sort().join();
+      assert.match(ex, /[\u0980-\u09FF].*[।?!”.]$/, w.w);
+      assert.doesNotMatch(ex, /[\u0900-\u0963\u0966-\u097F]|undefined|^\s/, w.w);
+      // Same numbers (20 Uhr may be 8 in the evening) and same kind of sentence: a shifted line would show.
+      if (!/\d Uhr/.test(w.ex)) assert.equal(numbers(ex), numbers(w.ex), w.w);
+      assert.equal(ex.includes('?'), w.ex.includes('?'), w.w);
       const digits = /\(\d[\d,]*\)/.exec(w.en);
       if (digits && w.p === 'num') assert.ok(bn.includes(digits[0]), w.w);
     }
@@ -630,13 +637,15 @@ it('every word card has a Bangla meaning, and it follows the help language', () 
   const all = lists.flat(), own = { w: 'Eigenes', a: '', p: 'adv', l: 'A1', en: 'my own word' };
   data.vokabeln = [...all, own];
   Words.addBangla(data.vokabeln, files);
-  const haus = all.find(w => w.w === 'Haus'), say = v => toPlain(Words.meaning(v));
+  const haus = all.find(w => w.w === 'Haus'), say = v => toPlain(Words.meaning(v)), sayEx = v => toPlain(Words.example(v));
   Object.assign(Store.settings, { help: true, helpLang: 'en' });
   assert.deepEqual(say(haus), [['en', 'house']]);
   Store.settings.helpLang = 'both';
   assert.deepEqual(say(haus), [['en', 'house'], ['bn', haus.bn]]);
+  assert.deepEqual(sayEx(haus), [['en', haus.exEn], ['bn', haus.exBn]]);
   Store.settings.helpLang = 'bn';
   assert.deepEqual(say(haus), [['bn', haus.bn]]);
+  assert.deepEqual(sayEx(haus), [['bn', haus.exBn]]);
   assert.deepEqual(say(own), [['en', 'my own word']]);
   assert.equal(Words.search(all, 'বাড়ি')[0].word.w, 'Haus');
   assert.equal(Words.search(all, 'Häuser')[0].word.w, 'Haus');
@@ -649,8 +658,9 @@ it('every word card has a Bangla meaning, and it follows the help language', () 
   assert.match(say(data.verben.find(v => v.inf === 'sich verlassen'))[0][1], /ভরসা/);
   Store.settings.help = false;
   assert.deepEqual(say(haus), [['en', 'house']]);
+  assert.deepEqual(sayEx(haus), [['en', haus.exEn]]);
   window.GG.data = had;
-  for (const w of all) delete w.bn;
+  for (const w of all) { delete w.bn; delete w.exBn; }
   for (const k of Object.keys(Store.settings)) delete Store.settings[k];
   Object.assign(Store.settings, before);
 });
