@@ -35,6 +35,21 @@ const GENERAL = {
     .map(([id, label]) => ({ id, label, steps: [5, 4, 3, 2, 1, 0] }))
 };
 
+/* How the Bangla remarks should sound. The grammar words are the ones the app uses in src/data/*-bn.js(on). */
+const BANGLA = [
+  '- reasonBn, justificationBn, explanationBn, tipBn: the same message as reason, justification, explanation and tip, in Bangla (Bengali script) for a learner from Bangladesh.',
+  '  Do not translate the English word by word. Say it again the way a friendly teacher in Dhaka would say it aloud to a student:',
+  '  * Everyday spoken standard Bangla (চলিত ভাষা), polite "আপনি", short sentences with one idea each. Say "আর", "কিন্তু", "ঠিক আছে", "লেখাটা"; avoid bookish words such as "পূরণ করা", "উপযোগী", "বিন্যাস", "বিষয়বস্তু", "প্রয়োজনীয়তা", "অধীনস্থ বাক্য". Leave out "আপনি" and "আপনার" where they are clear anyway.',
+  '  * No English words, neither in Latin nor in Bengali letters (not "কভার", "ভার্ব", "কনজুগেটেড", "প্লুরাল", "কানেক্টর", "word order"). Grammar words: ক্রিয়া, বিশেষ্য, বিশেষণ, কর্তা, আর্টিকেল, প্রিপজিশন, একবচন, বহুবচন, বাক্য, বানান, শব্দের জায়গা. "conjugated verb" is just "ক্রিয়া".',
+  '  * German words, quotations, names from the text and the terms Nominativ, Akkusativ, Dativ, Genitiv, Perfekt, Präteritum and Konjunktiv stay in German letters, with a hyphen before a Bangla ending: "mit-এর পরে". Numbers as 0-9.',
+  '  * No longer than the English. original, corrected and betterAnswer stay German only.',
+  '  Examples of the tone only, never copy them if they do not fit:',
+  '  stiff: "আপনার লেখাটি স্পষ্ট, যৌক্তিক এবং এতে একটি ভালো শুরু ও শেষ রয়েছে।" natural: "লেখাটা পরিষ্কার। শুরু আর শেষও ভালো হয়েছে।"',
+  '  stiff: "আপনি চারটি পয়েন্টই কার্যকরভাবে কভার করেছেন।" natural: "চারটা পয়েন্ট নিয়েই ভালো লিখেছেন।"',
+  '  stiff: "অধীনস্থ বাক্যে কনজুগেটেড ভার্ব সবার শেষে যায়।" natural: "dass-এর পরে ক্রিয়াটা একদম শেষে বসে।"',
+  '  stiff: "mit এর পরে Dativ হয়, তাই die পরিবর্তন হয়ে der হবে।" natural: "mit-এর পরে Dativ বসে, তাই die নয়, der।"'
+].join('\n');
+
 /* The app's own scoring rules. They are written for the browser and expect window.GG. */
 function loadScore() {
   const before = globalThis.window;
@@ -141,9 +156,7 @@ function promptFor(task, { rubric, target, atLeast }) {
       `- corrections: the real language mistakes, at most 10, most important first. original = the candidate's exact words, corrected = correct German, explanation = a short reason in simple English. An empty list if there are none.`,
       `- betterAnswer: a natural, exam-ready German answer to this task at level ${task.level}, close to the candidate's own ideas and to the length the task asks for.`,
       '- tip: the one next step that would raise the score most, in simple English.',
-      task.bangla ? '- reasonBn, justificationBn, explanationBn, tipBn: what reason, justification, explanation and tip say, in simple, natural Bangla (Bengali script, polite "আপনি") ' +
-        'for a learner from Bangladesh. Keep German words, quotations and grammar terms such as Dativ or Perfekt in German, and write numbers as 0-9. ' +
-        'Keep each as short as the English. original, corrected and betterAnswer stay German only.' : ''
+      task.bangla ? BANGLA : ''
     ].filter(Boolean).join('\n')
   ].filter(Boolean).join('\n\n');
 }

@@ -241,7 +241,7 @@ await it('remarks come in Bangla too, but only when asked for', async () => {
   const shape = sent.body.response_format.schema;
   for (const k of ['justificationBn', 'tipBn']) assert.ok(shape.required.includes(k), k);
   assert.ok(shape.properties.criteria.items.required.includes('reasonBn') && shape.properties.corrections.items.required.includes('explanationBn'));
-  assert.match(sent.body.input, /Bangla/);
+  for (const rule of ['চলিত', 'ক্রিয়া', 'No English words', 'word by word', 'stay German only']) assert.ok(sent.body.input.includes(rule), rule);
   for (const lang of [undefined, 'en', 'xx', 5]) {
     const plain = (await call({ ...task, lang })).body;
     assert.ok(!/Bn"/.test(JSON.stringify(plain)) && !/Bangla/.test(JSON.stringify(sent.body)) && !/Bn"/.test(JSON.stringify(sent.body)), String(lang));
