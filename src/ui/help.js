@@ -23,13 +23,14 @@
     if (v !== 'off') GG.Store.setSetting('helpLang', v);
     annotate();
     GG.WordCard.retell();
+    GG.Menus.refresh();
     if (langs().indexOf('bn') === -1) return;
     GG.Words.loadBangla().then(GG.WordCard.retell, function () {});
     loadNotes();
   }
 
-  /* The Bangla for the grammar guide and the notes on the word cards is big, so it is
-     fetched only for Bangla. It is found by the English text. */
+  /* The Bangla for the menus and tips, the grammar guide and the notes on the word cards is
+     big, so it is fetched only for Bangla. It is found by the English text. */
   var notes = {}, fetched = null;
   function addNotes(file) {
     [file.words, file.grammar, file.tables].forEach(function (part) { for (var k in part) notes[k] = part[k]; });
@@ -38,11 +39,19 @@
   /* Resolves to true when the notes have just arrived. */
   function loadNotes() {
     if (langs().indexOf('bn') === -1 || fetched) return Promise.resolve(false);
-    fetched = fetch('src/data/notes-bn.json').then(function (r) {
-      if (!r.ok) throw new Error('notes-bn: HTTP ' + r.status);
-      return r.json();
-    });
-    return fetched.then(function (file) { addNotes(file); GG.WordCard.retell(); return true; })
+    fetched = Promise.all(['notes-bn', 'menu-bn'].map(function (name) {
+      return fetch('src/data/' + name + '.json').then(function (r) {
+        if (!r.ok) throw new Error(name + ': HTTP ' + r.status);
+        return r.json();
+      });
+    }));
+    return fetched.then(function (files) {
+      addNotes(files[0]);
+      GG.Menus.add(files[1]);
+      GG.WordCard.retell();
+      GG.Menus.refresh();
+      return true;
+    })
       .catch(function () { fetched = null; return false; });   /* try again next time */
   }
   /* "regular · separable" is looked up piece by piece. */

@@ -458,6 +458,12 @@ span[data-help]::after, b[data-help]::after { display: inline; content: ' · ' a
 /* Bangla letters are smaller at the same size and need more room above and below. */
 .help-bn [data-help]::after { font-size: 13px; line-height: 1.5; }
 [lang="bn"] { line-height: 1.6; }
+h1[lang="bn"], h2[lang="bn"], .hero h1[lang="bn"] { line-height: 1.4; letter-spacing: 0; }
+/* The Bangla line under an English menu text or tip, when the learner chose both (menus.js). */
+[data-bn]::after { content: attr(data-bn); display: block; margin-top: 2px; font-size: 13px; font-weight: 500; line-height: 1.5; letter-spacing: 0; text-transform: none; opacity: 0.8; }
+span[data-bn]::after, b[data-bn]::after, a[data-bn]::after { display: inline; content: ' · ' attr(data-bn); }
+/* Too small for two languages: the level badges and the minutes of a task. */
+.ready[data-bn]::after, .ready-more[data-bn]::after, .focus-min[data-bn]::after { content: none; }
 /* A word's meaning: one line per language, or side by side. */
 .meaning > span { display: block; }
 .meaning > span + span { font-size: 0.86em; }

@@ -126,7 +126,7 @@
     }
 
     function begin(test, options) {
-      if (running() && !confirm('Your current exam will be discarded. Continue?')) return;
+      if (running() && !confirm(GG.Menus.say('Your current exam will be discarded. Continue?'))) return;
       on.start(test, options);
     }
 
@@ -460,7 +460,7 @@
       var row = el('div', 'row gap');
       row.appendChild(button('Resume', 'btn primary', on.resume));
       row.appendChild(button('Discard', 'btn ghost danger', function () {
-        if (!confirm('Discard this exam?')) return;
+        if (!confirm(GG.Menus.say('Discard this exam?'))) return;
         GG.ExamStore.clearSession();
         GG.Recorder.reset();
         draw();

@@ -73,15 +73,15 @@
     return row;
   }
 
-  /* A small table; the first row is the heading. */
-  function forms(rows) {
+  /* A small table; the first row is the heading. lang: German unless said otherwise. */
+  function forms(rows, lang) {
     var box = el('div', 'guide-table'), t = el('table');
     rows.forEach(function (cells, r) {
       var tr = el('tr');
       cells.forEach(function (c) { tr.appendChild(GG.Help.bangla(c) ? GG.WordCard.note(c, '', r ? 'td' : 'th') : el(r ? 'td' : 'th', '', c)); });
       t.appendChild(tr);
     });
-    t.lang = 'de';
+    t.lang = lang || 'de';
     box.appendChild(t);
     return box;
   }
@@ -178,7 +178,7 @@
         body.appendChild(forms([['', 'Module', 'Minutes']].concat(GG.Session.timetable(spec, true).map(function (t, i) {
           return [String(i + 1), t.modules.map(function (m) { return GG.StudyPlan.NAMES[m]; }).join(' + '),
             t.minutes + (t.prep ? ', plus ' + t.prep + ' to prepare' : '')];
-        }))));
+        })), 'en'));
         body.appendChild(el('p', '', d.pause[id] || 'Ask your exam centre whether there are breaks.'));
       });
     }).catch(function () { body.appendChild(el('p', '', 'The times did not load. Check your connection.')); });

@@ -169,7 +169,7 @@
       label.appendChild(date);
       make.appendChild(label);
       var go = button(saved ? 'Generate a New Roadmap' : 'Generate My Improvement Roadmap', 'btn primary', function () {
-        if (saved && Object.keys(saved.done).length && !confirm('The ticks in your current plan will be lost. Continue?')) return;
+        if (saved && Object.keys(saved.done).length && !confirm(GG.Menus.say('The ticks in your current plan will be lost. Continue?'))) return;
         generate(date.value);
       });
       var note = el('div', 'muted sm');

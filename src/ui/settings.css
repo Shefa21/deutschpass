@@ -50,7 +50,7 @@ label.set-row { flex-wrap: nowrap; cursor: pointer; }
 .set-seg .on, .set-seg .on:hover, .set-chips .on, .set-chips .on:hover { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
 
 /* voice: the list needs the full width */
-.set-row.set-wide .set-words, .set-row.set-wide .set-actions { flex: 1 1 100%; }
+.set-row.set-wide .set-words, .set-row.set-wide .set-actions { flex: 1 1 100%; min-width: 0; }
 .set-row select { flex: 1 1 auto; min-width: 0; padding: 9px 10px; font-size: 14px; cursor: pointer; }
 .set-row.set-wide .btn { flex: none; white-space: nowrap; }
 .set-more { font-size: 13px; line-height: 1.5; }

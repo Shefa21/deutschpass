@@ -94,7 +94,7 @@
       GG.refreshHeader();
     }));
     var help = { Off: 'off', English: 'en', 'বাংলা': 'bn', Both: 'both' };
-    row(card, 'Help language', 'For German instructions, phrases and word meanings', choice('set-seg', Object.keys(help), function (v) {
+    row(card, 'Help language', 'For menus, German instructions, tips and word meanings', choice('set-seg', Object.keys(help), function (v) {
       return GG.Help.choice() === help[v];
     }, function (v) { GG.Help.choose(help[v]); }));
   }
@@ -223,7 +223,7 @@
     var synced = GG.Sync && GG.Sync.signedIn();
     row(card, 'Delete progress', 'Removes your answers, cards, texts, mock results and exam date ' + (synced ? 'here and in your account' : 'from this browser'),
       actions(button('btn sm danger', 'Delete …', function () {
-        if (!confirm('Delete all your progress, texts, mock results and your exam date?\n\n' + (synced ? 'It is also deleted in your account, so on all your devices. ' : '') + 'This cannot be undone.')) return;
+        if (!confirm(GG.Menus.say('Delete all your progress, texts, mock results and your exam date?\n\n' + (synced ? 'It is also deleted in your account, so on all your devices. ' : '') + 'This cannot be undone.'))) return;
         /* An exam left open would save itself again: go home first. */
         GG.go('exam');
         Store.reset();
@@ -250,7 +250,7 @@
   function load(text) {
     var backup = GG.Backup.read(text);
     var day = new Date(backup.at).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
-    if (!confirm('Load ' + (isNaN(new Date(backup.at)) ? 'this backup' : 'the backup from ' + day) + '?\n\nIt replaces the progress in this browser.')) return;
+    if (!confirm(GG.Menus.say('Load ' + (isNaN(new Date(backup.at)) ? 'this backup' : 'the backup from ' + day) + '?\n\nIt replaces the progress in this browser.'))) return;
     /* Leaving an exam or a sync under way saves what is in memory: do that first, and
        leave nothing old in memory. */
     GG.go('exam');

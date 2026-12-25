@@ -1,6 +1,6 @@
 // Tests for the timer, pacing and session logic:  node scripts/test-engine.mjs
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import vm from 'node:vm';
@@ -15,7 +15,7 @@ const test = JSON.parse(read('src/data/exams/goethe-a1-01.json'));
 const window = { GG: {} };
 const sandbox = { window, localStorage: { getItem: () => null, setItem() {} } };
 vm.createContext(sandbox);
-for (const f of ['js/core.js', 'src/lib/words.js', 'src/ui/umlaut.js', 'src/ui/wordcard.js', 'src/engine/pacing.js', 'src/engine/session.js', 'src/engine/score.js', 'src/engine/diagnosis.js', 'src/engine/predict.js', 'src/engine/studyplan.js', 'src/ui/juice.js', 'src/ui/path.js', 'src/data/help.js', 'src/data/help-bn.js', 'src/ui/help.js', 'src/lib/ai.js', 'src/lib/backup.js', 'src/lib/weather.js', 'src/data/guide.js', 'src/data/guide-a1.js', 'src/data/guide-a2b2.js', 'src/ui/phrases.js', 'src/ui/drawer.js', 'src/ui/overview.js', 'src/ui/herofx.js', 'src/lib/audio.js', 'src/lib/examstore.js']) vm.runInContext(read(f), sandbox);
+for (const f of ['js/core.js', 'src/lib/words.js', 'src/ui/umlaut.js', 'src/ui/wordcard.js', 'src/engine/pacing.js', 'src/engine/session.js', 'src/engine/score.js', 'src/engine/diagnosis.js', 'src/engine/predict.js', 'src/engine/studyplan.js', 'src/ui/juice.js', 'src/ui/path.js', 'src/data/help.js', 'src/data/help-bn.js', 'src/ui/help.js', 'src/ui/menus.js', 'src/lib/ai.js', 'src/lib/backup.js', 'src/lib/weather.js', 'src/data/guide.js', 'src/data/guide-a1.js', 'src/data/guide-a2b2.js', 'src/ui/phrases.js', 'src/ui/drawer.js', 'src/ui/overview.js', 'src/ui/herofx.js', 'src/lib/audio.js', 'src/lib/examstore.js']) vm.runInContext(read(f), sandbox);
 const { Session: S, Pacing: P, Score: G } = window.GG;
 
 const oesd = JSON.parse(read('src/data/exams/oesd-a1-01.json'));
@@ -662,6 +662,67 @@ it('every article rule, memory trick, card note and grammar note has Bangla', ()
   Store.settings.help = false;
   assert.deepEqual(tell(text), [['en', text]]);
   window.GG.help.bn.phrases = had;
+  for (const k of Object.keys(Store.settings)) delete Store.settings[k];
+  Object.assign(Store.settings, before);
+});
+
+it('every menu text and exam tip has Bangla', () => {
+  const { Menus, Store, guide } = window.GG, before = { ...Store.settings };
+  const file = JSON.parse(read('src/data/menu-bn.json')), bangla = /[\u0980-\u09FF]/;
+  const numbers = s => (s.replace(/\{.?\}/g, '').match(/\d+/g) || []).sort().join();
+  for (const part of ['menu', 'tips']) for (const [en, bn] of Object.entries(file[part])) {
+    if (!/\{t\}/.test(en)) assert.match(bn, bangla, en);
+    assert.doesNotMatch(bn, /[\u0900-\u0963\u0966-\u097F]|undefined|^\s|\s$/, en);
+    // Same numbers and the same German quotes: a shifted line would show.
+    assert.equal(numbers(bn), numbers(en), en);
+    assert.equal(new Set(bn.match(/\{\d\}/g)).size, (en.match(/\{[nt]?\}/g) || []).length, en);
+    if (part === 'tips') for (const q of en.match(/"[^"]+"/g) || []) assert.ok(bn.includes(q), q);
+  }
+  for (const [en, bn] of Object.entries(file.dates)) assert.match(bn, bangla, en);
+  // The tips: exactly those of the guide.
+  const tips = new Set([
+    ...Object.values(guide.strategy).flatMap(s => s[1]), ...Object.values(guide.exam).flatMap(e => Object.values(e).flat()),
+    ...['bring', 'arrive', 'breaks', 'time'].flatMap(k => guide.examDay[k].flat()), ...Object.values(guide.examDay.pause)]);
+  assert.deepEqual(Object.keys(file.tips).sort(), [...tips].sort());
+
+  // The English texts in the code (the word cards are in the test above). German words, class names and texts for the AI are no menus.
+  const known = Object.keys(file.menu).join('\n'), missing = [];
+  const english = /\b(the|your|you|to|and|of|is|are|for|days?|with|not|no|this|it|answers?)\b/i;
+  const other = /[{<=]|^[\w-]+$|^(word|term|card)-? |^(so|Tage|Eine|Die|Lies) |^src\/|\/v1\/|^\.opt,|bleiben|Prüfung|startet|Stimme/i;
+  const src = ['js', 'src/ui', 'src/lib', 'src/engine'].flatMap(d => readdirSync(new URL('../' + d + '/', import.meta.url)).filter(f => f.endsWith('.js') && f !== 'wordcard.js').map(f => `${d}/${f}`));
+  for (const f of src) {
+    const code = read(f).replace(/\/\*[\s\S]*?\*\//g, '');
+    for (const m of code.match(/'(?:[^'\\\n]|\\.)*'/g) || []) {
+      const text = m.slice(1, -1).replace(/\\'/g, "'").replace(/\\n/g, ' ').trim();
+      if (!english.test(text) || other.test(text)) continue;
+      for (const s of text.replace(/([.!?]) (?=[A-Z“])/g, '$1\n').split('\n')) {
+        const t = s.replace(/^[?·.,:;\s]+|[·,:;.\s]+$/g, '');
+        if (!known.includes(t)) missing.push(`${f}: ${s}`);
+      }
+    }
+  }
+  const forAI = /^(src\/lib\/ai\.js|src\/engine\/diagnosis\.js): (Give|1 point|0 points|Other sol|" \/|The candidate|Role|Points|Possible|The partner|The plan|Exam date|days from|You are|From this|Give|a 7-day|Each task|"retry)|^src\/ui\/parts\.js: (I am learning|Explain|why the|Quote|MY|CORRECT)|^js\/sync\.js: no answer/;
+  assert.deepEqual(missing.filter(m => !forAI.test(m)), []);
+
+  Menus.add(file);
+  const same = (en, bn) => assert.equal(Menus.bangla(en), bn);
+  same('Settings', 'সেটিংস');
+  same('30 answers to your daily goal', 'দৈনিক লক্ষ্যে আর 30টি উত্তর');
+  same('Reading · 5 tips', 'পড়া · 5টি টিপস');
+  same('Wednesday, 3 February 2027', 'বুধবার, 3 ফেব্রুয়ারি 2027');
+  same('Pass: Lesen 45/75 and Sprechen 15/25', 'পাস: Lesen 45/75 ও Sprechen 15/25');
+  same('You are offline. Your progress is still saved on this device.', 'আপনি অফলাইনে আছেন। আপনার অগ্রগতি এই ডিভাইসে এখনও সেভ আছে।');
+  same('Greeting and introducing', window.GG.help.bn.titles.greet);
+  for (const t of ['', '45', 'Weiter →', 'Lesen', 'Modul abgeben', 'Something nobody wrote. Settings']) same(t, '');
+  // What is read, heard or answered in the exams stays as it is.
+  const walk = o => typeof o === 'string' ? [o] : o && typeof o === 'object' ? Object.entries(o).flatMap(([k, v]) => /^(id|title|en)$/.test(k) ? [] : walk(v)) : [];
+  for (const t of [test, oesd, a2test, ...Object.values(newTests)]) for (const s of walk(t.modules)) assert.equal(Menus.bangla(s), '', s);
+  Object.assign(Store.settings, { help: true, helpLang: 'both' });
+  assert.equal(Menus.say('Discard this exam?'), 'Discard this exam?\n\nএই পরীক্ষাটা বাতিল করবেন?');
+  Store.settings.helpLang = 'bn';
+  assert.equal(Menus.say('Discard this exam?'), 'এই পরীক্ষাটা বাতিল করবেন?');
+  Store.settings.help = false;
+  assert.equal(Menus.say('Discard this exam?'), 'Discard this exam?');
   for (const k of Object.keys(Store.settings)) delete Store.settings[k];
   Object.assign(Store.settings, before);
 });

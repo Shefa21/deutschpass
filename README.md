@@ -65,7 +65,9 @@ German, as in the exam. Choose Off, English, বাংলা or Both under ⚙ �
 The meanings on the word cards, in the word list and in the Artikel and Verben drills follow this setting too, and so do
 the translated example sentences, the "Why der?" rules, the memory tricks, the Good to know notes and the grammar guide.
 The word list can be searched in Bangla. Off means English meanings and no help lines.
-Exam tips and the menus are in English only.
+
+The menus, messages, settings and exam tips are written in English. With বাংলা they appear in Bangla, with Both the Bangla stands under
+the English. Still in English only: the short hints under exam answers, the descriptions of the points and what the AI writes.
 
 ### Vocabulary: A1 to B2
 
@@ -438,6 +440,10 @@ The Bangla meanings and example sentences are in files next to them (`bn-a1.json
 one. They are only loaded when the learner chose Bangla. A new word needs its Bangla there, or the tests fail.
 The rules, tricks and notes of the word cards and the whole grammar guide have their Bangla in `src/data/notes-bn.json`, found by
 the exact English text (the example sentences of the guide by the German). Change the English and the Bangla needs changing too.
+
+The Bangla for menus, messages and exam tips is in `src/data/menu-bn.json`, also by the exact English text; `src/ui/menus.js` shows it.
+In these texts `{n}` stands for a number, `{}` for a part that stays as it is and `{t}` for a part that is translated too. The Bangla uses
+`{1}`, `{2}` … in the order of the English. The tests name every tip or menu text without Bangla.
 
 | Field | Meaning |
 |---|---|
