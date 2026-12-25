@@ -371,7 +371,8 @@ and ÖSD A1, A2, B1, B1 Österreich, B2, C1 and C2. Goethe B1 and ÖSD B1 share 
   of five letters or more and two from nine letters on; a human marker may be more generous.
 - **Goethe C2 Schreiben 2.** The exam offers two free topics and two about books from a list that changes every
   year. The app has the two free ones only.
-- **Goethe C2 Schreiben 1.** The app accepts listed solutions at once. Any other one is rated 2, 1 or 0 by the learner
+- **Goethe C2 Schreiben 1.** The app accepts listed solutions at once and gives 0 where the given word is
+  missing or changed. Any other one is rated 2, 1 or 0 by the learner
   or the AI, because more than one can be right.
 - **Goethe C2 Hören.** The time to read the questions is not published, so the app names only the length of each part.
 - **Part time limits.** Only B1, Goethe B2, C1 and C2 and ÖSD B1 Österreich publish minutes per part, and ÖSD C1 for Sprechen. Elsewhere the exam times the whole

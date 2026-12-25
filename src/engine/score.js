@@ -142,14 +142,19 @@
     return open ? null : Math.max(0, points);
   }
 
+  /* The given word has to be in the answer, unchanged; only a capital letter may differ. */
+  function uses(item, v) {
+    return String(v || '').toLowerCase().split(/[^a-zäöüß0-9]+/).indexOf(item.word.toLowerCase()) !== -1;
+  }
+
   /* Goethe C2 Schreiben 1, ten passages said in another way: an accepted solution has its
-     points at once and an empty line has none. Everything else is rated by the learner or
+     points at once; an empty line, or one without the given word, has none. Everything else is rated by the learner or
      the AI, because more solutions can be right than any list holds. */
   function rewritten(p, rubric, answers, self) {
     var out = {};
     p.items.forEach(function (it, i) {
       var c = rubric.criteria[i], key = p.id + ':' + c.id, v = String(given(answers, it.id) || '').trim();
-      out[key] = !v ? 0 : correct(it, v) ? c.steps[0] : typeof (self || {})[key] === 'number' ? self[key] : undefined;
+      out[key] = !uses(it, v) ? 0 : correct(it, v) ? c.steps[0] : typeof (self || {})[key] === 'number' ? self[key] : undefined;
     });
     return out;
   }
@@ -160,12 +165,12 @@
     for (k in r) out[k] = r[k];
     r.criteria.forEach(function (c) { rated[p.id + ':' + c.id] = c.points; });
     var points = rewritten(p, rubric, answers, rated);
-    out.criteria = r.criteria.map(function (c) {
+    out.criteria = r.criteria.map(function (c, i) {
       var n = points[p.id + ':' + c.id], copy = {}, f;
       if (n === undefined || n === c.points) return c;
       for (f in c) copy[f] = c[f];
       copy.points = n;
-      copy.reason = n ? 'This is one of the listed solutions.' : 'Nothing was written here.';
+      copy.reason = n ? 'This is one of the listed solutions.' : given(answers, p.items[i].id) ? 'The given word is missing or was changed: ' + p.items[i].word + '.' : 'Nothing was written here.';
       return copy;
     });
     out.score = out.criteria.reduce(function (sum, c) { return sum + c.points; }, 0);
@@ -290,7 +295,7 @@
   }
 
   GG.Score = {
-    words: words, length: length, rewritten: rewritten, settled: settled, rubricPoints: rubricPoints, zeroReason: zeroReason, band: band, overall: overall,
+    words: words, length: length, uses: uses, rewritten: rewritten, settled: settled, rubricPoints: rubricPoints, zeroReason: zeroReason, band: band, overall: overall,
     AUTO: AUTO, correct: correct, cells: cells, part: part, module: module,
     verdicts: verdicts, mistakes: mistakes, segments: segments
   };

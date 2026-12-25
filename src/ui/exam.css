@@ -188,7 +188,8 @@ figure.deck { margin: 0; }
 .again-word { padding: 1px 9px; border: 1px solid var(--line); border-radius: 999px; }
 .again-old { color: var(--muted); font-size: 14px; line-height: 1.45; }
 .again-solution, .again-right { color: var(--ok); }
-.again-right { font-weight: 600; }
+.again-right, .again-wrong { font-weight: 600; }
+.again-wrong { color: var(--no); }
 .exam .again-input { min-height: 0; resize: vertical; font-size: 16px; line-height: 1.45; }
 .criterion { display: flex; flex-direction: column; gap: 6px; }
 .exam .source p { margin: 0 0 10px; }

@@ -567,6 +567,7 @@
       row.appendChild(el('div', 'again-solution', 'Lösung: ' + item.answer.slice(0, 2).join(' / ')));
       if (item.trap) { var why = el('div', 'why', item.trap); why.lang = 'en'; row.appendChild(why); }
       if (text && GG.Score.correct(item, text)) row.appendChild(el('div', 'again-right', '✓ ' + c.steps[0] + ' Punkte'));
+      else if (text && !GG.Score.uses(item, text)) row.appendChild(el('div', 'again-wrong', '0 Punkte: Das Wort „' + item.word + '“ fehlt oder ist verändert.'));
       else if (text) {
         var steps = el('div', 'choices');
         steps.setAttribute('role', 'group');

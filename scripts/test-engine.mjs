@@ -1327,6 +1327,14 @@ it('Goethe C2 rephrasing: accepted solutions count at once, empty ones not, the 
   assert.equal(s1(), null, 'another solution has to be rated first');
   x.self['s1:i2'] = 1;
   assert.equal(s1(), 17);
+  for (const [n, word, bad] of [[7, 'empfiehlt', 'ist es zu empfehlen, nicht so lange zu schlafen'], [5, 'fiel', 'Das Ergebnis fiele deutlicher aus'], [0, 'trotz', 'trotzdem er gut wirkt']]) {
+    assert.equal(part.items[n].word, word);
+    assert.ok(!G.uses(part.items[n], bad) && G.uses(part.items[n], 'Und ' + word + ', so'), bad);
+  }
+  const was = x.answers[part.items[7].id].value;
+  x.answers[part.items[7].id].value = 'ist es zu empfehlen, nicht so lange zu schlafen'; x.self['s1:i8'] = 2;
+  assert.equal(s1(), 15, 'without the given word there are no points, whatever the AI says');
+  x.answers[part.items[7].id].value = was;
   x.self['s1:i3'] = 0;
   assert.equal(s1(), 17, 'a listed solution keeps its points, whatever the AI says');
   x.self['s1:i1'] = 2;
