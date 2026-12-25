@@ -23,7 +23,7 @@
   function saver(sitting) { return function () { if (s === sitting) save(); }; }
   function save() { if (closedMock(s)) Store.saveLastMock(s); else Store.saveSession(s); }
   /* Leaves the results. A mock's answers stay saved for marking later. */
-  function close() { if (!closedMock(s)) Store.clearSession(); s = null; }
+  function close() { if (!closedMock(s)) Store.clearSession(s); s = null; }
 
   function context(session) {
     var test = lib.tests.filter(function (t) { return t.id === session.testId; })[0];
@@ -43,11 +43,52 @@
     c.toggle('view-focus', name === 'focus');
   }
 
-  /* Only the first intro page was opened: nothing to come back to. */
-  function untouched(x) { return !!x && x.phase === 'ready' && x.index === 0; }
+  /* One line on top of the home page. */
+  function tell(text) {
+    var line = el('p', 'panel moved-note', text);
+    line.lang = 'en';
+    line.setAttribute('role', 'status');
+    root.insertBefore(line, root.firstChild);
+    window.scrollTo(0, 0);
+  }
+  var ENDED = 'This exam was finished or discarded on your other device.';
+
+  /* The account has a newer exam in progress (or none any more) than this device had. */
+  GG.onExamMoved = function (now) {
+    if (!alive || !lib) return;
+    if (s && s.phase !== 'finished') {
+      var same = now && now.id === s.id;
+      home();
+      tell(same ? 'This exam continues on your other device.'
+        : now ? 'You started another exam on your other device, so this one was closed.' : ENDED);
+    } else if (!s && document.body.classList.contains('view-home') && !document.querySelector('dialog[open]')) {
+      var y = window.scrollY;
+      home();
+      window.scrollTo(0, y);
+    }
+  };
+  /* While an exam is open here, look now and then whether it went on elsewhere. */
+  setInterval(function () {
+    if (alive && s && s.phase !== 'finished' && (!document.hidden || (s.timed && s.phase === 'run'))) GG.Sync.peek();
+  }, 20000);
+
+  function resume() {
+    if (!alive || s) return;
+    s = Store.session();
+    if (!s || s.phase === 'finished') { home(); return tell(ENDED); }
+    ctx = context(s);
+    /* It stays saved: another device may have the newer app with this test. */
+    if (!ctx) { alert('Der Test zu dieser Prüfung fehlt.'); return home(); }
+    /* Left without a pause, for example on another device: the time since then does not count. */
+    if (!s.timed && s.at) GG.Session.pause(s, ctx, s.at);
+    Store.claim(s);
+    GG.Session.resume(s, Date.now());
+    save(); draw(); window.scrollTo(0, 0);
+    GG.Sync.flushNow().catch(function () {});
+  }
 
   function home() {
-    if (untouched(Store.session())) Store.clearSession();
+    if (Store.untouched(Store.session())) Store.clearSession();
     stopTimer();
     GG.Audio.stop();
     GG.Recorder.stop();
@@ -58,14 +99,14 @@
         GG.Recorder.reset();
         s = GG.Session.create(test, { mode: cfg.mode, module: cfg.module, timed: cfg.timed, spec: GG.Session.specFor(lib.specs, test) });
         ctx = context(s);
+        Store.claim(s);
         save(); draw(); window.scrollTo(0, 0);
       },
       resume: function () {
-        s = Store.session();
-        ctx = s && context(s);
-        if (!ctx) { alert('Der Test zu dieser Prüfung fehlt.'); Store.clearSession(); return home(); }
-        GG.Session.resume(s, Date.now());
-        save(); draw(); window.scrollTo(0, 0);
+        if (!GG.Sync.signedIn()) return resume();
+        /* First the newest answers from the other device, if they come quickly. */
+        root.setAttribute('aria-busy', 'true');
+        GG.Sync.peek(4000).then(function () { if (root) root.removeAttribute('aria-busy'); resume(); });
       },
       openMock: function () {
         s = Store.lastMock();
@@ -133,7 +174,7 @@
         slow: s.results[m].parts.filter(function (p) { return p.flag === 'slow'; }).length
       };
     });
-    Store.saveHistory({ at: s.historyAt, testId: s.testId, title: ctx.test.title, mode: s.mode, modules: scores,
+    Store.saveHistory({ at: s.historyAt, sid: s.id, testId: s.testId, title: ctx.test.title, mode: s.mode, modules: scores,
       level: ctx.test.level, body: ctx.test.body });
     if (s.mode === 'mock') {
       Store.saveDiagnosis(GG.Diagnosis.profile(s, ctx.spec, ctx.test, marked, ctx.rubrics, s.historyAt));
@@ -646,7 +687,7 @@
       if (finished) { close(); home(); window.scrollTo(0, 0); return; }
       GG.Session.next(s);
       save();
-      if (closedMock(s)) Store.clearSession();
+      if (closedMock(s)) Store.clearSession(s);
       draw(); window.scrollTo(0, 0);
     }));
   }

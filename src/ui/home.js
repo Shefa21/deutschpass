@@ -473,7 +473,7 @@
       row.appendChild(button('Resume', 'btn primary', on.resume));
       row.appendChild(button('Discard', 'btn ghost danger', function () {
         if (!confirm(GG.Menus.say('Discard this exam?'))) return;
-        GG.ExamStore.clearSession();
+        GG.ExamStore.discardSession();
         GG.Recorder.reset();
         draw();
       }));

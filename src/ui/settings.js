@@ -241,6 +241,7 @@
         GG.go('exam');
         Store.reset();
         GG.Backup.forget(localStorage);
+        GG.ExamStore.discardSession();   /* so that it also ends on the other devices */
         /* Overwrite rather than merge - a merge would just restore it all. */
         if (synced) GG.Sync.overwriteRemote().catch(function () {});
         render();

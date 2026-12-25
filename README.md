@@ -428,6 +428,13 @@ of upgrading: your XP number is recomputed from your day records, so it may shif
 the first time you open this version.
 
 Also merged: practice per skill (the device with more answers wins) and the last 20 exam results.
+
+The **exam in progress** is not monotonic, so it has its own rule: starting or resuming it takes a new,
+higher turn, and the highest turn wins. The device that opened the exam last holds it; the other one closes
+its copy within about 20 seconds (or when it is next online) and says so. A timed exam keeps its end time, so
+the clock runs on while you change devices. Finishing or discarding it ends it everywhere. There is one exam
+in progress per account. Voice recordings are never sent.
+
 Missed questions, diagnoses, the study plan and the exam date stay on the device. **⚙ → Backup** saves
 everything as one file and loads it in another browser.
 

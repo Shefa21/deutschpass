@@ -16,7 +16,7 @@
   var SESSION = 'gg.session';
   var PUSH_DELAY = 4000, TIMEOUT = 15000;
 
-  var session = null, timer = null, busy = false;
+  var session = null, timer = null, busy = false, again = false, refreshing = null;
 
   function cfg() { return GG.config || {}; }
   function configured() { return !!(cfg().supabaseUrl && cfg().supabaseKey); }
@@ -113,9 +113,13 @@
   /* Access tokens expire after an hour; swap the refresh token for a new pair. */
   function refresh() {
     if (!session || !session.refresh_token) return Promise.reject(new Error('keine Sitzung'));
-    return api('/auth/v1/token?grant_type=refresh_token', {
+    /* One at a time: a refresh token works only once. */
+    if (refreshing) return refreshing;
+    refreshing = api('/auth/v1/token?grant_type=refresh_token', {
       method: 'POST', body: { refresh_token: session.refresh_token }
-    }).then(function (s) { saveSession(s); return s; });
+    }).then(function (s) { refreshing = null; saveSession(s); return s; },
+      function (e) { refreshing = null; throw e; });
+    return refreshing;
   }
 
   /* Run fn; if the token has expired, refresh once and try again. */
@@ -204,6 +208,10 @@
     return out;
   }
 
+  function points(h) {
+    return Object.keys(h.modules || {}).reduce(function (n, m) { return n + (h.modules[m].right || 0) + (h.modules[m].points || 0); }, 0);
+  }
+
   /* Exam results: every sitting once, the newest 20. After a later self-assessment the
      same sitting has more in it, so the longer entry wins. */
   function mergeHistory(a, b) {
@@ -213,7 +221,13 @@
       var old = by[h.at], x = JSON.stringify(h), y = old ? JSON.stringify(old) : '';
       if (!old || x.length > y.length || (x.length === y.length && x > y)) by[h.at] = h;
     });
-    return Object.keys(by).map(function (k) { return by[k]; }).sort(function (x, y) { return y.at - x.at; }).slice(0, 20);
+    /* The same sitting handed in on two devices: only the better one counts. */
+    var sat = {};
+    Object.keys(by).forEach(function (k) {
+      var h = by[k], id = h.sid || 'at' + h.at, old = sat[id], more = old ? points(h) - points(old) : 1;
+      if (more > 0 || (more === 0 && h.at > old.at)) sat[id] = h;
+    });
+    return Object.keys(sat).map(function (k) { return sat[k]; }).sort(function (x, y) { return y.at - x.at; }).slice(0, 20);
   }
 
   function localDrafts() {
@@ -229,7 +243,8 @@
       best: (Store.stats && Store.stats.best) || {},
       drafts: localDrafts(),
       skill: Store.skill(),
-      history: GG.ExamStore ? GG.ExamStore.history() : []
+      history: GG.ExamStore ? GG.ExamStore.history() : [],
+      exam: GG.ExamStore ? GG.ExamStore.current() : null
     };
   }
 
@@ -242,6 +257,7 @@
     try { localStorage.setItem('gg.drafts', JSON.stringify(m.drafts)); } catch (e) {}
     save(KEY.skill, m.skill);
     save('gg.exam.history.v1', m.history);
+    if (GG.ExamStore) GG.ExamStore.adopt(m.exam);
   }
 
   function mergeInto(remote) {
@@ -254,7 +270,8 @@
       best: mergeBest(local.best, remote.best || {}),
       drafts: mergeDrafts(local.drafts, remote.drafts || {}),
       skill: mergeSkill(local.skill, remote.skill),
-      history: mergeHistory(local.history, remote.history)
+      history: mergeHistory(local.history, remote.history),
+      exam: GG.ExamStore ? GG.ExamStore.newer(local.exam, remote.exam) : remote.exam
     };
   }
 
@@ -299,7 +316,9 @@
       window.addEventListener('online', function () { self.sync().catch(function () {}); });
       /* Leaving the page: send what is still waiting. */
       document.addEventListener('visibilitychange', function () {
-        if (document.visibilityState === 'hidden' && timer) self.flushNow().catch(function () {});
+        if (document.visibilityState === 'hidden') { if (timer) self.flushNow().catch(function () {}); }
+        /* Coming back: an installed app stays open for days, so look for what other devices did. */
+        else if (!self.lastSync || Date.now() - self.lastSync > 15000) self.sync().catch(function () {});
       });
     },
 
@@ -359,7 +378,8 @@
 
     /* Pull, merge, apply, push back - the whole round trip. */
     sync: function () {
-      if (!configured() || !this.signedIn() || busy) return Promise.resolve();
+      if (!configured() || !this.signedIn()) return Promise.resolve();
+      if (busy) { again = true; return Promise.resolve(); }   /* once more after this one */
       busy = true;
       var self = this;
       return fetchRemote()
@@ -374,13 +394,24 @@
           busy = false;
           if (GG.refreshHeader) GG.refreshHeader();
           if (GG.onSyncChange) GG.onSyncChange();
+          if (again) { again = false; return self.sync(); }
         })
         .catch(function (e) {
-          busy = false;
+          busy = again = false;
           self.lastError = explain(e);
           if (GG.onSyncChange) GG.onSyncChange();
           throw e;
         });
+    },
+
+    /* Only the exam in progress: has another device gone on with it? Never fails. */
+    peek: function (ms) {
+      if (!configured() || !this.signedIn() || isOffline()) return Promise.resolve();
+      return withAuth(function () {
+        return api('/rest/v1/progress?select=exam:data-%3Eexam&user_id=eq.' + session.user.id, { timeout: ms }, true);
+      }).then(function (rows) {
+        if (rows && rows[0]) GG.ExamStore.adopt(rows[0].exam);
+      }).catch(function () {});
     },
 
     /* Called on every answer. Debounced so a fast drill isn't a request storm. */

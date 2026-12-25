@@ -1948,6 +1948,89 @@ const signedIn = { access_token: 't', refresh_token: 'r', user: { id: 'u1', emai
   });
 }
 
+// ---- the exam in progress, on two devices ----
+{
+  let row = null;
+  const server = (path, o) => path.startsWith('/auth') ? [200, signedIn]
+    : o.method === 'GET' ? [200, row ? [path.includes('select=exam') ? { exam: row.exam } : { data: row }] : []]
+    : (row = JSON.parse(o.body).data, [201]);
+  const device = async () => { const b = browser({}, server); b.moved = []; b.GG.onExamMoved = s => b.moved.push(s && s.id); await b.GG.Sync.signIn('a@b.de', 'secret1'); b.GG.Sync.flush(); return b; };
+  const sit = (phase, more) => ({ v: 1, testId: 'goethe-a1-01', mode: 'mock', timed: true, modules: ['hoeren', 'lesen'], index: 0, phase, results: {}, answers: {}, ...more });
+  const pc = await device(), phone = await device(), P = pc.GG.ExamStore, H = phone.GG.ExamStore;
+  const both = async (...order) => { for (const b of order) { await b.GG.Sync.flushNow(); b.GG.Sync.flush(); } };
+
+  const s = sit('ready');
+  P.claim(s); P.saveSession(s);
+  await both(pc, phone);
+  const intro = [row.exam, H.session()];
+  s.phase = 'run'; s.startAt = 1000; s.endAt = 9e12; s.answers.a1 = { value: 'b', seconds: 3 };
+  P.saveSession(s);
+  await both(pc, phone);
+  const arrived = plainly(H.session());
+
+  // The phone goes on; the computer still has the older copy open.
+  const t = H.session();
+  H.claim(t); t.answers.a2 = { value: 'c', seconds: 4 }; H.saveSession(t);
+  await both(phone);
+  s.answers.a1.value = 'a'; P.saveSession(s);
+  await pc.GG.Sync.peek(); pc.GG.Sync.flush();
+  const taken = plainly(P.session());
+  s.answers.a3 = { value: 'x', seconds: 1 }; P.saveSession(s);
+  const after = plainly(P.session());
+  await both(pc, phone);
+  const kept = plainly(H.session());
+
+  // Finished on the phone.
+  H.clearSession(t);
+  await both(phone, pc);
+  const ended = [P.session(), H.session(), row.exam.s];
+  P.saveSession(s);
+  const stillEnded = P.session();
+
+  // A new one on the phone, thrown away on the computer while the phone goes on answering.
+  const u = sit('run', { startAt: 2000, endAt: 9e12 });
+  H.claim(u); H.saveSession(u);
+  await both(phone, pc);
+  P.discardSession();
+  u.answers.a1 = { value: 'b', seconds: 1 }; H.saveSession(u);
+  await both(phone, pc, phone);
+  const thrown = [P.session(), H.session(), row.exam.s];
+
+  it('an exam in progress follows the account, but not its first intro page', () => {
+    assert.deepEqual(plainly(intro), [null, null]);
+    assert.equal(arrived.answers.a1.value, 'b');
+    assert.equal(arrived.endAt, 9e12, 'the clock keeps its end time');
+  });
+  it('the device that opened the exam last holds it, and an older copy cannot save over it', () => {
+    for (const x of [taken, after, kept]) {
+      assert.equal(x.answers.a1.value, 'b');
+      assert.equal(x.answers.a2.value, 'c');
+      assert.equal(x.answers.a3, undefined);
+    }
+    assert.equal(pc.moved[0], s.id, 'the computer is told');
+  });
+  it('a finished or discarded exam is over on every device and does not come back', () => {
+    assert.deepEqual(plainly(ended), [null, null, null]);
+    assert.equal(stillEnded, null);
+    assert.deepEqual(plainly(thrown), [null, null, null]);
+  });
+}
+it('exams saved before syncing existed are sent too, and damaged ones are ignored', () => {
+  const old = { v: 1, testId: 'goethe-a1-01', mode: 'mock', modules: ['hoeren'], index: 0, phase: 'run', startAt: 500, markAt: 700, answers: {} };
+  const { ExamStore: E } = browser({ 'gg.exam.session.v1': JSON.stringify(old) }).GG;
+  assert.deepEqual(plainly(E.current()), { turn: 500, at: 700, s: old });
+  for (const bad of [null, undefined, 5, {}, { turn: 9e12, at: 1, s: { v: 2 } }, { turn: '9', at: 1 }]) { E.adopt(bad); assert.equal(E.session().startAt, 500); }
+  const x = { turn: 5, at: 5, s: null }, y = { turn: 5, at: 9, s: old }, z = { turn: 6, at: 1, s: old };
+  assert.equal(E.newer(x, y), y); assert.equal(E.newer(y, x), y);
+  assert.equal(E.newer(y, z), z); assert.equal(E.newer(z, y), z);
+  assert.equal(E.newer(null, x), x); assert.equal(E.newer(undefined, null), null);
+});
+it('one sitting handed in on two devices counts once, with the better result', () => {
+  const { history } = browser().GG.Sync._merge;
+  const a = { at: 1, sid: 's1', modules: { lesen: { right: 12 } } }, b = { at: 2, sid: 's1', modules: { lesen: { right: 3 } } }, c = { at: 3, modules: {} };
+  for (const list of [history([a], [b, c]), history([b, c], [a]), history(history([a], [b]), [c, a])]) assert.deepEqual(plainly(list), [c, a]);
+});
+
 it('exam results and skills merge the same way round and twice over', () => {
   const { history, skill } = browser().GG.Sync._merge;
   const a = [{ at: 3, r: 1 }, { at: 1 }], b = [{ at: 3, r: 1, self: { s1: 5 } }, { at: 2 }];

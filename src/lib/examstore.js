@@ -1,5 +1,10 @@
 /* examstore.js - loads the rules and model tests, and saves the running session.
-   Its own localStorage keys. With an account, only the history (the results) is synced. */
+   Its own localStorage keys. With an account, the history (the results) and the exam
+   in progress are synced.
+
+   The exam in progress: each time it is started or resumed it gets a new, higher `turn`,
+   and `at` is its last save. The highest turn wins, so the device that opened the exam
+   last holds it; a device left open with an older copy can no longer save over it. */
 (function (GG) {
   'use strict';
   var KEY = {
@@ -7,6 +12,7 @@
     mistakes: 'gg.exam.mistakes.v1', history: 'gg.exam.history.v1',
     diagnosis: 'gg.exam.diagnosis.v1', plan: 'gg.exam.plan.v1', goal: 'gg.exam.goal.v1'
   };
+  var GONE = 'gg.exam.gone.v1';   /* { turn, at } of the exam that ended last, so it stays ended on every device */
   var cache = {};
 
   function json(path) {
@@ -45,11 +51,74 @@
     catch (e) { return fallback; }
   }
 
+  /* Only the first intro page was opened: nothing to come back to, nothing to sync. */
+  function untouched(s) { return !!s && s.phase === 'ready' && s.index === 0; }
+  /* Exams begun before this existed have no turn yet. */
+  function turnOf(s) { return s.turn || s.startAt || s.prepEndAt || 1; }
+  function known() {
+    var s = GG.ExamStore.session(), g = read(GONE, null);
+    return Math.max(s ? turnOf(s) : 0, (g && g.turn) || 0);
+  }
+  function ahead(a, b) {
+    if (!a || !b) return !!a;
+    if (a.turn !== b.turn) return a.turn > b.turn;
+    if (a.at !== b.at) return a.at > b.at;
+    return !a.s && !!b.s;
+  }
+  function valid(r) {
+    return !!r && typeof r.turn === 'number' && typeof r.at === 'number' && (!r.s || (r.s.v === 1 && Array.isArray(r.s.modules)));
+  }
+  function remove(key) { try { localStorage.removeItem(key); } catch (e) {} }
+
   GG.ExamStore = {
     library: library, twins: twins,
     session: function () { var s = read(KEY.session, null); return s && s.v === 1 ? s : null; },
-    saveSession: function (s) { GG.saveRaw(KEY.session, s); },
-    clearSession: function () { try { localStorage.removeItem(KEY.session); } catch (e) {} },
+    untouched: untouched,
+    /* Before an exam is started or resumed here: from now on this device holds it. */
+    claim: function (s) {
+      s.id = s.id || 's' + (s.startAt ? turnOf(s) : Date.now());
+      s.turn = Math.max(Date.now(), known() + 1);
+    },
+    saveSession: function (s) {
+      s.turn = turnOf(s);
+      s.id = s.id || 's' + s.turn;
+      s.at = Math.max(Date.now(), (s.at || 0) + 1);
+      if (known() > s.turn) return;   /* it went on, or ended, on another device */
+      GG.saveRaw(KEY.session, s);
+      if (!untouched(s)) GG.Store.touch();
+    },
+    /* The exam is over, or was never begun. mine: only if it is this one. */
+    clearSession: function (mine) {
+      var s = this.session();
+      if (!s || (mine && s.id !== mine.id)) return;
+      remove(KEY.session);
+      if (!untouched(s)) GG.saveRaw(GONE, { turn: turnOf(s), at: Math.max(Date.now(), (s.at || 0) + 1) });
+      GG.Store.touch();
+    },
+    /* Thrown away by the learner: also where another device still has it open. */
+    discardSession: function () {
+      GG.saveRaw(GONE, { turn: Math.max(Date.now(), known() + 1), at: Date.now() });
+      remove(KEY.session);
+      GG.Store.touch();
+    },
+    /* What the account is told: { turn, at, s }, s is null once the exam is over. */
+    current: function () {
+      var s = this.session(), g = read(GONE, null);
+      if (s && !untouched(s)) return { turn: turnOf(s), at: s.at || s.markAt || turnOf(s), s: s.phase === 'finished' ? null : s };
+      return g && g.turn ? { turn: g.turn, at: g.at, s: null } : null;
+    },
+    newer: function (a, b) {
+      a = valid(a) ? a : null; b = valid(b) ? b : null;
+      return ahead(b, a) ? b : a;
+    },
+    /* Takes over what the account knows, if that is further along. */
+    adopt: function (r) {
+      var mine = this.current();
+      if (!valid(r) || !ahead(r, mine) || untouched(this.session())) return;
+      if (r.s) GG.saveRaw(KEY.session, r.s);
+      else { remove(KEY.session); GG.saveRaw(GONE, { turn: r.turn, at: r.at }); }
+      if (GG.onExamMoved && (r.s || (mine && mine.s))) GG.onExamMoved(r.s || null);
+    },
     /* The newest finished mock with all its answers, so it can still be marked
        later. In its own place: a new sitting does not overwrite it. */
     lastMock: function () {
