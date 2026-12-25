@@ -145,14 +145,14 @@
       modules = {};
       GG.Session.ORDER.forEach(function (m) { modules[m] = spec.modules[m].minutes + (spec.modules[m].prepMinutes || 0); });
     }
-    var predicted = GG.Predict.predict({ level: goal.level, body: goal.body, spec: spec, history: GG.ExamStore.history(), log: GG.Store.skill().log[goal.level] || {} });
+    var weakest = GG.Predict.weakest({ level: goal.level, body: goal.body, spec: spec, history: GG.ExamStore.history(), log: GG.Store.skill().log[goal.level] || {} });
     var plan = P.build({
-      goal: goal, today: GG.today(), words: wordState(GG.drillLevel(goal.level)), weakest: predicted.weakest,
+      goal: goal, today: GG.today(), words: wordState(GG.drillLevel(goal.level)), weakest: weakest && weakest.id,
       mistakes: GG.ExamStore.mistakes().length, modules: modules,
       mock: full ? GG.Session.timetable(spec, true).reduce(function (n, b) { return n + b.minutes + b.prep; }, 0) : 0,
       grammar: GG.guide.grammar[GG.drillLevel(goal.level)].map(function (g) { return g.title; })
     });
-    if (plan) { plan.test = test; plan.weakPct = predicted.weakest ? Math.round(predicted.modules.filter(function (m) { return m.id === predicted.weakest; })[0].pct) : null; }
+    if (plan) { plan.test = test; plan.weakPct = weakest ? Math.round(weakest.pct) : null; }
     return plan;
   }
 

@@ -110,12 +110,12 @@ module with the 60 % line, and the weakest module.
 | 60–69 | Ausreichend (pass) |
 | under 60 | Nicht bestanden |
 
-Per module it combines your last three exam results (weight 0.7, newer and full mocks count more),
-drill accuracy (0.2) and Retry Mistakes accuracy (0.1), using whichever exist. Drills only estimate
-writing and speaking, so grammar and vocabulary drills stand in for them there. The badge says how much
-to trust it: **No data yet** (under 20 drill answers and no exam), **Low data** (no full mock, or a
-module missing), **Estimated**, or **solid data** (two full mocks with all four modules). It is the
-app's estimate, not an exam result, and it ignores the per-part minimums some exams have.
+Only exam results count: full mocks and single exam modules. Per module it takes your last three
+results; newer ones and full mocks count more. Drills and Retry Mistakes never change the score, because
+they say little about a timed exam. The badge says how much to trust it: **No data yet** (no exam result),
+**Low data** (no full mock, or a module missing), **Estimated**, or **solid data** (two full mocks with all
+four modules). It is the app's estimate, not an exam result, and it ignores the per-part minimums some
+exams have. The study plan still uses drill answers to find your weakest skill until exam results show one.
 
 ### Skill path
 

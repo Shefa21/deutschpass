@@ -14,8 +14,7 @@
     var p = GG.Predict.predict({
       level: cfg.level, body: cfg.body,
       spec: GG.Session.resolveSpec(lib.specs, body + '-' + cfg.level.toLowerCase()),
-      history: GG.ExamStore.history(),
-      log: GG.Store.skill().log[cfg.level] || {}
+      history: GG.ExamStore.history()
     });
 
     var box = el('section', 'panel p-ready');
@@ -34,9 +33,9 @@
     inner.appendChild(el('span', 'muted xs', 'of 100'));
     dial.appendChild(inner);
     left.appendChild(dial);
-    left.appendChild(el('div', 'ready-grade', p.score === null ? 'Not enough to go on' : p.grade.label));
+    left.appendChild(el('div', 'ready-grade', p.score === null ? 'No score yet' : p.grade.label));
     left.appendChild(el('div', 'muted sm', p.score === null
-      ? GG.drillLevel(cfg.level) !== cfg.level ? 'Take a mock or a single module to see an estimate.' : 'Take a mock, or answer ' + Math.max(1, 20 - p.answers) + ' more drill questions.'
+      ? 'Take a mock or a single exam module to see your score.'
       : p.toPass ? p.toPass + ' points short of passing (' + p.pass + ')' : (p.score - p.pass) + ' points above the pass mark'));
     grid.appendChild(left);
 
@@ -63,7 +62,7 @@
     grid.appendChild(bars);
     box.appendChild(grid);
 
-    box.appendChild(el('p', 'muted xs', 'An estimate by this app from your mocks, retried mistakes and drills, not an official result. ' +
+    box.appendChild(el('p', 'muted xs', 'An estimate by this app from your mocks and single exam modules, not an official result. Practice does not count. ' +
       'The line marks ' + p.pass + ' %' + (cfg.body === 'oesd' ? '; ÖSD exams also have a minimum per part.' : '; some exams also have their own minimum per part.')));
     if (onMock && (p.confidence === 'none' || p.confidence === 'low')) {
       var b = el('button', 'btn sm self-start', 'Take a mock');

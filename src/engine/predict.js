@@ -1,18 +1,16 @@
-/* predict.js - a predicted exam score from mocks, retried mistakes and drills.
-   Pure functions. It is an estimate by the app, never an exam result. */
+/* predict.js - a predicted exam score from mocks and single exam modules. Drills do not
+   count: they say nothing about a timed exam. Pure functions; an estimate, never a result. */
 (function (GG) {
   'use strict';
 
   var MODULES = ['hoeren', 'lesen', 'schreiben', 'sprechen'];
-  /* Which drills say something about each module. Writing and speaking are only
-     estimated in a drill, so vocabulary and grammar stand in for them. */
+  /* Only for weakest(), which steers the study plan: the drills behind each module. Writing
+     and speaking are only estimated in a drill, so vocabulary and grammar stand in for them. */
   var DRILLS = {
     hoeren: ['hoeren'], lesen: ['lesen'],
     schreiben: ['verben', 'kasus', 'artikel', 'vokabeln'], sprechen: ['vokabeln']
   };
-  var WEIGHT = { exam: 0.7, drills: 0.2, retry: 0.1 };
   var MIN_ANSWERS = 5;      /* fewer than this says nothing about a skill */
-  var MIN_WITHOUT_EXAM = 20;
   var PASS = 60;
 
   /* The exam's own bands where the rules list them (ÖSD A1), otherwise Goethe's,
@@ -57,9 +55,14 @@
 
   function mean(list) { return list.reduce(function (a, b) { return a + b; }, 0) / list.length; }
 
-  /* input: { level, body, spec, history (newest first), log: {signal: [0|1]} } */
+  /* The lowest of [{id, pct}], or null when they are all the same. */
+  function lowest(list) {
+    var low = list.slice().sort(function (a, b) { return a.pct - b.pct; })[0];
+    return low && list.some(function (m) { return m.pct > low.pct; }) ? low : null;
+  }
+
+  /* input: { level, body, spec, history (newest first) } */
   function predict(input) {
-    var log = input.log || {};
     var spec = input.body !== 'combined' && input.spec, overall = spec ? spec.overall : null;
     /* Modules that all have the same official grades (ÖSD C2) lend them to the estimate. */
     if (spec && !overall && spec.groups.length > 1 && spec.groups.every(function (g) { return g.grades; })) overall = spec.groups[0];
@@ -67,8 +70,7 @@
     var history = (input.history || []).filter(function (e) {
       return levelOf(e) === input.level && (input.body === 'combined' || !input.body || bodyOf(e) === input.body);
     });
-    var w = weights(input.spec), answers = 0, fromExam = 0;
-    Object.keys(log).forEach(function (k) { answers += log[k].length; });
+    var w = weights(input.spec);
 
     var modules = MODULES.map(function (m) {
       var sum = 0, total = 0;
@@ -78,20 +80,7 @@
         sum += k * share(e.modules[m]);
         total += k;
       });
-      var parts = {};
-      if (total) { parts.exam = sum / total; fromExam++; }
-      var drill = [];
-      DRILLS[m].forEach(function (d) { drill = drill.concat(log[d] || []); });
-      if (drill.length >= MIN_ANSWERS) parts.drills = mean(drill);
-      var retry = log['retry-' + m] || [];
-      if (retry.length >= MIN_ANSWERS) parts.retry = mean(retry);
-
-      var value = 0, used = 0;
-      Object.keys(parts).forEach(function (k) { value += WEIGHT[k] * parts[k]; used += WEIGHT[k]; });
-      return {
-        id: m, max: w[m], sources: Object.keys(parts),
-        pct: used ? 100 * value / used : null
-      };
+      return { id: m, max: w[m], pct: total ? 100 * sum / total : null };
     });
 
     var known = modules.filter(function (m) { return m.pct !== null; });
@@ -99,9 +88,8 @@
     var whole = history.filter(function (e) {
       return e.mode === 'mock' && MODULES.every(function (m) { return share(e.modules[m]) !== null; });
     }).length;
-    var enough = known.length && (fromExam || answers >= MIN_WITHOUT_EXAM);
     var score = null;
-    if (enough) {
+    if (known.length) {
       var have = known.reduce(function (n, m) { return n + m.max; }, 0);
       score = Math.round(known.reduce(function (n, m) { return n + m.pct * m.max; }, 0) / have);
     }
@@ -109,7 +97,7 @@
       m.points = m.pct === null ? null : m.pct * m.max / 100;
       m.toPass = m.pct === null ? null : Math.max(0, pass / 100 * m.max - m.points);
     });
-    var weakest = known.slice().sort(function (a, b) { return a.pct - b.pct; })[0];
+    var weakest = lowest(known);
 
     return {
       score: score,
@@ -119,10 +107,22 @@
         : whole >= 2 ? 'solid' : 'estimated',
       toPass: score === null ? null : Math.max(0, pass - score),
       modules: modules,
-      weakest: weakest && known.some(function (m) { return m.pct > weakest.pct; }) ? weakest.id : null,
-      mocks: mocks, answers: answers, pass: pass
+      weakest: weakest && weakest.id,
+      mocks: mocks, pass: pass
     };
   }
 
-  GG.Predict = { predict: predict, grade: grade, weights: weights, MODULES: MODULES, PASS: PASS };
+  /* What the study plan puts first: {id, pct}, from exam results, or from drills as long as
+     those do not single out a module. input: as for predict, plus log: {signal: [0|1]}. */
+  function weakest(input) {
+    var log = input.log || {};
+    return lowest(predict(input).modules.filter(function (m) { return m.pct !== null; })) ||
+      lowest(MODULES.map(function (m) {
+        var drill = [];
+        DRILLS[m].forEach(function (d) { drill = drill.concat(log[d] || []); });
+        return { id: m, pct: drill.length >= MIN_ANSWERS ? 100 * mean(drill) : null };
+      }).filter(function (m) { return m.pct !== null; }));
+  }
+
+  GG.Predict = { predict: predict, weakest: weakest, grade: grade, weights: weights, MODULES: MODULES, PASS: PASS };
 })(window.GG);

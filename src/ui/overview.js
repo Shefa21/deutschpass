@@ -245,7 +245,7 @@
     [['article', 'der, die, das', 'Tricks for ' + num(f.tricks) + ' nouns, ' + f.regional + ' notes on Austrian and Swiss words'],
      ['weak', 'Weak words', 'Practise only what you got wrong'],
      ['keys', 'Umlaut keys', 'ä ö ü ß wherever you type German'],
-     ['score', 'Predicted score', 'An estimate from your mocks and drills']].forEach(function (t) {
+     ['score', 'Predicted score', 'An estimate from your mock exams']].forEach(function (t) {
       var li = el('li', '');
       li.appendChild(icon(t[0]));
       var text = el('span', 'inside-text');

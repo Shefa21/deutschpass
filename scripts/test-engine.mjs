@@ -473,7 +473,9 @@ const sat = (mode, pct, extra = {}) => ({
   modules: Object.fromEntries(S.ORDER.map(m => [m, { points: pct[m] ?? null, max: 100, right: null, total: null }])),
   ...extra
 });
-const predict = (history, log = {}, level = 'A1') => Pr.predict({ level, body: 'goethe', spec: ctx.spec, history, log });
+const seen = (history, log = {}, level = 'A1') => ({ level, body: 'goethe', spec: ctx.spec, history, log });
+const predict = (...args) => Pr.predict(seen(...args));
+const weakest = (...args) => Pr.weakest(seen(...args));
 const flat = n => ({ hoeren: n, lesen: n, schreiben: n, sprechen: n });
 
 it('grade bands follow the official boundaries', () => {
@@ -483,34 +485,52 @@ it('grade bands follow the official boundaries', () => {
   assert.equal(Pr.grade(59.5).pass, true, 'totals are rounded first');
 });
 
-it('no score is made up from nothing or from a handful of answers', () => {
+it('there is no score without an exam result, however much was practised', () => {
   assert.equal(predict([]).score, null);
   assert.equal(predict([]).confidence, 'none');
-  const few = predict([], { lesen: ones(10) });
-  assert.equal(few.score, null);
-  const more = predict([], { lesen: ones(12), verben: ones(10) });
-  assert.equal(more.score, 100);
-  assert.equal(more.confidence, 'low');
+  const drilled = predict([], { lesen: ones(200), hoeren: ones(200), verben: ones(200), vokabeln: ones(200), 'retry-lesen': ones(50) });
+  assert.equal(drilled.score, null);
+  assert.equal(drilled.confidence, 'none');
+  assert.ok(drilled.modules.every(m => m.pct === null));
 });
 
-it('mocks count most, newer ones more, and confidence grows', () => {
+it('a single exam module gives a score marked as low data', () => {
+  const one = predict([sat('practice', { lesen: 80 })]);
+  assert.equal(one.score, 80);
+  assert.equal(one.confidence, 'low');
+  assert.equal(predict(S.ORDER.map(m => sat('practice', { [m]: 80 }))).confidence, 'low', 'four modules are not a mock');
+});
+
+it('full mocks count more than single modules, newer ones more, and confidence grows', () => {
   const one = predict([sat('mock', flat(80))]);
   assert.equal(one.score, 80);
   assert.equal(one.confidence, 'estimated');
   assert.equal(one.grade.label, 'Gut');
   assert.equal(predict([sat('mock', flat(90)), sat('mock', flat(60))]).score, 78); // weighted 3 to 2
+  assert.equal(predict([sat('mock', flat(90)), sat('practice', flat(50))]).score, 79); // 3 to 1.2
   assert.equal(predict([sat('mock', flat(70)), sat('mock', flat(70))]).confidence, 'solid');
   assert.equal(predict([sat('mock', flat(70)), sat('mock', { hoeren: 70, lesen: 70 })]).confidence, 'estimated',
     'a mock with unmarked modules does not make it solid');
 });
 
-it('drills and retried mistakes move a mock result a little', () => {
-  const r = predict([sat('mock', flat(80))], { lesen: zeros(10), 'retry-lesen': zeros(10) });
+it('practice never moves an exam result', () => {
+  const mock = [sat('mock', { ...flat(80), lesen: 56 })];
+  const r = predict(mock, { lesen: ones(50), hoeren: zeros(50), 'retry-lesen': zeros(10) });
+  assert.deepEqual(r, predict(mock));
   const lesen = r.modules.find(m => m.id === 'lesen');
-  assert.equal(Math.round(lesen.pct), 56); // 0.7 of 80, nothing from the other 0.3
+  assert.equal(Math.round(lesen.pct), 56);
   assert.equal(r.weakest, 'lesen');
   assert.equal(Math.round(lesen.max), 25);
   assert.ok(lesen.toPass > 0.9 && lesen.toPass < 1.1);
+});
+
+it('the study plan finds the weakest skill in exams first, and in drills until there are any', () => {
+  const log = { lesen: ones(10), hoeren: [...ones(5), ...zeros(5)] };
+  assert.equal(weakest([]), null);
+  assert.equal(weakest([], { hoeren: zeros(4), lesen: ones(10) }), null, 'four answers say nothing');
+  assert.deepEqual({ ...weakest([], log) }, { id: 'hoeren', pct: 50 });
+  assert.equal(weakest([sat('mock', { ...flat(80), lesen: 56 })], log).id, 'lesen');
+  assert.equal(weakest([sat('practice', { lesen: 40 })], log).id, 'hoeren', 'one module alone cannot be the weakest');
 });
 
 it('unmarked modules and other levels are left out', () => {
