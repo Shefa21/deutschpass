@@ -10,7 +10,7 @@
     ['Android', 'Install “Speech Services by Google” and download German.']
   ];
   var dialog, body, today, hooks, count = 0;
-  var backupNote = '', signIn = false;
+  var backupNote = '', signIn = false, accountPart;
 
   function button(cls, text, click) {
     var b = el('button', cls, text);
@@ -160,8 +160,16 @@
     row(card, 'German voice', note, actions(select, button('btn sm', '▶ Test', test))).classList.add('set-wide');
   }
 
+  /* Signed in or out: the page behind shows it too. */
+  function changed() {
+    render();
+    GG.refreshHeader();
+    if (document.body.classList.contains('view-home')) hooks.remount();
+  }
+
   function account() {
     var S = GG.Sync, card = group('Account');
+    accountPart = card.parentNode;
     if (!S || !S.configured()) {
       row(card, 'Sync is off', 'Your progress stays in this browser. The README explains how to set up accounts.');
       return;
@@ -174,7 +182,7 @@
       });
       var out = button('btn sm', 'Sign out', function () {
         out.disabled = true;
-        S.signOut().then(function () { render(); GG.refreshHeader(); });
+        S.signOut().then(changed);
       });
       var r = row(card, S.email() || 'Signed in', S.lastError ? S.lastError
         : S.lastSync ? 'Last synced at ' + S.lastSync.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : 'Not synced yet', actions(sync, out));
@@ -182,7 +190,7 @@
       return;
     }
 
-    var form = GG.Account.form({ first: 'in', done: function () { signIn = false; render(); GG.refreshHeader(); if (document.body.classList.contains('view-home')) hooks.remount(); } });
+    var form = GG.Account.form({ first: 'in', done: function () { signIn = false; changed(); } });
     var open = button('btn sm', '', function () {
       signIn = !signIn;
       paint();
@@ -286,12 +294,13 @@
     render();
   }
 
-  function open() {
+  /* at: 'account' opens it at that part. */
+  function open(at) {
     backupNote = '';
     signIn = false;
     render();
     dialog.showModal();
-    body.scrollTop = 0;
+    body.scrollTop = at === 'account' ? accountPart.offsetTop - body.offsetTop - 12 : 0;
   }
 
   /* on: { levels, sound, remount } - what the rest of the app does after a change. */

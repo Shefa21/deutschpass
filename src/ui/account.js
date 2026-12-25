@@ -106,7 +106,7 @@
     });
   }
 
-  /* The card itself; direct: at once with the form. Returns what to call when the state of the server is known. */
+  /* The card itself; direct: at once with the form, 'up' or 'in' for its main button. Returns what to call when the state of the server is known. */
   function open(on, direct) {
     var dialog, account, guest, note, promise;
     build();
@@ -157,10 +157,10 @@
       dialog.appendChild(body);
 
       function openForm() {
-        h.textContent = 'Save your progress across devices';
+        h.textContent = direct === 'in' ? 'Sign in or create an account' : 'Save your progress across devices';
         p.textContent = 'With an email address and a password. Anything you have practised here moves into your account.';
         choices.hidden = true;
-        var f = form({ first: 'up', done: function () { remember('account'); dialog.close(); on.signedIn(); } });
+        var f = form({ first: direct || 'up', done: function () { remember('account'); dialog.close(); on.signedIn(); } });
         f.appendChild(button('btn sm ghost welcome-back', direct ? 'Not now' : 'Continue as guest instead', function () { dialog.close(); }));
         body.appendChild(f);
         f.check();
@@ -208,7 +208,7 @@
     text.appendChild(el('p', 'muted sm', 'Your words, streak and mock scores are saved only in this browser. If you clear its data or change your phone, they are gone.'));
     box.appendChild(text);
     var row = el('div', 'remind-actions');
-    row.appendChild(button('btn sm primary', 'Create account', function () { open(on, true); }));
+    row.appendChild(button('btn sm primary', 'Create account', function () { open(on, 'up'); }));
     row.appendChild(button('btn sm ghost', 'Not now', function () { close(Date.now()); box.remove(); }));
     box.appendChild(row);
     asked = asked || GG.Sync.check();
@@ -216,5 +216,35 @@
     return box;
   }
 
-  GG.Account = { guest: guest, due: due, close: close, reminder: reminder, open: open, form: form, welcome: welcome, wanted: wanted, hasProgress: hasProgress };
+  /* ---------- the button in the top bar ---------------------------------- */
+  function initial(email) { return (Array.from(String(email || '').trim())[0] || '?').toUpperCase(); }
+
+  /* Guests: "Sign in", on phones a small person. Signed in: the first letter of the email address.
+     on: { signedIn(), settings() }. Call its paint() after signing in or out. */
+  function topButton(on) {
+    var b = button('acct', '', function () { if (GG.Sync.signedIn()) on.settings(); else open(on, 'in'); }), last = null;
+    b.lang = 'en';
+    b.paint = function () {
+      var email = GG.Sync && GG.Sync.signedIn() ? GG.Sync.email() || '' : null, now = email === null ? 'guest' : 'in:' + email;
+      b.hidden = !GG.Sync || !GG.Sync.configured();
+      if (b.hidden || now === last) return;
+      last = now;
+      GG.clear(b);
+      b.classList.toggle('acct-in', email !== null);
+      if (email !== null) {
+        var letter = el('span', '', initial(email));
+        letter.setAttribute('aria-hidden', 'true');
+        b.appendChild(letter);
+      } else {
+        b.insertAdjacentHTML('beforeend', '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c.8-4 3.7-6 7.5-6s6.7 2 7.5 6"/></svg>');
+        b.appendChild(el('span', 'acct-text', 'Sign in'));
+      }
+      b.title = email !== null ? 'Your account' : 'Sign in or create an account';
+      b.setAttribute('aria-label', b.title);
+    };
+    b.paint();
+    return b;
+  }
+
+  GG.Account = { initial: initial, topButton: topButton, guest: guest, due: due, close: close, reminder: reminder, open: open, form: form, welcome: welcome, wanted: wanted, hasProgress: hasProgress };
 })(window.GG);

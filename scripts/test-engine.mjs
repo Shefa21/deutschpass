@@ -1956,6 +1956,13 @@ it('the welcome card is only for someone new, and only once', () => {
   assert.equal(wanted({}, GG => { GG.config = {}; })[0], false);
 });
 
+it('the circle in the top bar shows the first letter of the email address', () => {
+  const { initial } = browser().GG.Account;
+  assert.equal(initial('shirin@example.org'), 'S');
+  assert.equal(initial(' özlem@example.org'), 'Ö');
+  assert.equal(initial('7up@example.org'), '7');
+  for (const none of [null, undefined, '', '  ']) assert.equal(initial(none), '?');
+});
 it('guests with something to lose are reminded of an account, at most twice', () => {
   const DAY = 864e5, NOW = Date.UTC(2026, 11, 26);
   const days = n => JSON.stringify({ days: Object.fromEntries(Array.from({ length: n }, (_, i) => ['2026-12-1' + i, { d: { n: 5, ok: 4 } }])), best: {} });

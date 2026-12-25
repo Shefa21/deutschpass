@@ -2,7 +2,7 @@
 (function (GG) {
   'use strict';
   var el = GG.el, clear = GG.clear, Store = GG.Store, SRS = GG.SRS;
-  var current = null, stage, ring, ringText, streakNode, xpNode, barStreak, barXp, hintNode, paintMute;
+  var current = null, stage, ring, ringText, streakNode, xpNode, barStreak, barXp, hintNode, paintMute, acct;
 
   function modeById(id) {
     for (var i = 0; i < GG.modes.length; i++) if (GG.modes[i].id === id) return GG.modes[i];
@@ -49,6 +49,7 @@
     ringText.textContent = n >= goal ? '✓' : String(n);
     streakNode.textContent = barStreak.textContent = Store.streak();
     xpNode.textContent = barXp.textContent = Store.xp();
+    acct.paint();
     if (GG.Juice) GG.Juice.goal(n, goal);
   }
 
@@ -151,6 +152,7 @@
     xpNode = el('span', 'stat-val', '0');
     xpWrap.appendChild(xpNode);
     xpWrap.title = 'XP';
+    xpWrap.classList.add('stat-xp');
     stats.appendChild(xpWrap);
 
     var svgNS = 'http://www.w3.org/2000/svg';
@@ -180,6 +182,9 @@
     themeBtn.addEventListener('click', function () { window.GGTheme.toggle(); paintTheme(); });
     paintTheme();
     stats.appendChild(themeBtn);
+
+    acct = GG.Account.topButton({ signedIn: remount, settings: function () { GG.Settings.open('account'); } });
+    stats.appendChild(acct);
 
     var gear = el('button', 'gear', '⚙');
     gear.title = 'Settings';
@@ -233,8 +238,10 @@
     GG.dueCount = dueCount;
 
     /* Keep the settings panel honest while a sync runs in the background. */
-    GG.onSyncChange = GG.voicesChanged = GG.Settings.refresh;
+    GG.voicesChanged = GG.Settings.refresh;
+    GG.onSyncChange = function () { acct.paint(); GG.Settings.refresh(); };
     if (GG.Sync) GG.Sync.init();
+    acct.paint();
 
     /* Earlier versions could leave the two apart: the home page's choice wins. */
     var level = GG.drillLevel(GG.ExamStore.config().level);

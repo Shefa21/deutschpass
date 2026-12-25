@@ -144,7 +144,7 @@
     /* What the rows of the "Everything for your German exam" section lead to. */
     var ACCOUNT = { signedIn: function () { GG.go('exam'); } };
     var INSIDE = {
-      account: function () { GG.Account.open(ACCOUNT, true); },
+      account: function () { GG.Account.open(ACCOUNT, 'up'); },
       level: function (lv) { setLevel(lv); GG.go('vokabeln'); window.scrollTo(0, 0); },
       mock: function (test) {
         cfg.body = test.body; cfg.mode = 'mock'; cfg.testId = test.id;

@@ -364,7 +364,9 @@ It runs on [Supabase](https://supabase.com)'s free tier and still ships **no dep
 5. Optional: under **Authentication → Providers → Email**, turn off *Confirm email* if you
    want sign-up to log you straight in instead of sending a confirmation link first.
 
-The **Account** section in the settings (⚙) then offers **Sign in** and **Create account**, and a first
+The home page then has a **Sign in** button at the top right (a small person on phones) for signing in or creating
+an account. Once signed in, it is a circle with the first letter of the email address and opens the **Account** section
+in the settings (⚙), which has **Sync now** and **Sign out**. A first
 visit starts with a small card: an account, or go on as a guest. It is shown once, never to someone who
 has progress or an exam open. Guests who have finished a mock or practised on three days see a small reminder on the
 home page. **Not now** hides it for two weeks, and the second time for good.

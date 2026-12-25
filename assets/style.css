@@ -107,6 +107,18 @@ html, body {
 .drillbar .gear { margin: -8px -4px; }
 .gear:hover { color: var(--text); }
 
+/* Sign in, or the first letter of the email address. Quiet: practising stays the main thing. */
+.acct {
+  display: inline-flex; align-items: center; justify-content: center; flex: none; height: 34px; padding: 0 14px; margin: -4px 0;
+  background: none; border: 1px solid var(--line); border-radius: 99px; color: var(--text); font: inherit; font-size: 13.5px; font-weight: 650;
+  line-height: 1.15; white-space: nowrap; cursor: pointer;
+}
+.acct[hidden], body.view-exam .acct { display: none; }
+.acct:hover { border-color: var(--accent); }
+.acct svg { display: none; width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+.acct-in { width: 34px; padding: 0; border-color: var(--accent); color: var(--accent); background: color-mix(in srgb, var(--accent) 14%, transparent); font-weight: 700; }
+.acct:not(.acct-in):not(:hover) { border-color: color-mix(in srgb, var(--text) 32%, transparent); }
+
 /* ---------- nav --------------------------------------------------------- */
 /* Drill pages: same outer width as the home page, content as wide as the exam. */
 body.view-drill #app { max-width: 1400px; padding-left: clamp(16px, 3vw, 40px); padding-right: clamp(16px, 3vw, 40px); }
@@ -531,6 +543,18 @@ span[data-bn]::after, b[data-bn]::after, a[data-bn]::after { display: inline; co
 html, body { overflow-x: clip; }
 .result, .why { overflow-wrap: anywhere; }
 @media (max-width: 480px) { .header { gap: 8px; } .header .stats { gap: 9px; } }
+/* Phones: a person instead of the words. The XP make room; the home page shows them further down. */
+@media (max-width: 560px) {
+  .acct { width: 34px; padding: 0; }
+  .acct svg { display: block; }
+  .acct-text, .header .stat-xp { display: none; }
+}
+@media (max-width: 379px) {
+  .header .brand { gap: 7px; }
+  .header .brandname { font-size: 14.5px; }
+  .header .stats, :root[data-theme="light"] .header .stats { gap: 5px; }
+}
+@media (max-width: 345px) { .header .brandtext { display: none; } }
 /* No keyboard, no key numbers. */
 @media (hover: none) and (pointer: coarse) { .kbd, .hint { display: none; } }
 .view-drill .row.between.muted.sm { margin-bottom: 8px; flex-wrap: nowrap; gap: 12px; }
