@@ -539,7 +539,7 @@
       head.appendChild(el('b', 'art-' + v.a, v.a));
       head.appendChild(document.createTextNode(' ' + v.w + (v.pl ? ', plural die ' + v.pl : '')));
       box.appendChild(head);
-      if (ok) box.appendChild(el('div', 'art-badge edge-' + v.a, known ? why.rule : why.trick || why.rule));
+      if (ok) box.appendChild(GG.WordCard.note(known ? why.rule : why.trick || why.rule, 'art-badge edge-' + v.a));
       else box.appendChild(GG.WordCard.articleNote(v));
       var next = button('Weiter →', 'btn primary wide', function () { self.next(); });
       box.appendChild(next);

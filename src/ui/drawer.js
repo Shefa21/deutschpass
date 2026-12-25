@@ -44,7 +44,7 @@
     var sum = el('summary', '');
     sum.appendChild(el('span', 'guide-badge', badge));
     var text = el('span', 'guide-titles');
-    text.appendChild(el('span', 'guide-title', title));
+    text.appendChild(GG.Help.bangla(title) ? GG.WordCard.note(title, 'guide-title', 'span') : el('span', 'guide-title', title));
     text.appendChild(el('span', 'guide-sub', sub));
     sum.appendChild(text);
     d.appendChild(sum);
@@ -78,7 +78,7 @@
     var box = el('div', 'guide-table'), t = el('table');
     rows.forEach(function (cells, r) {
       var tr = el('tr');
-      cells.forEach(function (c) { tr.appendChild(el(r ? 'td' : 'th', '', c)); });
+      cells.forEach(function (c) { tr.appendChild(GG.Help.bangla(c) ? GG.WordCard.note(c, '', r ? 'td' : 'th') : el(r ? 'td' : 'th', '', c)); });
       t.appendChild(tr);
     });
     t.lang = 'de';
@@ -137,8 +137,8 @@
       GG.guide.grammar[GG.drillLevel(level)].forEach(function (g, i) {
         var body = section(g.icon, g.title, g.topics.length + (g.topics.length === 1 ? ' rule' : ' rules'), i === at);
         g.topics.forEach(function (topic) {
-          body.appendChild(el('h3', 'guide-topic', topic[0]));
-          body.appendChild(el('p', '', topic[1]));
+          body.appendChild(GG.WordCard.note(topic[0], 'guide-topic', 'h3'));
+          body.appendChild(GG.WordCard.note(topic[1], '', 'p'));
           if (topic[3]) body.appendChild(forms(topic[3]));
           /* The same tappable lines as the phrases: German to hear, English below. */
           var examples = el('div', 'guide-examples');
@@ -187,7 +187,10 @@
   /* where: { tab, level, at: which grammar topic is open }, or nothing for the exam tips. */
   function show(value, where) {
     open = value;
-    if (open) { level = where ? where.level : null; tab = where ? where.tab : 'tips'; at = where && where.at || 0; draw(); }
+    if (open) {
+      level = where ? where.level : null; tab = where ? where.tab : 'tips'; at = where && where.at || 0; draw();
+      GG.Help.loadNotes().then(function (fresh) { if (fresh && open) draw(); });
+    }
     panel.hidden = !open;
     scrim.hidden = !open;
     document.body.classList.toggle('guide-open', open);

@@ -33,6 +33,7 @@
   function load() {
     /* Without the Bangla the cards still work: they show English. */
     var bn = GG.Help.langs().indexOf('bn') !== -1 ? fetchBangla().catch(function () {}) : null;
+    GG.Help.loadNotes();
     return files('').then(function (lists) {
       topics = lists[0].topics; /* all lists use the same topics */
       GG.data.vokabeln = merge(GG.data.vokabeln, [].concat.apply([], lists.map(function (l) { return l.words; })));

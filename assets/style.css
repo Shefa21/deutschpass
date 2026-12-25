@@ -461,7 +461,7 @@ span[data-help]::after, b[data-help]::after { display: inline; content: ' · ' a
 /* A word's meaning: one line per language, or side by side. */
 .meaning > span { display: block; }
 .meaning > span + span { font-size: 0.86em; }
-.meaning.word-ex-tr > span { font-size: inherit; }
+.meaning.word-ex-tr > span, .meaning.note > span { font-size: inherit; }
 .meaning.inline > span { display: inline; font-size: inherit; }
 .meaning.inline > span + span::before { content: ' · '; }
 .term.meaning [lang="bn"] { line-height: 1.4; letter-spacing: 0; }

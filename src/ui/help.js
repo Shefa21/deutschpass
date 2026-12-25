@@ -23,7 +23,37 @@
     if (v !== 'off') GG.Store.setSetting('helpLang', v);
     annotate();
     GG.WordCard.retell();
-    if (langs().indexOf('bn') !== -1) GG.Words.loadBangla().then(GG.WordCard.retell, function () {});
+    if (langs().indexOf('bn') === -1) return;
+    GG.Words.loadBangla().then(GG.WordCard.retell, function () {});
+    loadNotes();
+  }
+
+  /* The Bangla for the grammar guide and the notes on the word cards is big, so it is
+     fetched only for Bangla. It is found by the English text. */
+  var notes = {}, fetched = null;
+  function addNotes(file) {
+    [file.words, file.grammar, file.tables].forEach(function (part) { for (var k in part) notes[k] = part[k]; });
+    for (var de in file.examples) GG.help.bn.phrases[de] = file.examples[de];
+  }
+  /* Resolves to true when the notes have just arrived. */
+  function loadNotes() {
+    if (langs().indexOf('bn') === -1 || fetched) return Promise.resolve(false);
+    fetched = fetch('src/data/notes-bn.json').then(function (r) {
+      if (!r.ok) throw new Error('notes-bn: HTTP ' + r.status);
+      return r.json();
+    });
+    return fetched.then(function (file) { addNotes(file); GG.WordCard.retell(); return true; })
+      .catch(function () { fetched = null; return false; });   /* try again next time */
+  }
+  /* "regular · separable" is looked up piece by piece. */
+  function bangla(text) {
+    var parts = text.split(' · ').map(function (t) { return notes.hasOwnProperty(t) ? notes[t] : ''; });
+    return parts.every(Boolean) ? parts.join(' · ') : '';
+  }
+  /* An English note in the help languages: [language, text]. English where there is no Bangla. */
+  function tell(text) {
+    var bn = bangla(text);
+    return (bn && bn !== text ? langs() : ['en']).map(function (l) { return [l, l === 'bn' ? bn : text]; });
   }
 
   /* One text for one element. Two short lines share a row. */
@@ -72,5 +102,6 @@
     annotate();
   });
 
-  GG.Help = { wanted: wanted, on: on, langs: langs, choice: choice, choose: choose, line: line };
+  GG.Help = { wanted: wanted, on: on, langs: langs, choice: choice, choose: choose, line: line,
+    tell: tell, bangla: bangla, addNotes: addNotes, loadNotes: loadNotes };
 })(window.GG);

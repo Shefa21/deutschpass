@@ -607,6 +607,65 @@ it('every model test instruction has English help', () => {
   }
 });
 
+it('every article rule, memory trick, card note and grammar note has Bangla', () => {
+  const { Help, Store, WordCard, guide } = window.GG, before = { ...Store.settings }, had = { ...window.GG.help.bn.phrases };
+  const notes = JSON.parse(read('src/data/notes-bn.json')), bangla = /[\u0980-\u09FF]/, used = new Set();
+  const german = s => (s.match(/\b(der|die|das|den|dem) [A-ZÄÖÜ][\wäöüßÄÖÜ-]*/g) || []);
+  const check = (part, en, what) => {
+    const bn = notes[part][en];
+    // Only German words stay as they are ("für, ohne, durch"), and a title may be one ("Genitiv").
+    const plain = s => s.replace(/[.।]$/, '');
+    if (what === 'topic') assert.ok(bn, en);
+    else if (plain(bn ?? '') !== plain(en) || part === 'words') assert.match(bn ?? '', bangla, `${what}: ${en}`);
+    assert.doesNotMatch(bn, /[\u0900-\u0963\u0966-\u097F]|undefined|^\s|\s$/, en);
+    // The German words of the note are still in it: a shifted line would show.
+    for (const g of german(en)) assert.ok(bn.includes(g), `${g} is missing in: ${bn}`);
+    used.add(part + en);
+  };
+  // Notes such as "warten auf + Akk." are German only and stay as they are.
+  const english = /\b(the|to|is|for|with|and|or|as|not|at|you|never|always|before|after|also|only|used|short|opposite|plural|singular|Germany|Austria|Switzerland)\b/;
+  for (const l of ['a1', 'a2', 'b1', 'b2']) for (const w of JSON.parse(read(`src/data/words/${l}.json`)).words) {
+    if (w.rule) check('words', w.rule, w.w);
+    if (w.trick) check('words', w.trick, w.w);
+    if (w.note && (notes.words[w.note] || english.test(w.note))) check('words', w.note, w.w);
+    for (const [label, value, lang] of WordCard.rows(w)) {
+      if (/^(Accusative|Genitive)$/.test(label)) { assert.ok(notes.words[label]); used.add('words' + label); }   // the German terms
+      else if (label !== 'er / sie / es') check('words', label, w.w);
+      if (lang === 'en' && label !== 'Good to know') for (const x of value.split(' · ')) check('words', x, w.w);
+    }
+  }
+  for (const a of ['der', 'die', 'das']) check('words', `Why ${a}?`, a);
+  check('words', 'Memory trick', 'label');
+  for (const groups of Object.values(guide.grammar)) for (const g of groups) {
+    check('grammar', g.title, /^Konjunktiv/.test(g.title) ? 'topic' : 'title');
+    for (const [title, text, examples, table] of g.topics) {
+      check('grammar', title, 'topic');
+      check('grammar', text, title);
+      for (const [de] of examples) { assert.match(notes.examples[de] ?? '', bangla, de); used.add('examples' + de); }
+      for (const c of (table || []).flat()) if (notes.tables[c]) used.add('tables' + c);
+    }
+  }
+  // Nothing left over from a text that has changed, and no text with two translations.
+  for (const part of ['words', 'grammar', 'tables', 'examples']) for (const k of Object.keys(notes[part])) {
+    assert.ok(used.has(part + k), `not used any more: ${k}`);
+    if (part !== 'examples') for (const other of ['words', 'grammar', 'tables']) assert.equal(notes[other][k] ?? notes[part][k], notes[part][k], k);
+  }
+  const tell = t => JSON.parse(JSON.stringify(Help.tell(t))), text = 'Days of the week are always der.';
+  Object.assign(Store.settings, { help: true, helpLang: 'bn' });
+  assert.deepEqual(tell(text), [['en', text]]);   // before the Bangla has arrived
+  Help.addNotes(notes);
+  assert.deepEqual(tell(text), [['bn', notes.words[text]]]);
+  assert.deepEqual(tell('regular · separable'), [['bn', 'নিয়মিত · আলাদা হয়']]);
+  assert.deepEqual(tell('My own note'), [['en', 'My own note']]);
+  Store.settings.helpLang = 'both';
+  assert.deepEqual(tell(text), [['en', text], ['bn', notes.words[text]]]);
+  Store.settings.help = false;
+  assert.deepEqual(tell(text), [['en', text]]);
+  window.GG.help.bn.phrases = had;
+  for (const k of Object.keys(Store.settings)) delete Store.settings[k];
+  Object.assign(Store.settings, before);
+});
+
 it('every word card has a Bangla meaning and example, and they follow the help language', () => {
   const { Words, Store } = window.GG, before = { ...Store.settings }, had = window.GG.data;
   const data = window.GG.data = {}, toPlain = x => JSON.parse(JSON.stringify(x));

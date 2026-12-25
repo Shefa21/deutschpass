@@ -35,11 +35,15 @@
     fill(box);
     return box;
   }
+  /* An English note or label in the help languages. */
+  function note(text, cls, tag) { return told(GG.Help.tell, text, 'note ' + cls, tag); }
   function fill(box) {
     GG.clear(box);
     box.tell(box.word).forEach(function (m) {
-      var s = el('span', '', m[1]);
+      var s = el('span');
       s.lang = m[0];
+      if (m[2]) s.appendChild(el('b', '', m[2] + ' '));
+      s.appendChild(document.createTextNode(m[1]));
       box.appendChild(s);
     });
   }
@@ -99,10 +103,9 @@
     box.lang = 'en';
     [['Why ' + v.a + '?', w.rule], ['Memory trick', w.trick]].forEach(function (x) {
       if (!x[1]) return;
-      var p = el('p');
-      p.appendChild(el('b', '', x[0] + ' '));
-      p.appendChild(document.createTextNode(x[1]));
-      box.appendChild(p);
+      box.appendChild(told(function (text) {
+        return GG.Help.tell(text).map(function (m) { return m.concat(m[0] === 'bn' ? GG.Help.bangla(x[0]) : x[0]); });
+      }, x[1], 'note', 'p'));
     });
     return box;
   }
@@ -139,8 +142,10 @@
       var dl = el('dl', 'word-table');
       list.forEach(function (r) {
         var pair = el('div');
-        pair.appendChild(el('dt', '', r[0]));
-        var dd = el('dd', '', r[1]);
+        var dt = pair.appendChild(el('dt'));
+        dt.appendChild(note(r[0], '', 'div'));
+        var dd = el('dd', '', r[2] === 'en' ? '' : r[1]);
+        if (r[2] === 'en') dd.appendChild(note(r[1], '', 'div'));
         dd.lang = r[2];
         pair.appendChild(dd);
         dl.appendChild(pair);
@@ -151,5 +156,5 @@
     return box;
   }
 
-  GG.WordCard = { details: details, meaning: meaning, retell: retell, why: why, rows: rows, formsLine: formsLine, articleNote: articleNote, speaker: speaker };
+  GG.WordCard = { details: details, meaning: meaning, retell: retell, why: why, rows: rows, formsLine: formsLine, articleNote: articleNote, note: note, speaker: speaker };
 })(window.GG);

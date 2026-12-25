@@ -63,8 +63,9 @@ For A1 and A2, a small line in English, Bangla or both appears under German inst
 and each mock module is explained in the same language before it starts. The useful phrases (Redemittel) follow it too. While a mock's clock is running everything is in
 German, as in the exam. Choose Off, English, বাংলা or Both under ⚙ → Help language. Questions and texts are not translated.
 The meanings on the word cards, in the word list and in the Artikel and Verben drills follow this setting too, and so do
-the translated example sentences. The word list can be searched in Bangla. Off means English meanings and no help lines.
-Grammar notes, exam tips and the menus are in English only.
+the translated example sentences, the "Why der?" rules, the memory tricks, the Good to know notes and the grammar guide.
+The word list can be searched in Bangla. Off means English meanings and no help lines.
+Exam tips and the menus are in English only.
 
 ### Vocabulary: A1 to B2
 
@@ -435,6 +436,8 @@ headwords follow a published theme list, with some additions. Each word appears 
 `node scripts/test-engine.mjs`, which reports missing articles, plurals, verb forms and duplicates.
 The Bangla meanings and example sentences are in files next to them (`bn-a1.json` to `bn-b2.json`), listed by the word, or by its `id` where it has
 one. They are only loaded when the learner chose Bangla. A new word needs its Bangla there, or the tests fail.
+The rules, tricks and notes of the word cards and the whole grammar guide have their Bangla in `src/data/notes-bn.json`, found by
+the exact English text (the example sentences of the guide by the German). Change the English and the Bangla needs changing too.
 
 | Field | Meaning |
 |---|---|
