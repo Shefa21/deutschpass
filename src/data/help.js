@@ -9,9 +9,12 @@
     /* cards and rounds */
     'Wie heißt das auf Deutsch?': 'How do you say this in German?', '▶ anhören': 'Listen',
     'Nochmal': 'Again', 'Schwer': 'Hard', 'Gut': 'Good', 'Leicht': 'Easy', 'Stapel geschafft': 'Deck finished',
-    'So viele Artikel wie möglich. Jeder Treffer in Serie zählt mehr — ein Fehler setzt die Serie zurück. Nach jeder Antwort siehst du, warum; dabei steht die Uhr.':
-      'Pick as many articles as you can. A streak scores more; one mistake resets it. After every answer you see why, and the clock waits.',
-    '60 Sekunden': '60 seconds', 'Neuer Bestwert!': 'New best score!', 'Zeit um': 'Time is up',
+    'In Ruhe üben': 'Practise without a clock', 'Runde geschafft': 'Round finished',
+    'Eine Runde hat bis zu 20 Nomen. Nach jeder Antwort siehst du, warum. Weiter geht es erst, wenn du willst.':
+      'Up to 20 nouns per round. After every answer you see why. You move on when you are ready.',
+    'Tempo-Runde: 60 Sekunden': 'Speed round: 60 seconds',
+    'Für Wörter, die du schon kannst. Jeder Treffer in Serie zählt mehr.': 'For words you already know. A streak scores more.',
+    'Neuer Bestwert!': 'New best score!', 'Zeit um': 'Time is up',
     'Prüfen': 'Check', 'Weiter ↵': 'Next', 'Weiter →': 'Next', 'Richtig': 'True / correct', 'Falsch': 'False',
     'Präsens': 'present tense', 'Perfekt': 'past tense (spoken)', 'Präteritum': 'past tense (written)',
     'Durch': 'Finished', 'Alles richtig': 'All correct',

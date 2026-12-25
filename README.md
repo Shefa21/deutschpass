@@ -131,7 +131,7 @@ bar, XP, sounds and a summary where you can retry your mistakes.
 | Drill | What it trains | Why it matters for the exam |
 |---|---|---|
 | **Vokabeln** | Spaced-repetition flashcards, EN → DE | The whole exam sits on top of your word list |
-| **Artikel** | 60 seconds of `der/die/das`, with the reason after every answer and a trick after a miss (the clock pauses) | Gender is the single most common written error |
+| **Artikel** | `der/die/das` in rounds of 20 nouns without a clock, with the reason after every answer and a trick after a miss. A 60-second speed round is optional | Gender is the single most common written error |
 | **Verben** | Typed conjugation: Präsens, Perfekt, Präteritum | Perfekt is required in every A2+ writing task |
 | **Kasus** | Cases, prepositions, connectors, Passiv and Konjunktiv II | Where most Lesen and Schreiben points are lost |
 

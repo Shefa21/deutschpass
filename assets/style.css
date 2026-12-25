@@ -508,6 +508,7 @@ span[data-bn]::after, b[data-bn]::after, a[data-bn]::after { display: inline; co
 .word-why p { margin: 0; } .word-why p + p { margin-top: 6px; }
 .edge-der { border-left-color: var(--der); } .edge-die { border-left-color: var(--die); } .edge-das { border-left-color: var(--das); }
 .art-after { display: flex; flex-direction: column; gap: 10px; width: 100%; }
+.art-fast { margin-top: 14px; }
 .art-after:empty { display: none; }
 .art-after > * { animation: pop 0.2s ease; }
 .word-list { display: flex; flex-direction: column; gap: 6px; }

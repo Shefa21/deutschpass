@@ -224,7 +224,7 @@
       var input = null;
 
       if (!this.shown) {
-        /* Answer first: right moves on, wrong or unknown turns the card. */
+        /* Answer first: right waits for Weiter, wrong or unknown turns the card. */
         c.appendChild(GG.WordCard.meaning(v, 'term'));
         c.appendChild(el('p', 'muted', 'Wie heißt das auf Deutsch?'));
         var form = el('form', 'answer-form');
@@ -313,7 +313,7 @@
       }
       this.given = { text: hit || guesses[0], spoken: spoken };
       if (!hit) { this.reveal(); return; }
-      /* Right: show it for a moment, then the next word. */
+      /* Right: show it until the learner goes on. */
       this.right = true;
       var ok = el('div', 'result ok', 'Correct ✓ ' + GG.Words.full(v));
       ok.lang = 'en';
@@ -322,12 +322,15 @@
       Array.prototype.forEach.call(this.cardNode.querySelectorAll('input,button'), function (n) { n.disabled = true; });
       var forms = GG.WordCard.formsLine(v);
       if (forms) this.cardNode.appendChild(el('div', 'word-forms', forms));
+      var next = button('Weiter →', 'btn primary wide', function () { self.grade(2); });
+      /* The Enter that sent the answer, held a little too long, must not press this too. */
+      next.addEventListener('keydown', function (e) { if (e.repeat) e.preventDefault(); });
+      this.cardNode.appendChild(next);
       this.cardNode.appendChild(button('Karte ansehen', 'btn ghost sm', function () {
-        clearTimeout(self.timer);
         self.shown = true;
         self.render();
       }));
-      this.timer = setTimeout(function () { self.grade(2); }, 1800);
+      next.focus();
     },
 
     listen: function (note) {
@@ -362,7 +365,6 @@
       if (rec) { try { rec.abort(); } catch (e) {} }
     },
     unmount: function () {
-      clearTimeout(this.timer);
       this.stopListening();
       this.right = false;
       this.given = null;
@@ -381,7 +383,6 @@
       if (!this.queue.length) return;
       var rect = this.cardNode.getBoundingClientRect();
       var v = this.queue.shift();
-      clearTimeout(this.timer);
       this.right = false;
       this.given = null;
       SRS.grade(this.idOf(v), g);
@@ -415,12 +416,13 @@
   };
 
   /* ====================================================================== *
-   * 2. ARTIKEL - 60 seconds of der/die/das
+   * 2. ARTIKEL - der/die/das: rounds without a clock, or 60 seconds of speed
    * ====================================================================== */
   var Artikel = {
     id: 'artikel', title: 'Artikel', icon: 'A',
     hint: '1/2/3 oder ← ↓ → = der/die/das',
-    ROUND: 60,
+    ROUND: 60,      /* seconds of the speed round */
+    NOUNS: 20,      /* nouns in a round without a clock */
 
     mount: function (root) {
       this.root = root;
@@ -438,17 +440,36 @@
       clear(root);
       var c = card('center');
       c.appendChild(el('div', 'big', 'der die das'));
-      c.appendChild(el('h2', '', '60 Sekunden'));
-      c.appendChild(el('p', 'muted', 'So viele Artikel wie möglich. Jeder Treffer in Serie zählt mehr — ein Fehler setzt die Serie zurück. Nach jeder Antwort siehst du, warum; dabei steht die Uhr.'));
-      var best = Store.stats.best.artikel;
-      if (best) c.appendChild(el('div', 'best', 'Bestwert: ' + best));
-      c.appendChild(button('Start', 'btn primary wide', function () { self.start(); }));
+      c.appendChild(el('h2', '', 'In Ruhe üben'));
+      c.appendChild(el('p', 'muted', 'Eine Runde hat bis zu 20 Nomen. Nach jeder Antwort siehst du, warum. Weiter geht es erst, wenn du willst.'));
+      c.appendChild(button('Start', 'btn primary wide', function () { self.practise(); }));
       c.appendChild(el('p', 'muted sm', this.nouns.length + ' Nomen im aktuellen Niveau'));
       root.appendChild(c);
+
+      var fast = card('center art-fast');
+      fast.appendChild(el('p', 'muted', 'Für Wörter, die du schon kannst. Jeder Treffer in Serie zählt mehr.'));
+      fast.appendChild(button('Tempo-Runde: 60 Sekunden', 'btn wide', function () { self.sprint(); }));
+      var best = Store.stats.best.artikel;
+      if (best) fast.appendChild(el('div', 'best', 'Bestwert: ' + best));
+      root.appendChild(fast);
     },
 
-    start: function () {
+    /* The same kind of round once more. */
+    start: function () { if (this.fast) this.sprint(); else this.practise(); },
+    /* Every noun once, those that are hard or new more likely. */
+    practise: function () {
+      var left = this.nouns.slice(), list = [];
+      while (left.length && list.length < this.NOUNS) {
+        var v = SRS.weightedPick(left, this.idOf);
+        left.splice(left.indexOf(v), 1);
+        list.push(v);
+      }
+      this.fast = false;
+      this.calm(list);
+    },
+    sprint: function () {
       var self = this;
+      this.fast = true;
       this.state = 'run';
       this.score = 0; this.hits = 0; this.tries = 0; this.combo = 0; this.maxCombo = 0;
       this.round = GG.Juice.round(0);
@@ -465,12 +486,12 @@
         }
       }, 1000);
     },
-    /* The missed nouns once more, without the clock. */
-    again: function (misses) {
+    /* A list of nouns without the clock: a round, or the missed ones once more. */
+    calm: function (list, retry) {
       this.state = 'run';
       this.score = 0; this.hits = 0; this.tries = 0; this.combo = 0; this.maxCombo = 0;
-      this.queue = misses.slice();
-      this.round = GG.Juice.round(misses.length, true);
+      this.queue = list.slice();
+      this.round = GG.Juice.round(list.length, retry);
       this.next();
     },
     next: function () {
@@ -490,12 +511,12 @@
       clear(root);
 
       var hud = el('div', 'hud');
-      this.clock = el('div', 'clock', this.queue ? '∞' : String(this.left));
+      this.clock = el('div', 'clock', this.queue ? (this.round.done + 1) + ' / ' + this.round.total : String(this.left));
       hud.appendChild(this.clock);
       var mid = el('div', 'hud-mid');
       this.scoreNode = el('div', 'score', String(this.score));
-      mid.appendChild(this.scoreNode);
-      this.comboNode = el('div', 'combo', this.combo > 1 ? '×' + (1 + Math.floor(this.combo / 5)) + ' Serie ' + this.combo : ' ');
+      if (!this.queue) mid.appendChild(this.scoreNode);      /* points belong to the speed round */
+      this.comboNode = el('div', 'combo', this.streak());
       mid.appendChild(this.comboNode);
       hud.appendChild(mid);
       this.timeBar = el('div', 'timebar');
@@ -525,6 +546,10 @@
       c.appendChild(this.after);
       root.appendChild(c);
     },
+    streak: function () {
+      if (this.combo < 2) return ' ';
+      return (this.queue ? '' : '×' + (1 + Math.floor(this.combo / 5)) + ' ') + 'Serie ' + this.combo;
+    },
     /* The answer explained: a short reason when right, reason and trick when wrong. */
     explain: function (given, ok) {
       var v = this.current, self = this, why = GG.WordCard.why(v), box = this.after;
@@ -543,7 +568,8 @@
       else box.appendChild(GG.WordCard.articleNote(v));
       var next = button('Weiter →', 'btn primary wide', function () { self.next(); });
       box.appendChild(next);
-      if (!this.queue) box.appendChild(el('div', 'muted sm center-text', 'The clock is paused.'));
+      if (this.queue) return;
+      box.appendChild(el('div', 'muted sm center-text', 'The clock is paused.'));
       if (ok) this.wait = setTimeout(function () { if (self.state === 'run') self.next(); }, 2600);
     },
     paint: function () {
@@ -576,21 +602,23 @@
       GG.Juice.answer(this.cardNode, ok);
       GG.refreshHeader();
       this.scoreNode.textContent = String(this.score);
-      this.comboNode.textContent = this.combo > 1 ? '×' + (1 + Math.floor(this.combo / 5)) + ' Serie ' + this.combo : ' ';
+      this.comboNode.textContent = this.streak();
       this.explain(a, ok);
     },
     finish: function () {
       clearInterval(this.timer); this.timer = null;
       this.state = 'done';
       var root = this.root, self = this, r = this.round;
-      var record = !r.retry && Store.setBest('artikel', this.score);
+      var timed = !this.queue, record = timed && Store.setBest('artikel', this.score);
       clear(root);
       GG.Juice.summary(root, r, {
-        title: record ? 'Neuer Bestwert!' : r.retry ? 'Retry done' : 'Zeit um',
-        note: r.retry ? '' : this.score + ' Punkte · längste Serie ' + this.maxCombo,
+        title: record ? 'Neuer Bestwert!' : r.retry ? 'Retry done' : timed ? 'Zeit um' : 'Runde geschafft',
+        note: !timed ? '' : this.score + ' Punkte · längste Serie ' + this.maxCombo,
         onContinue: function () { self.start(); },
-        onRetry: function () { self.again(r.missed); }
+        onRetry: function () { self.calm(r.missed, true); }
       });
+      root.querySelector('.summary').appendChild(this.fast ? button('In Ruhe üben', 'btn ghost wide', function () { self.practise(); })
+        : button('Tempo-Runde: 60 Sekunden', 'btn ghost wide', function () { self.sprint(); }));
       if (r.missed.length) {
         var list = el('div', 'misslist');
         r.missed.slice(0, 12).forEach(function (v) {

@@ -383,6 +383,12 @@ it('writing and speaking drills record an answer only after it was judged', () =
   assert.equal(drill.split('Store.record(').length, 2);
   assert.ok(drill.indexOf('Store.record(') > drill.indexOf('judge: function'));
 });
+it('learning words has no clock: only the optional speed round of Artikel counts down', () => {
+  const src = read('js/modes.js'), cut = (a, b) => src.slice(src.indexOf(a), src.indexOf(b));
+  assert.doesNotMatch(cut('var Vokabeln = {', 'var Artikel = {'), /set(Timeout|Interval)/);
+  assert.match(cut('var Artikel = {', 'var Verben = {'), /'Start', 'btn primary wide', function \(\) \{ self\.practise\(\); \}/);
+  assert.equal(cut('var Artikel = {', 'var Verben = {').split('setInterval(').length, 2);
+});
 it('no page file talks to Google\'s API or asks for a key', () => {
   for (const f of ['src/lib/ai.js', 'src/ui/aiui.js', 'src/ui/tasks.js', 'src/ui/roadmap.js', 'src/ui/home.js', 'src/ui/settings.js', 'js/app.js', 'js/modes.js', 'index.html']) {
     assert.ok(!/generativelanguage|x-goog-api-key|AIza|aistudio/i.test(read(f)), f);
