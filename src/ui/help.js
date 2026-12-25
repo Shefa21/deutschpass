@@ -80,7 +80,7 @@
     return !!s && s.mode === 'mock';
   }
 
-  var SELECTOR = 'h2,h3,p,div,span,button,th,td,b,li';
+  var SELECTOR = 'h2,h3,p,div,span,button,th,td,b,li,summary';
 
   /* The words being learned are no instructions, even when they read the same (Name, Pause). */
   var WORDS = '.word-item-de,.term,.meaning';
@@ -98,7 +98,9 @@
     var show = on() && !examRunning();
     app.classList.toggle('help-bn', langs().indexOf('bn') !== -1);
     Array.prototype.forEach.call(app.querySelectorAll(SELECTOR), function (node) {
-      var help = show ? line(ownText(node), /^(SPAN|B)$/.test(node.tagName)) : null;
+      /* "Sprache" or "Aufgabe" have a help line only as the name of a criterion. */
+      var text = (node.parentNode.className === 'criterion' ? 'Kriterium: ' : '') + ownText(node);
+      var help = show ? line(text, /^(SPAN|B)$/.test(node.tagName)) : null;
       if (help !== null && node.closest(WORDS)) help = null;
       if (help === null) { if (node.hasAttribute('data-help')) node.removeAttribute('data-help'); }
       else if (node.getAttribute('data-help') !== help) node.setAttribute('data-help', help);

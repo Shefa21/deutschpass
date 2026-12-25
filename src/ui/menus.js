@@ -1,7 +1,7 @@
 /* menus.js - the English menus, tips and messages in Bangla. The rest of the app writes
    English; this file watches the page and changes what is shown: Bangla instead of the
    English, or a Bangla line under it when the learner chose Both. The texts are in
-   src/data/menu-bn.json, those under the exam answers in hints-bn.json, found by the English. In a text, {n} stands for a number, {} for
+   src/data/menu-bn.json, those under the exam answers and beside the points in hints-bn.json, found by the English. In a text, {n} stands for a number, {} for
    anything that stays as it is, and {t} for a part that is translated too. */
 (function (GG) {
   'use strict';
@@ -9,7 +9,7 @@
   var HOLE = /\{[nt]?\}/;
 
   function add(file) {
-    [file.menu, file.tips, file.hints].forEach(function (part) {
+    [file.menu, file.tips, file.hints, file.points].forEach(function (part) {
       for (var en in part) {
         if (HOLE.test(en)) rules.push(rule(en, part[en])); else texts[en] = part[en];
       }

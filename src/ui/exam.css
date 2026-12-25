@@ -175,6 +175,7 @@ figure.deck { margin: 0; }
 .phrases { display: flex; flex-direction: column; gap: 8px; }
 .phrases summary { cursor: pointer; font-weight: 650; }
 .phrases .listen { display: block; margin-top: 8px; }
+.phrases[lang] > p { margin: 10px 0 0; }
 .clip { width: 100%; }
 /* Goethe C2 Schreiben 1: marked passages, and each one again with a given word. */
 .passage { padding: 1px 3px; border-radius: 4px; background: color-mix(in srgb, var(--accent) 13%, transparent); box-decoration-break: clone; -webkit-box-decoration-break: clone; }

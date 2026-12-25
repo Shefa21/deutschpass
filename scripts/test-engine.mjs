@@ -558,7 +558,7 @@ it('every help line, pattern, module text and phrase is there in Bangla too', ()
   }
   for (const k of ['modules', 'start']) assert.deepEqual(keys(help.bn[k]), keys(help.en[k]));
   const samples = ['Level A1 · Nomen', 'Plural: die Häuser', '12 Karten wiederholt.', '40 Punkte · längste Serie 7', 'Bestwert: 40', '99 Nomen im aktuellen Niveau',
-    'Deine Antwort: der', 'Richtige Antwort: die', 'Hilfsverb: haben · Partizip II: gemacht', 'Tipp: Haus', 'Frage 2 von 9', '1 von 2 Durchgängen', 'noch 1 von 2 Mal', '3 von 5 beantwortet',
+    'Deine Antwort: der', 'Richtige Antwort: die', '5 · erfüllt', 'Selbstbewertung: Schreiben', 'Dein Text · 34 Wörter', 'Lösung: trotzdem', '0 Punkte: Das Wort „Einfluss“ fehlt oder ist verändert.', 'Hilfsverb: haben · Partizip II: gemacht', 'Tipp: Haus', 'Frage 2 von 9', '1 von 2 Durchgängen', 'noch 1 von 2 Mal', '3 von 5 beantwortet',
     '≈ 30 Wörter', '12 Wörter / Ziel 30', '4 / 5 richtig', 'Fehler wiederholen (3)', 'Restzeit für Teil 1', 'Gesamt: 61,5 von 100 Punkten · befriedigend bestanden',
     'Lesen: 12,5 von 25 Punkten · nicht bestanden', 'Textlänge: 8 Wörter. Unter 10 Wörtern gibt es 0 Punkte.', '0 Punkte bei Aufgabe 1 heißt: insgesamt 0 Punkte.',
     'Note: Ausreichend', '3 von 4 gewählt', 'Lies zuerst die Aufgabe. In der Prüfung hast du dafür 30 Sekunden.'];
@@ -574,6 +574,13 @@ it('every help line, pattern, module text and phrase is there in Bangla too', ()
     assert.match(help.bn.titles[g.id], bangla, g.id);
     for (const [de] of g.lines) assert.match(help.bn.phrases[de] ?? '', bangla, de);
   }
+  // Every criterion of the rating sheets has a help line, but not where the word stands anywhere else.
+  for (const c of Object.values(specs.rubrics).filter(r => !/^Passage/.test(r.criteria[0].label)).flatMap(r => r.criteria)) {
+    for (const l of ['en', 'bn']) assert.ok(help.translate('Kriterium: ' + c.label, l), c.label);
+    for (const s of c.levels || []) assert.match(help.translate('7 · ' + s, 'bn'), bangla, s);
+  }
+  assert.equal(help.translate('-2 · nur teilweise'), 'only in part');
+  for (const w of ['Sprache', 'Aufgabe', 'Wortschatz']) assert.equal(help.translate(w), null);
   assert.equal(help.translate('Kein Hilfetext', 'bn'), null);
 });
 
@@ -724,15 +731,19 @@ it('every menu text and exam tip has Bangla', () => {
   })(JSON.parse(read('src/data/exams/' + f)));
   assert.deepEqual(Object.keys(hintsFile.hints).sort(), [...traps].sort());
   assert.deepEqual(Object.keys(hintsFile.regional).sort(), [...regional].sort());
+  const notes = new Set(Object.values(specs.rubrics).flatMap(r => r.criteria.map(c => c.note)).filter(Boolean));
+  assert.deepEqual(Object.keys(hintsFile.points).sort(), [...notes].sort());
+  const inOrder = s => (s.match(/-?\d+(\.\d+)?/g) || []).join();
+  for (const [en, bn] of Object.entries(hintsFile.points)) assert.equal(inOrder(bn), inOrder(en), en);   // the points in the same order
   const meanings = ['"I am asleep"', '"said nothing"', '"almost never"', '"instead of"'];   // English in quotes, not German
-  for (const [en, bn] of [...Object.entries(hintsFile.hints), ...Object.entries(hintsFile.regional)]) {
+  for (const [en, bn] of [...Object.entries(hintsFile.hints), ...Object.entries(hintsFile.regional), ...Object.entries(hintsFile.points)]) {
     assert.match(bn, bangla, en);
     assert.doesNotMatch(bn, /[\u0900-\u0963\u0966-\u097F\u09E6-\u09EF]|undefined|^\s|\s$/, en);
     assert.equal(numbers(bn), numbers(en), en);
     for (const q of en.match(/"[^"]+"/g) || []) assert.ok(bn.includes(q) || meanings.includes(q), `${q} in: ${en}`);
   }
   Menus.add(hintsFile);
-  for (const [en, bn] of Object.entries(hintsFile.hints)) same(en, bn);
+  for (const [en, bn] of Object.entries({ ...hintsFile.hints, ...hintsFile.points })) same(en, bn);
   same('· January', '· জানুয়ারি');
   same('Wednesday, 3 February 2027', 'বুধবার, 3 ফেব্রুয়ারি 2027');
   // What is read, heard or answered in the exams stays as it is.
