@@ -196,7 +196,8 @@
         official: target[p.id].official,
         answered: answered,
         total: items ? items.length : 1,
-        accuracy: items ? right / items.length : null
+        /* Sentences said in another way can be right without being on the list. */
+        accuracy: items && p.type !== 'rewrite' ? right / items.length : null
       };
       row.flag = GG.Pacing.flag({
         seconds: row.seconds, budget: row.budget, answered: row.answered,

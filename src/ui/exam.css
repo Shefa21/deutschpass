@@ -176,6 +176,20 @@ figure.deck { margin: 0; }
 .phrases summary { cursor: pointer; font-weight: 650; }
 .phrases .listen { display: block; margin-top: 8px; }
 .clip { width: 100%; }
+/* Goethe C2 Schreiben 1: marked passages, and each one again with a given word. */
+.passage { padding: 1px 3px; border-radius: 4px; background: color-mix(in srgb, var(--accent) 13%, transparent); box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.passage .gap-no { margin: 0 3px 0 0; color: inherit; }
+.passage-example { background: color-mix(in srgb, var(--ok) 15%, transparent); }
+.again { display: flex; flex-direction: column; }
+.again-row { display: flex; flex-direction: column; gap: 6px; padding: 12px 0; border-top: 1px solid var(--line); }
+.again .again-row:first-child { border-top: 0; padding-top: 0; }
+.again-head { display: grid; grid-template-columns: 22px auto minmax(0, 1fr); gap: 4px 10px; align-items: baseline; }
+.again-no { color: var(--muted); font-size: 13.5px; font-variant-numeric: tabular-nums; }
+.again-word { padding: 1px 9px; border: 1px solid var(--line); border-radius: 999px; }
+.again-old { color: var(--muted); font-size: 14px; line-height: 1.45; }
+.again-solution, .again-right { color: var(--ok); }
+.again-right { font-weight: 600; }
+.exam .again-input { min-height: 0; resize: vertical; font-size: 16px; line-height: 1.45; }
 .criterion { display: flex; flex-direction: column; gap: 6px; }
 .exam .source p { margin: 0 0 10px; }
 

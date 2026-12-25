@@ -22,7 +22,7 @@ const oesd = JSON.parse(read('src/data/exams/oesd-a1-01.json'));
 const oesdSpec = specs.exams['oesd-a1'];
 const a2test = JSON.parse(read('src/data/exams/goethe-a2-01.json'));
 const a2spec = specs.exams['goethe-a2'];
-const newTests = Object.fromEntries(['goethe-b1-01', 'oesd-b1-at-01', 'oesd-a2-01', 'goethe-b2-01', 'oesd-b2-01', 'oesd-c1-01', 'oesd-c2-01'].map(id => [id, JSON.parse(read(`src/data/exams/${id}.json`))]));
+const newTests = Object.fromEntries(['goethe-b1-01', 'oesd-b1-at-01', 'oesd-a2-01', 'goethe-b2-01', 'oesd-b2-01', 'oesd-c1-01', 'oesd-c2-01', 'goethe-c1-01', 'goethe-c2-01'].map(id => [id, JSON.parse(read(`src/data/exams/${id}.json`))]));
 const ctx = { spec: S.resolveSpec(specs, 'goethe-a1'), rubrics: specs.rubrics, test };
 const MIN = 60000;
 let count = 0;
@@ -1021,7 +1021,7 @@ it('the countdown: no date, days ahead, exam day, and past', () => {
 
 it('a damaged or impossible exam date is ignored, and a saved plan keeps its start', () => {
   const g = { date: '2027-03-29', body: 'goethe', level: 'A1', from: '2027-01-01' };
-  for (const bad of [null, {}, 'x', { ...g, date: '2027-02-30' }, { ...g, level: 'C1' }, { ...g, body: 'constructor' }, { ...g, date: 5 }]) assert.equal(SP.clean(bad), null);
+  for (const bad of [null, {}, 'x', { ...g, date: '2027-02-30' }, { ...g, level: 'C3' }, { ...g, body: 'constructor' }, { ...g, date: 5 }]) assert.equal(SP.clean(bad), null);
   assert.deepEqual(plain(SP.clean(g)), g);
   assert.equal(SP.clean({ ...g, from: 'x' }).from, g.date);
   assert.ok(SP.problem('', '2027-01-01') && SP.problem('2026-12-31', '2027-01-01') && SP.problem('2030-01-01', '2027-01-01'));
@@ -1118,7 +1118,7 @@ const paper = (t, words = t.level[0] === 'C' ? 250 : 130) => {
 };
 
 it('perfect new mocks reach every point, pass, and give a diagnosis', () => {
-  const totals = { 'goethe-b1-01': [100, 100, 100, 100], 'oesd-b1-at-01': [225, 75], 'oesd-a2-01': [70, 20], 'goethe-b2-01': [100, 100, 100, 100], 'oesd-b2-01': [70, 30], 'oesd-c1-01': [70, 30], 'oesd-c2-01': [40, 40, 40, 40] };
+  const totals = { 'goethe-b1-01': [100, 100, 100, 100], 'oesd-b1-at-01': [225, 75], 'oesd-a2-01': [70, 20], 'goethe-b2-01': [100, 100, 100, 100], 'oesd-b2-01': [70, 30], 'oesd-c1-01': [70, 30], 'oesd-c2-01': [40, 40, 40, 40], 'goethe-c1-01': [100, 100, 100, 100], 'goethe-c2-01': [100, 100, 100, 100] };
   for (const [id, t] of Object.entries(newTests)) {
     const x = paper(t), scores = x.scores();
     assert.equal(S.blockers(x.spec, t).length, 0, id);
@@ -1272,13 +1272,71 @@ it('ÖSD C1: three gaps make a point, and an average C2 pass needs every module'
   assert.deepEqual([...G.verdicts(c2.spec, c2.scores())].map(v => v.status), ['pass', 'pass', 'pass', 'fail']);
 });
 
-it('C1 and C2 are offered for ÖSD only, and the drills stay at B2', () => {
+it('C1 and C2 are offered for Goethe and ÖSD, and the drills stay at B2', () => {
   assert.deepEqual(['A1', 'B2', 'C1', 'C2'].map(window.GG.drillLevel), ['A1', 'B2', 'B2', 'B2']);
-  assert.deepEqual(plain([SP.levels('goethe'), SP.levels('oesd')]), [['A1', 'A2', 'B1', 'B2'], ['A1', 'A2', 'B1', 'B2', 'C1', 'C2']]);
+  for (const body of ['goethe', 'oesd']) assert.deepEqual(plain(SP.levels(body)), ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'], body);
+  assert.deepEqual(plain(SP.levels('constructor')), []);
   const goal = body => SP.clean({ date: '2027-05-01', from: '2027-01-01', level: 'C1', body });
-  assert.equal(goal('goethe'), null);
-  assert.equal(goal('oesd').level, 'C1');
-  assert.ok(Object.values(newTests).every(t => t.level[0] !== 'C' || t.body === 'oesd'));
+  assert.deepEqual([goal('goethe').level, goal('oesd').level], ['C1', 'C1']);
+});
+
+it('Goethe C1 follows the official points: 30 questions, 60 and 40, 52 and 32 and 16', () => {
+  const t = newTests['goethe-c1-01'], x = paper(t), points = m => [...x.score(m).parts].map(p => p.points);
+  assert.deepEqual([...t.modules.lesen.parts, ...t.modules.hoeren.parts].map(p => p.items.length), [8, 7, 8, 7, 6, 9, 8, 7]);
+  assert.deepEqual(points('schreiben'), [60, 40]);
+  assert.deepEqual(['speaking-1', 'speaking-2', 'pronunciation'].map(r => specs.rubrics['goethe-c1-' + r].max), [52, 32, 16]);
+  const items = t.modules.hoeren.parts.flatMap(p => p.items);
+  for (const i of items.slice(18)) delete x.answers[i.id];
+  assert.equal(Math.round(x.score('hoeren').points), 60, '18 of 30 right is the first pass');
+  delete x.answers[items[17].id];
+  assert.equal(G.verdicts(x.spec, x.scores())[1].status, 'fail');
+  x.answers.s1.value = wordsOf(114);
+  assert.deepEqual(points('schreiben'), [0, 40], 'under half of 230 words');
+  x.answers.s1.value = wordsOf(115); x.self['s2:task'] = 0;
+  assert.deepEqual(points('schreiben'), [60, 0]);
+  assert.equal(t.modules.lesen.parts[3].items.filter(i => i.answer === 'none').length, 2);
+});
+
+it('Goethe C2 follows the official points, and each part has its own weight', () => {
+  const t = newTests['goethe-c2-01'], x = paper(t), points = m => [...x.score(m).parts].map(p => p.points);
+  assert.deepEqual([points('lesen'), points('hoeren'), points('schreiben'), points('sprechen')], [[40, 18, 18, 24], [30, 20, 50], [20, 80], [50, 50]]);
+  assert.deepEqual([...t.modules.lesen.parts, ...t.modules.hoeren.parts].map(p => p.items.length), [10, 6, 6, 8, 15, 5, 10]);
+  x.answers.s2.value = wordsOf(174);
+  assert.deepEqual(points('schreiben'), [20, 0], 'under half of 350 words');
+  x.answers.s2.value = wordsOf(175);
+  assert.deepEqual(points('schreiben'), [20, 80]);
+  for (const c of ['task', 'structure', 'coherence', 'vocabulary', 'structures']) {
+    const was = x.self['s2:' + c];
+    x.self['s2:' + c] = 0;
+    assert.deepEqual(points('schreiben'), [20, 0], c + ' 0 takes the whole text');
+    x.self['s2:' + c] = was;
+  }
+});
+
+it('Goethe C2 rephrasing: accepted solutions count at once, empty ones not, the rest waits for a rating', () => {
+  const t = newTests['goethe-c2-01'], part = t.modules.schreiben.parts[0], x = paper(t), s1 = () => { const m = x.score('schreiben'); return m && m.parts[0].points; };
+  for (const c of specs.rubrics['goethe-c2-rewrite'].criteria) delete x.self['s1:' + c.id];
+  assert.equal(s1(), 20, 'the first accepted solution of every passage');
+  for (const i of part.items) for (const a of i.answer) {
+    assert.ok(G.correct(i, a) && G.correct(i, a + '.'), a);
+    assert.ok(a.split(/[^\p{L}\d]+/u).includes(i.word), `${a} uses ${i.word}`);
+  }
+  delete x.answers[part.items[0].id];
+  assert.equal(s1(), 18);
+  x.answers[part.items[1].id].value = 'darf man auch';
+  assert.equal(s1(), null, 'another solution has to be rated first');
+  x.self['s1:i2'] = 1;
+  assert.equal(s1(), 17);
+  x.self['s1:i3'] = 0;
+  assert.equal(s1(), 17, 'a listed solution keeps its points, whatever the AI says');
+  x.self['s1:i1'] = 2;
+  assert.equal(s1(), 17, 'nothing written stays 0');
+  const ai = { score: 20, maxScore: 20, tip: 'x', criteria: specs.rubrics['goethe-c2-rewrite'].criteria.map((c, i) => ({ id: c.id, label: c.label, points: i === 4 ? 1 : 2, reason: 'r' })) };
+  const fixed = G.settled(ai, part, specs.rubrics['goethe-c2-rewrite'], { [part.items[1].id]: { value: 'darf man auch' }, [part.items[4].id]: { value: part.items[4].answer[0] } });
+  assert.deepEqual(plain([fixed.score, fixed.maxScore, fixed.tip, fixed.criteria.map(c => c.points)]), [4, 20, 'x', [0, 2, 0, 0, 2, 0, 0, 0, 0, 0]], 'the AI box cannot contradict the certain points');
+  const text = AI.taskText(part);
+  assert.ok(!/\{(s1-)?\d+\}/.test(text), 'every gap is filled in for the AI');
+  for (const i of part.items) assert.ok(text.includes(i.passage) && text.includes('given word: ' + i.word) && text.includes(i.answer[0]));
 });
 
 it('a talk and the questions after it belong to the same topic', () => {
@@ -1294,7 +1352,7 @@ it('a talk and the questions after it belong to the same topic', () => {
 
 it('every C1 and C2 task fits what the grading function accepts', () => {
   const limits = /prompt: (\d+), userText: (\d+)/.exec(read('api/evaluate.js'));
-  for (const id of ['oesd-c1-01', 'oesd-c2-01']) for (const m of ['schreiben', 'sprechen']) {
+  for (const id of ['oesd-c1-01', 'oesd-c2-01', 'goethe-c1-01', 'goethe-c2-01']) for (const m of ['schreiben', 'sprechen']) {
     const parts = newTests[id].modules[m].parts;
     const n = p => Math.max(...(p.variants ? p.variants.map(v => window.GG.AI.taskText({ ...p, ...v }).length) : [window.GG.AI.taskText(p).length]));
     if (m === 'schreiben') for (const p of parts) assert.ok(n(p) < +limits[1], id + p.id);
@@ -1405,7 +1463,7 @@ it('the overview counts words, mocks, topics and phrases from the data itself', 
     const count = Object.fromEntries(f.levels.map(l => [l.level, l.count]));
     assert.deepEqual([count.A1, count.A2, count.B1, count.B2], lists.map(l => l.length));
     assert.equal(f.total, count.A1 + count.A2 + count.B1 + count.B2, 'the levels add up to the total');
-    assert.deepEqual(plain(f.mocks.map(m => [m.name, m.minutes, m.modules])).sort(), [['Goethe A1', 80, 4], ['Goethe A2', 105, 4], ['Goethe B1', 195, 4], ['Goethe B2', 210, 4], ['ÖSD A1', 75, 4], ['ÖSD A2', 95, 4], ['ÖSD B1 Österreich', 185, 4], ['ÖSD B1', 195, 4], ['ÖSD B2', 245, 4], ['ÖSD C1', 260, 4], ['ÖSD C2', 260, 4]]);
+    assert.deepEqual(plain(f.mocks.map(m => [m.name, m.minutes, m.modules])).sort(), [['Goethe A1', 80, 4], ['Goethe A2', 105, 4], ['Goethe B1', 195, 4], ['Goethe B2', 210, 4], ['Goethe C1', 220, 4], ['Goethe C2', 225, 4], ['ÖSD A1', 75, 4], ['ÖSD A2', 95, 4], ['ÖSD B1 Österreich', 185, 4], ['ÖSD B1', 195, 4], ['ÖSD B2', 245, 4], ['ÖSD C1', 260, 4], ['ÖSD C2', 260, 4]]);
     assert.equal(f.grammar, ['A1', 'A2', 'B1', 'B2'].reduce((n, l) => n + guide.grammar[l].length, 0));
     assert.equal(f.situations, guide.phrases.length);
     assert.ok(f.tricks > 1000 && f.regional > 0);

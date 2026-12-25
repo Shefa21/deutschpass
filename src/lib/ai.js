@@ -11,11 +11,24 @@
   /* The plain local web server has no functions, so it uses the live ones. */
   function address(host) { return /^(localhost|127\.0\.0\.1):8765$/.test(host) ? SITE + PATH : PATH; }
 
+  /* The talk to rephrase, with its passages in place and numbered. */
+  function filledIn(part, body) {
+    return body.replace(/\{([\w-]+)\}/g, function (all, id) {
+      var at = part.items.map(function (i) { return i.id; }).indexOf(id);
+      return at === -1 ? part.example.passage : '(' + (at + 1) + ') [' + part.items[at].passage + ']';
+    });
+  }
+
   /* A task from a model test as plain text. */
   function taskText(part) {
     var out = [part.instructions || '', part.prompt || ''];
-    (part.texts || []).forEach(function (t) { out.push((t.title ? t.title + '\n' : '') + t.body); });
+    (part.texts || []).forEach(function (t) { out.push((t.title ? t.title + '\n' : '') + (part.type === 'rewrite' ? filledIn(part, t.body) : t.body)); });
     (part.pictures || []).forEach(function (p) { out.push('Picture ' + p.title + ' (' + p.alt + ')'); });
+    if (part.type === 'rewrite') out.push('Give 2 points for a passage that is correct, keeps the meaning and uses the given word unchanged; ' +
+      '1 point if only one small mistake is left; 0 points if the meaning or the given word is lost or nothing was written. ' +
+      'Other solutions than the model are fine.\n' + part.items.map(function (it, i) {
+        return 'Passage ' + (i + 1) + ' (id i' + (i + 1) + '): "' + it.passage + '" / given word: ' + it.word + ' / model: ' + it.answer[0];
+      }).join('\n'));
     if (part.choose) out.push('The candidate chooses ' + part.choose.count + ' of: ' +
       part.choose.options.map(function (o) { return o.title + (o.alt ? ' (' + o.alt + ')' : '') + (o.question ? ' [asked afterwards: ' + o.question + ']' : '');
       }).join('; '));

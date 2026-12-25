@@ -12,7 +12,7 @@ const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const EXAMS = join(ROOT, 'src/data/exams');
 const MODULES = ['lesen', 'hoeren', 'schreiben', 'sprechen'];
 const TYPES = ['true_false', 'yes_no', 'multiple_choice', 'matching', 'multi_select',
-  'grid_single', 'grid_multi', 'notes', 'form', 'gap_text', 'mixed', 'offers', 'corrections', 'writing', 'speaking'];
+  'grid_single', 'grid_multi', 'notes', 'form', 'gap_text', 'mixed', 'offers', 'corrections', 'rewrite', 'writing', 'speaking'];
 const SHARED_OPTIONS = ['matching', 'multi_select', 'grid_single', 'grid_multi'];
 // These belong in specs.json. A copy in a test file could silently disagree with it.
 const RULE_KEYS = ['minutes', 'prepMinutes', 'plays', 'pass', 'min', 'max', 'factor', 'score'];
@@ -209,6 +209,7 @@ export function validateExam(test, specs, fileName) {
     if (rule && part.type !== rule.type) return err(at, `type must be ${rule.type}, found ${part.type}`);
     if (!filled(part.instructions)) err(at, '"instructions" is missing');
     if (part.type === 'writing' || part.type === 'speaking') return checkTask(part, at, m, rule);
+    if (part.type === 'rewrite') return checkRewrite(part, at, rule);
     if (part.type === 'matching' && rule && !!part.noneOption !== !!rule.noneOption) err(at, `"noneOption" must be ${!!rule.noneOption}`);
 
     // Everything evidence can quote: reading texts, transcripts, and the ads or headings themselves.
@@ -268,6 +269,25 @@ export function validateExam(test, specs, fileName) {
       const ticks = items.filter(i => i?.row === r.id && i.options);
       const boxes = ticks.reduce((n, i) => n + i.options.length, 0), on = ticks.reduce((n, i) => n + list(i.answer).length, 0);
       if (ticks.length && (!on || on === boxes)) err(at, `row "${r.id}" cannot have every box or no box as the answer; it would score 0`);
+    }
+  }
+
+  // Marked passages, each to be said again with a given word that stays as it is.
+  function checkRewrite(part, at, rule) {
+    const items = list(part.items), body = list(part.texts).map(t => t?.body ?? '').join('\n');
+    for (const t of list(part.texts)) { claim(t?.id, `${at} text`); if (!filled(t?.body)) err(`${at} text ${t?.id}`, '"body" is missing'); }
+    if (rule && items.length !== rule.items) err(at, `needs ${rule.items} items, found ${items.length}`);
+    if (rule && specs.rubrics[rule.score.rubric].criteria.length !== rule.items) err(at, 'the rubric needs one criterion per item');
+    const gaps = [...body.matchAll(/\{([\w-]+)\}/g)].map(x => x[1]);
+    if (gaps.join() !== ['0', ...items.map(i => i?.id)].join()) err(at, 'the passages {id} in the text must be {0} for the example and then the items, in the same order');
+    for (const [i, item] of [part.example, ...items].entries()) {
+      const ia = `${at} ${i ? `item ${item?.id}` : 'example'}`, answers = [item?.answer ?? []].flat();
+      if (i) { claim(item?.id, ia); noRuleKeys(item ?? {}, ia); }
+      if (!filled(item?.passage) || !filled(item?.word)) { err(ia, 'needs a "passage" and a "word"'); continue; }
+      if (!answers.length || !answers.every(filled)) err(ia, '"answer" is missing');
+      const has = text => ` ${text.replace(/[.,;:!?„“]/g, '')} `.includes(` ${item.word} `);
+      for (const a of answers) if (!has(a)) err(ia, `the word "${item.word}" is not in "${a}"`);
+      if (has(item.passage)) err(ia, `the word "${item.word}" is in the passage already`);
     }
   }
 

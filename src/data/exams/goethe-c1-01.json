@@ -1,0 +1,1530 @@
+{
+  "id": "goethe-c1-01",
+  "title": "Goethe C1 Model Test 1",
+  "body": "goethe",
+  "level": "C1",
+  "modules": {
+    "lesen": {
+      "parts": [
+        {
+          "id": "l1",
+          "type": "multiple_choice",
+          "instructions": "Teil 1: In einer Zeitschrift lesen Sie einen Artikel über ein ungewöhnliches Kino. Welches Wort passt in die Lücke: a, b, c oder d? Beispiel: „Nicht das Publikum fährt zum Film, sondern der Film zum Publikum.“ Hier wurde „sondern“ schon eingesetzt. Vorgeschlagene Arbeitszeit: 10 Minuten.",
+          "texts": [
+            {
+              "id": "l1-t1",
+              "title": "Kino kommt!",
+              "body": "Seit in vielen kleinen Orten das letzte Kino geschlossen hat, muss man dort weit fahren, um einen Film auf der großen Leinwand zu sehen. Der Verein Lichtspielbus hat den Weg einfach umgedreht: Nicht das Publikum fährt zum Film, sondern der Film zum Publikum.\n\nVon Mai bis September ist ein alter Linienbus unterwegs, in dem heute 42 rote Kinosessel Platz {l1-1}. Er hält auf Dorfplätzen, neben Feuerwehrhäusern und manchmal mitten auf einer Wiese. Ohne die sechzig Ehrenamtlichen, die den Bus fahren, reparieren und Karten abreißen, {l1-2} das Projekt längst eingestellt worden. {l1-3} der Bus im ersten Sommer nur sechs Orte besuchte, stehen in diesem Jahr schon 38 auf dem Fahrplan.\n\nWas gezeigt wird, entscheidet nicht der Verein allein. Das Programm {l1-4} sich nach den Wünschen der Gemeinden, und die sind so verschieden wie die Orte selbst. In einem Dorf an der Elbe wollte man eine Komödie aus den Fünfzigerjahren sehen, im Nachbarort einen Dokumentarfilm über Bienen. An warmen Abenden wird die Leinwand draußen aufgespannt, {l1-5} es nicht gerade gewittert.\n\nGroßen {l1-6} legt der Verein darauf, dass nach dem Abspann niemand gleich nach Hause geht. Es gibt Getränke, ein paar Bänke und fast immer eine Diskussion, die länger dauert als geplant. Mancherorts kommt das halbe Dorf zusammen, {l1-7} auch Menschen, die seit Jahrzehnten kein Kino mehr betreten haben.\n\nDie Nachfrage ist inzwischen so groß, dass ein einziger Bus nicht mehr genügt. Für das kommende Jahr ist deshalb ein zweiter in {l1-8}, der dann auch im Winter fahren soll, mit Heizung und heißem Tee."
+            }
+          ],
+          "items": [
+            {
+              "id": "l1-1",
+              "textId": "l1-t1",
+              "prompt": "Lücke 1: „in dem heute 42 rote Kinosessel Platz ___“",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "nehmen"
+                },
+                {
+                  "id": "b",
+                  "text": "finden"
+                },
+                {
+                  "id": "c",
+                  "text": "machen"
+                },
+                {
+                  "id": "d",
+                  "text": "schaffen"
+                }
+              ],
+              "answer": "b",
+              "trap": "\"Platz finden\" = there is room for it. People \"nehmen Platz\", and \"Platz machen\" means to get out of the way."
+            },
+            {
+              "id": "l1-2",
+              "textId": "l1-t1",
+              "prompt": "Lücke 2: „Ohne die sechzig Ehrenamtlichen … ___ das Projekt längst eingestellt worden“",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "hätte"
+                },
+                {
+                  "id": "b",
+                  "text": "würde"
+                },
+                {
+                  "id": "c",
+                  "text": "sei"
+                },
+                {
+                  "id": "d",
+                  "text": "wäre"
+                }
+              ],
+              "answer": "d",
+              "trap": "Unreal past in the passive: \"wäre … eingestellt worden\"."
+            },
+            {
+              "id": "l1-3",
+              "textId": "l1-t1",
+              "prompt": "Lücke 3: „___ der Bus im ersten Sommer nur sechs Orte besuchte, stehen … schon 38 auf dem Fahrplan“",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Während"
+                },
+                {
+                  "id": "b",
+                  "text": "Nachdem"
+                },
+                {
+                  "id": "c",
+                  "text": "Sobald"
+                },
+                {
+                  "id": "d",
+                  "text": "Indem"
+                }
+              ],
+              "answer": "a",
+              "trap": "\"Während\" shows a contrast here: six then, 38 now. \"Nachdem\" would need \"besucht hatte\"."
+            },
+            {
+              "id": "l1-4",
+              "textId": "l1-t1",
+              "prompt": "Lücke 4: „Das Programm ___ sich nach den Wünschen der Gemeinden“",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "bezieht"
+                },
+                {
+                  "id": "b",
+                  "text": "passt"
+                },
+                {
+                  "id": "c",
+                  "text": "richtet"
+                },
+                {
+                  "id": "d",
+                  "text": "hält"
+                }
+              ],
+              "answer": "c",
+              "trap": "Only \"sich richten\" goes with \"nach\": sich beziehen auf, sich anpassen an, sich halten an."
+            },
+            {
+              "id": "l1-5",
+              "textId": "l1-t1",
+              "prompt": "Lücke 5: „wird die Leinwand draußen aufgespannt, ___ es nicht gerade gewittert“",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "sofern"
+                },
+                {
+                  "id": "b",
+                  "text": "damit"
+                },
+                {
+                  "id": "c",
+                  "text": "obwohl"
+                },
+                {
+                  "id": "d",
+                  "text": "zumal"
+                }
+              ],
+              "answer": "a",
+              "trap": "A condition: \"sofern\" = as long as. \"Zumal\" would give a reason."
+            },
+            {
+              "id": "l1-6",
+              "textId": "l1-t1",
+              "prompt": "Lücke 6: „Großen ___ legt der Verein darauf, dass …“",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Anspruch"
+                },
+                {
+                  "id": "b",
+                  "text": "Bezug"
+                },
+                {
+                  "id": "c",
+                  "text": "Wert"
+                },
+                {
+                  "id": "d",
+                  "text": "Preis"
+                }
+              ],
+              "answer": "c",
+              "trap": "Fixed phrase: \"großen Wert auf etwas legen\"."
+            },
+            {
+              "id": "l1-7",
+              "textId": "l1-t1",
+              "prompt": "Lücke 7: „kommt das halbe Dorf zusammen, ___ auch Menschen, die …“",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "darüber"
+                },
+                {
+                  "id": "b",
+                  "text": "davon"
+                },
+                {
+                  "id": "c",
+                  "text": "dazwischen"
+                },
+                {
+                  "id": "d",
+                  "text": "darunter"
+                }
+              ],
+              "answer": "d",
+              "trap": "\"Darunter\" = among them. \"Davon\" needs a number: davon zwei Kinder."
+            },
+            {
+              "id": "l1-8",
+              "textId": "l1-t1",
+              "prompt": "Lücke 8: „ist deshalb ein zweiter in ___“",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Absicht"
+                },
+                {
+                  "id": "b",
+                  "text": "Planung"
+                },
+                {
+                  "id": "c",
+                  "text": "Betracht"
+                },
+                {
+                  "id": "d",
+                  "text": "Vorhaben"
+                }
+              ],
+              "answer": "b",
+              "trap": "\"In Planung sein\" = being planned. \"In Betracht\" needs \"kommen\" or \"ziehen\"."
+            }
+          ]
+        },
+        {
+          "id": "l2",
+          "type": "multiple_choice",
+          "instructions": "Teil 2: Sie lesen in einer Zeitschrift einen Artikel über Bäume in der Stadt. Wählen Sie bei jeder Aufgabe die richtige Lösung: a, b oder c. Vorgeschlagene Arbeitszeit: 20 Minuten.",
+          "texts": [
+            {
+              "id": "l2-t1",
+              "title": "Ein hartes Leben am Straßenrand",
+              "body": "Wer an einem Julinachmittag durch die Stadt läuft, wechselt unwillkürlich auf die Straßenseite, auf der die Bäume stehen. Unter ihren Kronen ist es bis zu zehn Grad kühler als auf dem nackten Asphalt gegenüber. Dass Straßenbäume mehr sind als Dekoration, bestreitet heute kaum noch jemand. Ausgerechnet jetzt aber, da die Städte sie am dringendsten bräuchten, geht es vielen von ihnen schlecht.\n\nDie Forstwissenschaftlerin Henrike Salzer untersucht seit zwölf Jahren, wie Bäume mit dem Leben in der Stadt zurechtkommen. Auf dem Land könne eine Linde mehrere Hundert Jahre alt werden, sagt sie, an einer Hauptstraße seien es im Schnitt gerade einmal sechzig. Die Hitze, an die man zuerst denkt, hält sie dabei nicht für das größte Übel. „Das eigentliche Drama spielt sich unter der Erde ab“, sagt Salzer. Zwischen Leitungen, Kabeln und festgefahrenem Boden finden die Wurzeln weder Platz noch Luft. Was oben wie ein gesunder Baum aussieht, steht unten in einem Blumentopf aus Beton.\n\nHinzu kommt ein Fehler, der Jahrzehnte zurückliegt. Nach dem Krieg mussten zerstörte Straßenzüge schnell wieder grün werden, und so bestellten die Gartenämter in großen Mengen, was die Baumschulen vorrätig hatten: Linden, Ahorn, Kastanien, oft kilometerweit nur eine einzige Art. Das wirkte ordentlich und ließ sich einfach pflegen. Doch wenn ein Schädling auftaucht, der genau diese Art mag, findet er einen gedeckten Tisch. Heute pflanzt man deshalb bewusst gemischt, auch wenn manche Anwohner die einheitlichen Alleen von früher vermissen.\n\nWelche Arten in fünfzig Jahren noch gedeihen, weiß freilich niemand. Salzers Team lässt deshalb an drei Standorten in Deutschland 650 Bäume um die Wette wachsen, darunter Arten aus Südosteuropa und Nordamerika, die mit Trockenheit ebenso umgehen können wie mit Frost. Naturschützer haben das Vorhaben anfangs kritisiert, weil sie um die heimischen Insekten fürchteten. Inzwischen liegen Zahlen vor: Auf den Zugereisten leben zwar weniger Insektenarten als auf alteingesessenen Bäumen, doch in gemischten Pflanzungen glich sich der Unterschied beinahe aus. „Am besten fährt man mit Nachbarschaft“, sagt Salzer, „nicht mit Verdrängung.“\n\nMindestens so wichtig wie die Wahl der Art ist, was nach dem Pflanzen geschieht. Ein junger Baum braucht in den ersten Jahren an trockenen Tagen viel Wasser, sonst war die ganze Investition vergeblich. Viele Städte schreiben stolz, wie viele Bäume sie jedes Jahr setzen. Wie viele davon nach fünf Jahren noch leben, erfährt man nur auf Nachfrage. In Salzers Augen ist das bezeichnend: Für eine Pflanzaktion finde sich immer ein Politiker mit Spaten, für die Gießkanne selten.\n\nDabei sind es oft die Bürger, die einspringen. In mehreren Städten können sie im Internet die Patenschaft für einen Baum übernehmen und eintragen, wann sie ihn gegossen haben. Das entlastet die Ämter, ersetzt sie aber nicht: Patenschaften gibt es vor allem in Vierteln, in denen ohnehin schon viel Grün wächst. Wo Bäume am meisten fehlen, nämlich in dicht bebauten Straßen mit kleinen Wohnungen, melden sich die wenigsten Paten.\n\nSalzer plädiert deshalb dafür, Bäume so zu behandeln wie Straßenlampen oder Wasserrohre: als etwas, das von Anfang an dazugehört und nicht in die Lücken gesetzt wird, die am Ende übrig bleiben. Das koste Geld und an manchen Stellen auch Parkplätze, räumt sie ein. Wer aber an einem heißen Tag einmal die Straßenseite gewechselt habe, der wisse, wofür."
+            }
+          ],
+          "items": [
+            {
+              "id": "l2-1",
+              "textId": "l2-t1",
+              "prompt": "Am meisten leiden Stadtbäume laut Henrike Salzer unter …",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "den hohen Temperaturen im Sommer."
+                },
+                {
+                  "id": "b",
+                  "text": "den schlechten Bedingungen im Boden."
+                },
+                {
+                  "id": "c",
+                  "text": "den Abgasen an den Hauptstraßen."
+                }
+              ],
+              "answer": "b",
+              "evidence": "finden die Wurzeln weder Platz noch Luft",
+              "trap": "Heat is what people think of first, but she says it is not the worst problem."
+            },
+            {
+              "id": "l2-2",
+              "textId": "l2-t1",
+              "prompt": "Was war der Nachteil der Pflanzungen in der Nachkriegszeit?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Man bezahlte zu viel für Bäume, die nicht passten."
+                },
+                {
+                  "id": "b",
+                  "text": "Die Straßen sahen überall gleich aus, und das gefiel den Anwohnern nicht."
+                },
+                {
+                  "id": "c",
+                  "text": "Weil man oft nur eine Baumart nahm, haben Schädlinge es leicht."
+                }
+              ],
+              "answer": "c",
+              "evidence": "wenn ein Schädling auftaucht, der genau diese Art mag, findet er einen gedeckten Tisch",
+              "trap": "Some residents even miss the uniform avenues, so that was not the problem."
+            },
+            {
+              "id": "l2-3",
+              "textId": "l2-t1",
+              "prompt": "Mit den 650 Bäumen will Salzers Team herausfinden, …",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "welche Arten dem Klima der Zukunft gewachsen sind."
+                },
+                {
+                  "id": "b",
+                  "text": "wie schnell Bäume in verschiedenen Regionen wachsen."
+                },
+                {
+                  "id": "c",
+                  "text": "ob Bäume aus dem Ausland die heimischen ersetzen können."
+                }
+              ],
+              "answer": "a",
+              "evidence": "Welche Arten in fünfzig Jahren noch gedeihen, weiß freilich niemand.",
+              "trap": "\"Um die Wette wachsen\" is a picture. The goal is survival, not speed, and she is against replacing local trees."
+            },
+            {
+              "id": "l2-4",
+              "textId": "l2-t1",
+              "prompt": "Was zeigte sich bei den Insekten?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Wo verschiedene Bäume zusammenstehen, gibt es kaum Nachteile."
+                },
+                {
+                  "id": "b",
+                  "text": "Auf fremden Baumarten leben genauso viele Arten wie auf heimischen."
+                },
+                {
+                  "id": "c",
+                  "text": "Die Befürchtungen der Naturschützer haben sich voll bestätigt."
+                }
+              ],
+              "answer": "a",
+              "evidence": "in gemischten Pflanzungen glich sich der Unterschied beinahe aus",
+              "trap": "On the foreign trees alone there were fewer species; the mix makes the difference."
+            },
+            {
+              "id": "l2-5",
+              "textId": "l2-t1",
+              "prompt": "Salzer kritisiert, dass viele Städte …",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "zu wenige neue Bäume pflanzen."
+                },
+                {
+                  "id": "b",
+                  "text": "falsche Zahlen über ihre Bäume veröffentlichen."
+                },
+                {
+                  "id": "c",
+                  "text": "sich um die Pflege weniger kümmern als um das Pflanzen."
+                }
+              ],
+              "answer": "c",
+              "evidence": "Für eine Pflanzaktion finde sich immer ein Politiker mit Spaten, für die Gießkanne selten.",
+              "trap": "The numbers are not false. The cities just do not mention how many trees survive."
+            },
+            {
+              "id": "l2-6",
+              "textId": "l2-t1",
+              "prompt": "Baumpatenschaften …",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "machen die Arbeit der Ämter auf Dauer überflüssig."
+                },
+                {
+                  "id": "b",
+                  "text": "kommen gerade dort zu selten zustande, wo sie nötig wären."
+                },
+                {
+                  "id": "c",
+                  "text": "werden vor allem von Menschen in kleinen Wohnungen übernommen."
+                }
+              ],
+              "answer": "b",
+              "evidence": "Wo Bäume am meisten fehlen, nämlich in dicht bebauten Straßen mit kleinen Wohnungen, melden sich die wenigsten Paten.",
+              "trap": "They help the offices but do not replace them (\"ersetzt sie aber nicht\")."
+            },
+            {
+              "id": "l2-7",
+              "textId": "l2-t1",
+              "prompt": "Salzer fordert, dass Bäume …",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "nur dort stehen, wo keine Parkplätze verloren gehen."
+                },
+                {
+                  "id": "b",
+                  "text": "bei der Planung einer Straße fest vorgesehen werden."
+                },
+                {
+                  "id": "c",
+                  "text": "mehr Geld bekommen als Lampen und Rohre."
+                }
+              ],
+              "answer": "b",
+              "evidence": "als etwas, das von Anfang an dazugehört",
+              "trap": "Lamps and pipes are a comparison: nobody forgets them when a street is planned."
+            }
+          ]
+        },
+        {
+          "id": "l3",
+          "type": "matching",
+          "instructions": "Teil 3: Sie lesen in einer Zeitschrift einen Kommentar. Welche Sätze passen in die Lücken? Zwei Sätze passen nicht. Beispiel: Im ersten Absatz wurde der Satz „Ich drückte auf keines.“ schon eingesetzt. Vorgeschlagene Arbeitszeit: 20 Minuten.",
+          "options": [
+            {
+              "id": "a",
+              "text": "Lob lässt sich nämlich kaufen."
+            },
+            {
+              "id": "b",
+              "text": "Geräte lassen sich schließlich miteinander vergleichen."
+            },
+            {
+              "id": "c",
+              "text": "Zum Glück hat die Werbung daraus bis heute nichts gelernt."
+            },
+            {
+              "id": "d",
+              "text": "Auch Menschen sind davon nicht ausgenommen."
+            },
+            {
+              "id": "e",
+              "text": "Wer diese Grenze festgelegt hat, kann sie nicht sagen."
+            },
+            {
+              "id": "f",
+              "text": "Wo aber alles hervorragend ist, hilft das Urteil niemandem mehr."
+            },
+            {
+              "id": "g",
+              "text": "Dem eigenen Eindruck trauen wir dabei immer weniger."
+            },
+            {
+              "id": "h",
+              "text": "Deshalb verzichten immer mehr Menschen ganz auf Reisen."
+            },
+            {
+              "id": "i",
+              "text": "Dann kamen die Sterne, und die Machtverhältnisse verschoben sich."
+            },
+            {
+              "id": "j",
+              "text": "Den Fahrgast, von dem sie stammt, kennt sie nicht einmal mit Namen."
+            }
+          ],
+          "texts": [
+            {
+              "id": "l3-t1",
+              "title": "Fünf Sterne für alles",
+              "body": "Neulich bat mich ein Automat am Flughafen um ein Urteil. Ich hatte mir gerade die Hände gewaschen, und nun sollte ich auf eines von vier Gesichtern drücken, vom strahlenden bis zum wütenden. Ich drückte auf keines. Trotzdem ging ich mit schlechtem Gewissen weiter, als hätte ich jemandem eine Antwort verweigert. Offenbar bin ich gut erzogen, nur eben von einer Maschine.\n\nWir bewerten heute Hotels und Kopfhörer, Kochrezepte und Wanderwege. {l3-1} Kaum ist der Handwerker aus der Tür, möchte das Telefon wissen, wie zufrieden wir mit ihm waren.\n\nDabei war die Idee am Anfang bestechend. Früher musste man wohl oder übel glauben, was die Werbung versprach. {l3-2} Plötzlich hatten nicht mehr nur die Hersteller das Wort, sondern alle, die ein Produkt wirklich benutzt hatten. Eine kleine Pension am Ende der Welt konnte auf einmal mit den großen Hotels mithalten, weil hundert zufriedene Gäste für sie sprachen. Das war gerecht, und es war nützlich.\n\nVon diesem Versprechen ist wenig übrig. Wer sich heute durch Bewertungen liest, stellt fest, dass fast alles zwischen 4,3 und 4,8 Sternen liegt. {l3-3} Denn was sagt ein Unterschied von 0,2 Punkten schon über ein Restaurant aus? Hinzu kommt, dass niemand weiß, wie viele der begeisterten Gäste überhaupt existieren. {l3-4} Für ein paar Hundert Euro bekommt man gleich ein ganzes Paket davon.\n\nSchwerer wiegt, was die Sterne mit denen machen, die sie bekommen. Eine Taxifahrerin erzählte mir, dass sie seit Monaten gegen eine einzige schlechte Note anfährt. {l3-5} Er hatte Kopfschmerzen, und sie hatte das Radio nicht leise genug gestellt. Sinkt ihr Durchschnitt unter einen bestimmten Wert, bekommt sie keine Aufträge mehr. {l3-6} Einen Vorgesetzten, mit dem sie darüber reden könnte, gibt es jedenfalls nicht.\n\nUnd wir selbst? Wir gewöhnen uns daran, als Prüfer durch die Welt zu gehen. Statt ein Essen zu genießen, überlegen wir, ob es vier oder fünf Sterne verdient. {l3-7} Eine Freundin von mir hat im Urlaub ein Lokal, in das sie sich auf den ersten Blick verliebt hatte, wieder verlassen, weil es im Internet nur auf 3,9 kam. Gegessen hat sie dann nebenan, bei 4,6 Sternen und einem Kellner, der ihr zusammen mit der Rechnung einen Zettel gab: Ob sie so freundlich wäre, ihn zu bewerten?\n\nIch möchte das alles nicht abschaffen. Bevor ich eine Waschmaschine kaufe, bin ich für jeden Hinweis dankbar. {l3-8} Ein Gespräch, ein Haarschnitt oder eine Begegnung im Zug dagegen entziehen sich jeder Skala. Für sie gibt es eine ältere und sehr zuverlässige Form der Rückmeldung: Man sagt Danke. Oder man sagt, was einen gestört hat, und zwar dem Menschen, den es betrifft."
+            }
+          ],
+          "items": [
+            {
+              "id": "l3-1",
+              "textId": "l3-t1",
+              "prompt": "Lücke 1: nach „Kochrezepte und Wanderwege“",
+              "answer": "d",
+              "trap": "Things come first, then the handyman: \"Auch Menschen\" is the bridge."
+            },
+            {
+              "id": "l3-2",
+              "textId": "l3-t1",
+              "prompt": "Lücke 2: nach „was die Werbung versprach“",
+              "answer": "i",
+              "trap": "\"Früher … Dann … Plötzlich\": the order in time shows the place."
+            },
+            {
+              "id": "l3-3",
+              "textId": "l3-t1",
+              "prompt": "Lücke 3: nach „zwischen 4,3 und 4,8 Sternen“",
+              "answer": "f",
+              "trap": "Nearly everything has a top mark, so the mark says nothing. The next sentence explains it with \"Denn\"."
+            },
+            {
+              "id": "l3-4",
+              "textId": "l3-t1",
+              "prompt": "Lücke 4: nach „wie viele der begeisterten Gäste überhaupt existieren“",
+              "answer": "a",
+              "trap": "\"Ein ganzes Paket davon\" needs something you can buy: praise."
+            },
+            {
+              "id": "l3-5",
+              "textId": "l3-t1",
+              "prompt": "Lücke 5: nach „gegen eine einzige schlechte Note anfährt“",
+              "answer": "j",
+              "trap": "The next sentence starts with \"Er\": the passenger. \"Sie\" in the sentence is the mark (die Note)."
+            },
+            {
+              "id": "l3-6",
+              "textId": "l3-t1",
+              "prompt": "Lücke 6: nach „bekommt sie keine Aufträge mehr“",
+              "answer": "e",
+              "trap": "\"Diese Grenze\" is the \"bestimmten Wert\" in the sentence before."
+            },
+            {
+              "id": "l3-7",
+              "textId": "l3-t1",
+              "prompt": "Lücke 7: nach „ob es vier oder fünf Sterne verdient“",
+              "answer": "g",
+              "trap": "The friend liked the place and left all the same: she trusted the number more."
+            },
+            {
+              "id": "l3-8",
+              "textId": "l3-t1",
+              "prompt": "Lücke 8: nach „bin ich für jeden Hinweis dankbar“",
+              "answer": "b",
+              "trap": "The washing machine is a \"Gerät\", and \"dagegen\" then names what cannot be compared."
+            }
+          ]
+        },
+        {
+          "id": "l4",
+          "type": "matching",
+          "noneOption": true,
+          "instructions": "Teil 4: Sie lesen in einer Fachzeitschrift drei Beiträge zum Thema „Hat das Ehrenamt Zukunft?“. Wählen Sie bei jeder Aussage: Wer äußert das? Zwei Aussagen passen zu niemandem. Wählen Sie dann „Keine passt“ (in der Prüfung markieren Sie 0). Beispiel: „Viele setzen sich heute nur noch für begrenzte Zeit ein.“ Lösung: a. Vorgeschlagene Arbeitszeit: 15 Minuten.",
+          "options": [
+            {
+              "id": "a",
+              "text": "Marit Lohse"
+            },
+            {
+              "id": "b",
+              "text": "Ansgar Thiele"
+            },
+            {
+              "id": "c",
+              "text": "Selin Kaya"
+            }
+          ],
+          "texts": [
+            {
+              "id": "l4-t1",
+              "title": "a  Marit Lohse, Soziologin",
+              "body": "Wenn von der Krise des Ehrenamts die Rede ist, wundere ich mich. Noch nie haben sich so viele Menschen freiwillig engagiert wie heute. Was sich verändert hat, ist die Form. Meine Großmutter sang fünfzig Jahre lang im selben Chor und führte nebenbei die Kasse. Ihre Enkel helfen einen Sommer lang bei einem Festival, danach vielleicht bei einem Hochwasser und dann zwei Jahre gar nicht. Für Vereine, die jemanden suchen, der dauerhaft Verantwortung übernimmt, ist das bitter. Weniger wert ist dieses Engagement deshalb nicht, denn auch wer nur eine Woche lang Sandsäcke füllt, hat geholfen. Unsere Befragungen zeigen außerdem etwas, worüber ungern gesprochen wird: Wer gut verdient und studiert hat, ist unter den Freiwilligen weit überdurchschnittlich vertreten. Den anderen fehlt es nicht an gutem Willen. Sie werden schlicht seltener gefragt."
+            },
+            {
+              "id": "l4-t2",
+              "title": "b  Ansgar Thiele, Leiter einer Vermittlungsstelle für Freiwillige",
+              "body": "Zu uns kommen jede Woche Menschen, die etwas Sinnvolles tun möchten, und jede Woche gehen einige enttäuscht wieder. Nicht, weil es keine Aufgaben gäbe, sondern weil vor dem ersten Einsatz Formulare, Schulungen und ein polizeiliches Führungszeugnis stehen. Vieles davon hat gute Gründe, gerade wenn es um Kinder geht, und niemand möchte darauf verzichten. Aber muss jemand, der einmal im Monat im Altenheim Klavier spielen möchte, wirklich drei Monate warten? Hinzu kommt, dass manche Einrichtung glaubt, Freiwillige gebe es umsonst. Das ist ein Irrtum. Sie brauchen jemanden, der sie einarbeitet, der zuhört und auch einmal Danke sagt. Wo es eine solche feste Ansprechperson gibt, hören die Leute deutlich seltener nach kurzer Zeit wieder auf. An dieser Stelle zu sparen, ist das Dümmste, was ein Verein tun kann."
+            },
+            {
+              "id": "l4-t3",
+              "title": "c  Selin Kaya, Professorin für Sozialpolitik",
+              "body": "Ich habe großen Respekt vor allen, die ihre freie Zeit für andere opfern. Umso mehr ärgert mich, wofür ihre Hilfsbereitschaft inzwischen herhalten muss. In meiner Heimatstadt halten Freiwillige die Bibliothek offen, seit die Stelle der Bibliothekarin gestrichen wurde. Im Krankenhaus führen sie Gespräche, für die dem Personal die Zeit fehlt, und in vielen Schulen betreuen sie am Nachmittag die Hausaufgaben. So wird aus einer schönen Ergänzung stillschweigend ein Ersatz für Leistungen, die eigentlich der Staat zu erbringen hätte. Manche Gemeinden zahlen dafür sogar ein kleines Taschengeld pro Stunde. Ich halte das für gefährlich: Dann ist es kein Ehrenamt mehr, sondern schlecht bezahlte Arbeit ohne Rechte. Wer die Freiwilligen wirklich stärken will, sollte zuerst dafür sorgen, dass es notfalls auch ohne sie geht."
+            }
+          ],
+          "items": [
+            {
+              "id": "l4-1",
+              "prompt": "Sobald Geld fließt, verändert sich der Charakter der freiwilligen Arbeit.",
+              "answer": "c",
+              "evidence": "Dann ist es kein Ehrenamt mehr, sondern schlecht bezahlte Arbeit ohne Rechte.",
+              "trap": "Thiele speaks about money too, but about what clubs should invest in their volunteers."
+            },
+            {
+              "id": "l4-2",
+              "prompt": "Ob sich jemand engagiert, hängt auch von Einkommen und Bildung ab.",
+              "answer": "a",
+              "evidence": "Wer gut verdient und studiert hat, ist unter den Freiwilligen weit überdurchschnittlich vertreten.",
+              "trap": "This is the point \"worüber ungern gesprochen wird\"."
+            },
+            {
+              "id": "l4-3",
+              "prompt": "Unternehmen sollten ihre Beschäftigten für ein Ehrenamt freistellen.",
+              "answer": "none",
+              "evidence": "die ihre freie Zeit für andere opfern",
+              "trap": "Kaya mentions free time, but nobody asks employers for anything."
+            },
+            {
+              "id": "l4-4",
+              "prompt": "Gute Betreuung sorgt dafür, dass Freiwillige nicht so schnell wieder gehen.",
+              "answer": "b",
+              "evidence": "Wo es eine solche feste Ansprechperson gibt, hören die Leute deutlich seltener nach kurzer Zeit wieder auf.",
+              "trap": "Lohse says many help only for a short time, but gives no way to keep them."
+            },
+            {
+              "id": "l4-5",
+              "prompt": "Öffentliche Aufgaben werden zunehmend auf Freiwillige abgewälzt.",
+              "answer": "c",
+              "evidence": "So wird aus einer schönen Ergänzung stillschweigend ein Ersatz für Leistungen, die eigentlich der Staat zu erbringen hätte.",
+              "trap": "The library and the hospital are her examples."
+            },
+            {
+              "id": "l4-6",
+              "prompt": "Manche Vorschriften schrecken hilfsbereite Menschen unnötig ab.",
+              "answer": "b",
+              "evidence": "Aber muss jemand, der einmal im Monat im Altenheim Klavier spielen möchte, wirklich drei Monate warten?",
+              "trap": "He accepts some of the rules, for example where children are involved."
+            },
+            {
+              "id": "l4-7",
+              "prompt": "Schon in der Schule sollte man junge Leute für ein Ehrenamt gewinnen.",
+              "answer": "none",
+              "evidence": "Ihre Enkel helfen einen Sommer lang bei einem Festival",
+              "trap": "Lohse writes about young people, but school is not mentioned anywhere."
+            }
+          ]
+        }
+      ]
+    },
+    "hoeren": {
+      "parts": [
+        {
+          "id": "h1",
+          "type": "grid_single",
+          "instructions": "Teil 1: Sie hören einen Podcast über neue Bücher. Sie hören den Text einmal. Wählen Sie bei jeder Aufgabe, zu welchem Buch die Aussage passt. Lesen Sie zuerst die Aufgaben 1 bis 6. Dazu haben Sie 60 Sekunden Zeit. Beispiel: „Die Handlung des Buchs ist erfunden.“ Lösung: a, Buch 1.",
+          "options": [
+            {
+              "id": "a",
+              "text": "Buch 1: Die letzte Hütte"
+            },
+            {
+              "id": "b",
+              "text": "Buch 2: Nach oben"
+            },
+            {
+              "id": "c",
+              "text": "Buch 3: Wenn der Hang rutscht"
+            }
+          ],
+          "texts": [
+            {
+              "id": "h1-t1",
+              "title": "Podcast: Drei Bücher über die Berge",
+              "lines": [
+                {
+                  "speaker": "Moderatorin",
+                  "voice": "f",
+                  "text": "Hallo und herzlich willkommen zu einer neuen Folge von „Aufgeschlagen“. Der Sommer steht vor der Tür, und viele von euch zieht es in die Berge. Ich habe drei Bücher mitgebracht, die alle dort oben spielen und doch nicht verschiedener sein könnten."
+                },
+                {
+                  "speaker": "Moderatorin",
+                  "voice": "f",
+                  "text": "Buch Nummer eins ist ein Roman: „Die letzte Hütte“ von Paula Reinhart. Jonna und ihr Bruder erben von ihrem Vater eine Berghütte, und ein Hotelkonzern bietet ihnen dafür eine enorme Summe. Er will verkaufen, sie will bleiben, und je länger dieser Sommer dauert, desto weniger haben sich die beiden zu sagen. Reinhart erzählt das ruhig und ganz ohne Bergromantik. Man spürt auf jeder Seite, dass sie weiß, wovon sie schreibt: Drei Sommer lang hat sie selbst auf so einer Hütte gekocht und Betten gemacht. Wie es ausgeht, verrate ich natürlich nicht. Nur so viel: Das Ende hat mich überrascht."
+                },
+                {
+                  "speaker": "Moderatorin",
+                  "voice": "f",
+                  "text": "Das zweite Buch ist ein Sachbuch und heißt schlicht „Nach oben“. Der Historiker Emil Kranz fragt darin, wie die Berge zum Reiseziel wurden. Noch vor dreihundert Jahren machte man einen großen Bogen um sie, weil dort angeblich Geister und Drachen hausten. Dann kamen die Maler, die Forscher und schließlich die Touristen, und aus Angst wurde Bewunderung. Besonders gefallen haben mir die Kapitel über die Träger. Sie haben die Ausrüstung der berühmten Bergsteiger auf den Gipfel geschleppt, und in deren Berichten kommen sie nicht einmal mit Namen vor. Kranz hat Briefe und alte Fotos ausgegraben und gibt ihnen endlich ein Gesicht."
+                },
+                {
+                  "speaker": "Moderatorin",
+                  "voice": "f",
+                  "text": "Und damit zum dritten Buch: „Wenn der Hang rutscht“ von der Geologin Noemi Arnold. Es geht um das Eis, das den Fels im Inneren zusammenhält und das nun langsam taut. Arnold erklärt, warum ganze Bergflanken in Bewegung geraten, und sie tut das mit Zeichnungen und Vergleichen aus der Küche, sodass auch jemand wie ich mitkommt, der in Physik immer aus dem Fenster geschaut hat. Panik verbreitet sie nicht. Im letzten Teil zeigt sie an fünf Dörfern, was man tun kann, von der Messstation bis zum Verlegen einer Straße, und was man besser lässt."
+                },
+                {
+                  "speaker": "Moderatorin",
+                  "voice": "f",
+                  "text": "Das waren meine drei für heute. Schreibt mir, welches ihr gelesen habt. Bis zum nächsten Mal!"
+                }
+              ]
+            }
+          ],
+          "items": [
+            {
+              "id": "h1-1",
+              "textId": "h1-t1",
+              "prompt": "Das Buch beschreibt, wie sich die Einstellung zu den Bergen verändert hat.",
+              "answer": "b",
+              "evidence": "aus Angst wurde Bewunderung",
+              "trap": "Book 3 is about changes too, but in the rock, not in people's minds."
+            },
+            {
+              "id": "h1-2",
+              "textId": "h1-t1",
+              "prompt": "Das Buch handelt von einem Konflikt innerhalb einer Familie.",
+              "answer": "a",
+              "evidence": "Er will verkaufen, sie will bleiben",
+              "trap": "The brother and sister have less and less to say to each other."
+            },
+            {
+              "id": "h1-3",
+              "textId": "h1-t1",
+              "prompt": "Das Buch enthält Vorschläge, wie man mit Gefahren umgehen kann.",
+              "answer": "c",
+              "evidence": "zeigt sie an fünf Dörfern, was man tun kann",
+              "trap": "In book 2 the dangers were ghosts and dragons, and only in people's heads."
+            },
+            {
+              "id": "h1-4",
+              "textId": "h1-t1",
+              "prompt": "Auch wer nichts vom Fach versteht, kann dem Buch gut folgen.",
+              "answer": "c",
+              "evidence": "sodass auch jemand wie ich mitkommt, der in Physik immer aus dem Fenster geschaut hat",
+              "trap": "\"Mitkommen\" here means to be able to follow an explanation."
+            },
+            {
+              "id": "h1-5",
+              "textId": "h1-t1",
+              "prompt": "Der Schauplatz ist der Verfasserin aus eigener Arbeit vertraut.",
+              "answer": "a",
+              "evidence": "Drei Sommer lang hat sie selbst auf so einer Hütte gekocht und Betten gemacht.",
+              "trap": "Book 2 was written by a man; in book 3 nothing is said about where the author worked."
+            },
+            {
+              "id": "h1-6",
+              "textId": "h1-t1",
+              "prompt": "Das Buch würdigt Menschen, deren Leistung lange übersehen wurde.",
+              "answer": "b",
+              "evidence": "in deren Berichten kommen sie nicht einmal mit Namen vor",
+              "trap": "The porters: Kranz \"gibt ihnen endlich ein Gesicht\"."
+            }
+          ]
+        },
+        {
+          "id": "h2",
+          "type": "grid_single",
+          "instructions": "Teil 2: Sie hören ein Radiointerview mit einer Wissenschaftlerin. Sie hören den Text zweimal. Wählen Sie bei jeder Aussage: stimmt, stimmt nicht oder dazu wird nichts gesagt. Lesen Sie zuerst die Aufgaben 7 bis 15. Dazu haben Sie 60 Sekunden Zeit.",
+          "options": [
+            {
+              "id": "a",
+              "text": "stimmt"
+            },
+            {
+              "id": "b",
+              "text": "stimmt nicht"
+            },
+            {
+              "id": "c",
+              "text": "dazu wird nichts gesagt"
+            }
+          ],
+          "texts": [
+            {
+              "id": "h2-t1",
+              "title": "Interview: Was die Stimme verrät",
+              "lines": [
+                {
+                  "speaker": "Moderator",
+                  "voice": "m",
+                  "text": "Herzlich willkommen bei „Wissen am Mittag“. Ein einziges „Hallo“ am Telefon genügt, und wir wissen, dass es unsere Mutter ist. Wie das möglich ist, erforscht die Phonetikerin Imke Sanders. Frau Sanders, was verrät mir eine Stimme, wenn ich den Menschen dazu nicht sehe?"
+                },
+                {
+                  "speaker": "Imke Sanders",
+                  "voice": "f",
+                  "text": "Erstaunlich viel, aber weniger, als die meisten glauben. Das ungefähre Alter raten wir ziemlich gut, meistens auf zehn Jahre genau. Auch ob jemand müde oder erkältet ist, hören wir sofort. Bei der Körpergröße dagegen liegen wir fast so oft falsch wie richtig, obwohl sich die Teilnehmer unserer Studien ihrer Sache immer sehr sicher sind."
+                },
+                {
+                  "speaker": "Moderator",
+                  "voice": "m",
+                  "text": "Und der Charakter? Eine tiefe Stimme klingt doch gleich nach jemandem, dem man glauben kann."
+                },
+                {
+                  "speaker": "Imke Sanders",
+                  "voice": "f",
+                  "text": "Sie klingt danach, ja. Das ist gut belegt: In Versuchen bekommen Kandidaten mit tieferer Stimme mehr Zustimmung, selbst wenn alle denselben Text vorlesen. Nur steckt nichts dahinter. Zwischen Stimmlage und Ehrlichkeit haben wir keinerlei Zusammenhang gefunden. Unser Gehirn zieht da Schlüsse, für die es keine Grundlage gibt."
+                },
+                {
+                  "speaker": "Moderator",
+                  "voice": "m",
+                  "text": "Viele gehen deshalb ja sogar zum Stimmtraining. Ist das hinausgeworfenes Geld?"
+                },
+                {
+                  "speaker": "Imke Sanders",
+                  "voice": "f",
+                  "text": "Nein, das würde ich nicht sagen. Für Lehrkräfte zum Beispiel, die den ganzen Tag sprechen müssen, kann ein Training sehr sinnvoll sein. Da geht es aber darum, die Stimme zu schonen, und nicht darum, eine andere zu bekommen. Wer dauerhaft künstlich tief spricht, wird vor allem heiser."
+                },
+                {
+                  "speaker": "Moderator",
+                  "voice": "m",
+                  "text": "Und ein guter Schauspieler? Kann der mich mit seiner Stimme täuschen?"
+                },
+                {
+                  "speaker": "Imke Sanders",
+                  "voice": "f",
+                  "text": "Für ein paar Minuten, ja. Er kann älter klingen, einen Dialekt nachmachen oder so tun, als hätte er Angst. Sobald es länger dauert oder er sich aufregt, kommt aber seine gewohnte Sprechweise wieder durch. Am schwierigsten ist es übrigens, das eigene Lachen zu verstellen. Daran erkennen wir Bekannte sogar dann noch, wenn sie eine Fremdsprache sprechen."
+                },
+                {
+                  "speaker": "Moderator",
+                  "voice": "m",
+                  "text": "Ich gebe es zu: Ich kann mich selbst im Radio nicht hören. Warum ist uns die eigene Stimme so unangenehm?"
+                },
+                {
+                  "speaker": "Imke Sanders",
+                  "voice": "f",
+                  "text": "Weil sie uns fremd ist. Beim Sprechen hören wir uns auf zwei Wegen: über die Luft, wie alle anderen auch, und über die Knochen des Schädels. Die Knochen leiten vor allem die tiefen Töne. Auf der Aufnahme fehlt dieser Anteil, und deshalb klingen wir dort höher und dünner. Es ist ein wenig wie mit einem Foto: Wir kennen uns aus dem Spiegel und wundern uns, dass auf dem Bild plötzlich alles auf der falschen Seite ist. Für alle anderen ist das einfach unsere Stimme. Trösten Sie sich: Ich habe Jahre gebraucht, bis ich meine eigenen Vorträge anhören konnte, ohne rot zu werden."
+                },
+                {
+                  "speaker": "Moderator",
+                  "voice": "m",
+                  "text": "Bleibt eine Stimme ein Leben lang gleich?"
+                },
+                {
+                  "speaker": "Imke Sanders",
+                  "voice": "f",
+                  "text": "Nach dem Stimmbruch bleibt sie einige Jahrzehnte recht stabil. Etwa ab sechzig wird sie bei Männern wieder etwas höher und bei Frauen tiefer, die beiden nähern sich also an. Wie schnell das geht, ist sehr verschieden. Wer regelmäßig singt, klingt oft noch mit achtzig erstaunlich jung. Ich spiele meinen Studierenden gern die Aufnahme einer alten Dame aus unserem Chor vor. Alle schätzen sie auf Anfang fünfzig."
+                },
+                {
+                  "speaker": "Moderator",
+                  "voice": "m",
+                  "text": "Inzwischen können Computer Stimmen täuschend echt nachahmen. Macht Ihnen das Angst?"
+                },
+                {
+                  "speaker": "Imke Sanders",
+                  "voice": "f",
+                  "text": "Als Forscherin bin ich erst einmal begeistert. Menschen, die durch eine Krankheit ihre Stimme verlieren, können sie vorher aufnehmen und später über ein Gerät weiterhin mit ihrer eigenen Stimme sprechen. Früher brauchte man dafür stundenlange Aufnahmen, heute genügen wenige Minuten. Genau das ist aber auch das Problem, denn so leicht kommen auch Betrüger an eine Stimme. Einen Anruf allein würde ich nicht mehr als Beweis dafür nehmen, wer am anderen Ende ist."
+                },
+                {
+                  "speaker": "Moderator",
+                  "voice": "m",
+                  "text": "Was raten Sie also?"
+                },
+                {
+                  "speaker": "Imke Sanders",
+                  "voice": "f",
+                  "text": "Machen Sie in der Familie ein Wort aus, das nur Sie kennen, und fragen Sie im Zweifel danach. Das ist altmodisch, aber es funktioniert."
+                },
+                {
+                  "speaker": "Moderator",
+                  "voice": "m",
+                  "text": "Frau Sanders, vielen Dank für das Gespräch."
+                }
+              ]
+            }
+          ],
+          "items": [
+            {
+              "id": "h2-1",
+              "textId": "h2-t1",
+              "prompt": "An der Stimme erkennt man recht zuverlässig, wie groß jemand ist.",
+              "answer": "b",
+              "evidence": "Bei der Körpergröße dagegen liegen wir fast so oft falsch wie richtig",
+              "trap": "People feel sure about it, but they are wrong half of the time."
+            },
+            {
+              "id": "h2-2",
+              "textId": "h2-t1",
+              "prompt": "Tiefen Stimmen glaubt man eher, obwohl es dafür keinen Grund gibt.",
+              "answer": "a",
+              "evidence": "Zwischen Stimmlage und Ehrlichkeit haben wir keinerlei Zusammenhang gefunden.",
+              "trap": "The effect is real (\"gut belegt\"), the reason behind it is not."
+            },
+            {
+              "id": "h2-3",
+              "textId": "h2-t1",
+              "prompt": "Imke Sanders hält Stimmtraining generell für überflüssig.",
+              "answer": "b",
+              "evidence": "kann ein Training sehr sinnvoll sein",
+              "trap": "She is only against speaking in an artificially low voice."
+            },
+            {
+              "id": "h2-4",
+              "textId": "h2-t1",
+              "prompt": "Lehrkräfte sind häufiger als andere wegen Stimmproblemen krank.",
+              "answer": "c",
+              "evidence": "die den ganzen Tag sprechen müssen",
+              "trap": "Teachers are an example for useful training. She says nothing about how often they are ill."
+            },
+            {
+              "id": "h2-5",
+              "textId": "h2-t1",
+              "prompt": "Auf Aufnahmen klingt die eigene Stimme höher, als man sie sonst hört.",
+              "answer": "a",
+              "evidence": "deshalb klingen wir dort höher und dünner",
+              "trap": "The low part comes through the bones and is missing in a recording."
+            },
+            {
+              "id": "h2-6",
+              "textId": "h2-t1",
+              "prompt": "Imke Sanders hatte mit ihrer eigenen Stimme nie Probleme.",
+              "answer": "b",
+              "evidence": "Ich habe Jahre gebraucht, bis ich meine eigenen Vorträge anhören konnte, ohne rot zu werden.",
+              "trap": "She tells it to comfort the presenter."
+            },
+            {
+              "id": "h2-7",
+              "textId": "h2-t1",
+              "prompt": "Bei Rauchern verändert sich die Stimme früher als bei Nichtrauchern.",
+              "answer": "c",
+              "evidence": "Wie schnell das geht, ist sehr verschieden.",
+              "trap": "Only singing is mentioned as something that keeps a voice young."
+            },
+            {
+              "id": "h2-8",
+              "textId": "h2-t1",
+              "prompt": "Viele Kranke können sich eine künstliche Stimme nicht leisten.",
+              "answer": "c",
+              "evidence": "können sie vorher aufnehmen und später über ein Gerät weiterhin mit ihrer eigenen Stimme sprechen",
+              "trap": "She explains how it works, but not what it costs."
+            },
+            {
+              "id": "h2-9",
+              "textId": "h2-t1",
+              "prompt": "Eine bekannte Stimme am Telefon ist heute keine Garantie mehr.",
+              "answer": "a",
+              "evidence": "Einen Anruf allein würde ich nicht mehr als Beweis dafür nehmen, wer am anderen Ende ist.",
+              "trap": "That is why she suggests a secret word for the family."
+            }
+          ]
+        },
+        {
+          "id": "h3",
+          "type": "multiple_choice",
+          "instructions": "Teil 3: Sie hören ein Gespräch mit mehreren Personen über Lebensmittel, die weggeworfen werden. Sie hören den Text in vier Abschnitten jeweils einmal. Zu jedem Abschnitt gibt es zwei Aufgaben. Vor jedem Abschnitt haben Sie 30 Sekunden Zeit, um sie zu lesen.",
+          "texts": [
+            {
+              "id": "h3-t1",
+              "title": "Abschnitt 1: Wer wirft weg?",
+              "lines": [
+                {
+                  "speaker": "Moderatorin",
+                  "voice": "f",
+                  "text": "Guten Abend und willkommen bei „Streitfrage“. Rund elf Millionen Tonnen Lebensmittel landen in Deutschland jedes Jahr im Müll. Wer ist schuld daran, und was hilft? Darüber spreche ich mit der Ernährungswissenschaftlerin Nadja Wirth und mit Oliver Behrens, der vierzig Supermärkte leitet. Frau Wirth, wer wirft am meisten weg?"
+                },
+                {
+                  "speaker": "Nadja Wirth",
+                  "voice": "f",
+                  "text": "Wir alle, zu Hause in der Küche. Mehr als die Hälfte stammt aus privaten Haushalten. Das hören viele nicht gern, denn ein voller Container hinter dem Supermarkt ist natürlich eindrucksvoller als der eigene Mülleimer."
+                },
+                {
+                  "speaker": "Oliver Behrens",
+                  "voice": "m",
+                  "text": "Danke, dass Sie das so deutlich sagen. In meinen Märkten sind es keine zwei Prozent der Ware. Jedes Brot, das ich nicht verkaufe, habe ich ja vorher bezahlt."
+                },
+                {
+                  "speaker": "Moderatorin",
+                  "voice": "f",
+                  "text": "Die Händler tragen also keine Verantwortung, Frau Wirth?"
+                },
+                {
+                  "speaker": "Nadja Wirth",
+                  "voice": "f",
+                  "text": "So einfach ist es dann doch nicht. Wenn es drei Netze Orangen zum Preis von zweien gibt, landet das dritte Netz eben bei den Leuten im Müll und nicht bei Herrn Behrens. In seinen zwei Prozent taucht es nie auf."
+                }
+              ]
+            },
+            {
+              "id": "h3-t2",
+              "title": "Abschnitt 2: Das Datum auf dem Deckel",
+              "lines": [
+                {
+                  "speaker": "Moderatorin",
+                  "voice": "f",
+                  "text": "Viele werfen einen Joghurt weg, sobald das Datum auf dem Deckel erreicht ist. Herr Behrens, sollte man dieses Datum abschaffen?"
+                },
+                {
+                  "speaker": "Oliver Behrens",
+                  "voice": "m",
+                  "text": "Nein, aber man sollte es richtig lesen. „Mindestens haltbar bis“ heißt nicht „tödlich ab“. Der Hersteller garantiert nur, dass der Joghurt bis dahin genau so schmeckt, wie er soll. In unseren Märkten hängen deshalb seit zwei Jahren Schilder am Kühlregal: schauen, riechen, probieren. Verkaufen dürfen wir die Ware übrigens auch danach noch."
+                },
+                {
+                  "speaker": "Nadja Wirth",
+                  "voice": "f",
+                  "text": "Die Schilder finde ich gut, man müsste sie nur auch bemerken. Mir wäre es am liebsten, wenn das Datum bei Salz, Nudeln oder Reis ganz verschwinden würde, denn die halten bei richtiger Lagerung jahrelang. Bei Hackfleisch oder frischem Fisch steht ohnehin etwas anderes auf der Packung, nämlich ein Verbrauchsdatum, und an das sollte man sich unbedingt halten."
+                }
+              ]
+            },
+            {
+              "id": "h3-t3",
+              "title": "Abschnitt 3: Muss ein Gesetz her?",
+              "lines": [
+                {
+                  "speaker": "Moderatorin",
+                  "voice": "f",
+                  "text": "In Frankreich müssen größere Supermärkte unverkaufte Lebensmittel spenden. Brauchen wir so ein Gesetz auch bei uns, Herr Behrens?"
+                },
+                {
+                  "speaker": "Oliver Behrens",
+                  "voice": "m",
+                  "text": "Wir geben schon heute fast alles ab, und zwar freiwillig. Ein Gesetz würde vor allem Papier produzieren. Helfen würde uns etwas ganz anderes: Wenn jemand von einem gespendeten Salat krank wird, möchte ich nicht vor Gericht stehen. Solange niemand sagt, wer dann verantwortlich ist, werfen manche Kollegen die Ware lieber weg."
+                },
+                {
+                  "speaker": "Nadja Wirth",
+                  "voice": "f",
+                  "text": "In diesem Punkt bin ich ganz auf Ihrer Seite. Ein Gesetz hätte trotzdem einen Vorteil, an den kaum jemand denkt. Wer spenden muss, fängt an zu zählen, und wer zählt, bestellt beim nächsten Mal weniger. Genau darauf käme es an. Mehr Spenden allein lösen das Problem nämlich nicht. Die Hilfsorganisationen klagen schon jetzt, dass sie manches bekommen, was niemand mehr essen kann."
+                }
+              ]
+            },
+            {
+              "id": "h3-t4",
+              "title": "Abschnitt 4: Was wirklich hilft",
+              "lines": [
+                {
+                  "speaker": "Moderatorin",
+                  "voice": "f",
+                  "text": "Zum Schluss ganz praktisch: Was kann jeder Einzelne tun, Frau Wirth?"
+                },
+                {
+                  "speaker": "Nadja Wirth",
+                  "voice": "f",
+                  "text": "Kurse und Apps sind schön, aber es geht einfacher. Wir haben zweihundert Familien gebeten, vier Wochen lang aufzuschreiben, was sie wegwerfen, sonst nichts. Keine Beratung, keine Tipps. Danach war es ein Viertel weniger. Seitdem hängt so ein Zettel auch bei uns am Kühlschrank, und meine Kinder passen strenger auf als ich."
+                },
+                {
+                  "speaker": "Moderatorin",
+                  "voice": "f",
+                  "text": "Und im Supermarkt, Herr Behrens? Die Kunden erwarten doch, dass abends um acht noch alles im Regal liegt."
+                },
+                {
+                  "speaker": "Oliver Behrens",
+                  "voice": "m",
+                  "text": "Tun sie das wirklich? Das haben wir auch immer geglaubt. Dann haben wir in zehn Märkten ausprobiert, ab 18 Uhr nur noch drei statt zwölf Brotsorten anzubieten. Wissen Sie, wie viele Beschwerden wir in einem halben Jahr bekommen haben? Vier. Ab Januar machen wir das überall. Manchmal unterschätzt man seine Kunden einfach."
+                }
+              ]
+            }
+          ],
+          "items": [
+            {
+              "id": "h3-1",
+              "textId": "h3-t1",
+              "prompt": "Was sagt Nadja Wirth über die weggeworfenen Lebensmittel?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Die Supermärkte werfen am meisten weg."
+                },
+                {
+                  "id": "b",
+                  "text": "Die offiziellen Zahlen sind zu niedrig."
+                },
+                {
+                  "id": "c",
+                  "text": "Der größte Teil kommt aus den Haushalten."
+                }
+              ],
+              "answer": "c",
+              "evidence": "Mehr als die Hälfte stammt aus privaten Haushalten.",
+              "trap": "The full container behind the shop only looks more impressive."
+            },
+            {
+              "id": "h3-2",
+              "textId": "h3-t1",
+              "prompt": "Was wirft sie dem Handel vor?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Er verleitet Kunden dazu, zu viel zu kaufen."
+                },
+                {
+                  "id": "b",
+                  "text": "Er macht falsche Angaben über seinen Müll."
+                },
+                {
+                  "id": "c",
+                  "text": "Er verkauft Obst, das nicht mehr frisch ist."
+                }
+              ],
+              "answer": "a",
+              "evidence": "Wenn es drei Netze Orangen zum Preis von zweien gibt, landet das dritte Netz eben bei den Leuten im Müll",
+              "trap": "The two per cent are true. They just leave out what customers throw away at home."
+            },
+            {
+              "id": "h3-3",
+              "textId": "h3-t2",
+              "prompt": "Oliver Behrens meint, dass das Mindesthaltbarkeitsdatum …",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "für den Handel nur Nachteile hat."
+                },
+                {
+                  "id": "b",
+                  "text": "von vielen falsch verstanden wird."
+                },
+                {
+                  "id": "c",
+                  "text": "abgeschafft werden sollte."
+                }
+              ],
+              "answer": "b",
+              "evidence": "Nein, aber man sollte es richtig lesen.",
+              "trap": "The presenter asks about abolishing it, and his answer starts with \"Nein\"."
+            },
+            {
+              "id": "h3-4",
+              "textId": "h3-t2",
+              "prompt": "Nadja Wirth würde das Datum gern …",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "größer auf die Packungen drucken lassen."
+                },
+                {
+                  "id": "b",
+                  "text": "bei bestimmten Produkten weglassen."
+                },
+                {
+                  "id": "c",
+                  "text": "auch bei Fleisch und Fisch nur als Empfehlung verstehen."
+                }
+              ],
+              "answer": "b",
+              "evidence": "wenn das Datum bei Salz, Nudeln oder Reis ganz verschwinden würde",
+              "trap": "For meat and fish it is the opposite: there you should always stick to the date."
+            },
+            {
+              "id": "h3-5",
+              "textId": "h3-t3",
+              "prompt": "Was wünscht sich Oliver Behrens?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Geld für die Waren, die er spendet."
+                },
+                {
+                  "id": "b",
+                  "text": "Weniger Kontrollen in den Supermärkten."
+                },
+                {
+                  "id": "c",
+                  "text": "Klarheit darüber, wer im Schadensfall haftet."
+                }
+              ],
+              "answer": "c",
+              "evidence": "Solange niemand sagt, wer dann verantwortlich ist, werfen manche Kollegen die Ware lieber weg.",
+              "trap": "He gives nearly everything away for free already; money is not his point."
+            },
+            {
+              "id": "h3-6",
+              "textId": "h3-t3",
+              "prompt": "Welchen Vorteil hätte ein Gesetz laut Nadja Wirth?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Die Händler würden genauer planen."
+                },
+                {
+                  "id": "b",
+                  "text": "Die Hilfsorganisationen bekämen bessere Ware."
+                },
+                {
+                  "id": "c",
+                  "text": "Es gäbe insgesamt mehr Spenden."
+                }
+              ],
+              "answer": "a",
+              "evidence": "wer zählt, bestellt beim nächsten Mal weniger",
+              "trap": "She says that more donations alone do not solve the problem."
+            },
+            {
+              "id": "h3-7",
+              "textId": "h3-t4",
+              "prompt": "Was zeigte die Untersuchung mit den Familien?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Gute Beratung ist die wichtigste Hilfe."
+                },
+                {
+                  "id": "b",
+                  "text": "Kinder werfen weniger weg als ihre Eltern."
+                },
+                {
+                  "id": "c",
+                  "text": "Es wirkt schon, wenn man genau hinsieht."
+                }
+              ],
+              "answer": "c",
+              "evidence": "vier Wochen lang aufzuschreiben, was sie wegwerfen, sonst nichts",
+              "trap": "They got no advice at all. The strict children are hers, not those in the study."
+            },
+            {
+              "id": "h3-8",
+              "textId": "h3-t4",
+              "prompt": "Was hat Oliver Behrens überrascht?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Abends wird kaum noch Brot gekauft."
+                },
+                {
+                  "id": "b",
+                  "text": "Die Kunden akzeptieren eine kleinere Auswahl."
+                },
+                {
+                  "id": "c",
+                  "text": "Es gab mehr Beschwerden als erwartet."
+                }
+              ],
+              "answer": "b",
+              "evidence": "Manchmal unterschätzt man seine Kunden einfach.",
+              "trap": "Four complaints in half a year is very little."
+            }
+          ]
+        },
+        {
+          "id": "h4",
+          "type": "multiple_choice",
+          "instructions": "Teil 4: Sie hören einen Vortrag über Gewohnheiten. Sie hören den Text zweimal. Wählen Sie bei jeder Aufgabe die richtige Lösung: a, b oder c. Lesen Sie zuerst die Aufgaben 24 bis 30. Dazu haben Sie 90 Sekunden Zeit.",
+          "texts": [
+            {
+              "id": "h4-t1",
+              "title": "Vortrag: Die Macht der Gewohnheit",
+              "lines": [
+                {
+                  "speaker": "Jonas Feld",
+                  "voice": "m",
+                  "text": "Guten Abend, meine Damen und Herren. Fangen wir mit einer kleinen Frage an: Welchen Schuh haben Sie heute Morgen zuerst angezogen? Sie wissen es nicht, und das ist eine gute Nachricht. Es bedeutet, dass Ihr Gehirn Energie gespart hat. Einen großen Teil dessen, was wir täglich tun, tun wir genau so: immer gleich, am selben Ort und ohne darüber nachzudenken. Stellen Sie sich vor, Sie müssten jeden Handgriff beim Zähneputzen neu entscheiden. Sie wären erschöpft, bevor der Tag überhaupt begonnen hat."
+                },
+                {
+                  "speaker": "Jonas Feld",
+                  "voice": "m",
+                  "text": "Wir Psychologen sprechen von einer Gewohnheit, wenn ein Auslöser genügt, um ein Verhalten in Gang zu setzen. Der Kaffee duftet, und schon greift die Hand zum Telefon. Mit dem Willen hat das wenig zu tun. Damit bin ich bei einem Irrtum, der sich hartnäckig hält. Wer seine Vorsätze nicht durchhält, gilt als schwach. Unsere Untersuchungen zeigen ein anderes Bild: Menschen, die als besonders diszipliniert gelten, müssen sich gar nicht öfter überwinden als andere. Sie haben ihren Alltag nur so eingerichtet, dass sie seltener in Versuchung kommen. Wer keine Schokolade im Haus hat, muss abends auch keine Schokolade ablehnen."
+                },
+                {
+                  "speaker": "Jonas Feld",
+                  "voice": "m",
+                  "text": "Wie lange dauert es nun, bis etwas zur Gewohnheit wird? Vielleicht haben Sie einmal gelesen, es seien 21 Tage. Diese Zahl steht in vielen Ratgebern und ist, mit Verlaub, Unsinn. In einer unserer Studien wollten hundertzwanzig Personen etwas Neues in ihren Tag einbauen. Das Glas Wasser nach dem Frühstück saß nach drei Wochen. Für die fünfzig Kniebeugen vor dem Abendessen brauchten manche mehr als ein halbes Jahr. Ob jemand zwischendurch einen Tag ausließ, spielte kaum eine Rolle. Entscheidend war, wie aufwendig das neue Verhalten war."
+                },
+                {
+                  "speaker": "Jonas Feld",
+                  "voice": "m",
+                  "text": "Was heißt das für Sie? Erstens: Hängen Sie das Neue an etwas Altes. „Ich will mehr lesen“ ist ein Wunsch. „Wenn ich mich in die Straßenbahn setze, schlage ich das Buch auf“ ist ein Plan. Zweitens: Fangen Sie lächerlich klein an. Eine Teilnehmerin nahm sich vor, jeden Abend einen einzigen Satz in ihr Tagebuch zu schreiben. Ihre Freunde haben gelacht: ein Satz, was soll das bringen? Nach einem Jahr hatte sie drei Hefte gefüllt, denn wer den Stift einmal in der Hand hat, hört selten nach einem Satz auf."
+                },
+                {
+                  "speaker": "Jonas Feld",
+                  "voice": "m",
+                  "text": "Und die schlechten Gewohnheiten? Hier muss ich Sie enttäuschen. Löschen kann man sie nach allem, was wir wissen, nicht. Man kann sie nur überschreiben. Wer abends vor dem Fernseher immer Chips isst, sollte nicht versuchen, einfach gar nichts zu tun, denn der Auslöser bleibt ja. Legen Sie etwas anderes auf den Tisch, Nüsse oder von mir aus ein Strickzeug. Besonders leicht gelingt das übrigens nach einem Umzug oder in einer neuen Stelle, weil dann viele alte Auslöser von selbst wegfallen. Der alte Weg an der Bäckerei vorbei existiert nicht mehr, und mit ihm verschwindet das tägliche Stück Kuchen. Wenn Sie also ohnehin gerade Kisten packen, nutzen Sie die Gelegenheit."
+                },
+                {
+                  "speaker": "Jonas Feld",
+                  "voice": "m",
+                  "text": "Lassen Sie mich mit einer Warnung schließen. Im Moment sind Programme beliebt, die uns morgens um fünf wecken und jede Minute mit etwas Nützlichem füllen wollen. Ich halte davon wenig. Ein Tag ist keine Maschine, die man immer besser einstellen muss. Gewohnheiten sollen uns den Kopf frei machen, und zwar für das, was gerade keine Gewohnheit ist: ein unerwartetes Gespräch, einen Umweg, einen Abend ohne Plan. Wer alles automatisiert, hat am Ende zwar viel geschafft, aber wenig erlebt. Vielen Dank."
+                }
+              ]
+            }
+          ],
+          "items": [
+            {
+              "id": "h4-1",
+              "textId": "h4-t1",
+              "prompt": "Mit der Frage nach dem Schuh zeigt Jonas Feld, dass wir …",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "uns kleine Dinge schlecht merken können."
+                },
+                {
+                  "id": "b",
+                  "text": "vieles tun, ohne bewusst darauf zu achten."
+                },
+                {
+                  "id": "c",
+                  "text": "am Morgen besonders viel Energie haben."
+                }
+              ],
+              "answer": "b",
+              "evidence": "immer gleich, am selben Ort und ohne darüber nachzudenken",
+              "trap": "He calls it good news. It is not about a bad memory."
+            },
+            {
+              "id": "h4-2",
+              "textId": "h4-t1",
+              "prompt": "Was unterscheidet disziplinierte Menschen von anderen?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Sie haben einen stärkeren Willen."
+                },
+                {
+                  "id": "b",
+                  "text": "Sie überwinden sich häufiger."
+                },
+                {
+                  "id": "c",
+                  "text": "Sie gehen Versuchungen aus dem Weg."
+                }
+              ],
+              "answer": "c",
+              "evidence": "Sie haben ihren Alltag nur so eingerichtet, dass sie seltener in Versuchung kommen.",
+              "trap": "A strong will is exactly the mistaken idea he wants to correct."
+            },
+            {
+              "id": "h4-3",
+              "textId": "h4-t1",
+              "prompt": "Wie lange es dauert, bis eine Gewohnheit entsteht, hängt davon ab, …",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "wie viel Mühe sie macht."
+                },
+                {
+                  "id": "b",
+                  "text": "ob man wirklich keinen Tag auslässt."
+                },
+                {
+                  "id": "c",
+                  "text": "wie viele Ratgeber man gelesen hat."
+                }
+              ],
+              "answer": "a",
+              "evidence": "Entscheidend war, wie aufwendig das neue Verhalten war.",
+              "trap": "Leaving out a day \"spielte kaum eine Rolle\"."
+            },
+            {
+              "id": "h4-4",
+              "textId": "h4-t1",
+              "prompt": "Mit dem Beispiel aus der Straßenbahn empfiehlt er, …",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "unterwegs öfter zu lesen als zu Hause."
+                },
+                {
+                  "id": "b",
+                  "text": "sich möglichst große Ziele zu setzen."
+                },
+                {
+                  "id": "c",
+                  "text": "Neues mit einer festen Situation zu verbinden."
+                }
+              ],
+              "answer": "c",
+              "evidence": "Hängen Sie das Neue an etwas Altes.",
+              "trap": "Reading is only the example. The rule is: old situation plus new action."
+            },
+            {
+              "id": "h4-5",
+              "textId": "h4-t1",
+              "prompt": "Das Beispiel der Frau mit dem Tagebuch zeigt, dass …",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "aus sehr kleinen Schritten viel werden kann."
+                },
+                {
+                  "id": "b",
+                  "text": "man seine Pläne besser für sich behält."
+                },
+                {
+                  "id": "c",
+                  "text": "Schreiben am Abend besonders leichtfällt."
+                }
+              ],
+              "answer": "a",
+              "evidence": "wer den Stift einmal in der Hand hat, hört selten nach einem Satz auf",
+              "trap": "Her friends laughed, but he does not say that she should have kept quiet."
+            },
+            {
+              "id": "h4-6",
+              "textId": "h4-t1",
+              "prompt": "Schlechte Gewohnheiten kann man am ehesten loswerden, indem man …",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "sie von einem Tag auf den anderen aufgibt."
+                },
+                {
+                  "id": "b",
+                  "text": "sie durch etwas anderes ersetzt."
+                },
+                {
+                  "id": "c",
+                  "text": "in eine andere Stadt zieht."
+                }
+              ],
+              "answer": "b",
+              "evidence": "Man kann sie nur überschreiben.",
+              "trap": "Moving makes it easier, but it is only a good moment, not the method."
+            },
+            {
+              "id": "h4-7",
+              "textId": "h4-t1",
+              "prompt": "Zum Schluss warnt Jonas Feld davor, …",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "morgens zu früh aufzustehen."
+                },
+                {
+                  "id": "b",
+                  "text": "sich zu viel mit anderen zu vergleichen."
+                },
+                {
+                  "id": "c",
+                  "text": "den ganzen Tag durchzuplanen."
+                }
+              ],
+              "answer": "c",
+              "evidence": "Wer alles automatisiert, hat am Ende zwar viel geschafft, aber wenig erlebt.",
+              "trap": "Five o'clock is only a detail of the programmes he criticises."
+            }
+          ]
+        }
+      ]
+    },
+    "schreiben": {
+      "parts": [
+        {
+          "id": "s1",
+          "type": "writing",
+          "instructions": "Teil 1: Schreiben Sie circa 230 Wörter. Vorgeschlagene Arbeitszeit: 50 Minuten.",
+          "prompt": "In einem Internetforum zum Thema „Arbeit und Alltag“ wird über die Frage diskutiert: „Nie ausgelernt: Wie bleibt man im Beruf auf dem neuesten Stand?“ Schreiben Sie dazu einen Diskussionsbeitrag.",
+          "points": [
+            "Erklären Sie, warum Weiterbildung im Beruf wichtig ist.",
+            "Beschreiben Sie an einem Beispiel, wie jemand im Beruf erfolgreich dazulernt.",
+            "Nennen Sie Gründe, warum viele Berufstätige auf Weiterbildung verzichten.",
+            "Machen Sie einen Vorschlag, was Arbeitgeber tun könnten."
+          ],
+          "phrases": [
+            "Der wichtigste Grund liegt auf der Hand: ...",
+            "Ein gutes Beispiel dafür ist ...",
+            "Das hat mehrere Ursachen: Zum einen ..., zum anderen ...",
+            "Hinzu kommt, dass ...",
+            "Ebenso sinnvoll wäre es, ... zu ...",
+            "Davon hätten am Ende beide Seiten etwas."
+          ],
+          "sample": "Wer mit 25 ausgelernt hat, muss heute mit 35 vieles neu lernen. Weiterbildung ist deshalb längst kein Extra mehr, sondern ein Teil des Berufs.\n\nDer wichtigste Grund liegt auf der Hand: Technik, Gesetze und Arbeitsweisen ändern sich schneller, als eine Ausbildung es vorhersehen kann. Wer sich nicht weiterbildet, verliert auf Dauer den Anschluss. Außerdem verhindert Lernen, dass man in der täglichen Routine die Freude an der Arbeit verliert.\n\nWie das gelingen kann, habe ich bei einer Kollegin erlebt. Sie arbeitet seit zwanzig Jahren in der Buchhaltung und stand dem neuen Computerprogramm zunächst sehr skeptisch gegenüber. Statt eines teuren Seminars bekam sie jede Woche eine Stunde mit einem jüngeren Kollegen, der ihr alles an echten Fällen zeigte. Heute hilft sie selbst anderen.\n\nTrotzdem verzichten viele Berufstätige auf solche Angebote, und das nicht aus Faulheit. Nach acht Stunden Arbeit fehlt oft die Kraft, und wer Kinder oder pflegebedürftige Eltern hat, kann abends nicht noch einen Kurs besuchen. Hinzu kommen die Kosten und bei manchen die Angst, sich vor anderen zu blamieren.\n\nDie Arbeitgeber sollten daher feste Lernzeiten einführen, zum Beispiel zwei Stunden pro Woche, die als Arbeitszeit gelten. Ebenso sinnvoll wäre es, das Wissen im eigenen Haus zu nutzen, denn oft sitzt die beste Lehrerin im Büro nebenan.\n\nLernen wird erst dann selbstverständlich, wenn man es nicht länger in den Feierabend verschiebt. Davon hätten am Ende beide Seiten etwas."
+        },
+        {
+          "id": "s2",
+          "type": "writing",
+          "situations": [
+            "mail"
+          ],
+          "instructions": "Teil 2: Schreiben Sie circa 120 Wörter. Vorgeschlagene Arbeitszeit: 25 Minuten.",
+          "prompt": "Ihre Firma möchte die Kantine am Jahresende schließen, weil sie zu viel kostet. Sie und viele Ihrer Kolleginnen und Kollegen finden das schade. Schreiben Sie eine Nachricht an die Geschäftsführerin, Frau Seidel. Denken Sie an Anrede und Gruß.",
+          "points": [
+            "Zeigen Sie zu Beginn Verständnis für die Situation der Firma.",
+            "Erklären Sie, warum die Kantine für Sie und andere wichtig ist.",
+            "Machen Sie einen Vorschlag für eine günstigere Lösung.",
+            "Bitten Sie um ein Gespräch."
+          ],
+          "phrases": [
+            "Dass ..., kann ich gut nachvollziehen.",
+            "Dennoch möchte ich Sie bitten, ... noch einmal zu überdenken.",
+            "Als Alternative könnte ich mir vorstellen, dass ...",
+            "Hätten Sie ... Zeit für ein kurzes Gespräch?"
+          ],
+          "sample": "Sehr geehrte Frau Seidel,\n\nmit Bedauern habe ich gelesen, dass unsere Kantine zum Jahresende geschlossen werden soll. Dass der Betrieb angesichts der gestiegenen Preise schwer zu finanzieren ist, kann ich gut nachvollziehen.\n\nDennoch möchte ich Sie bitten, die Entscheidung noch einmal zu überdenken. In der Kantine treffen sich Abteilungen, die sonst kaum miteinander zu tun haben, und manches Problem haben wir dort beim Mittagessen schneller gelöst als in jeder Besprechung. In der Umgebung gibt es zudem kein Restaurant, das man in einer halben Stunde erreichen könnte.\n\nAls Alternative könnte ich mir vorstellen, dass ein Lieferdienst dreimal pro Woche zwei warme Gerichte bringt. Der Raum bliebe so als Treffpunkt erhalten, und die Kosten für die Küche fielen weg.\n\nGern würde ich Ihnen diesen Vorschlag zusammen mit zwei Kolleginnen persönlich vorstellen. Hätten Sie nächste Woche eine Viertelstunde Zeit für uns?\n\nMit freundlichen Grüßen\nMara Novak"
+        }
+      ]
+    },
+    "sprechen": {
+      "parts": [
+        {
+          "id": "p1",
+          "type": "speaking",
+          "instructions": "Teil 1: Vortrag halten. Wählen Sie eines der beiden Themen. Sprechen Sie circa 5 Minuten und beantworten Sie danach Fragen. Dauer insgesamt: circa 7 Minuten.",
+          "prompt": "Wählen Sie eines der beiden Themen.",
+          "phrases": [
+            "Mein Thema lautet: ...",
+            "Ich beginne mit einem Beispiel und gehe danach auf ... ein.",
+            "Mein wichtigstes Argument ist ...",
+            "Natürlich darf man nicht unterschlagen, dass ...",
+            "Ich halte es für sinnvoller, ... zu ...",
+            "Zusammengefasst: ..."
+          ],
+          "variants": [
+            {
+              "id": "p1-a",
+              "title": "Thema 1: Beliebte Reiseziele",
+              "prompt": "In einem Kurs über Themen, die gerade alle beschäftigen, sind Sie heute mit einem Kurzvortrag an der Reihe. Anschließend möchte die Gruppe einiges von Ihnen wissen. Ihr Thema: „Sollten beliebte Reiseziele die Zahl ihrer Besucher begrenzen?“ In manchen Städten kommen an einem Sommertag mehr Gäste an, als dort Menschen wohnen. Einige Orte verlangen inzwischen Eintritt oder eine Anmeldung.",
+              "points": [
+                "Geben Sie ein Beispiel.",
+                "Argumentieren Sie für oder gegen eine Begrenzung.",
+                "Gehen Sie auf die Situation in Ihrem Heimatland oder einem anderen Land ein.",
+                "Machen Sie einen Vorschlag, wie Reisende und Einheimische besser miteinander auskommen."
+              ],
+              "sample": "Guten Tag, mein Thema lautet: Sollten beliebte Reiseziele die Zahl ihrer Besucher begrenzen? Ich beginne mit einem Beispiel, sage Ihnen danach, wo ich stehe, gehe auf die Situation in meiner Heimat ein und schließe mit einem Vorschlag.\n\nStellen Sie sich eine kleine Altstadt am Meer vor. Im Winter leben dort dreitausend Menschen, im August legen an manchen Tagen vier Kreuzfahrtschiffe an. Bis zum Abend schieben sich dann zehntausend Gäste durch die Gassen. Der Bäcker verkauft Magnete statt Brot, weil sich das besser rechnet, und in den Wohnungen übernachten Urlauber. So etwas habe ich vor zwei Jahren selbst erlebt, und ich gebe zu: Ich gehörte zu den zehntausend. Ich war vier Stunden dort, habe ein Eis gegessen und drei Fotos gemacht. Mit einem Menschen, der in der Stadt wohnt, habe ich kein einziges Wort gewechselt. Als ich wieder ging, hatte ich das Gefühl, eine Kulisse besucht zu haben.\n\nIch bin dafür, dass solche Orte eine Obergrenze festlegen dürfen. Mein wichtigstes Argument sind die Menschen, die dort wohnen. Eine Stadt ist kein Museum, das abends zumacht. Wenn Wohnungen nur noch an Gäste vermietet werden, ziehen die Familien weg, dann schließt die Schule, und am Ende bleibt eine hübsche Fassade ohne Leben dahinter. Dazu kommt, dass auch die Gäste nichts davon haben, wenn sie eine Stunde für ein Foto anstehen. Natürlich lebt die Region vom Tourismus, das darf man nicht unterschlagen. Viele Arbeitsplätze hängen daran, vom Hotel bis zur Wäscherei. Aber ein Ort, den niemand mehr schön findet, verdient am Ende gar nichts mehr. Eine vernünftige Grenze schützt also langfristig auch das Geschäft.\n\nIn meiner Heimat gibt es einen Nationalpark, in den seit einigen Jahren nur noch eine bestimmte Zahl von Autos pro Tag hineindarf. Am Anfang war der Ärger groß. Inzwischen fahren Busse, die Wege sind weniger zerstört, und die Hotels sind trotzdem ausgebucht, nur eben auch im Mai und im Oktober. Selbst mein Onkel, der dort ein kleines Restaurant führt und anfangs am lautesten geschimpft hat, möchte nicht mehr zurück. Er sagt, seine Gäste hätten jetzt wieder Zeit für einen Nachtisch.\n\nMein Vorschlag wäre deshalb, nicht einfach die Preise zu erhöhen, denn dann reisen nur noch die Reichen. Besser finde ich eine kostenlose Anmeldung für Tagesgäste. Wer einen Platz bekommt, kann den Ort in Ruhe genießen, und wer keinen bekommt, entdeckt vielleicht den Nachbarort. Wichtig wäre mir außerdem, dass die Einheimischen mitentscheiden, wie hoch die Grenze liegt. Denn wer gefragt wurde, begrüßt seine Gäste freundlicher als jemand, der sie nur ertragen muss.\n\nZusammengefasst: Eine Grenze nimmt uns ein Stück Freiheit, aber sie erhält das, weswegen wir überhaupt losfahren. Vielen Dank fürs Zuhören. Ich freue mich auf Ihre Fragen.",
+              "partner": {
+                "lines": [
+                  {
+                    "question": "Vielen Dank für den interessanten Vortrag. Sie schlagen eine Anmeldung vor. Was sagen Sie einer Familie, die davon nichts wusste und vor verschlossenen Türen steht?",
+                    "reply": "Das wäre natürlich ärgerlich. Man müsste die Anmeldung gut bekannt machen und jeden Tag einige Plätze frei halten. Bei Konzerten sind wir das ja auch gewohnt, und niemand empfindet es als ungerecht."
+                  },
+                  {
+                    "question": "Viele Menschen in solchen Orten leben vom Tourismus. Schaden Sie ihnen nicht?",
+                    "reply": "Kurzfristig vielleicht. Wenn sich die Gäste aber besser über das Jahr verteilen, haben die Betriebe auch im Herbst noch Arbeit. In dem Nationalpark, von dem ich erzählt habe, ist genau das passiert."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "p1-b",
+              "title": "Thema 2: Soziale Medien ab 16?",
+              "prompt": "In einem Kurs über Themen, die gerade alle beschäftigen, sind Sie heute mit einem Kurzvortrag an der Reihe. Anschließend möchte die Gruppe einiges von Ihnen wissen. Ihr Thema: „Sollten soziale Medien für Kinder unter 16 Jahren verboten werden?“ Die einen möchten Kinder vor Beleidigungen und Dauerstress schützen. Die anderen meinen, ein Verbot sei weltfremd.",
+              "points": [
+                "Geben Sie ein Beispiel.",
+                "Argumentieren Sie für oder gegen ein Verbot.",
+                "Äußern Sie sich: Welche Aufgabe haben die Eltern?",
+                "Schließen Sie mit einem Ausblick in die Zukunft."
+              ],
+              "sample": "Guten Tag. Ich möchte heute über die Frage sprechen, ob soziale Medien für Kinder unter 16 Jahren verboten werden sollten. Zuerst nenne ich ein Beispiel, dann begründe ich meine Meinung, danach komme ich auf die Rolle der Eltern zu sprechen, und am Ende wage ich einen Blick in die Zukunft.\n\nMeine Nichte ist dreizehn. Als sie im Frühling auf Klassenfahrt war, wurde dort ein Foto von ihr gemacht, auf dem sie gerade gähnt. Am selben Abend hatten es achtzig Leute gesehen und die meisten auch kommentiert. Früher hätte die Klasse einmal darüber gelacht, und am nächsten Tag wäre es vergessen gewesen. Heute verschwindet so ein Bild nicht mehr. Meine Nichte wollte zwei Tage lang nicht in die Schule. Wer solche Geschichten kennt, versteht gut, warum viele Eltern sich ein Verbot wünschen, und auch ich habe an diesem Abend kurz daran gedacht.\n\nTrotzdem bin ich gegen ein Verbot. Erstens lässt es sich kaum kontrollieren, denn ein falsches Geburtsdatum ist schnell eingetippt. Zweitens lernt niemand schwimmen, indem man ihm bis zum 16. Geburtstag das Wasser verbietet. Und drittens finden gerade Jugendliche, die sich in ihrer Umgebung allein fühlen, im Netz manchmal Menschen, die sie verstehen. Für einen Jungen aus einem kleinen Dorf, der sich für Sterne begeistert, kann so eine Gruppe ein großes Glück sein. Ich halte es für sinnvoller, die Plattformen zu verpflichten: keine Werbung für Kinder, keine endlosen Videos und eine schnelle Hilfe, wenn jemand beleidigt wird. Im Moment tragen die Kinder die Verantwortung und die Konzerne den Gewinn. Das gehört umgekehrt.\n\nDie Eltern können sich dabei nicht zurücklehnen. Sie sollten sich zeigen lassen, was ihre Kinder dort eigentlich sehen, und zwar aus Interesse und nicht nur zur Kontrolle. Außerdem wirken Regeln nur, wenn sie für alle gelten. Wer beim Abendessen selbst auf das Handy schaut, braucht seinem Sohn nichts zu erzählen. Bei meiner Schwester liegen seit dem Vorfall alle Telefone während des Essens in einer Schublade, auch ihr eigenes. Nach einer Woche mit viel Protest ist daraus die Zeit geworden, in der am meisten geredet wird.\n\nWie wird es weitergehen? Ich vermute, dass wir in zwanzig Jahren auf diese Zeit zurückblicken wie heute auf die Autos ohne Sicherheitsgurt. Man hat das Auto nicht verboten, aber man hat es sicherer gemacht, und niemand würde heute noch behaupten, ein Gurt nehme ihm die Freiheit. Genau das wünsche ich mir auch hier. Vielleicht gibt es dann ein Schulfach, in dem man lernt, Falsches von Richtigem zu unterscheiden und im richtigen Moment auszuschalten. Das wäre mir lieber als eine Altersgrenze, die am 16. Geburtstag um Mitternacht einfach verschwindet.\n\nDamit bin ich am Ende meines Vortrags. Ich danke Ihnen für Ihre Aufmerksamkeit und beantworte gern Ihre Fragen.",
+              "partner": {
+                "lines": [
+                  {
+                    "question": "Danke für Ihren Vortrag. Sie wollen die Plattformen verpflichten. Aber glauben Sie wirklich, dass die sich daran halten?",
+                    "reply": "Von selbst sicher nicht. Deshalb müssten die Strafen so hoch sein, dass sie auch einem großen Konzern wehtun. Beim Datenschutz hat das in Europa durchaus etwas bewirkt."
+                  },
+                  {
+                    "question": "Ab welchem Alter würden Sie Ihrem eigenen Kind denn ein Konto erlauben?",
+                    "reply": "Das würde ich weniger vom Alter abhängig machen als vom Kind. Mit zwölf oder dreizehn könnte man gemeinsam anfangen, mit wenigen Kontakten und klaren Zeiten, und dann Schritt für Schritt lockerer werden."
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "p2",
+          "type": "speaking",
+          "instructions": "Teil 2: Diskussion führen. Dauer für beide zusammen: circa 5 Minuten.",
+          "prompt": "In Ihrer Firma soll niemand mehr einen eigenen Schreibtisch haben. Sie diskutieren mit einer Kollegin darüber. Dazu haben Sie auch etwas im Internet gelesen.",
+          "texts": [
+            {
+              "id": "p2-t1",
+              "title": "Heute hier, morgen dort",
+              "body": "Immer mehr Unternehmen schaffen feste Arbeitsplätze ab. Wer ins Büro kommt, sucht sich einen freien Tisch und räumt ihn am Abend wieder leer. Weil viele ohnehin teilweise zu Hause arbeiten, braucht man so weniger Fläche und spart Miete. In einer Umfrage gab allerdings mehr als die Hälfte der Beschäftigten an, dass sie ihren alten Platz vermissen."
+            }
+          ],
+          "points": [
+            "Kommentieren Sie: Was halten Sie davon, keinen festen Schreibtisch zu haben?",
+            "Begründen Sie Ihre Haltung.",
+            "Gehen Sie auf die Situation in Ihrem Heimatland oder einem anderen Land ein.",
+            "Einigen Sie sich auf Argumente für ein Gespräch mit Ihrer Chefin."
+          ],
+          "phrases": [
+            "Offen gestanden halte ich davon ...",
+            "Da ist etwas dran, allerdings ...",
+            "In meiner Heimat ist es eher üblich, dass ...",
+            "Könnten wir uns darauf einigen, dass ...?",
+            "Dann halten wir also fest: ..."
+          ],
+          "partner": {
+            "lines": [
+              {
+                "question": "Hast du das auch gelesen? Ab dem Sommer soll keiner von uns mehr einen eigenen Tisch haben. Also ich finde das gar nicht schlecht, da lernt man endlich mal andere Leute kennen. Und du?",
+                "reply": "Offen gestanden halte ich davon wenig. Ich brauche morgens eine halbe Stunde, bis der Stuhl, der Bildschirm und alles andere stimmt. Wenn ich das jeden Tag neu einstellen muss, geht viel Zeit verloren."
+              },
+              {
+                "question": "Ach, daran gewöhnt man sich doch. Und schau mal, wie viele Tische hier freitags leer stehen. Dafür zahlt die Firma jeden Monat Miete!",
+                "reply": "Da ist etwas dran, freitags ist wirklich kaum jemand da. Allerdings kommen dienstags alle, und dann reichen die Plätze nicht. Ich habe keine Lust, um acht Uhr morgens um einen Tisch zu kämpfen."
+              },
+              {
+                "question": "Hm, das stimmt schon. Wie ist das denn bei dir zu Hause? Gibt es so etwas dort auch?",
+                "reply": "In großen Firmen in der Hauptstadt schon. Eine Freundin von mir arbeitet in so einem Büro. Sie sagt, dass sich nach zwei Monaten sowieso alle wieder an denselben Platz gesetzt haben. In kleineren Betrieben kenne ich das gar nicht."
+              },
+              {
+                "question": "Interessant. Was sagen wir denn jetzt am Montag der Chefin? Einfach nur dagegen zu sein, bringt uns ja nichts.",
+                "reply": "Könnten wir uns darauf einigen, dass jedes Team einen eigenen Bereich behält? Innerhalb des Teams kann sich dann jeder setzen, wohin er möchte. So spart die Firma Fläche, und wir finden einander trotzdem. Außerdem sollten wir einen Test von drei Monaten vorschlagen."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

@@ -128,7 +128,7 @@
     brand.appendChild(flag);
     var names = el('span', 'brandtext');
     names.appendChild(el('span', 'brandname', 'DeutschPass'));
-    names.appendChild(el('span', 'tagline', 'Goethe A1–B2 · ÖSD A1–C2'));
+    names.appendChild(el('span', 'tagline', 'Goethe & ÖSD · A1–C2'));
     brand.appendChild(names);
     brand.setAttribute('role', 'button');
     brand.setAttribute('tabindex', '0');

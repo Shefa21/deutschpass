@@ -4,7 +4,7 @@
 (function (GG) {
   'use strict';
 
-  var LEVELS = ['A1', 'A2', 'B1', 'B2'], HIGH = { oesd: ['C1', 'C2'] }, BODIES = { goethe: 'Goethe', oesd: 'ÖSD' };
+  var LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'], BODIES = { goethe: 'Goethe', oesd: 'ÖSD' };
   var NAMES = { hoeren: 'Hören', lesen: 'Lesen', schreiben: 'Schreiben', sprechen: 'Sprechen' };
   var GOALS = [20, 30, 50, 80];      /* the daily goals offered in the settings */
   var MAX_DAYS = 730;
@@ -19,8 +19,8 @@
     light: 'Light review', today: 'Exam day'
   };
 
-  /* The levels an exam body has here. */
-  function levels(body) { return LEVELS.concat(HIGH[body] || []); }
+  /* The levels an exam body has here: the same for both. */
+  function levels(body) { return BODIES.hasOwnProperty(body) ? LEVELS.slice() : []; }
 
   /* Days since 1970, or null if there is no such day. */
   function dayNumber(day) {

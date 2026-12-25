@@ -79,6 +79,56 @@
     card.appendChild(split);
   }
 
+  /* A talk with ten marked passages: each is written again with a given word. */
+  function passages(part, t) {
+    var box = el('div', 'source'), body = el('div', 'source-body');
+    if (t.title) box.appendChild(el('div', 'source-title', t.title));
+    t.body.split(/(\{[\w-]+\})/).forEach(function (piece) {
+      var at = part.items.map(function (i) { return '{' + i.id + '}'; }).indexOf(piece);
+      if (at === -1 && piece !== '{0}') return body.appendChild(document.createTextNode(piece));
+      var m = el('span', 'passage' + (at === -1 ? ' passage-example' : ''));
+      m.appendChild(el('sup', 'gap-no', String(at + 1)));
+      m.appendChild(document.createTextNode((at === -1 ? part.example : part.items[at]).passage));
+      body.appendChild(m);
+    });
+    box.appendChild(body);
+    return box;
+  }
+  /* The word that has to stay as it is, and the passage it replaces. */
+  function given(item, n) {
+    var head = el('div', 'again-head');
+    head.appendChild(el('span', 'again-no', String(n)));
+    head.appendChild(el('b', 'again-word', item.word));
+    head.appendChild(el('span', 'again-old', item.passage));
+    return head;
+  }
+  function rewrite(card, part, o) {
+    var split = el('div', 'split'), left = el('div', 'stack'), right = el('div', 'stack'), fields = [];
+    part.texts.forEach(function (t) { left.appendChild(passages(part, t)); });
+    var list = el('div', 'again');
+    var first = el('div', 'again-row again-example');
+    first.appendChild(given(part.example, 0));
+    first.appendChild(el('div', 'again-solution', part.example.answer));
+    list.appendChild(first);
+    part.items.forEach(function (item, i) {
+      var row = el('div', 'again-row');
+      row.appendChild(given(item, i + 1));
+      var area = plain(el('textarea', 'input again-input'));
+      area.rows = 2;
+      area.value = o.value(item.id) || '';
+      area.setAttribute('aria-label', 'Passage ' + (i + 1) + ' mit „' + item.word + '“');
+      area.addEventListener('input', function () { o.put(item.id, area.value.trim() ? area.value : ''); o.progress(); });
+      fields.push(area);
+      row.appendChild(area);
+      list.appendChild(row);
+    });
+    right.appendChild(GG.Umlaut.bar(fields));
+    right.appendChild(list);
+    split.appendChild(left);
+    split.appendChild(right);
+    card.appendChild(split);
+  }
+
   function writing(card, part, o) {
     if (part.variants) versions(card, part, o, sheet); else sheet(card, part, o);
   }
@@ -419,6 +469,7 @@
 
   function render(card, part, o) {
     if (part.type === 'form') form(card, part, o);
+    else if (part.type === 'rewrite') rewrite(card, part, o);
     else if (part.type === 'writing') writing(card, part, o);
     else if (part.type === 'speaking') speaking(card, part, o);
     else card.appendChild(el('p', 'muted', 'Dieser Aufgabentyp wird noch nicht unterstützt.'));
@@ -501,6 +552,41 @@
     });
   }
 
+  /* The ten passages after the module: what was written, the solution, and the points. */
+  function rewriteSheet(box, part, rubric, o) {
+    var answers = o.session.answers, points = GG.Score.rewritten(part, rubric, answers, o.session.self);
+    box.appendChild(el('p', 'muted sm', '2 Punkte: richtig, gleicher Sinn, das Wort ist unverändert. 1 Punkt: noch ein kleiner Fehler. 0 Punkte: Sinn oder Wort fehlt. ' +
+      'Bekannte Lösungen sind schon bewertet. Es gibt oft mehrere richtige.'));
+    part.items.forEach(function (item, i) {
+      var c = rubric.criteria[i], key = part.id + ':' + c.id;
+      var text = answers[item.id] ? answers[item.id].value : '';
+      var row = el('div', 'again-row');
+      row.appendChild(given(item, i + 1));
+      var mine = el('div', '', 'Deine Antwort: ' + (text || 'keine Antwort'));
+      row.appendChild(mine);
+      row.appendChild(el('div', 'again-solution', 'Lösung: ' + item.answer.slice(0, 2).join(' / ')));
+      if (item.trap) { var why = el('div', 'why', item.trap); why.lang = 'en'; row.appendChild(why); }
+      if (text && GG.Score.correct(item, text)) row.appendChild(el('div', 'again-right', '✓ ' + c.steps[0] + ' Punkte'));
+      else if (text) {
+        var steps = el('div', 'choices');
+        steps.setAttribute('role', 'group');
+        steps.setAttribute('aria-label', 'Punkte für Passage ' + (i + 1));
+        c.steps.forEach(function (step) {
+          var on = points[key] === step;
+          var b = button(step + (step === 1 ? ' Punkt' : ' Punkte'), 'choice' + (on ? ' on' : ''), function () { o.rate(key, step); });
+          b.setAttribute('aria-pressed', String(on));
+          steps.appendChild(b);
+        });
+        row.appendChild(steps);
+      }
+      box.appendChild(row);
+    });
+    var all = part.items.map(function (it, i) { return (i + 1) + '. ' + ((answers[it.id] || {}).value || '(nothing written)'); });
+    if (part.items.some(function (it) { return answers[it.id]; })) box.appendChild(aiPanel(o, part.id, [part], all.join('\n'), function (r) {
+      return GG.Score.settled(r, part, rubric, answers);
+    }));
+  }
+
   function zeroNote(box, rubric) {
     if (rubric.zeroIfZero) box.appendChild(el('p', 'muted sm', Array.isArray(rubric.zeroIfZero)
       ? '0 Punkte bei ' + rubric.criteria.filter(function (c) { return rubric.zeroIfZero.indexOf(c.id) !== -1; }).map(function (c) { return c.label; }).join(', ') + ' heißt: insgesamt 0 Punkte.'
@@ -508,7 +594,7 @@
   }
 
   /* tasks: one part, or every part of a module marked on one sheet. */
-  function aiPanel(o, id, tasks, text) {
+  function aiPanel(o, id, tasks, text, settle) {
     var result = (o.session.ai || {})[id];
     var group = o.spec.groups.filter(function (g) { return g.modules.indexOf(o.module) !== -1; })[0];
     var speaking = o.module === 'sprechen';
@@ -527,7 +613,7 @@
       request: function () {
         return GG.AI.request({ type: o.module, test: o.test, parts: tasks, texts: speaking ? tasks.map(heard) : [text] });
       },
-      keep: function (r, node) { o.keep(id, r, node); },
+      keep: function (r, node) { o.keep(id, settle ? settle(r) : r, node); },
       apply: function () {
         var points = {};
         result.criteria.forEach(function (c) { points[id + ':' + c.id] = c.points; });
@@ -588,6 +674,8 @@
           box.appendChild(el('div', '', '(' + (i + 1) + ') ' + item.prompt));
           box.appendChild(GG.Parts.feedback(part, item, answers[item.id] ? answers[item.id].value : undefined, false));
         });
+      } else if (part.type === 'rewrite') {
+        rewriteSheet(box, part, rubric, o);
       } else if (part.type === 'writing') {
         box.appendChild(el('p', '', part.prompt));
         (part.texts || []).forEach(function (t) { box.appendChild(GG.Parts.source(t)); });

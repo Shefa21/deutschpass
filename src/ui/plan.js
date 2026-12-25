@@ -80,7 +80,6 @@
     date.max = GG.shiftDay(today, P.MAX_DAYS);
     date.value = goal && P.daysLeft(goal.date, today) >= 0 ? goal.date : '';
     row('Date', date);
-    /* ÖSD has more levels here than Goethe. */
     var chips;
     function levelChips() {
       var all = P.levels(pick.body), old = chips;

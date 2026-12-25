@@ -112,7 +112,7 @@
     panel.appendChild(el('div', 'guide-list'));
 
     if (tab === 'tips') {
-      var extra = HIGH.indexOf(level) !== -1 ? GG.guide.exam['oesd-' + level.toLowerCase()]
+      var extra = HIGH.indexOf(level) !== -1 ? GG.guide.exam[where.exam.split('-')[0].replace('combined', 'goethe') + '-' + level.toLowerCase()]
         : level.toLowerCase() === where.exam.split('-')[1] ? GG.guide.exam[where.exam] || {} : {};
       Object.keys(GG.guide.strategy).forEach(function (m) {
         var entry = GG.guide.strategy[m], tips = entry[1].concat(extra[m] || []);
@@ -161,7 +161,7 @@
     function add(key, open_) { section(icons[key], d[key][0], d[key][1], open_).appendChild(points(d[key][2])); }
     add('bring', true);
     add('arrive');
-    var body = section('🧭', 'Order of the modules', (HIGH.indexOf(level) === -1 ? 'Goethe and ' : '') + 'ÖSD ' + level), asked = level;
+    var body = section('🧭', 'Order of the modules', 'Goethe and ÖSD ' + level), asked = level;
     add('breaks');
     add('time');
     var list = panel.querySelector('.guide-list');

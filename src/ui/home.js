@@ -231,7 +231,7 @@
       var g = greeting(new Date());
       var copy = el('div', 'hero-copy');
       copy.appendChild(el('div', 'hello', g.hello));
-      copy.appendChild(el('div', 'hero-tag', 'Goethe A1–B2 · ÖSD A1–C2'));
+      copy.appendChild(el('div', 'hero-tag', 'Goethe & ÖSD · A1–C2'));
       copy.appendChild(el('h1', '', 'Walk into your German exam knowing what to expect.'));
       copy.appendChild(el('p', '', 'Goethe and ÖSD practice with real exam timing, pacing feedback and proof for every answer. ' + g.line));
       var cta = el('div', 'cta');

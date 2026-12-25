@@ -98,6 +98,18 @@
         schreiben: ['Two texts: a forum post of about 150 words (60 points) and a message of about 100 words (40 points). Plan 50 and 25 minutes.', 'Write about all four points. In the message you choose the order yourself, so do not simply follow the task.', 'Under half the words, or off topic, means 0 points for that text.'],
         sprechen: ['You get 15 minutes to prepare alone. Notes are allowed, reading them out is not.', 'Choose one of two topics and talk for about 4 minutes: several options, one in detail, pros and cons. The answers to the questions afterwards bring 12 of the 44 points.', 'In the discussion react to what your partner says, and at the end say clearly whether you are for or against.']
       },
+      'goethe-c1': {
+        lesen: ['Official times for parts 1 to 4: 10, 20, 20 and 15 minutes. 18 of 30 right answers are a pass.', 'Part 1 is about words that fit together. Read the whole sentence, not only the gap.', 'In part 3 two of ten sentences are left over. Look at the words that point back, such as "diese", "dennoch" or "stattdessen".', 'In part 4 two statements fit none of the three experts: mark 0.'],
+        hoeren: ['Parts 1 and 3 play only once, parts 2 and 4 twice.', 'In part 2 there are three answers. "Dazu wird nichts gesagt" is right when the topic comes up but this point does not.', 'Part 3 comes in four sections, with 30 seconds to read two questions before each.', 'You get 3 minutes at the end to copy your answers.'],
+        schreiben: ['Two texts: a forum post of about 230 words (60 points) and a message of about 120 words (40 points). Plan 50 and 25 minutes.', 'Each point names an action: explain, argue, give an example, suggest. Do exactly that.', 'Under half the words, or off topic, means 0 points for that text.'],
+        sprechen: ['You get 20 minutes to prepare alone. Notes are allowed, reading them out is not.', 'Choose one of two topics and talk for about 5 minutes. The answers to the questions afterwards bring 12 of the 52 points.', 'The discussion has to end with an agreement, so leave a minute for it.']
+      },
+      'goethe-c2': {
+        lesen: ['Official times for parts 1 to 4: 25, 20, 25 and 10 minutes. The commentary in part 1 is worth 40 of 100 points.', 'In part 2 two statements fit no section, in part 3 one passage is left over.', 'Part 4: read the statements first and then look for them in the four adverts.'],
+        hoeren: ['Parts 1 and 2 play only once, part 3 twice. The interview in part 3 is worth half of all points.', 'In part 2 decide whether only one person thinks so or both. Listen for short reactions such as "stimmt" or "na ja".', 'You get 3 minutes at the end to copy your answers.'],
+        schreiben: ['Part 1: say ten passages again with a given word that must not change. Check what else has to change: case, word order, prepositions. 20 minutes, 20 points.', 'Part 2: about 350 words in 60 minutes. Refer to all three quotes and give examples.', '0 points in any one of the five criteria means 0 for the whole text; so do fewer than 175 words.', 'Two of the four topics are about books from the yearly reading list on goethe.de. You can always take one of the free topics instead.'],
+        sprechen: ['You get 15 minutes to prepare. The exam is about 15 minutes, alone with two examiners.', 'Part 1: a talk of 5 minutes, then questions. Weigh up different views before you give your own.', 'Part 2: choose a topic and a side, for or against, and open the discussion yourself.']
+      },
       'oesd-b2': {
         lesen: ['Task 3 is a badly copied text: write only the missing letters at the end of each line.', 'You need at least 10 of 20 points here and in Hören, and 15 of 30 in Schreiben.'],
         hoeren: ['Task 1 plays twice. Never answer everything the same way: that scores 0.', 'Task 2 plays once. Fill in the table while you listen, row by row.'],
@@ -156,6 +168,8 @@
         'goethe-a2': 'There is no break between the written parts: Lesen, Hören and Schreiben take 90 minutes in one go.',
         'goethe-b1': 'At least 15 minutes of break between the written modules. You can also take the modules on their own.',
         'goethe-b2': 'At least 15 minutes of break between the written modules. You can also take the modules on their own.',
+        'goethe-c1': 'At least 15 minutes of break between the written modules. You can also take the modules on their own.',
+        'goethe-c2': 'At least 15 minutes of break between the written modules. You can also take the modules on their own.',
         'oesd-a1': 'A short break after Hören is possible.',
         'oesd-a2': 'A short break after Hören is possible.',
         'oesd-b1': 'At least 15 minutes of break after each written module. You can also take the modules on their own.',

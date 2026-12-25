@@ -1,8 +1,8 @@
 # DeutschPass
 
-**Goethe A1–B2 · ÖSD A1–C2**
+**Goethe A1–C2 · ÖSD A1–C2**
 
-DeutschPass trains for the **Goethe-Zertifikat** and the **ÖSD Zertifikat** alike, A1 to B2, and for ÖSD C1 and C2: timed mock
+DeutschPass trains for the **Goethe-Zertifikat** and the **ÖSD Zertifikat** alike, A1 to C2: timed mock
 exams that show where you lose points and time, a predicted grade, and a path of short daily drills.
 
 No build step, no dependencies, no framework: plain HTML, CSS and JavaScript. Progress is saved in
@@ -49,9 +49,10 @@ The skyline in the hero is drawn in code (`src/ui/skyline.js`), without image fi
   and Swiss words after you answer.
 
 **Current coverage:** the exam rules in [`src/data/specs.json`](src/data/specs.json) span Goethe
-A1–B2 and ÖSD A1–C2. There is a **model test for every exam**: Goethe A1, A2, B1 and B2, and
+and ÖSD, A1–C2. There is a **model test for every exam**: Goethe A1, A2, B1, B2, C1 and C2, and
 ÖSD A1, A2, B1, B1 Österreich, B2, C1 and C2. Words, grammar and drills end at B2; at C1 and C2 the
-app uses the B2 ones. Goethe B1 and ÖSD B1 are the same paper.
+app uses the B2 ones. Goethe B1 and ÖSD B1 are the same paper. The two literature topics of Goethe C2
+Schreiben are left out, because they depend on the book list of the year.
 See [`exam-specs.md`](exam-specs.md) for the rules and their sources.
 
 The time targets per part are the app's own estimate where the exam does not set them.
@@ -286,6 +287,9 @@ A Lesen part:
   in [`src/data/guide-a1.js`](src/data/guide-a1.js).
 - **Corrections** (`corrections`): `rows` with `text`, or `head`, `label` and `text`; a row with `example` shows a
   corrected sample. Each item names its `row` (counted from 1), the `wrong` words in it and the accepted `answer` list.
+- **Rephrasing** (`rewrite`): `texts[0].body` holds the talk with `{0}` for the solved `example` and one `{item id}` per
+  passage. The example and each item have the old `passage` and the `word` to use; an item's `answer` lists the accepted
+  solutions, and each must contain the word unchanged. Other solutions are rated 2, 1 or 0 by the learner or the AI.
 - **Choice of topic:** `variants` on a writing or speaking part. A part with `follows: "p2"` takes the topic
   chosen in `p2`: each of its variants names it in `for`.
 - `freeSpelling: true` on an item accepts small spelling mistakes, `sheet: true` on a gap text shows a note
@@ -298,8 +302,7 @@ rules in `specs.json`; otherwise it is practice only.
 
 ### Limits to know before writing for another exam
 
-Every exam in `specs.json` has one test that uses all its task types, so copy the one of the same exam. There are
-no rules for Goethe C1 and C2 yet.
+Every exam in `specs.json` has one test that uses all its task types, so copy the one of the same exam.
 
 ## Keyboard
 

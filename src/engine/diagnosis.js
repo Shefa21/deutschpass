@@ -7,7 +7,7 @@
   var TYPES = {
     true_false: 'Richtig/Falsch', yes_no: 'Ja/Nein', multiple_choice: 'Multiple choice', matching: 'Matching',
     grid_single: 'Matching people', grid_multi: 'Grid', multi_select: 'Multiple selection', notes: 'Note taking', form: 'Form filling',
-    mixed: 'Short texts', gap_text: 'Gap text', offers: 'Comparing offers', corrections: 'Finding mistakes'
+    mixed: 'Short texts', gap_text: 'Gap text', offers: 'Comparing offers', corrections: 'Finding mistakes', rewrite: 'Rephrasing'
   };
   var PACE = { slow: 'Too Slow', rushing: 'Rushing', skipped: 'Parts skipped', ok: 'Balanced', balanced: 'Balanced' };
   var ACTIONS = ['vokabeln', 'artikel', 'verben', 'kasus', 'lesen', 'hoeren', 'schreiben', 'sprechen', 'retry', 'exam'];
@@ -56,15 +56,23 @@
       };
 
       test.modules[m].parts.forEach(function (part, i) {
+        var rule = ((spec.modules[m].parts || []).filter(function (x) { return x.id === part.id; })[0] || {}).score || {};
         if (part.items) {
           var t = types[part.type] || (types[part.type] = { label: TYPES[part.type] || part.type, right: 0, total: 0 });
+          if (part.type === 'rewrite') {
+            var points = GG.Score.rewritten(part, rubrics[rule.rubric], s.answers, s.self);
+            rubrics[rule.rubric].criteria.forEach(function (c) {
+              t.total++;
+              if (points[part.id + ':' + c.id] === c.steps[0]) t.right++;
+            });
+            return;
+          }
           part.items.forEach(function (it) {
             t.total++;
             if (GG.Score.correct(it, s.answers[it.id] && s.answers[it.id].value)) t.right++;
           });
           return;
         }
-        var rule = ((spec.modules[m].parts || []).filter(function (x) { return x.id === part.id; })[0] || {}).score || {};
         weak(m, i + 1, part.id, rubrics[rule.rubric]);
       });
       weak(m, null, m, rubrics[spec.modules[m].moduleRubric]);

@@ -1,0 +1,1690 @@
+{
+  "id": "goethe-c2-01",
+  "title": "Goethe C2 Model Test 1",
+  "body": "goethe",
+  "level": "C2",
+  "modules": {
+    "lesen": {
+      "parts": [
+        {
+          "id": "l1",
+          "type": "multiple_choice",
+          "instructions": "Teil 1: Lesen Sie den Kommentar. Wählen Sie bei den Aufgaben 1 bis 10 die richtige Lösung: a, b, c oder d. Es gibt nur eine richtige Lösung. Dauer: 25 Minuten.",
+          "texts": [
+            {
+              "id": "l1-t1",
+              "title": "Bitte nur noch nachbessern",
+              "body": "Ich bin Übersetzerin. Wenn ich das sage, folgt seit ein paar Jahren zuverlässig derselbe Blick, halb Mitgefühl, halb Neugier, wie man ihn sonst für Leute übrighat, die Schreibmaschinen reparieren. Ob sich das denn überhaupt noch lohne, jetzt, wo es die Maschinen gebe? Ich habe mir angewöhnt, freundlich zurückzufragen, womit mein Gegenüber sein Geld verdient und ob es sich da so sicher sei. Meist wird es dann still.\n\nUm eines gleich klarzustellen: Ich gehöre nicht zu denen, die das Ende der Kultur ausrufen, sobald ein Computer einen fehlerfreien Satz zustande bringt. Die Gebrauchsanweisung für einen Rasenmäher ist kein Gedicht, und dass sie heute binnen Sekunden in dreißig Sprachen vorliegt, ist ein Segen, nicht zuletzt für die Finger derer, die den Rasen mähen. Jahrelang habe ich selbst solche Texte übersetzt, um mir die Romane leisten zu können, die mir am Herzen lagen. Ich trauere ihnen nicht nach. Allenfalls der Miete, die sie bezahlt haben.\n\nWas mich umtreibt, ist etwas anderes. Vor Kurzem legte mir ein Verlag, mit dem ich seit Langem zusammenarbeite, einen Vertrag neuen Zuschnitts vor. Ich solle nicht mehr übersetzen, sondern nur noch „nachbessern“, was ein Programm über Nacht geliefert habe, und zwar für ein Drittel des Honorars, denn die Hauptarbeit sei ja getan. Aus Neugier habe ich es an einem Kapitel versucht. Der Text las sich glatt, beinahe elegant, und eben darin lag die Tücke. Wo ein Anfänger stolpert, merkt man, dass da etwas im Weg lag. Die Maschine stolpert nicht. Sie geht sicheren Schrittes daran vorbei.\n\nIn besagtem Kapitel begrüßt eine Mutter ihren erwachsenen Sohn, der nach Jahren zum ersten Mal wieder vor der Tür steht, und sagt, er sehe gut aus. Im Original steht dafür eine Wendung, die man in jener Gegend auch gegenüber Gästen gebraucht, die man möglichst bald wieder loswerden möchte. Das Programm entschied sich für „Du siehst gut aus“. Falsch ist das nicht. Nur steht an dieser Stelle der ganze Roman auf der Kippe, und der deutsche Leser blättert ahnungslos weiter. Für diesen einen Satz habe ich einen Vormittag gebraucht. Im Vertrag war dafür nichts vorgesehen.\n\nNun wird mir gern entgegengehalten, das merke doch ohnehin niemand. Das ist ein Argument von entwaffnender Ehrlichkeit. Mit derselben Begründung könnte man im Orchester jede zweite Geige einsparen oder im Kuchen die Butter durch etwas ersetzen, das so ähnlich schmeckt. Der Leser merkt tatsächlich nicht, was ihm vorenthalten wird. Er merkt nur, dass ihn das Buch, von dem alle geschwärmt haben, seltsam kaltlässt, und gibt womöglich der Autorin die Schuld.\n\nFreilich haben wir Übersetzer an unserer Lage nach Kräften mitgewirkt. Jahrzehntelang galt es in unserer Zunft als höchstes Lob, unsichtbar zu sein. Eine gute Übersetzung, so lernten wir, sei wie eine saubere Fensterscheibe. Wir haben so lange geputzt, bis uns keiner mehr sah, und wundern uns jetzt, dass man uns für entbehrlich hält. Dass unser Name auf den Umschlag gehört und nicht ins Kleingedruckte auf Seite vier, haben manche von uns noch vor zehn Jahren als Eitelkeit abgetan. Ich, wie ich zu meiner Schande gestehen muss, vorneweg.\n\nDen Vertrag habe ich nicht unterschrieben. Das war weniger heldenhaft, als es klingt, denn auf meinem Schreibtisch lag noch ein anderer. Viele jüngere Kolleginnen haben diese Wahl nicht, und ich werde mich hüten, ihnen Vorhaltungen zu machen.\n\nWas ich mir wünsche, ist bescheidener als ein Verbot: Es genügte schon, wenn vorn im Buch stünde, wie es entstanden ist. Auf jedem Joghurt lesen wir, was drin ist und wo die Milch herkommt. Mag sein, dass dann viele zur billigeren Fassung greifen. Das ist ihr gutes Recht. Aber sie hätten wenigstens gewählt."
+            }
+          ],
+          "items": [
+            {
+              "id": "l1-1",
+              "textId": "l1-t1",
+              "prompt": "Wie reagieren viele Menschen, wenn sie den Beruf der Autorin hören?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Sie bewundern ihre Sprachkenntnisse."
+                },
+                {
+                  "id": "b",
+                  "text": "Sie wechseln verlegen das Thema."
+                },
+                {
+                  "id": "c",
+                  "text": "Sie halten ihn für eine Tätigkeit von gestern."
+                },
+                {
+                  "id": "d",
+                  "text": "Sie erkundigen sich nach ihrem Einkommen."
+                }
+              ],
+              "answer": "c",
+              "evidence": "wie man ihn sonst für Leute übrighat, die Schreibmaschinen reparieren",
+              "trap": "It goes quiet only after her own question, and the income she asks about is theirs."
+            },
+            {
+              "id": "l1-2",
+              "textId": "l1-t1",
+              "prompt": "Mit ihrer Gegenfrage will die Autorin andeuten, dass …",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "auch andere Berufe durch Technik gefährdet sein könnten."
+                },
+                {
+                  "id": "b",
+                  "text": "sie nicht gern über ihre Arbeit spricht."
+                },
+                {
+                  "id": "c",
+                  "text": "man mit Handwerk mehr verdienen kann."
+                },
+                {
+                  "id": "d",
+                  "text": "sie Fragen nach Geld unhöflich findet."
+                }
+              ],
+              "answer": "a",
+              "evidence": "womit mein Gegenüber sein Geld verdient und ob es sich da so sicher sei",
+              "trap": "\"Ob es sich da so sicher sei\" turns the doubt back to the person who asked."
+            },
+            {
+              "id": "l1-3",
+              "textId": "l1-t1",
+              "prompt": "Dass Computer heute Gebrauchsanweisungen übersetzen, …",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "hält sie wegen der vielen Fehler für gefährlich."
+                },
+                {
+                  "id": "b",
+                  "text": "bedauert sie, weil sie diese Arbeit gern gemacht hat."
+                },
+                {
+                  "id": "c",
+                  "text": "betrachtet sie als Ende einer Kulturtechnik."
+                },
+                {
+                  "id": "d",
+                  "text": "begrüßt sie, obwohl ihr dadurch Einnahmen fehlen."
+                }
+              ],
+              "answer": "d",
+              "evidence": "Ich trauere ihnen nicht nach. Allenfalls der Miete, die sie bezahlt haben.",
+              "trap": "\"Das Ende der Kultur\" is the view of others, which she does not share."
+            },
+            {
+              "id": "l1-4",
+              "textId": "l1-t1",
+              "prompt": "Was sieht der neue Vertrag vor?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Sie soll die Arbeit jüngerer Kollegen kontrollieren."
+                },
+                {
+                  "id": "b",
+                  "text": "Sie soll maschinell übersetzte Texte gegen deutlich weniger Geld überarbeiten."
+                },
+                {
+                  "id": "c",
+                  "text": "Sie soll nachts übersetzen, damit Bücher schneller erscheinen."
+                },
+                {
+                  "id": "d",
+                  "text": "Sie soll pro Kapitel statt pro Buch bezahlt werden."
+                }
+              ],
+              "answer": "b",
+              "evidence": "für ein Drittel des Honorars, denn die Hauptarbeit sei ja getan",
+              "trap": "It is the program that works overnight, not she."
+            },
+            {
+              "id": "l1-5",
+              "textId": "l1-t1",
+              "prompt": "Die Schwierigkeit beim Nachbessern besteht darin, dass …",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Fehler nicht ins Auge fallen, weil alles gut klingt."
+                },
+                {
+                  "id": "b",
+                  "text": "der Text sprachlich voller Anfängerfehler ist."
+                },
+                {
+                  "id": "c",
+                  "text": "das Programm schwierige Stellen einfach auslässt."
+                },
+                {
+                  "id": "d",
+                  "text": "der Stil zu elegant für den Roman ist."
+                }
+              ],
+              "answer": "a",
+              "evidence": "Der Text las sich glatt, beinahe elegant, und eben darin lag die Tücke.",
+              "trap": "A beginner stumbles, so you notice the hard passage. The machine leaves no such sign."
+            },
+            {
+              "id": "l1-6",
+              "textId": "l1-t1",
+              "prompt": "Das Beispiel mit der Mutter zeigt, dass …",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Dialekte sich grundsätzlich nicht übersetzen lassen."
+                },
+                {
+                  "id": "b",
+                  "text": "das Programm den Satz falsch verstanden hat."
+                },
+                {
+                  "id": "c",
+                  "text": "deutsche Leser zu oberflächlich lesen."
+                },
+                {
+                  "id": "d",
+                  "text": "eine korrekte Übersetzung das Entscheidende verfehlen kann."
+                }
+              ],
+              "answer": "d",
+              "evidence": "Falsch ist das nicht. Nur steht an dieser Stelle der ganze Roman auf der Kippe",
+              "trap": "She says herself that the sentence is not wrong. What is missing is the cold tone beneath it."
+            },
+            {
+              "id": "l1-7",
+              "textId": "l1-t1",
+              "prompt": "Mit den Geigen und der Butter macht die Autorin deutlich, dass …",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "man in der Kultur nicht sparen darf."
+                },
+                {
+                  "id": "b",
+                  "text": "auch ein unbemerkter Verlust ein Verlust ist."
+                },
+                {
+                  "id": "c",
+                  "text": "sich Kunst und Alltag nicht vergleichen lassen."
+                },
+                {
+                  "id": "d",
+                  "text": "die meisten Menschen Qualität sofort erkennen."
+                }
+              ],
+              "answer": "b",
+              "evidence": "Der Leser merkt tatsächlich nicht, was ihm vorenthalten wird.",
+              "trap": "She agrees that nobody notices. What follows from it is the point: the book leaves them cold."
+            },
+            {
+              "id": "l1-8",
+              "textId": "l1-t1",
+              "prompt": "Was wirft sie den Übersetzern vor?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Sie haben zu lange zu billig gearbeitet."
+                },
+                {
+                  "id": "b",
+                  "text": "Sie haben sich der neuen Technik verschlossen."
+                },
+                {
+                  "id": "c",
+                  "text": "Sie haben selbst dazu beigetragen, dass man ihre Leistung übersieht."
+                },
+                {
+                  "id": "d",
+                  "text": "Sie haben zu frei übersetzt und sich in den Vordergrund gestellt."
+                }
+              ],
+              "answer": "c",
+              "evidence": "Wir haben so lange geputzt, bis uns keiner mehr sah",
+              "trap": "The clean window: an ideal that made them invisible."
+            },
+            {
+              "id": "l1-9",
+              "textId": "l1-t1",
+              "prompt": "Zur Nennung des Namens auf dem Umschlag …",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "hat sie ihre Meinung geändert."
+                },
+                {
+                  "id": "b",
+                  "text": "äußert sie sich bis heute skeptisch."
+                },
+                {
+                  "id": "c",
+                  "text": "wurde sie von ihrem Verlag gezwungen."
+                },
+                {
+                  "id": "d",
+                  "text": "fühlt sie sich von Kolleginnen gedrängt."
+                }
+              ],
+              "answer": "a",
+              "evidence": "haben manche von uns noch vor zehn Jahren als Eitelkeit abgetan",
+              "trap": "\"Zu meiner Schande\" and \"vorneweg\" show that she thought so too, and no longer does."
+            },
+            {
+              "id": "l1-10",
+              "textId": "l1-t1",
+              "prompt": "Am Ende fordert die Autorin, dass …",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Verlage auf maschinelle Übersetzungen verzichten."
+                },
+                {
+                  "id": "b",
+                  "text": "junge Übersetzerinnen solche Verträge ablehnen."
+                },
+                {
+                  "id": "c",
+                  "text": "übersetzte Bücher billiger werden."
+                },
+                {
+                  "id": "d",
+                  "text": "Leser erfahren, wie ein Buch übersetzt wurde."
+                }
+              ],
+              "answer": "d",
+              "evidence": "wenn vorn im Buch stünde, wie es entstanden ist",
+              "trap": "She calls her wish more modest than a ban, and she does not blame the younger ones."
+            }
+          ]
+        },
+        {
+          "id": "l2",
+          "type": "matching",
+          "instructions": "Teil 2: Lesen Sie den Artikel. Ordnen Sie den Abschnitten 1 bis 6 die passende Aussage zu. Zwei Aussagen passen nicht. Beispiel: Über dem zweiten Absatz steht die passende Aussage (0) schon. Dauer: 20 Minuten.",
+          "options": [
+            {
+              "id": "a",
+              "text": "Selbst wo reichlich davon lagert, kommt man nicht ohne Weiteres heran."
+            },
+            {
+              "id": "b",
+              "text": "Fachleute rechnen damit, dass die Vorräte in wenigen Jahren erschöpft sind."
+            },
+            {
+              "id": "c",
+              "text": "Bewährte Ersatzstoffe setzen sich nur zögerlich durch."
+            },
+            {
+              "id": "d",
+              "text": "Den wenigsten ist bewusst, worin der Stoff überall enthalten ist."
+            },
+            {
+              "id": "e",
+              "text": "Der Abbau schadet auch denen, die weit davon entfernt leben."
+            },
+            {
+              "id": "f",
+              "text": "Der Tourismus zählt zu den größten Verbrauchern."
+            },
+            {
+              "id": "g",
+              "text": "Was massenhaft vorkommt, ist nicht unbedingt brauchbar."
+            },
+            {
+              "id": "h",
+              "text": "Hohe Gewinne verleiten dazu, Vorschriften zu missachten."
+            }
+          ],
+          "texts": [
+            {
+              "id": "l2-t1",
+              "title": "Wertvoll wie Sand am Meer",
+              "body": "Er liegt am Strand, knirscht im Getriebe und klebt an den Schuhen: Kaum etwas scheint so selbstverständlich vorhanden wie Sand. Der Eindruck trügt.\n\n(0) Kein anderer fester Rohstoff wird in solchen Mengen verbraucht.\nAuf rund fünfzig Milliarden Tonnen schätzen Fachleute den jährlichen Bedarf an Sand und Kies. Daraus ließe sich rund um den Äquator eine Mauer bauen, so hoch und so breit wie ein mehrstöckiges Haus.\n\n{l2-1}\nDass Beton zum großen Teil aus Sand besteht, mag sich noch herumgesprochen haben. Aber auch die Fensterscheibe, durch die man auf die Baustelle blickt, war einmal Sand, ebenso das Glas des Bildschirms und der Chip dahinter. Winzige Mengen finden sich in Zahnpasta, Farben und Papier. Fragt man Passanten danach, erntet man meist ungläubiges Staunen. Wer morgens aufsteht, hat Sand benutzt, noch ehe er das Haus verlässt.\n\n{l2-2}\nNun könnte man einwenden, die Erde habe davon doch mehr als genug, man denke nur an die großen Wüsten. Ausgerechnet dieser Sand hilft den Baufirmen aber wenig. Der Wind hat die Körner über Jahrtausende rund geschliffen, sodass sie aneinander abrutschen wie Murmeln in einem Glas. Guter Beton verlangt nach kantigen Körnern, wie sie in Flüssen, Seen und alten Gletscherbetten liegen. So kommt es, dass selbst Staaten, die an Sandwüsten grenzen, Schiffsladungen davon einführen.\n\n{l2-3}\nWird ein Fluss ausgebaggert, so gräbt sich sein Bett tiefer ein, Brücken verlieren ihren Halt, und in den Dörfern am Ufer versiegen die Brunnen. Damit ist es nicht getan. Der Sand, der oben entnommen wird, fehlt Hunderte Kilometer flussabwärts an der Mündung, wo er bisher das Land gegen das Meer gestützt hat. Dort dringt nun Salzwasser in die Felder ein, und die Bauern, die es trifft, haben den Bagger nie zu Gesicht bekommen.\n\n{l2-4}\nIn manchen Gegenden verschwinden ganze Strände über Nacht. Lastwagen fahren ohne Kennzeichen, Genehmigungen lauten auf hundert Tonnen und werden für tausend benutzt, und wer Fragen stellt, dem wird unmissverständlich nahegelegt, damit aufzuhören. Mit einer einzigen Ladung verdient ein Fahrer dort so viel wie ein Lehrer in einem Monat. Kontrolleure gibt es wohl, nur sind sie schlecht bezahlt und mitunter mit denen verwandt, die sie kontrollieren sollen.\n\n{l2-5}\nIn Deutschland ist die Lage eine andere. Geologen versichern, dass die Vorräte im Boden noch für Jahrhunderte ausreichen. Doch über vielen Lagerstätten stehen inzwischen Siedlungen, andere befinden sich in Schutzgebieten, und wo eine neue Grube geplant wird, gründet sich verlässlich eine Bürgerinitiative. Bis eine Genehmigung erteilt ist, vergehen nicht selten zehn Jahre. Knapp ist also nicht der Sand, sondern der Platz, an dem man ihn holen darf.\n\n{l2-6}\nDabei ließe sich ein Teil des Bedarfs auf anderem Wege decken. Alter Beton kann zerkleinert und wieder verwendet werden, Stein lässt sich zu Sand mahlen, und in Versuchen hat sich sogar gebrauchtes Glas bewährt. Technisch sind die Verfahren ausgereift. Allein, viele Bauherren trauen ihnen nicht, die Vorschriften stammen aus einer anderen Zeit, und solange frischer Sand billiger ist, greift man lieber zum Gewohnten. In der Schweiz ist man immerhin weiter: Dort gehört wiederverwendeter Beton bei öffentlichen Bauten längst dazu."
+            }
+          ],
+          "items": [
+            {
+              "id": "l2-1",
+              "textId": "l2-t1",
+              "prompt": "Abschnitt 1 („Dass Beton zum großen Teil …“)",
+              "answer": "d",
+              "trap": "Passers-by react with \"ungläubiges Staunen\": hardly anyone knows it."
+            },
+            {
+              "id": "l2-2",
+              "textId": "l2-t1",
+              "prompt": "Abschnitt 2 („Nun könnte man einwenden …“)",
+              "answer": "g",
+              "trap": "Deserts are full of sand, but its grains are too round for concrete."
+            },
+            {
+              "id": "l2-3",
+              "textId": "l2-t1",
+              "prompt": "Abschnitt 3 („Wird ein Fluss ausgebaggert …“)",
+              "answer": "e",
+              "trap": "The farmers at the mouth of the river have never even seen the digger."
+            },
+            {
+              "id": "l2-4",
+              "textId": "l2-t1",
+              "prompt": "Abschnitt 4 („In manchen Gegenden verschwinden …“)",
+              "answer": "h",
+              "trap": "Permits for a hundred tonnes used for a thousand. The beaches here are stolen; tourists are not the topic."
+            },
+            {
+              "id": "l2-5",
+              "textId": "l2-t1",
+              "prompt": "Abschnitt 5 („In Deutschland ist die Lage …“)",
+              "answer": "a",
+              "trap": "The supply would last for centuries, so statement b is wrong. What is missing is a place to dig."
+            },
+            {
+              "id": "l2-6",
+              "textId": "l2-t1",
+              "prompt": "Abschnitt 6 („Dabei ließe sich ein Teil …“)",
+              "answer": "c",
+              "trap": "The methods work (\"ausgereift\"), but builders do not trust them."
+            }
+          ]
+        },
+        {
+          "id": "l3",
+          "type": "matching",
+          "instructions": "Teil 3: Lesen Sie die Reportage, aus der Textabschnitte entfernt wurden. Setzen Sie die Abschnitte a bis g in die Lücken 1 bis 6 ein. Ein Abschnitt passt nicht. Beispiel: Der zweite Absatz („Brandt ist Turmuhrmacherin …“) wurde schon eingesetzt. Dauer: 25 Minuten.",
+          "options": [
+            {
+              "id": "a",
+              "text": "Brandt hat darauf eine Antwort, für die sie kein einziges Wort braucht. Sie hält die Uhr an. In dieser Stadt dauert es keine zehn Minuten, bis das Telefon klingelt: Erst meldet sich die Apothekerin, dann der Wirt vom Ratskeller und schließlich ein älterer Herr, der wissen möchte, ob jemand gestorben sei."
+            },
+            {
+              "id": "b",
+              "text": "Der Vogel hat sich draußen auf dem Minutenzeiger ausgeruht, dreißig Meter über dem Pflaster. Das genügt, um ein Getriebe aus dem Takt zu bringen, das auf den Zehntelmillimeter genau gefertigt wurde. Im Winter übernimmt der Schnee diese Rolle, und im August reichen, so unglaublich es klingt, manchmal schon Ameisen."
+            },
+            {
+              "id": "c",
+              "text": "Seit dem Frühjahr begleitet sie nun Jannis, 24, abgebrochenes Physikstudium, schwindelfrei. Er hat ihr gezeigt, wie man das Ticken aufnimmt und am Bildschirm vergleicht. Sie hat ihm gezeigt, dass man den Fehler vorher schon hört. Darüber, wer von beiden häufiger recht behält, führen sie Buch."
+            },
+            {
+              "id": "d",
+              "text": "Die Glocken dagegen gehören nicht zu ihren Aufgaben. Für sie ist eine Firma aus dem Süden zuständig, die einmal im Jahr mit einem Wagen voller Messgeräte anreist. Früher war das anders. Damals kümmerte sich ein und dieselbe Person um alles, was in einem Turm Geräusche machte."
+            },
+            {
+              "id": "e",
+              "text": "Oben riecht es nach Öl, Staub und Vögeln. In einem Verschlag, kaum größer als eine Umkleidekabine, steht das Werk: ein Gestell aus Gusseisen, schwer wie ein Kleinwagen, mit Zahnrädern, die im Halbdunkel glänzen. Brandt legt die Hand darauf wie auf den Hals eines Pferdes und wartet. Erst nach einer Weile nickt sie."
+            },
+            {
+              "id": "f",
+              "text": "Viele Gemeinden können sich die Wartung der alten Technik nicht mehr leisten. Sie lassen einen kleinen Motor einbauen, der über Funk gesteuert wird und niemals nachgeht. Alles andere bleibt ungenutzt im Turm stehen, denn auch für den Abtransport fehlt das Geld. Elf Uhren hat Brandt auf diese Weise allein im vergangenen Jahr verloren."
+            },
+            {
+              "id": "g",
+              "text": "Er wollte, dass sie etwas mit Zukunft macht, und besorgte ihr eine Lehrstelle bei der Sparkasse. Drei Jahre hielt sie dort durch. Dann brach er sich kurz vor Weihnachten den Arm, und weil im Dezember keine Kirche auf ihre Uhr verzichten mag, stieg eben die Tochter hinauf. Zur Bank ging sie nur noch einmal, um zu kündigen."
+            }
+          ],
+          "texts": [
+            {
+              "id": "l3-t1",
+              "title": "Die Zeit wohnt oben",
+              "body": "Um kurz vor sieben ist der Marktplatz noch leer. Thekla Brandt, 57, stellt ihren Kombi vor der Kirche ab, hängt sich zwei Taschen über die Schulter und blickt nach oben. „Sechs Minuten“, sagt sie und schüttelt den Kopf, als hätte die Uhr sie persönlich beleidigt. So viel geht sie nach, und zwar seit vergangener Woche.\n\nBrandt ist Turmuhrmacherin, eine der letzten im ganzen Land. Zwischen Ostsee und Harz betreut sie 140 Uhren, die meisten in Kirchen, einige in Rathäusern und eine in einem ehemaligen Pferdestall. Zweimal im Jahr besucht sie jede von ihnen, und manche, sagt sie, kenne sie besser als ihre eigenen Cousins.\n\nBevor sie arbeiten kann, muss sie hinauf. 164 Stufen sind es hier, die letzten vierzig auf einer Leiter aus dem Jahr 1890. Ihre Knie, erzählt sie unterwegs, seien inzwischen in demselben Zustand wie manche Uhrwerke, würden aber leider nicht so gut gewartet.\n\n{l3-1}\n\n„Es läuft unrund“, erklärt sie. Man höre das, wenn man das Ticken einmal eine Minute lang ausgehalten habe, ohne dabei an etwas anderes zu denken. Tatsächlich: Zwischen zwei Schlägen liegt jedes Mal ein winziges Zögern. Schuld daran ist, wie sich nach einem Blick durch die Luke herausstellt, eine Taube.\n\n{l3-2}\n\nBis das Werk wieder gleichmäßig geht, vergehen zwei Stunden. Brandt löst Schrauben, reinigt, feilt, hält inne, lauscht. Gesprochen wird dabei nicht. Nur einmal flucht sie leise, als ihr ein Bolzen zwischen die Dielen rollt. Gelernt hat sie das alles von ihrem Vater, und zwar gegen dessen ausdrücklichen Willen.\n\n{l3-3}\n\nDas ist jetzt 33 Jahre her. Bereut hat sie es nie, auch wenn sie an manchem Januartag mit klammen Fingern in einem Turm stand und an ein geheiztes Büro dachte. Die Frage, ob man so etwas heute überhaupt noch brauche, hört sie oft. Jeder trage die genaue Uhrzeit doch in der Tasche.\n\n{l3-4}\n\nAuf sein Telefon schaue jeder für sich allein, sagt sie, als sie das Pendel wieder anstößt. Eine Turmuhr dagegen irre sich, wenn überhaupt, für alle zugleich. Weniger heiter wird sie, sobald das Gespräch auf die Kosten kommt.\n\n{l3-5}\n\nSie spricht von ihnen wie eine Ärztin von ihren Patienten. Böse sei sie den Bürgermeistern nicht, beteuert sie. Wer zwischen einem undichten Kindergartendach und einer Uhr zu wählen habe, der müsse nicht lange überlegen. Ärgern könne sie sich nur, wenn so ein Werk auf dem Schrott lande. Bleibt die Sache mit der Nachfolge. Eine Ausbildung für ihren Beruf gibt es nicht, und eine Anzeige brachte ihr vor Jahren genau zwei Zuschriften ein, eine davon von einem Fallschirmspringer.\n\n{l3-6}\n\nIm Moment steht es vierzehn zu elf, und Brandt legt Wert auf die Feststellung, für wen. Um Punkt zehn setzt sie die Zeiger, wischt sich die Hände an der Hose ab und öffnet noch einmal die Luke. Unten auf dem Platz bleibt eine Frau mit einem Einkaufskorb stehen, hebt den Kopf, sieht auf ihre Armbanduhr und wieder nach oben. Dann stellt sie die Armbanduhr nach."
+            }
+          ],
+          "items": [
+            {
+              "id": "l3-1",
+              "textId": "l3-t1",
+              "prompt": "Lücke 1: nach „würden aber leider nicht so gut gewartet“",
+              "answer": "e",
+              "trap": "She was climbing; now she is \"oben\". \"Es läuft unrund\" after the gap needs \"das Werk\"."
+            },
+            {
+              "id": "l3-2",
+              "textId": "l3-t1",
+              "prompt": "Lücke 2: nach „eine Taube“",
+              "answer": "b",
+              "trap": "\"Der Vogel\" is the pigeon. \"Diese Rolle\" means disturbing the clock."
+            },
+            {
+              "id": "l3-3",
+              "textId": "l3-t1",
+              "prompt": "Lücke 3: nach „gegen dessen ausdrücklichen Willen“",
+              "answer": "g",
+              "trap": "\"Er\" is the father, and \"33 Jahre her\" goes back to the day she gave up the bank."
+            },
+            {
+              "id": "l3-4",
+              "textId": "l3-t1",
+              "prompt": "Lücke 4: nach „Jeder trage die genaue Uhrzeit doch in der Tasche.“",
+              "answer": "a",
+              "trap": "\"Darauf eine Antwort\" needs a question, and later she starts the pendulum again."
+            },
+            {
+              "id": "l3-5",
+              "textId": "l3-t1",
+              "prompt": "Lücke 5: nach „sobald das Gespräch auf die Kosten kommt“",
+              "answer": "f",
+              "trap": "The eleven lost clocks are the \"Patienten\" in the next paragraph."
+            },
+            {
+              "id": "l3-6",
+              "textId": "l3-t1",
+              "prompt": "Lücke 6: nach „eine davon von einem Fallschirmspringer“",
+              "answer": "c",
+              "trap": "The successor is found, and \"vierzehn zu elf\" is the score in their book."
+            }
+          ]
+        },
+        {
+          "id": "l4",
+          "type": "matching",
+          "instructions": "Teil 4: Sie möchten ein paar Monate lang etwas ganz anderes machen. Zu welcher Anzeige a, b, c oder d passen die Aussagen 23 bis 30? Auf eine Anzeige können mehrere Aussagen zutreffen, aber es gibt für jede Aussage nur eine richtige Lösung. Beispiel: „Ohne abgeschlossenes Studium hat eine Bewerbung keinen Sinn.“ Lösung: c. Dauer: 10 Minuten.",
+          "options": [
+            {
+              "id": "a",
+              "title": "Inselschreiberin / Inselschreiber",
+              "text": "Vier Monate Ruhe, Wind und ein Schreibtisch mit Blick aufs Watt: Die Kulturstiftung Nordlicht vergibt zum 1. März erneut ihr Aufenthaltsstipendium.\n\nWir bieten: 1.600 Euro im Monat, eine möblierte Wohnung im alten Leuchtturmwärterhaus und die Bekanntschaft von 900 freundlichen, neugierigen Insulanern.\n\nWir erwarten: mindestens eine eigenständige Veröffentlichung in einem Verlag, die Bereitschaft, während der gesamten Zeit auf der Insel zu wohnen, sowie eine öffentliche Lesung pro Monat, bei gutem Wetter gern am Strand.\n\nSchicken Sie uns zehn Seiten eines bislang unveröffentlichten Textes. Lebensläufe interessieren uns erst in der zweiten Runde."
+            },
+            {
+              "id": "b",
+              "title": "Hüttenwirte für die Rotspitzhütte",
+              "text": "Der Bergsteigerverein sucht für die Saison von Mitte Juni bis Anfang Oktober neue Pächter für seine Hütte auf 2.300 Metern.\n\nBitte bewerben Sie sich als Paar oder als eingespieltes Zweierteam. Sie kochen für bis zu sechzig Gäste, halten das Haus in Ordnung und kennen den Wetterbericht besser als den Fahrplan. Der letzte Teil des Weges ist nur zu Fuß zu bewältigen, und frische Lebensmittel tragen Sie selbst hinauf. Eine gute Kondition ist daher unerlässlich.\n\nIhr Verdienst richtet sich nach dem Umsatz. Erfahrung in der Gastronomie ist willkommen, aber keine Bedingung. Bevor wir einen Vertrag schließen, verbringen wir ein gemeinsames Probewochenende oben."
+            },
+            {
+              "id": "c",
+              "title": "Gastkuratorin / Gastkurator Textilsammlung",
+              "text": "Unser Stadtmuseum besitzt 4.000 Kleidungsstücke aus drei Jahrhunderten, von denen das Publikum bisher kaum eines gesehen hat. Das möchten wir mit Ihnen ändern.\n\nZu besetzen ist eine Stelle mit 25 Wochenstunden, zunächst auf ein Jahr. Bei erfolgreichem Verlauf besteht die Möglichkeit, um ein weiteres Jahr zu verlängern. Sie sichten die Bestände, entwickeln ein Konzept und bereiten eine Ausstellung vor. Recherchen und Texte können Sie nach Absprache auch von zu Hause aus erledigen.\n\nVoraussetzung ist ein Masterabschluss in Kunstgeschichte, Kulturwissenschaft oder einem verwandten Fach. Die Bezahlung erfolgt nach dem Tarif des öffentlichen Dienstes."
+            },
+            {
+              "id": "d",
+              "title": "Mithilfe auf der Vogelwarte",
+              "text": "Jeden Herbst ziehen Hunderttausende Vögel über unsere kleine Station, und jeder will gezählt sein. Dafür suchen wir Menschen ab 18, die gern früh aufstehen und auch bei Regen gute Laune haben.\n\nSie bleiben sechs bis acht Wochen, wohnen im Mehrbettzimmer und werden von uns verpflegt. Ein Gehalt können wir als gemeinnütziger Verein leider nicht anbieten, wohl aber einen Zuschuss zur Anreise.\n\nVorkenntnisse sind nicht nötig: In der ersten Woche lernen Sie, die häufigsten Arten an ihrem Ruf zu erkennen und die Beobachtungen richtig einzutragen. Da unser Team aus mehreren Ländern kommt, sollten Sie sich auch auf Englisch verständigen können."
+            }
+          ],
+          "items": [
+            {
+              "id": "l4-1",
+              "prompt": "Man sollte körperlich belastbar sein.",
+              "answer": "b",
+              "evidence": "Eine gute Kondition ist daher unerlässlich.",
+              "trap": "At the bird station you get up early, but only here you carry the food up the mountain."
+            },
+            {
+              "id": "l4-2",
+              "prompt": "Für die Tätigkeit wird kein Lohn gezahlt.",
+              "answer": "d",
+              "evidence": "Ein Gehalt können wir als gemeinnütziger Verein leider nicht anbieten",
+              "trap": "The hut has no fixed pay either, but its tenants earn a share of the turnover."
+            },
+            {
+              "id": "l4-3",
+              "prompt": "Unter Umständen kann man länger bleiben als zunächst vereinbart.",
+              "answer": "c",
+              "evidence": "besteht die Möglichkeit, um ein weiteres Jahr zu verlängern",
+              "trap": "\"Sechs bis acht Wochen\" is a range that you agree on beforehand, not an extension."
+            },
+            {
+              "id": "l4-4",
+              "prompt": "Eine einzelne Person hat keine Aussicht auf Erfolg.",
+              "answer": "b",
+              "evidence": "Bitte bewerben Sie sich als Paar oder als eingespieltes Zweierteam.",
+              "trap": "Everywhere else one person is wanted, or several who apply on their own."
+            },
+            {
+              "id": "l4-5",
+              "prompt": "Man bewirbt sich mit einer Probe der eigenen Arbeit.",
+              "answer": "a",
+              "evidence": "Schicken Sie uns zehn Seiten eines bislang unveröffentlichten Textes.",
+              "trap": "The \"Probewochenende\" at the hut comes later and is not part of the application."
+            },
+            {
+              "id": "l4-6",
+              "prompt": "Was man wissen muss, wird einem vor Ort beigebracht.",
+              "answer": "d",
+              "evidence": "In der ersten Woche lernen Sie, die häufigsten Arten an ihrem Ruf zu erkennen",
+              "trap": "The hut needs no experience either, but nobody promises training there."
+            },
+            {
+              "id": "l4-7",
+              "prompt": "Einen Teil der Aufgaben muss man nicht am Arbeitsort erledigen.",
+              "answer": "c",
+              "evidence": "Recherchen und Texte können Sie nach Absprache auch von zu Hause aus erledigen.",
+              "trap": "The island writer is the opposite: you have to live there the whole time."
+            },
+            {
+              "id": "l4-8",
+              "prompt": "Es gehört zu den Pflichten, vor Publikum aufzutreten.",
+              "answer": "a",
+              "evidence": "eine öffentliche Lesung pro Monat",
+              "trap": "The museum wants to reach the public too, but through an exhibition."
+            }
+          ]
+        }
+      ]
+    },
+    "hoeren": {
+      "parts": [
+        {
+          "id": "h1",
+          "type": "yes_no",
+          "instructions": "Teil 1: Sie hören fünf Ausschnitte aus Radiosendungen zu verschiedenen Themen. Zu jedem Ausschnitt gibt es drei Aufgaben. Stimmen die Aussagen mit dem Text überein? Wählen Sie Ja oder Nein. Sie hören die Texte einmal. Dauer: circa 12 Minuten.",
+          "texts": [
+            {
+              "id": "h1-t1",
+              "title": "Ausschnitt 1: aus einem Bericht über Lastenräder",
+              "lines": [
+                {
+                  "speaker": "Sprecherin",
+                  "voice": "f",
+                  "text": "Vor drei Jahren hat die Stadt an vierzig Stationen Lastenräder zum Ausleihen aufgestellt, die erste halbe Stunde ist kostenlos. Genutzt werden sie eifrig, nur anders als gedacht. Im Blick hatte man junge Familien, die damit ihren Wocheneinkauf nach Hause bringen. Tatsächlich entfallen zwei Drittel der Fahrten auf Handwerksbetriebe, die in der Innenstadt mit dem Auto keinen Parkplatz mehr finden. Im Rathaus sieht man das gelassen: Hauptsache, die Räder rollen."
+                },
+                {
+                  "speaker": "Sprecherin",
+                  "voice": "f",
+                  "text": "Die Fahrradhändler hatten anfangs gefürchtet, dass ihnen das Angebot die Kundschaft nimmt. Inzwischen plagen sie andere Sorgen. Viele, die ein Lastenrad bei der Stadt ausprobiert haben, wollen nun ein eigenes, und die Hersteller kommen mit der Lieferung nicht nach. Wer heute bestellt, wartet bis zum Herbst."
+                },
+                {
+                  "speaker": "Sprecherin",
+                  "voice": "f",
+                  "text": "Wie es weitergeht, ist trotz des Erfolgs offen. Der Zuschuss des Landes läuft im Frühjahr aus, und der Gemeinderat hat bisher lediglich beschlossen, sich mit der Frage zu befassen."
+                }
+              ]
+            },
+            {
+              "id": "h1-t2",
+              "title": "Ausschnitt 2: aus einem Beitrag über den Schwimmunterricht",
+              "lines": [
+                {
+                  "speaker": "Sprecher",
+                  "voice": "m",
+                  "text": "Mehr als die Hälfte der Kinder kann am Ende der Grundschule nicht sicher schwimmen. Dafür werden gern die Eltern verantwortlich gemacht, die sich angeblich nicht mehr kümmern. Beim Schwimmverband hält man das für zu bequem. Wo kein Wasser sei, könne auch der eifrigste Vater nichts ausrichten, heißt es dort. In den vergangenen Jahrzehnten haben Hunderte Bäder geschlossen, zuerst wegen der Heizkosten und neuerdings immer häufiger, weil sich niemand mehr findet, der am Beckenrand steht und aufpasst."
+                },
+                {
+                  "speaker": "Sprecher",
+                  "voice": "m",
+                  "text": "Einige Landkreise schicken deshalb ein Schwimmbecken auf Reisen. Es passt auf einen Lastwagen, steht zwei Wochen lang auf dem Schulhof und fasst zwölf Kinder. In zehn Stunden lernen sie dort das Nötigste. Der Verband lobt den Einfall, und zwar ausdrücklich als Notlösung. Seine Sprecherin fügt hinzu, sie habe nur eine Angst: dass sich die Politik an den Anblick gewöhne und das Thema für erledigt halte."
+                }
+              ]
+            },
+            {
+              "id": "h1-t3",
+              "title": "Ausschnitt 3: aus einem Kulturmagazin über zwei Ausstellungen",
+              "lines": [
+                {
+                  "speaker": "Moderator",
+                  "voice": "m",
+                  "text": "Es regnet, und das passt, denn gleich zwei Ausstellungen beschäftigen sich in diesem Monat mit dem Regen. Die Kunsthalle hat dafür tief in die Kasse gegriffen. Hundertzwanzig Werke sind zu sehen, von holländischen Landschaften aus dem 17. Jahrhundert bis zu einer Videoarbeit, die erst im Sommer fertig geworden ist. Vieles davon ist großartig. Nach dem achtzigsten nassen Himmel allerdings sah ich nur noch Grau, und ich hätte mir jemanden gewünscht, der den Mut gehabt hätte, die Hälfte wegzulassen."
+                },
+                {
+                  "speaker": "Moderator",
+                  "voice": "m",
+                  "text": "Wie man mit wenig auskommt, zeigt das kleine Heimatmuseum am Hafen. Zwei Räume, dreißig Gegenstände: ein Regenmesser, ein Kinderstiefel, der Schirm eines Briefträgers. Dazu erzählen Menschen aus dem Viertel über Kopfhörer von ihrem schlimmsten Regentag. Die Interviews hat eine neunte Klasse geführt, und auch die Texte an den Wänden stammen von ihr. Ich bin zweimal durchgegangen und habe hinterher meinen eigenen Schirm vergessen."
+                }
+              ]
+            },
+            {
+              "id": "h1-t4",
+              "title": "Ausschnitt 4: aus den Wirtschaftsnachrichten",
+              "lines": [
+                {
+                  "speaker": "Sprecherin",
+                  "voice": "f",
+                  "text": "Totgesagte leben länger. Die Hersteller von Brettspielen haben im vergangenen Jahr so viel umgesetzt wie nie zuvor. Dabei haben sich ihre Kunden verändert. Mehr als die Hälfte der Spiele wird heute von Erwachsenen für Erwachsene gekauft, in deren Haushalt gar keine Kinder leben. Der Branchenverband hat dafür eine einleuchtende Erklärung: Wer den ganzen Tag auf einen Bildschirm geschaut habe, wolle am Abend etwas in die Hand nehmen und jemandem gegenübersitzen."
+                },
+                {
+                  "speaker": "Sprecherin",
+                  "voice": "f",
+                  "text": "Ganz sorgenfrei ist man trotzdem nicht. Papier und Transport sind erheblich teurer geworden, und ein Spiel für mehr als fünfzig Euro bleibt im Regal liegen. Die meisten Verlage haben deshalb ihr Programm gekürzt und setzen lieber auf Titel, die sich seit Jahren verkaufen. Einige holen auch die Herstellung aus Asien nach Europa zurück. Billiger wird es dadurch nicht, aber man weiß wenigstens, wann die Ware ankommt."
+                }
+              ]
+            },
+            {
+              "id": "h1-t5",
+              "title": "Ausschnitt 5: aus einer Reihe über Berufe am Theater: Souffleuse",
+              "lines": [
+                {
+                  "speaker": "Sprecher",
+                  "voice": "m",
+                  "text": "Sie kennt jedes Wort und sagt fast keines. Karin Dorn sitzt seit 26 Jahren in der ersten Reihe des Stadttheaters, ein Textbuch auf den Knien, und flüstert, wenn es sein muss."
+                },
+                {
+                  "speaker": "Karin Dorn",
+                  "voice": "f",
+                  "text": "Die meisten denken, die Schauspieler geben mir ein Zeichen, wenn sie nicht weiterwissen. Aber wer den Faden verliert, hat für Zeichen gar keine Nerven. Ich merke es am Atem. Vor einem vergessenen Satz atmet jeder anders als vor einer Pause, die er spielt. Da darf ich mich nicht irren, sonst mache ich dem Kollegen den schönsten Moment des Abends kaputt."
+                },
+                {
+                  "speaker": "Sprecher",
+                  "voice": "m",
+                  "text": "Und wenn am Ende alle im Licht stehen und sich verbeugen, nur sie nicht?"
+                },
+                {
+                  "speaker": "Karin Dorn",
+                  "voice": "f",
+                  "text": "Ach, wissen Sie, da sitze ich schon in der Kantine und esse ein Käsebrot. Wenn mich vom Publikum niemand bemerkt hat, war es ein guter Abend. Der Beifall ist mir sowieso immer ein bisschen zu laut gewesen."
+                }
+              ]
+            }
+          ],
+          "items": [
+            {
+              "id": "h1-1",
+              "textId": "h1-t1",
+              "prompt": "Die Räder werden vor allem von denen genutzt, für die sie gedacht waren.",
+              "answer": "nein",
+              "evidence": "entfallen zwei Drittel der Fahrten auf Handwerksbetriebe",
+              "trap": "They were meant for young families."
+            },
+            {
+              "id": "h1-2",
+              "textId": "h1-t1",
+              "prompt": "Das Angebot der Stadt hat die Nachfrage im Handel gesteigert.",
+              "answer": "ja",
+              "evidence": "Viele, die ein Lastenrad bei der Stadt ausprobiert haben, wollen nun ein eigenes",
+              "trap": "The fear of losing customers was at the beginning."
+            },
+            {
+              "id": "h1-3",
+              "textId": "h1-t1",
+              "prompt": "Die Finanzierung des Projekts ist auf Dauer gesichert.",
+              "answer": "nein",
+              "evidence": "Der Zuschuss des Landes läuft im Frühjahr aus",
+              "trap": "The council has only decided to talk about it."
+            },
+            {
+              "id": "h1-4",
+              "textId": "h1-t2",
+              "prompt": "Der Schwimmverband gibt vor allem den Eltern die Schuld.",
+              "answer": "nein",
+              "evidence": "Wo kein Wasser sei, könne auch der eifrigste Vater nichts ausrichten",
+              "trap": "Others blame the parents; the association calls that too easy."
+            },
+            {
+              "id": "h1-5",
+              "textId": "h1-t2",
+              "prompt": "Manche Bäder schließen, weil Personal fehlt.",
+              "answer": "ja",
+              "evidence": "weil sich niemand mehr findet, der am Beckenrand steht und aufpasst",
+              "trap": "The heating costs came first, the missing staff is the newer reason."
+            },
+            {
+              "id": "h1-6",
+              "textId": "h1-t2",
+              "prompt": "Der Verband befürchtet, dass aus der Notlösung ein Dauerzustand wird.",
+              "answer": "ja",
+              "evidence": "dass sich die Politik an den Anblick gewöhne und das Thema für erledigt halte",
+              "trap": "He praises the idea, but only as a stopgap."
+            },
+            {
+              "id": "h1-7",
+              "textId": "h1-t3",
+              "prompt": "In der Kunsthalle sind ausschließlich ältere Werke zu sehen.",
+              "answer": "nein",
+              "evidence": "bis zu einer Videoarbeit, die erst im Sommer fertig geworden ist",
+              "trap": "The Dutch landscapes are only the beginning."
+            },
+            {
+              "id": "h1-8",
+              "textId": "h1-t3",
+              "prompt": "Dem Moderator ist die Ausstellung in der Kunsthalle zu umfangreich.",
+              "answer": "ja",
+              "evidence": "der den Mut gehabt hätte, die Hälfte wegzulassen",
+              "trap": "He finds much of it great, but tiring."
+            },
+            {
+              "id": "h1-9",
+              "textId": "h1-t3",
+              "prompt": "An der kleineren Ausstellung haben Jugendliche mitgearbeitet.",
+              "answer": "ja",
+              "evidence": "Die Interviews hat eine neunte Klasse geführt",
+              "trap": "They did the interviews and wrote the texts on the walls."
+            },
+            {
+              "id": "h1-10",
+              "textId": "h1-t4",
+              "prompt": "Brettspiele werden nach wie vor überwiegend für Kinder gekauft.",
+              "answer": "nein",
+              "evidence": "Mehr als die Hälfte der Spiele wird heute von Erwachsenen für Erwachsene gekauft",
+              "trap": "\"Dabei haben sich ihre Kunden verändert\" announces it."
+            },
+            {
+              "id": "h1-11",
+              "textId": "h1-t4",
+              "prompt": "Die Branche sieht in der Bildschirmarbeit einen Grund für ihren Erfolg.",
+              "answer": "ja",
+              "evidence": "wolle am Abend etwas in die Hand nehmen und jemandem gegenübersitzen",
+              "trap": "The explanation comes from the trade association."
+            },
+            {
+              "id": "h1-12",
+              "textId": "h1-t4",
+              "prompt": "Die Verlage bringen zurzeit besonders viele neue Spiele heraus.",
+              "answer": "nein",
+              "evidence": "Die meisten Verlage haben deshalb ihr Programm gekürzt",
+              "trap": "They rely on titles that have sold for years."
+            },
+            {
+              "id": "h1-13",
+              "textId": "h1-t5",
+              "prompt": "Die Schauspieler zeigen Karin Dorn, wann sie Hilfe brauchen.",
+              "answer": "nein",
+              "evidence": "wer den Faden verliert, hat für Zeichen gar keine Nerven",
+              "trap": "That is what most people think."
+            },
+            {
+              "id": "h1-14",
+              "textId": "h1-t5",
+              "prompt": "Sie erkennt am Atmen, ob jemand den Text vergessen hat.",
+              "answer": "ja",
+              "evidence": "Vor einem vergessenen Satz atmet jeder anders als vor einer Pause, die er spielt.",
+              "trap": "This is how she tells a real gap from a played pause."
+            },
+            {
+              "id": "h1-15",
+              "textId": "h1-t5",
+              "prompt": "Es macht ihr nichts aus, keinen Applaus zu bekommen.",
+              "answer": "ja",
+              "evidence": "Wenn mich vom Publikum niemand bemerkt hat, war es ein guter Abend.",
+              "trap": "The question sounds as if she missed something; her answer is quite content."
+            }
+          ]
+        },
+        {
+          "id": "h2",
+          "type": "grid_single",
+          "instructions": "Teil 2: Nina und Paul unterhalten sich über das Schenken. Wer äußert diese Meinung: nur Nina, nur Paul oder beide? Sie hören das Gespräch einmal. Dauer: circa 5 Minuten. Beispiel: „Ein Umschlag mit Geld ist schnell besorgt.“ Lösung: b, Paul.",
+          "options": [
+            {
+              "id": "a",
+              "text": "Nina"
+            },
+            {
+              "id": "b",
+              "text": "Paul"
+            },
+            {
+              "id": "c",
+              "text": "beide"
+            }
+          ],
+          "texts": [
+            {
+              "id": "h2-t1",
+              "title": "Gespräch: Vom Schenken",
+              "lines": [
+                {
+                  "speaker": "Nina",
+                  "voice": "f",
+                  "text": "Paul, du rettest mich. Mein Bruder wird am Samstag vierzig, und ich habe nichts. Gar nichts."
+                },
+                {
+                  "speaker": "Paul",
+                  "voice": "m",
+                  "text": "Dann steck ihm fünfzig Euro in einen Umschlag, und die Sache ist erledigt."
+                },
+                {
+                  "speaker": "Nina",
+                  "voice": "f",
+                  "text": "Geld? Zum Vierzigsten? Das ist doch so, als würdest du sagen: Mir ist nichts eingefallen, kümmer dich bitte selbst darum."
+                },
+                {
+                  "speaker": "Paul",
+                  "voice": "m",
+                  "text": "Finde ich überhaupt nicht. Er kauft sich davon, was er wirklich braucht, und keiner muss sich verstellen. Meine Tante macht das seit zwanzig Jahren so, und ich freue mich jedes Mal."
+                },
+                {
+                  "speaker": "Nina",
+                  "voice": "f",
+                  "text": "Du vielleicht. Ich finde es trostlos. Für mich hat ein Geschenk etwas damit zu tun, dass jemand an mich gedacht hat."
+                },
+                {
+                  "speaker": "Paul",
+                  "voice": "m",
+                  "text": "Na gut, da will ich dir gar nicht widersprechen. Das beste, das ich je bekommen habe, war eine Taschenlampe. Drei Euro. Aber ich hatte Monate vorher einmal nebenbei erwähnt, dass ich im Keller nie etwas finde."
+                },
+                {
+                  "speaker": "Nina",
+                  "voice": "f",
+                  "text": "Siehst du! Genau das meine ich. Man muss das ganze Jahr über die Ohren aufsperren, dann ergibt es sich von selbst."
+                },
+                {
+                  "speaker": "Paul",
+                  "voice": "m",
+                  "text": "Eben. Wer zuhört, braucht keinen Katalog. Trotzdem, machen wir uns nichts vor: Ganz uneigennützig ist das nie. Wenn ich dir etwas schenke, dann führe ich im Hinterkopf Buch. Und wenn von dir dann nichts kommt, bin ich beleidigt."
+                },
+                {
+                  "speaker": "Nina",
+                  "voice": "f",
+                  "text": "Im Ernst? Das ist ja furchtbar. Also bei mir gibt es dieses Buch nicht. Ich habe meiner Nachbarin zum Einzug einen ganzen Korb Äpfel vor die Tür gestellt und keine Sekunde darüber nachgedacht, ob ich davon etwas wiedersehe."
+                },
+                {
+                  "speaker": "Paul",
+                  "voice": "m",
+                  "text": "Und? Hat sie sich revanchiert?"
+                },
+                {
+                  "speaker": "Nina",
+                  "voice": "f",
+                  "text": "Keine Ahnung! Das ist es ja, ich könnte es dir nicht einmal sagen."
+                },
+                {
+                  "speaker": "Paul",
+                  "voice": "m",
+                  "text": "Hm. Du bist eben ein besserer Mensch als ich. Und wenn du deinem Bruder etwas bastelst? Du strickst doch."
+                },
+                {
+                  "speaker": "Nina",
+                  "voice": "f",
+                  "text": "Daran habe ich auch schon gedacht. Etwas Selbstgemachtes ist einfach mehr wert als alles, was man im Laden bekommt. Da stecken Stunden drin."
+                },
+                {
+                  "speaker": "Paul",
+                  "voice": "m",
+                  "text": "Stunden, ja, aber sieht man das auch? Ich besitze einen Schal von meiner Cousine, der ist zwei Meter fünfzig lang und kratzt. Da steckt ein ganzer Winter drin, und getragen habe ich ihn genau einmal, als sie zu Besuch war. Dann doch lieber ein ordentlicher aus dem Geschäft."
+                },
+                {
+                  "speaker": "Nina",
+                  "voice": "f",
+                  "text": "Du hast wirklich kein Herz. Was hast du denn mit dem Schal gemacht?"
+                },
+                {
+                  "speaker": "Paul",
+                  "voice": "m",
+                  "text": "Im Schrank liegt er. Obwohl, ich habe schon überlegt, ob ich ihn nicht jemandem schenke, der immer friert. Aber das gehört sich wohl nicht, was?"
+                },
+                {
+                  "speaker": "Nina",
+                  "voice": "f",
+                  "text": "Ach, warum denn nicht? Ich mache das ständig. Bevor etwas bei mir im Schrank verstaubt, soll sich lieber jemand anders darüber freuen."
+                },
+                {
+                  "speaker": "Paul",
+                  "voice": "m",
+                  "text": "Da bin ich aber erleichtert. So sehe ich das nämlich auch, ich hätte mich nur nie getraut, es zuzugeben."
+                },
+                {
+                  "speaker": "Nina",
+                  "voice": "f",
+                  "text": "Man darf nur nicht vergessen, von wem man es hat. Mir ist das einmal passiert, da habe ich eine Vase an genau die Frau verschenkt, von der ich sie bekommen hatte."
+                },
+                {
+                  "speaker": "Paul",
+                  "voice": "m",
+                  "text": "Nein! Und was hat sie gesagt?"
+                },
+                {
+                  "speaker": "Nina",
+                  "voice": "f",
+                  "text": "Sie hat gesagt: Oh, so eine habe ich mir schon immer gewünscht. Weißt du was? Ich backe meinem Bruder eine Torte. Dann ist das Geschenk am Sonntag weg, und niemand muss es verstecken."
+                }
+              ]
+            }
+          ],
+          "items": [
+            {
+              "id": "h2-1",
+              "textId": "h2-t1",
+              "prompt": "Wer Geld schenkt, macht es sich zu leicht.",
+              "answer": "a",
+              "evidence": "Mir ist nichts eingefallen, kümmer dich bitte selbst darum.",
+              "trap": "Paul likes money: everyone buys what he really needs."
+            },
+            {
+              "id": "h2-2",
+              "textId": "h2-t1",
+              "prompt": "Ein gelungenes Geschenk zeigt, dass man dem anderen zugehört hat.",
+              "answer": "c",
+              "evidence": "Wer zuhört, braucht keinen Katalog.",
+              "trap": "Paul's torch proves Nina's point, and he agrees with \"Eben\"."
+            },
+            {
+              "id": "h2-3",
+              "textId": "h2-t1",
+              "prompt": "Beim Schenken erwartet man insgeheim eine Gegenleistung.",
+              "answer": "b",
+              "evidence": "Und wenn von dir dann nichts kommt, bin ich beleidigt.",
+              "trap": "Nina is shocked: she does not even know if the neighbour ever gave something back."
+            },
+            {
+              "id": "h2-4",
+              "textId": "h2-t1",
+              "prompt": "Selbstgemachtes ist wertvoller als Gekauftes.",
+              "answer": "a",
+              "evidence": "Etwas Selbstgemachtes ist einfach mehr wert als alles, was man im Laden bekommt.",
+              "trap": "Paul thinks of the scratchy scarf and prefers one from the shop."
+            },
+            {
+              "id": "h2-5",
+              "textId": "h2-t1",
+              "prompt": "Geschenke, die man nicht braucht, darf man weitergeben.",
+              "answer": "c",
+              "evidence": "So sehe ich das nämlich auch, ich hätte mich nur nie getraut, es zuzugeben.",
+              "trap": "At first Paul says it is not done, but only because he is unsure what Nina thinks."
+            }
+          ]
+        },
+        {
+          "id": "h3",
+          "type": "multiple_choice",
+          "instructions": "Teil 3: Sie hören ein Interview mit der Soziologin Hanna Gerlach. Wählen Sie bei den Aufgaben 21 bis 30 die richtige Lösung: a, b oder c. Sie hören das Gespräch zweimal. Dauer: circa 18 Minuten. Beispiel: Zu Beginn stellt der Moderator fest, dass wir im Warten wenig geübt sind.",
+          "texts": [
+            {
+              "id": "h3-t1",
+              "title": "Gespräch am Sonntag: Vom Warten",
+              "lines": [
+                {
+                  "speaker": "Moderator",
+                  "voice": "m",
+                  "text": "Guten Tag, meine Damen und Herren, und willkommen zum „Gespräch am Sonntag“. An der Kasse, am Bahnsteig, in der Telefonschleife: Rechnet man alles zusammen, verbringen wir, so heißt es, mehrere Jahre unseres Lebens mit Warten. Und doch gibt es kaum etwas, worin wir so ungeübt sind. Bei mir ist die Soziologin Hanna Gerlach, die seit fünfzehn Jahren erforscht, wie Menschen warten. Frau Gerlach, haben Sie heute schon gewartet?"
+                },
+                {
+                  "speaker": "Hanna Gerlach",
+                  "voice": "f",
+                  "text": "Zwanzig Minuten, unten in Ihrem Foyer. Und ich muss gestehen, es war höchst ergiebig. Eine Dame neben mir hat sich dreimal am Empfang erkundigt, ob man sie auch nicht vergessen habe. Damit sind wir schon mittendrin. Das Quälende am Warten ist selten die Dauer, es ist die Ungewissheit. In einem Versuch haben wir eine Gruppe zehn Minuten warten lassen und ihr das vorher gesagt, eine andere nur sechs, aber ohne jede Auskunft. Beschwert hat sich die zweite."
+                },
+                {
+                  "speaker": "Moderator",
+                  "voice": "m",
+                  "text": "Das haben die Verkehrsbetriebe offenbar begriffen. An jeder Haltestelle hängt heute eine Anzeige."
+                },
+                {
+                  "speaker": "Hanna Gerlach",
+                  "voice": "f",
+                  "text": "Ja, und das ist lehrreich. Nachdem in einer Stadt die ersten Anzeigen eingeführt worden waren, gaben die Fahrgäste in einer Umfrage an, die Bahnen kämen jetzt häufiger. Dabei hatte sich am Fahrplan nicht das Geringste geändert. Das Ganze kippt allerdings, sobald die Anzeige nicht hält, was sie verspricht. Eine Minute, die drei Minuten dauert, verzeiht Ihnen niemand."
+                },
+                {
+                  "speaker": "Moderator",
+                  "voice": "m",
+                  "text": "Warum regen wir uns eigentlich so viel mehr auf, wenn sich jemand vordrängelt, als wenn es insgesamt langsam vorangeht?"
+                },
+                {
+                  "speaker": "Hanna Gerlach",
+                  "voice": "f",
+                  "text": "Weil die Warteschlange im Grunde ein kleines Wunder ist. Da stehen lauter Fremde, niemand hat sie dazu aufgefordert, und trotzdem halten sich alle an dieselbe Regel: Wer zuerst kommt, ist zuerst dran. An der Kasse sind die Professorin und der Lehrling gleich. Wer sich vordrängelt, stiehlt mir also nicht nur zwei Minuten, er kündigt diese Abmachung auf. Interessant ist übrigens, wer dann protestiert. Wir hätten erwartet, dass es diejenigen sind, die ganz hinten stehen und am längsten ausharren müssen. Es sind aber fast immer die ein, zwei Personen, vor die er sich gestellt hat. Alle anderen schauen auf ihre Schuhe und hoffen, dass jemand etwas sagt."
+                },
+                {
+                  "speaker": "Moderator",
+                  "voice": "m",
+                  "text": "Gleich, sagen Sie. In Freizeitparks kann man sich inzwischen einen Platz ganz vorn kaufen."
+                },
+                {
+                  "speaker": "Hanna Gerlach",
+                  "voice": "f",
+                  "text": "Und am Flughafen und bei manchem Arzt im Grunde auch. Das halte ich für eine der aufschlussreichsten Entwicklungen überhaupt. Lange war das Warten eines der wenigen Dinge, bei denen einem Geld nichts genützt hat. Ökonomen sagen, das neue System sei effizient. Mag sein. Ich bin nur nicht sicher, ob eine Gesellschaft gut beraten ist, die auch noch diesen Rest von Gleichheit zum Verkauf anbietet. Man sieht das übrigens an der Gestaltung. In vielen Parks verläuft der schnelle Weg inzwischen hinter einer Hecke, damit ihn die Wartenden nicht vor Augen haben. Ein schlechtes Gewissen ist also durchaus noch vorhanden."
+                },
+                {
+                  "speaker": "Moderator",
+                  "voice": "m",
+                  "text": "Wer lässt denn wen warten? Hat das mit Macht zu tun?"
+                },
+                {
+                  "speaker": "Hanna Gerlach",
+                  "voice": "f",
+                  "text": "Sehr viel sogar. Früher ließ ein Fürst seine Besucher stundenlang im Vorzimmer sitzen, und jeder verstand die Botschaft. Heute geht es diskreter zu. Wir haben den E-Mail-Verkehr in drei Unternehmen ausgewertet. Je höher jemand stand, desto später hat er geantwortet, und zwar nicht, weil er mehr zu tun gehabt hätte, denn das haben wir herausgerechnet. Mit böser Absicht hat das nichts zu tun. Die meisten waren ehrlich erschrocken, als wir ihnen die Zahlen gezeigt haben."
+                },
+                {
+                  "speaker": "Moderator",
+                  "voice": "m",
+                  "text": "Nun warten viele von uns ja eigentlich gar nicht mehr. Sie holen das Telefon heraus."
+                },
+                {
+                  "speaker": "Hanna Gerlach",
+                  "voice": "f",
+                  "text": "Sie füllen die Zeit, das ist richtig. Ob sie damit gut fahren, ist eine andere Frage. Wir haben Patienten im Wartezimmer beobachtet. Diejenigen mit Telefon waren ruhiger, das will ich gar nicht bestreiten. Hat man sie hinterher aber gefragt, wie lange es gedauert habe, dann haben sie die Zeit nicht etwa kürzer geschätzt als die anderen, sondern länger. Und an den Raum konnten sie sich kaum erinnern. Mir ist aufgefallen, wie still es dort geworden ist. Im Wartezimmer meines Großvaters, der Landarzt war, wurden Kühe verkauft und Ehen gestiftet."
+                },
+                {
+                  "speaker": "Moderator",
+                  "voice": "m",
+                  "text": "Kinder können besonders schlecht warten. Muss man ihnen das beibringen?"
+                },
+                {
+                  "speaker": "Hanna Gerlach",
+                  "voice": "f",
+                  "text": "Man hat das lange für eine Frage des Charakters gehalten: Wer auf die zweite Süßigkeit warten kann, hat später Erfolg. Heute sehen wir das nüchterner. Ob ein Kind wartet, hängt vor allem davon ab, ob es die Erfahrung gemacht hat, dass Versprechen gehalten werden. Wenn die zweite Süßigkeit zu Hause doch nie kommt, ist es ausgesprochen vernünftig, die erste sofort zu essen. Statt Geduld zu predigen, sollten wir Erwachsenen also lieber verlässlich sein."
+                },
+                {
+                  "speaker": "Moderator",
+                  "voice": "m",
+                  "text": "Und wie warten Sie selbst, nach fünfzehn Jahren Forschung?"
+                },
+                {
+                  "speaker": "Hanna Gerlach",
+                  "voice": "f",
+                  "text": "Ungeduldig wie eh und je, leider. Aber eines habe ich mir angewöhnt: Ich komme zu Verabredungen eine Viertelstunde zu früh und lasse das Telefon in der Tasche. Das ist dann keine verlorene Zeit, sondern geschenkte. Man glaubt gar nicht, was einem alles einfällt, wenn einem nichts einfallen muss. Die besten Kapitel meines letzten Buchs sind auf Parkbänken entstanden. Als Methode empfehle ich das niemandem, denn sobald man es darauf anlegt, funktioniert es nicht mehr. Aber wenn der Bus das nächste Mal nicht kommt, probieren Sie es doch einmal aus. Nur so, zum Vergleich."
+                },
+                {
+                  "speaker": "Moderator",
+                  "voice": "m",
+                  "text": "Dann wünsche ich uns allen einen verspäteten Bus. Frau Gerlach, haben Sie vielen Dank."
+                }
+              ]
+            }
+          ],
+          "items": [
+            {
+              "id": "h3-1",
+              "textId": "h3-t1",
+              "prompt": "Der Versuch mit den beiden Gruppen ergab, dass …",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "zehn Minuten die Grenze des Erträglichen sind."
+                },
+                {
+                  "id": "b",
+                  "text": "fehlende Auskunft mehr stört als eine längere Wartezeit."
+                },
+                {
+                  "id": "c",
+                  "text": "sich fast alle Menschen über das Warten beschweren."
+                }
+              ],
+              "answer": "b",
+              "evidence": "Beschwert hat sich die zweite.",
+              "trap": "The second group waited only six minutes, but nobody told them how long it would be."
+            },
+            {
+              "id": "h3-2",
+              "textId": "h3-t1",
+              "prompt": "Welche Wirkung hatten die ersten Anzeigen an den Haltestellen?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Die Fahrgäste glaubten, der Verkehr habe sich verbessert."
+                },
+                {
+                  "id": "b",
+                  "text": "Der Fahrplan wurde besser eingehalten."
+                },
+                {
+                  "id": "c",
+                  "text": "Die Fahrgäste ärgerten sich über ungenaue Angaben."
+                }
+              ],
+              "answer": "a",
+              "evidence": "gaben die Fahrgäste in einer Umfrage an, die Bahnen kämen jetzt häufiger",
+              "trap": "The timetable was the same as before. Annoyance only comes when a display is wrong."
+            },
+            {
+              "id": "h3-3",
+              "textId": "h3-t1",
+              "prompt": "Vordrängeln empört uns laut Hanna Gerlach, weil dadurch …",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "alle anderen viel Zeit verlieren."
+                },
+                {
+                  "id": "b",
+                  "text": "Menschen mit hohem Rang bevorzugt werden."
+                },
+                {
+                  "id": "c",
+                  "text": "eine stillschweigende Vereinbarung gebrochen wird."
+                }
+              ],
+              "answer": "c",
+              "evidence": "er kündigt diese Abmachung auf",
+              "trap": "The two minutes are the smaller loss (\"nicht nur\")."
+            },
+            {
+              "id": "h3-4",
+              "textId": "h3-t1",
+              "prompt": "Was hat die Forscherin beim Vordrängeln überrascht?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Es beschweren sich eher die Letzten in der Reihe."
+                },
+                {
+                  "id": "b",
+                  "text": "Es wehren sich nur die unmittelbar Betroffenen."
+                },
+                {
+                  "id": "c",
+                  "text": "Es sagt überhaupt niemand etwas."
+                }
+              ],
+              "answer": "b",
+              "evidence": "Es sind aber fast immer die ein, zwei Personen, vor die er sich gestellt hat.",
+              "trap": "The last in the queue are the ones she had expected."
+            },
+            {
+              "id": "h3-5",
+              "textId": "h3-t1",
+              "prompt": "Dass man sich einen besseren Platz kaufen kann, …",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "hält sie für gesellschaftlich fragwürdig."
+                },
+                {
+                  "id": "b",
+                  "text": "sieht sie als vernünftige Lösung."
+                },
+                {
+                  "id": "c",
+                  "text": "betrifft nach ihrer Beobachtung nur Freizeitparks."
+                }
+              ],
+              "answer": "a",
+              "evidence": "Ich bin nur nicht sicher, ob eine Gesellschaft gut beraten ist, die auch noch diesen Rest von Gleichheit zum Verkauf anbietet.",
+              "trap": "\"Effizient\" is the word of the economists. Airports and doctors do it as well."
+            },
+            {
+              "id": "h3-6",
+              "textId": "h3-t1",
+              "prompt": "Mit der Hecke wollen die Parks ihrer Ansicht nach …",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "die Wege schöner gestalten."
+                },
+                {
+                  "id": "b",
+                  "text": "die Wartenden vor der Sonne schützen."
+                },
+                {
+                  "id": "c",
+                  "text": "verbergen, dass andere bevorzugt werden."
+                }
+              ],
+              "answer": "c",
+              "evidence": "damit ihn die Wartenden nicht vor Augen haben",
+              "trap": "She reads it as a sign of a guilty conscience."
+            },
+            {
+              "id": "h3-7",
+              "textId": "h3-t1",
+              "prompt": "Die Auswertung der E-Mails zeigte, dass Vorgesetzte …",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "später antworten, weil sie mehr zu tun haben."
+                },
+                {
+                  "id": "b",
+                  "text": "andere warten lassen, ohne es selbst zu merken."
+                },
+                {
+                  "id": "c",
+                  "text": "ihre Macht bewusst zur Schau stellen."
+                }
+              ],
+              "answer": "b",
+              "evidence": "Die meisten waren ehrlich erschrocken, als wir ihnen die Zahlen gezeigt haben.",
+              "trap": "The workload was taken out of the calculation. Only the prince did it on purpose."
+            },
+            {
+              "id": "h3-8",
+              "textId": "h3-t1",
+              "prompt": "Wartende, die ihr Telefon benutzten, …",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "waren unruhiger als die anderen."
+                },
+                {
+                  "id": "b",
+                  "text": "kamen leichter mit anderen ins Gespräch."
+                },
+                {
+                  "id": "c",
+                  "text": "überschätzten hinterher die Dauer."
+                }
+              ],
+              "answer": "c",
+              "evidence": "dann haben sie die Zeit nicht etwa kürzer geschätzt als die anderen, sondern länger",
+              "trap": "They were calmer; she admits that. The conversations belong to her grandfather's time."
+            },
+            {
+              "id": "h3-9",
+              "textId": "h3-t1",
+              "prompt": "Kinder warten nach heutiger Erkenntnis eher, wenn sie …",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "darauf vertrauen können, dass sich das Warten lohnt."
+                },
+                {
+                  "id": "b",
+                  "text": "von Natur aus einen starken Charakter haben."
+                },
+                {
+                  "id": "c",
+                  "text": "früh zur Geduld ermahnt werden."
+                }
+              ],
+              "answer": "a",
+              "evidence": "ob es die Erfahrung gemacht hat, dass Versprechen gehalten werden",
+              "trap": "The question of character is the old view."
+            },
+            {
+              "id": "h3-10",
+              "textId": "h3-t1",
+              "prompt": "Was sagt Hanna Gerlach über sich selbst?",
+              "options": [
+                {
+                  "id": "a",
+                  "text": "Durch ihre Forschung ist sie geduldiger geworden."
+                },
+                {
+                  "id": "b",
+                  "text": "Sie nutzt freie Minuten, um auf Gedanken zu kommen."
+                },
+                {
+                  "id": "c",
+                  "text": "Sie schreibt ihre Bücher grundsätzlich im Freien."
+                }
+              ],
+              "answer": "b",
+              "evidence": "Man glaubt gar nicht, was einem alles einfällt, wenn einem nichts einfallen muss.",
+              "trap": "She is as impatient as ever, and as soon as one plans it, it does not work."
+            }
+          ]
+        }
+      ]
+    },
+    "schreiben": {
+      "parts": [
+        {
+          "id": "s1",
+          "type": "rewrite",
+          "instructions": "Teil 1: Überarbeiten Sie das Kurzreferat an den markierten Stellen. Verwenden Sie dabei das angegebene Wort, das nicht verändert werden darf. Nehmen Sie alle notwendigen Umformungen vor. Dauer: 20 Minuten.",
+          "prompt": "Formulieren Sie die zehn markierten Passagen neu. Der Sinn soll gleich bleiben.",
+          "texts": [
+            {
+              "id": "s1-t1",
+              "title": "Kurzreferat: Augen zu und durch",
+              "body": "In meinem heutigen Kurzreferat geht es um den Mittagsschlaf und um die Frage, ob man {0}.\n\nBei uns hat der Mittagsschlaf keinen guten Ruf, {s1-1}. In Japan {s1-2}. Dort gilt das sogar als Zeichen dafür, dass jemand fleißig war.\n\nForscherinnen haben nun untersucht, {s1-3}. Dafür {s1-4}. Die eine Hälfte legte sich danach zwanzig Minuten hin, {s1-5}. {s1-6}: Wer geschlafen hatte, {s1-7}.\n\nAllerdings {s1-8}, denn {s1-9} fällt man in den Tiefschlaf und ist danach müder als zuvor.\n\nLangsam spricht sich das herum. {s1-10}. Vielleicht sollten auch wir es einmal damit versuchen, statt den dritten Kaffee zu trinken."
+            }
+          ],
+          "example": {
+            "passage": "nach einer kurzen Pause am Mittag mehr leistet",
+            "word": "Leistung",
+            "answer": "durch eine kurze Pause am Mittag seine Leistung steigert"
+          },
+          "items": [
+            {
+              "id": "s1-1",
+              "prompt": "Passage 1",
+              "passage": "obwohl er sich positiv auswirkt",
+              "word": "trotz",
+              "answer": [
+                "trotz seiner positiven Auswirkungen",
+                "trotz seiner positiven Wirkung",
+                "trotz seiner positiven Auswirkung",
+                "trotz positiver Auswirkungen",
+                "trotz der positiven Auswirkungen"
+              ],
+              "trap": "\"Trotz\" takes a noun in the genitive, so the verb \"sich auswirken\" becomes \"Auswirkungen\"."
+            },
+            {
+              "id": "s1-2",
+              "prompt": "Passage 2",
+              "passage": "ist es dagegen erlaubt, in einer Besprechung kurz einzunicken",
+              "word": "darf",
+              "answer": [
+                "darf man dagegen in einer Besprechung kurz einnicken",
+                "darf man in einer Besprechung dagegen kurz einnicken",
+                "darf man in einer Besprechung kurz einnicken",
+                "dagegen darf man in einer Besprechung kurz einnicken",
+                "darf man hingegen in einer Besprechung kurz einnicken"
+              ],
+              "trap": "After \"darf\" you need a subject (\"man\") and the infinitive without \"zu\"."
+            },
+            {
+              "id": "s1-3",
+              "prompt": "Passage 3",
+              "passage": "wie sich ein kurzer Schlaf auf das Gedächtnis auswirkt",
+              "word": "Einfluss",
+              "answer": [
+                "welchen Einfluss ein kurzer Schlaf auf das Gedächtnis hat",
+                "welchen Einfluss ein kurzer Schlaf auf das Gedächtnis ausübt",
+                "was für einen Einfluss ein kurzer Schlaf auf das Gedächtnis hat"
+              ],
+              "trap": "\"Einfluss haben auf\" and an indirect question with \"welchen\"."
+            },
+            {
+              "id": "s1-4",
+              "prompt": "Passage 4",
+              "passage": "mussten 80 Personen eine Liste mit Wörtern auswendig lernen",
+              "word": "ließ",
+              "answer": [
+                "ließ man 80 Personen eine Liste mit Wörtern auswendig lernen",
+                "ließ man achtzig Personen eine Liste mit Wörtern auswendig lernen",
+                "ließ das Team 80 Personen eine Liste mit Wörtern auswendig lernen"
+              ],
+              "trap": "\"Ließ\" is singular, so it needs \"man\" or \"das Team\" as its subject. The 80 people become the object."
+            },
+            {
+              "id": "s1-5",
+              "prompt": "Passage 5",
+              "passage": "die andere blieb wach",
+              "word": "während",
+              "answer": [
+                "während die andere wach blieb",
+                "während die andere Hälfte wach blieb"
+              ],
+              "trap": "\"Während\" starts a subordinate clause: the verb goes to the end."
+            },
+            {
+              "id": "s1-6",
+              "prompt": "Passage 6",
+              "passage": "Mit einem so deutlichen Ergebnis hatte niemand gerechnet",
+              "word": "fiel",
+              "answer": [
+                "Das Ergebnis fiel deutlicher aus als erwartet",
+                "Das Ergebnis fiel deutlicher aus, als alle erwartet hatten",
+                "Das Ergebnis fiel unerwartet deutlich aus",
+                "Das Ergebnis fiel überraschend deutlich aus"
+              ],
+              "trap": "\"Ausfallen\" describes how a result turns out; \"aus\" moves to the end."
+            },
+            {
+              "id": "s1-7",
+              "prompt": "Passage 7",
+              "passage": "konnte sich an doppelt so viele Wörter erinnern",
+              "word": "Gedächtnis",
+              "answer": [
+                "hatte doppelt so viele Wörter im Gedächtnis",
+                "behielt doppelt so viele Wörter im Gedächtnis",
+                "hatte doppelt so viele Wörter im Gedächtnis behalten",
+                "konnte doppelt so viele Wörter im Gedächtnis behalten"
+              ],
+              "trap": "\"Etwas im Gedächtnis haben\" or \"behalten\". The \"an\" of \"sich erinnern an\" disappears."
+            },
+            {
+              "id": "s1-8",
+              "prompt": "Passage 8",
+              "passage": "sollte man nicht länger als eine halbe Stunde schlafen",
+              "word": "empfiehlt",
+              "answer": [
+                "empfiehlt es sich, nicht länger als eine halbe Stunde zu schlafen",
+                "empfiehlt es sich nicht, länger als eine halbe Stunde zu schlafen",
+                "empfiehlt man, nicht länger als eine halbe Stunde zu schlafen",
+                "empfiehlt sich ein Schlaf von höchstens einer halben Stunde"
+              ],
+              "trap": "\"Es empfiehlt sich, … zu …\" is an elegant way to say \"man sollte\"."
+            },
+            {
+              "id": "s1-9",
+              "prompt": "Passage 9",
+              "passage": "wenn man länger liegen bleibt,",
+              "word": "bei",
+              "answer": [
+                "bei längerem Liegenbleiben",
+                "bei längerem Liegen",
+                "bei längerer Dauer",
+                "bei längerem Schlaf",
+                "bei längerem Schlafen"
+              ],
+              "trap": "\"Bei\" plus noun replaces the clause with \"wenn\": the comparative becomes an adjective in the dative."
+            },
+            {
+              "id": "s1-10",
+              "prompt": "Passage 10",
+              "passage": "In einigen Firmen können die Mitarbeiter bereits einen Ruheraum benutzen",
+              "word": "Verfügung",
+              "answer": [
+                "In einigen Firmen steht den Mitarbeitern bereits ein Ruheraum zur Verfügung",
+                "In einigen Firmen steht bereits ein Ruheraum für die Mitarbeiter zur Verfügung",
+                "Einige Firmen stellen den Mitarbeitern bereits einen Ruheraum zur Verfügung",
+                "Einige Firmen stellen ihren Mitarbeitern bereits einen Ruheraum zur Verfügung"
+              ],
+              "trap": "\"Jemandem zur Verfügung stehen\": the people are now in the dative and the room is the subject."
+            }
+          ]
+        },
+        {
+          "id": "s2",
+          "type": "writing",
+          "instructions": "Teil 2: Wählen Sie ein Thema und schreiben Sie circa 350 Wörter. Dauer: 60 Minuten. In der Prüfung gibt es vier Themen: zwei freie wie hier und zwei zu Büchern der jährlichen Literaturliste.",
+          "prompt": "Lesen Sie beide Themen und wählen Sie eines.",
+          "phrases": [
+            "Dem kann ich durchaus etwas abgewinnen.",
+            "Nun wäre es billig, ... zu ...",
+            "Gleichwohl hat auch ... recht, der zufolge ...",
+            "Entscheidend scheint mir jedoch, dass ...",
+            "Damit ist mein Standpunkt umrissen: ...",
+            "Ich plädiere nicht dafür, ... zu ..., wohl aber dafür, dass ..."
+          ],
+          "variants": [
+            {
+              "id": "s2-a",
+              "title": "Thema 1: Immer besser werden?",
+              "prompt": "In einer Tageszeitung haben Sie eine Artikelserie mit dem Titel „Besser, schneller, ich“ gelesen. Schreiben Sie einen ausführlichen Leserbrief an die Redaktion. Beziehen Sie sich auf die drei folgenden Aussagen und sagen Sie, was Sie davon halten.",
+              "texts": [
+                {
+                  "id": "s2-a-t1",
+                  "title": "Aussagen",
+                  "body": "1. Beinahe jeder Zweite hat ein schlechtes Gewissen, wenn er in seiner Freizeit nichts Nützliches tut.\n\n2. Wer an sich arbeitet, nimmt sein Leben selbst in die Hand, statt sich treiben zu lassen.\n\n3. Uhren zählen unsere Schritte, Apps unseren Schlaf. Was sich nicht zählen lässt, vergessen wir."
+                }
+              ],
+              "points": [
+                "Beziehen Sie sich auf alle drei Aussagen.",
+                "Äußern Sie Ihre Meinung, begründen Sie sie und geben Sie Beispiele.",
+                "Gliedern Sie Ihren Text klar und verbinden Sie die Gedanken.",
+                "Wählen Sie Wörter und einen Stil, die zu Thema und Textsorte passen."
+              ],
+              "sample": "Sehr geehrte Damen und Herren,\n\nmit wachsendem Unbehagen habe ich Ihre Artikelserie „Besser, schneller, ich“ gelesen, und zwar, wie es sich gehört, beim Frühstück, während meine Uhr mir mitteilte, dass ich schlecht geschlafen hätte. Ich hatte mich bis dahin recht ausgeruht gefühlt.\n\nDass sich beinahe jeder Zweite schuldig fühlt, sobald er in der Freizeit nichts Nützliches tut, wundert mich nicht. Ich kenne dieses Gefühl. Wer früher auf dem Balkon saß, der saß eben auf dem Balkon. Heute meditiert er, tankt Kraft oder arbeitet an seiner Achtsamkeit. Selbst das Nichtstun muss sich rechtfertigen, indem es uns für den nächsten Arbeitstag tauglich macht.\n\nNun wäre es billig, sich darüber nur lustig zu machen. In einer Ihrer Zuschriften heißt es, wer an sich arbeite, nehme sein Leben in die Hand. Dem kann ich durchaus etwas abgewinnen. Mein Vater hat mit 68 Jahren Italienisch gelernt, meine Kollegin läuft seit einem Jahr und ist seither ihre Rückenschmerzen los. Beide sind stolz darauf, und das mit Recht. Entscheidend scheint mir jedoch, dass sie sich ihr Ziel selbst gesetzt haben und dass es irgendwann erreicht ist. Eine App dagegen kennt kein Genug. Kaum hat man zehntausend Schritte geschafft, schlägt sie zwölftausend vor.\n\nAm meisten beschäftigt mich deshalb der dritte Gedanke, den Sie zitieren: dass wir vergessen, was sich nicht zählen lässt. Wie viele Punkte bekäme ich für den Nachmittag, an dem ich einer Freundin zugehört habe, die gerade ihre Arbeit verloren hatte? Für ein Gespräch, das zu nichts führte und trotzdem gutgetan hat? In keiner Statistik taucht so etwas auf, und doch besteht, wenn ich ehrlich bin, der bessere Teil meines Lebens daraus.\n\nIch plädiere nicht dafür, die Hände in den Schoß zu legen. Wer etwas lernen oder verändern möchte, soll es tun, aber aus Lust und nicht aus Angst, hinter anderen zurückzubleiben. Vielleicht genügte schon eine einfache Probe: Würde ich es auch dann tun, wenn niemand davon erführe?\n\nMeine Uhr liegt seit gestern in der Schublade. Wie ich heute geschlafen habe, weiß ich nicht. Es fühlt sich gut an.\n\nMit freundlichen Grüßen\nTomas Lindqvist"
+            },
+            {
+              "id": "s2-b",
+              "title": "Thema 2: Klassiker leicht gemacht",
+              "prompt": "In einer Radiosendung wurde darüber diskutiert, ob man große Werke der Literatur in einfacher Sprache herausgeben sollte. Schreiben Sie eine ausführliche E-Mail an die Redaktion. Beziehen Sie sich auf die drei folgenden Aussagen aus der Sendung und sagen Sie, was Sie davon halten.",
+              "texts": [
+                {
+                  "id": "s2-b-t1",
+                  "title": "Aussagen",
+                  "body": "1. Lieber ein leicht gemachter Klassiker, den alle lesen, als ein Original, das im Regal verstaubt.\n\n2. Wer einen großen Roman vereinfacht, lässt gerade das weg, was ihn groß macht.\n\n3. In vielen Ländern gehören gekürzte Ausgaben seit Langem zum Schulalltag, und niemand liest deswegen weniger."
+                }
+              ],
+              "points": [
+                "Beziehen Sie sich auf alle drei Aussagen.",
+                "Äußern Sie Ihre Meinung, begründen Sie sie und geben Sie Beispiele.",
+                "Gliedern Sie Ihren Text klar und verbinden Sie die Gedanken.",
+                "Wählen Sie Wörter und einen Stil, die zu Thema und Textsorte passen."
+              ],
+              "sample": "Betreff: Ihre Sendung „Goethe für Eilige?“\n\nLiebe Redaktion,\n\nam vergangenen Donnerstag haben Sie darüber diskutieren lassen, ob man Klassiker in einfacher Sprache herausgeben sollte. Da ich seit elf Jahren in der Erwachsenenbildung unterrichte, möchte ich meine Erfahrungen gern beisteuern.\n\nEiner Ihrer Hörer meinte, ein leicht gemachter Klassiker, den alle läsen, sei ihm lieber als ein Original, das im Regal verstaube. Vor einigen Jahren hätte ich ihm heftig widersprochen. Dann saß in meinem Kurs ein Schlosser Mitte fünfzig, der nach eigener Aussage seit der Schulzeit kein Buch mehr zu Ende gelesen hatte. Mit einer vereinfachten Novelle von achtzig Seiten gelang es ihm. Beim nächsten Treffen fragte er mich, wie die Geschichte denn „in echt“ klinge. Ohne die leichte Fassung wäre es zu dieser Frage nie gekommen.\n\nGleichwohl hat auch die Dame recht, der zufolge man dabei gerade das weglässt, was einen großen Roman groß macht. Handlungen sind austauschbar: Zwei Menschen lieben sich, und es geht nicht gut aus. Was ein Werk unverwechselbar macht, sind der Ton, das Zögern, der Satz, der sich über eine halbe Seite windet, weil seine Figur sich ebenfalls windet. Glättet man ihn, so erfährt man zwar noch, was geschieht, aber nicht mehr, warum es einen angeht. Wer die leichte Ausgabe gelesen hat, kennt also das Buch noch nicht. Er weiß lediglich, worum es darin geht.\n\nDass gekürzte Ausgaben in vielen Ländern seit Langem zum Schulalltag gehören, wie zum Schluss eingewandt wurde, trifft auch auf meine Heimat zu. Geschadet hat es uns nicht. Allerdings stand bei uns stets auf dem Umschlag, dass es sich um eine Bearbeitung handelt, und unsere Lehrerin las uns daneben immer eine Seite aus dem Original vor. An diese Seiten erinnere ich mich bis heute, an die übrigen kaum.\n\nDamit ist mein Standpunkt umrissen: Die vereinfachte Fassung ist eine Treppe und kein Stockwerk. Man sollte sie bauen, wo immer sie jemandem hinaufhilft, und ehrlich dazusagen, dass es oben weitergeht. Schlimm wäre nur, wenn die Schulen eines Tages beschlössen, dass man sich den Rest sparen könne.\n\nVielleicht wäre das ja ein Thema für eine weitere Sendung?\n\nHerzliche Grüße\nIlona Marek"
+            }
+          ]
+        }
+      ]
+    },
+    "sprechen": {
+      "parts": [
+        {
+          "id": "p1",
+          "type": "speaking",
+          "instructions": "Teil 1: Produktion. Wählen Sie eines der beiden Themen. Halten Sie einen Vortrag von circa 5 Minuten und beantworten Sie danach Fragen. Dauer insgesamt: circa 10 Minuten.",
+          "prompt": "Wählen Sie eines der beiden Themen.",
+          "phrases": [
+            "Damit bin ich bei meinem Thema: ...",
+            "Ich möchte zunächst ..., dann ... und Ihnen am Ende ...",
+            "In einem der Zitate heißt es, ... Das leuchtet mir ein.",
+            "Und doch greift mir diese Erklärung zu kurz.",
+            "Was folgt daraus?",
+            "Lassen Sie mich mit einem Gedanken schließen."
+          ],
+          "variants": [
+            {
+              "id": "p1-a",
+              "title": "Thema 1: Tradition und Wandel",
+              "prompt": "Sie nehmen an einem Seminar zum Thema „Kultur im Wandel“ teil und halten dort einen Vortrag über „Tradition und Wandel“.",
+              "texts": [
+                {
+                  "id": "p1-a-t1",
+                  "title": "Zitate",
+                  "body": "„Traditionen sind ein Geländer: In unruhigen Zeiten ist man froh, sich festhalten zu können.“\n\n„‚Das war schon immer so‘ ist der bequemste Grund, nicht nachzudenken.“\n\n„Es bleibt nur, was sich verändern darf.“"
+                }
+              ],
+              "points": [
+                "Halten Sie einen gut gegliederten Vortrag von circa fünf Minuten.",
+                "Wägen Sie unterschiedliche Standpunkte ab. Sie können sich an den Zitaten orientieren.",
+                "Geben Sie Beispiele.",
+                "Machen Sie Ihre persönliche Einstellung klar.",
+                "Beantworten Sie danach zwei bis drei Fragen."
+              ],
+              "sample": "Meine Damen und Herren, liebe Kommilitoninnen und Kommilitonen,\n\nin dem Dorf, aus dem meine Familie stammt, wird jedes Jahr im Februar ein Strohmann verbrannt. Als ich meinen Großvater einmal fragte, warum, sah er mich verblüfft an und sagte: „Weil Februar ist.“ Damit bin ich bei meinem Thema: Tradition und Wandel. Brauchen wir das Alte, oder steht es uns im Weg? Ich möchte zunächst zeigen, was Traditionen leisten, dann, wo sie uns einengen, und Ihnen am Ende sagen, woran ich eine lebendige Tradition erkenne.\n\nBeginnen wir mit dem Nutzen. In einem der Zitate heißt es, Traditionen seien ein Geländer in unruhigen Zeiten. Das leuchtet mir ein. Wenn sich ringsum alles ändert, ist es tröstlich, dass wenigstens der Kuchen am Sonntag derselbe bleibt. Traditionen ersparen uns außerdem eine Menge Entscheidungen: Wer an einem Feiertag weiß, was zu tun ist, muss nicht erst darüber verhandeln. Und sie verbinden Generationen. Meine Nichte hat mit ihrem Großvater nicht viele gemeinsame Themen. Aber im Februar binden die beiden nebeneinander Stroh.\n\nNun zur anderen Seite. Ein Geländer kann auch ein Gitter sein. In besagtem Dorf durften bis vor zwanzig Jahren nur Männer das Feuer anzünden. Als eine junge Frau das infrage stellte, bekam sie zu hören, das sei schon immer so gewesen. Diesem Satz misstraue ich zutiefst, und zwar nicht nur, weil er ungerecht ist. Er ist meistens auch falsch. Unser angeblich uralter Brauch ist, wie eine Historikerin herausgefunden hat, gerade einmal neunzig Jahre alt. Ein Gastwirt hatte ihn eingeführt, um im Winter mehr Bier zu verkaufen.\n\nWas folgt daraus? Manche würden sagen: weg damit. Das geht mir zu weit. Dass etwas einmal erfunden wurde, macht es ja nicht wertlos. Auch das dritte Zitat, wonach nur bleibt, was sich verändert, klingt zunächst paradox und trifft doch genau zu. Seit die Frauen mitmachen, kommen wieder doppelt so viele Menschen zum Feuer. Der Brauch hat überlebt, weil man ihn angefasst hat und nicht, weil man ihn unter Glas gestellt hat.\n\nDamit komme ich zu meiner eigenen Haltung. Ich erkenne eine lebendige Tradition daran, dass man fragen darf, wozu sie gut ist, und darauf eine bessere Antwort bekommt als „Weil Februar ist“. Wo die Frage verboten ist, handelt es sich nicht um Tradition, sondern um Macht. Und wo niemand mehr fragt, handelt es sich um Gewohnheit.\n\nIch fasse zusammen: Wir brauchen das Alte, aber wir schulden ihm keinen Gehorsam. Wer eine Tradition liebt, der sollte sie benutzen, reparieren und notfalls umbauen, so wie man es mit einem alten Haus tut, in dem man wohnen möchte. Mein Großvater hat übrigens im vergangenen Winter das Feuer an meine Nichte übergeben. Er hat nichts dazu gesagt. Aber er stand sehr gerade daneben.\n\nHerzlichen Dank für Ihre Aufmerksamkeit. Ich bin gespannt auf Ihre Fragen.",
+              "partner": {
+                "lines": [
+                  {
+                    "question": "Vielen Dank für Ihre Ausführungen. Sie sagen, man müsse nach dem Sinn einer Tradition fragen dürfen. Verliert sie nicht gerade dadurch ihren Zauber?",
+                    "reply": "Diese Gefahr sehe ich durchaus. Ein Zauber, der die erste ernst gemeinte Frage nicht übersteht, war allerdings wohl keiner. Bei uns hat die Geschichte vom geschäftstüchtigen Gastwirt das Fest eher beliebter gemacht. Heute wird sie jedes Jahr am Feuer erzählt."
+                  },
+                  {
+                    "question": "Und wer entscheidet, was verändert werden darf? Diejenigen, die eine Tradition seit Jahrzehnten pflegen, oder die, die neu dazukommen?",
+                    "reply": "Im Idealfall beide, denn die einen bringen das Wissen mit und die anderen den frischen Blick. Wenn ich mich entscheiden müsste, würde ich denen den Vorzug geben, die tatsächlich mitarbeiten. Wer nur zuschaut und schimpft, sollte nicht das letzte Wort haben."
+                  },
+                  {
+                    "question": "Gibt es eine Tradition, die Sie selbst gern abschaffen würden?",
+                    "reply": "Ja, eine kleine: dass man auf Hochzeiten den ganzen Abend an dem Platz sitzen muss, der einem zugeteilt wurde. Ich verstehe den Gedanken dahinter, aber die besten Gespräche entstehen, sobald sich nach dem Essen alle endlich umsetzen."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "p1-b",
+              "title": "Thema 2: Zeit als Luxus",
+              "prompt": "Sie nehmen an einem Seminar zum Thema „Leben in der modernen Gesellschaft“ teil und halten dort einen Vortrag über „Zeit als Luxusgut“.",
+              "texts": [
+                {
+                  "id": "p1-b-t1",
+                  "title": "Zitate",
+                  "body": "„Uns fehlt nicht die Zeit, uns fehlt der Mut, Nein zu sagen.“\n\n„Wer sich Zeit leisten kann, braucht keine teure Uhr mehr.“\n\n„Früher war das Leben nicht langsamer. Es hat sich nur niemand darüber beklagt.“"
+                }
+              ],
+              "points": [
+                "Halten Sie einen gut gegliederten Vortrag von circa fünf Minuten.",
+                "Wägen Sie unterschiedliche Standpunkte ab. Sie können sich an den Zitaten orientieren.",
+                "Geben Sie Beispiele.",
+                "Machen Sie Ihre persönliche Einstellung klar.",
+                "Beantworten Sie danach zwei bis drei Fragen."
+              ],
+              "sample": "Sehr geehrte Damen und Herren,\n\nwenn ich Sie jetzt bitten würde, Ihre Armbanduhren gegen eine Stunde freie Zeit einzutauschen, wie viele von Ihnen würden zögern? Zeit, so lautet mein Thema, ist zu einem Luxusgut geworden. Ich möchte mit Ihnen der Frage nachgehen, ob das stimmt, wer davon betroffen ist und was sich daran ändern ließe.\n\nAuf den ersten Blick ist die Behauptung geradezu absurd. Nie zuvor hat uns die Technik so viel abgenommen. Meine Großmutter brauchte für die Wäsche einen ganzen Tag, ich brauche dafür einen Knopfdruck. Nie zuvor haben Menschen in Europa so wenige Stunden gearbeitet und so lange gelebt. Rein rechnerisch müssten wir in Zeit schwimmen. Trotzdem sagt kaum jemand auf die Frage, wie es ihm gehe: „Danke, ich habe gerade nichts zu tun.“ Man würde sich ja verdächtig machen.\n\nWie ist das zu erklären? In einem der Zitate wird behauptet, uns fehle nicht die Zeit, sondern der Mut, Nein zu sagen. Daran ist viel Wahres. Jede gesparte Minute füllen wir sofort wieder, und mit den Möglichkeiten wächst das Gefühl, etwas zu versäumen. Wer an einem Abend zwischen zweihundert Filmen wählen kann, hat am Ende vierzig Minuten gesucht und schläft beim Vorspann ein. Ein Beispiel aus meinem Alltag, wie ich gestehen muss.\n\nUnd doch greift mir diese Erklärung zu kurz. Sie passt auf Menschen wie mich. Auf die Krankenschwester mit zwei Kindern, die nach der Nachtschicht noch zum zweiten Arbeitsplatz fährt, passt sie nicht. Ihr zu mehr Mut zum Nein zu raten, wäre zynisch. Zeit ist eben auch eine Frage des Geldes: Die einen lassen putzen, kochen und einkaufen, die anderen putzen, kochen und liefern. Insofern stimmt das Wort vom Luxusgut in einem sehr wörtlichen Sinn.\n\nWo stehe ich also? Ich glaube, dass wir zwei Dinge auseinanderhalten sollten. Gegen den selbst gemachten Zeitmangel hilft tatsächlich nur, dass wir uns weniger vornehmen. Ich habe vor einem Jahr damit begonnen, den Mittwochabend freizuhalten, ohne Plan und ohne Begründung. Anfangs war mir das peinlich, inzwischen verteidige ich ihn wie einen Arzttermin. Gegen den anderen Mangel aber helfen keine guten Vorsätze. Da braucht es Löhne, von denen man mit einer Stelle leben kann, und Betreuungszeiten, die zu den Arbeitszeiten passen.\n\nLassen Sie mich mit einem Gedanken schließen. Wir sagen, dass wir Zeit sparen, verlieren, gewinnen und totschlagen. Die schönste Wendung kommt mir immer noch am seltensten über die Lippen, nämlich dass man jemandem Zeit schenkt. Sie haben das gerade getan, und dafür danke ich Ihnen herzlich. Nun freue ich mich auf Ihre Fragen.",
+              "partner": {
+                "lines": [
+                  {
+                    "question": "Besten Dank. Sie haben die Technik erwähnt, die uns Arbeit abnimmt. Heißt das, sie hat ihr Versprechen gebrochen?",
+                    "reply": "Sie hat es gehalten, nur haben wir den Gewinn sofort wieder ausgegeben. Seit die Waschmaschine wäscht, waschen wir eben viermal so oft. Das würde ich nicht der Maschine anlasten, sondern unseren Ansprüchen, die schneller wachsen als jede Ersparnis."
+                  },
+                  {
+                    "question": "Ihr freier Mittwochabend klingt beneidenswert. Aber ist das nicht genau die Lösung für diejenigen, die es sich leisten können?",
+                    "reply": "Da haben Sie einen wunden Punkt getroffen. Als Rat an alle taugt mein Mittwoch nicht, deshalb habe ich die beiden Arten von Zeitmangel ja zu trennen versucht. Für die Krankenschwester wäre ein verlässlicher Dienstplan mehr wert als jeder meiner Ratschläge."
+                  },
+                  {
+                    "question": "Und wenn Sie eine einzige politische Maßnahme vorschlagen dürften?",
+                    "reply": "Dann würde ich Beschäftigten das Recht geben, ihre Stunden in bestimmten Lebensphasen zu senken und später wieder zu erhöhen. Viele hetzen ja nicht ein Leben lang, sondern vor allem in den zehn Jahren, in denen kleine Kinder und alte Eltern sie gleichzeitig brauchen."
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "p2",
+          "type": "speaking",
+          "instructions": "Teil 2: Interaktion. Wählen Sie eines der beiden Themen und eine Seite: Pro oder Contra. Dauer: circa 5 Minuten.",
+          "prompt": "Wählen Sie ein Thema und Ihren Standpunkt.",
+          "points": [
+            "Eröffnen Sie das Gespräch mit Ihrem Standpunkt.",
+            "Begründen Sie Ihre Meinung und geben Sie Beispiele.",
+            "Gehen Sie auf die Argumente Ihres Gegenübers ein.",
+            "Versuchen Sie, Ihr Gegenüber zu überzeugen."
+          ],
+          "phrases": [
+            "Ich möchte gleich mit einer These beginnen: ...",
+            "Das ist ein gewichtiger Einwand, trifft aber nicht ganz den Kern.",
+            "Sie werden mir doch zustimmen, dass ...",
+            "Gestatten Sie mir ein Beispiel.",
+            "So gesehen haben Sie recht. Gleichwohl ...",
+            "Könnten wir uns vielleicht auf Folgendes verständigen: ...?"
+          ],
+          "variants": [
+            {
+              "id": "p2-a",
+              "title": "Auswendiglernen: Pro",
+              "prompt": "Sie sind zu einer Diskussion eingeladen. Es geht um die Frage: „Sollen Kinder in der Schule noch auswendig lernen?“ Sie vertreten diesen Standpunkt: „Was man im Kopf hat, kann einem niemand nehmen.“ Beginnen Sie die Diskussion. Ihr Gegenüber vertritt die andere Seite.",
+              "partner": {
+                "lines": [
+                  {
+                    "question": "Sie haben sich für die Pro-Seite entschieden. Bitte beginnen Sie.",
+                    "reply": "Ich möchte gleich mit einer These beginnen: Wer nichts auswendig weiß, kann auch nicht selbstständig denken. Denken heißt ja, Dinge miteinander zu verknüpfen, und dafür müssen sie erst einmal im Kopf sein. Ich kann bis heute zwei lange Gedichte aus der Schulzeit. Verstanden habe ich sie erst mit dreißig, aber da waren sie zum Glück schon da."
+                  },
+                  {
+                    "question": "Das mag bei Gedichten so sein. Aber Jahreszahlen und Hauptstädte schlägt heute doch jeder in zwei Sekunden nach.",
+                    "reply": "Das ist ein gewichtiger Einwand, trifft aber nicht ganz den Kern. Nachschlagen kann nur, wer weiß, dass es etwas nachzuschlagen gibt. Wer keine einzige Jahreszahl kennt, dem fällt auch nicht auf, wenn ihm im Netz jemand Unsinn erzählt."
+                  },
+                  {
+                    "question": "Mein Sohn hat für eine Prüfung sechzig Flüsse gelernt und sie nach einer Woche wieder vergessen. Halten Sie das für sinnvoll verbrachte Zeit?",
+                    "reply": "Nein, da haben Sie recht, sechzig Flüsse sind Unfug. Das spricht aber gegen schlechte Aufgaben und nicht gegen das Lernen. Zehn Flüsse, an denen man jeweils eine Geschichte festmacht, hätte er vermutlich heute noch im Kopf."
+                  },
+                  {
+                    "question": "In dieser Zeit könnte er doch lernen, wie man Quellen prüft oder im Team ein Problem löst.",
+                    "reply": "Das eine schließt das andere nicht aus. Könnten wir uns vielleicht auf Folgendes verständigen: weniger Stoff, den aber gründlich, und immer mit der Frage verbunden, wozu man ihn braucht? Dann hätte Ihr Sohn etwas zu prüfen und etwas zu besprechen."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "p2-b",
+              "title": "Auswendiglernen: Contra",
+              "prompt": "Sie sind zu einer Diskussion eingeladen. Es geht um die Frage: „Sollen Kinder in der Schule noch auswendig lernen?“ Sie vertreten diesen Standpunkt: „Wissen kann man nachschlagen, Denken nicht.“ Beginnen Sie die Diskussion. Ihr Gegenüber vertritt die andere Seite.",
+              "partner": {
+                "lines": [
+                  {
+                    "question": "Sie haben sich für die Contra-Seite entschieden. Bitte beginnen Sie.",
+                    "reply": "Gern. Ich behaupte, dass die Schule mit dem Auswendiglernen vor allem eines prüft, nämlich wer am Abend vorher Zeit und Ruhe hatte. Ob jemand etwas begriffen hat, erfährt sie dadurch nicht. Ich konnte mit fünfzehn sämtliche Formeln der Physik aufsagen und hätte Ihnen trotzdem nicht erklären können, warum ein Schiff schwimmt."
+                  },
+                  {
+                    "question": "Aber ohne Grundlagen geht es doch nicht. Oder möchten Sie, dass Kinder für sieben mal acht zum Telefon greifen?",
+                    "reply": "So gesehen haben Sie recht, ein kleiner Vorrat muss sitzen, und das Einmaleins gehört dazu. Mir geht es um alles, was darüber hinausgeht und nach der Prüfung sofort wieder verschwindet. Darauf verwenden wir ganze Schuljahre."
+                  },
+                  {
+                    "question": "Das Gedächtnis ist wie ein Muskel, man muss es trainieren. Schadet es nicht, wenn man darauf verzichtet?",
+                    "reply": "Das Bild ist hübsch, nur leider schief. Wer Listen paukt, wird gut im Listenpauken. Wer dagegen etwas mit den Händen ausprobiert oder einem anderen erklärt, behält es ganz nebenbei. Gestatten Sie mir ein Beispiel: Das Rezept, das Sie zehnmal gekocht haben, mussten Sie nie auswendig lernen."
+                  },
+                  {
+                    "question": "Und die Gedichte? Wollen Sie die auch abschaffen?",
+                    "reply": "Im Gegenteil, an denen hänge ich. Ich würde sie nur nicht benoten. Wer ein Gedicht lernen möchte, weil es ihm gefällt, der soll eine Bühne bekommen. Unter Zwang gelernt, wird aus dem schönsten Vers eine Strafe. Darin sind wir uns, glaube ich, gar nicht so uneinig."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "p2-c",
+              "title": "Autofreie Innenstadt: Pro",
+              "prompt": "Sie sind zu einer Diskussion eingeladen. Es geht um die Frage: „Sollen Innenstädte für private Autos gesperrt werden?“ Sie vertreten diesen Standpunkt: „Eine Stadt ist zum Leben da, nicht zum Parken.“ Beginnen Sie die Diskussion. Ihr Gegenüber vertritt die andere Seite.",
+              "partner": {
+                "lines": [
+                  {
+                    "question": "Sie haben sich für die Pro-Seite entschieden. Bitte beginnen Sie.",
+                    "reply": "Vielen Dank. Stellen Sie sich eine Wohnung vor, in der die Hälfte der Zimmer für Möbel reserviert ist, die 23 Stunden am Tag niemand benutzt. So gehen wir mit unseren Innenstädten um. Ein Auto steht die meiste Zeit herum, und das auf dem teuersten Boden, den wir haben. Dort könnten Bäume wachsen, Kinder spielen und Cafés ihre Tische aufstellen."
+                  },
+                  {
+                    "question": "Das klingt idyllisch. Aber die Geschäfte leben davon, dass die Kunden mit dem Auto kommen.",
+                    "reply": "Das glauben viele Händler, und ich verstehe die Sorge. Wo man es ausprobiert hat, zeigte sich häufig das Gegenteil: Wer zu Fuß unterwegs ist, bleibt stehen, schaut und kauft öfter, wenn auch jeweils etwas weniger. An einem Schaufenster fährt man mit dem Auto ja nur vorbei."
+                  },
+                  {
+                    "question": "Und meine Mutter? Sie ist achtzig und kommt ohne Auto nicht einmal zum Arzt.",
+                    "reply": "Für Ihre Mutter muss es selbstverständlich eine Ausnahme geben, ebenso für Handwerker und Lieferungen. Gerade sie hätte übrigens etwas davon: Wenn die Gesunden nicht mehr bis vor die Tür fahren, findet derjenige einen Platz, der ihn wirklich braucht."
+                  },
+                  {
+                    "question": "Auf dem Land fährt der Bus zweimal am Tag. Diese Menschen schließen Sie einfach aus.",
+                    "reply": "Das ist der stärkste Einwand, den man vorbringen kann. Deshalb darf die Sperrung nicht der erste Schritt sein. Zuerst brauchen wir Parkplätze am Stadtrand und Bahnen im Zehnminutentakt, und dann erst das Schild. Wären Sie unter dieser Bedingung einverstanden?"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "p2-d",
+              "title": "Autofreie Innenstadt: Contra",
+              "prompt": "Sie sind zu einer Diskussion eingeladen. Es geht um die Frage: „Sollen Innenstädte für private Autos gesperrt werden?“ Sie vertreten diesen Standpunkt: „Wer die Autos aussperrt, sperrt die Menschen aus.“ Beginnen Sie die Diskussion. Ihr Gegenüber vertritt die andere Seite.",
+              "partner": {
+                "lines": [
+                  {
+                    "question": "Sie haben sich für die Contra-Seite entschieden. Bitte beginnen Sie.",
+                    "reply": "Ich fange mit einem Geständnis an: Ich fahre selbst fast nur Rad. Trotzdem halte ich eine Sperrung für falsch, denn sie trifft die Falschen. Wer sich eine Wohnung im Zentrum leisten kann, freut sich über die Ruhe. Die Verkäuferin, die dort arbeitet und dreißig Kilometer entfernt wohnt, steht um fünf Uhr morgens vor einer Schranke."
+                  },
+                  {
+                    "question": "Sie könnte doch am Stadtrand parken und in die Bahn umsteigen.",
+                    "reply": "Um fünf Uhr fährt die erste Bahn leider noch nicht. Auf dem Papier geht das immer auf, im Alltag kostet es sie eine Stunde am Tag. Sie werden mir doch zustimmen, dass man Menschen erst eine Alternative geben und ihnen dann etwas wegnehmen sollte, und nicht umgekehrt."
+                  },
+                  {
+                    "question": "Und die Luft, der Lärm? Ist Ihnen das gleichgültig?",
+                    "reply": "Keineswegs. Nur löst sich der Verkehr nicht in Luft auf, wenn man ihn im Zentrum verbietet. Er fließt durch die Viertel ringsum, und dort wohnen meist diejenigen, die sich am wenigsten wehren. Mit Tempo 30 und hohen Parkgebühren für große Wagen erreicht man mehr."
+                  },
+                  {
+                    "question": "Andere Städte haben es längst gewagt, und heute möchte dort niemand mehr zurück.",
+                    "reply": "Das freut mich für diese Städte, und ich würde mir gern ansehen, was sie vorher getan haben. Könnten wir uns vielleicht auf Folgendes verständigen: eine Probezeit von einem Jahr an den Wochenenden, und danach entscheiden die Bürger? Dann reden wir über Erfahrungen statt über Befürchtungen."
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

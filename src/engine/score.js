@@ -142,6 +142,36 @@
     return open ? null : Math.max(0, points);
   }
 
+  /* Goethe C2 Schreiben 1, ten passages said in another way: an accepted solution has its
+     points at once and an empty line has none. Everything else is rated by the learner or
+     the AI, because more solutions can be right than any list holds. */
+  function rewritten(p, rubric, answers, self) {
+    var out = {};
+    p.items.forEach(function (it, i) {
+      var c = rubric.criteria[i], key = p.id + ':' + c.id, v = String(given(answers, it.id) || '').trim();
+      out[key] = !v ? 0 : correct(it, v) ? c.steps[0] : typeof (self || {})[key] === 'number' ? self[key] : undefined;
+    });
+    return out;
+  }
+
+  /* The AI's result for the rephrasing, with the points that are certain put right. */
+  function settled(r, p, rubric, answers) {
+    var rated = {}, out = {}, k;
+    for (k in r) out[k] = r[k];
+    r.criteria.forEach(function (c) { rated[p.id + ':' + c.id] = c.points; });
+    var points = rewritten(p, rubric, answers, rated);
+    out.criteria = r.criteria.map(function (c) {
+      var n = points[p.id + ':' + c.id], copy = {}, f;
+      if (n === undefined || n === c.points) return c;
+      for (f in c) copy[f] = c[f];
+      copy.points = n;
+      copy.reason = n ? 'This is one of the listed solutions.' : 'Nothing was written here.';
+      return copy;
+    });
+    out.score = out.criteria.reduce(function (sum, c) { return sum + c.points; }, 0);
+    return out;
+  }
+
   /* A rubric rated by the learner: self[key + ':' + criterionId] = points. */
   function selfPart(key, rubric, self, text, target) {
     if (!rubric) return null;
@@ -162,7 +192,7 @@
       var rule = mod.parts.filter(function (r) { return r.id === p.id; })[0];
       if (rule.score.kind === 'module') return { id: p.id, whole: true };
       return rule.score.kind === 'rubric'
-        ? selfPart(p.id, rubrics[rule.score.rubric], self || {}, p.type === 'writing' ? given(answers, p.id) || '' : undefined, (rule.words || {}).target)
+        ? selfPart(p.id, rubrics[rule.score.rubric], p.type === 'rewrite' ? rewritten(p, rubrics[rule.score.rubric], answers, self) : self || {}, p.type === 'writing' ? given(answers, p.id) || '' : undefined, (rule.words || {}).target)
         : part(p, rule, answers);
     });
     /* ÖSD marks all speaking tasks together, on one sheet. */
@@ -260,7 +290,7 @@
   }
 
   GG.Score = {
-    words: words, length: length, rubricPoints: rubricPoints, zeroReason: zeroReason, band: band, overall: overall,
+    words: words, length: length, rewritten: rewritten, settled: settled, rubricPoints: rubricPoints, zeroReason: zeroReason, band: band, overall: overall,
     AUTO: AUTO, correct: correct, cells: cells, part: part, module: module,
     verdicts: verdicts, mistakes: mistakes, segments: segments
   };

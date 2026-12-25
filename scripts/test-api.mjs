@@ -82,8 +82,9 @@ await it('speaking is graded from text, without pronunciation', async () => {
   assert.ok(!sent.body.input.includes('pronunciation:'));
 });
 await it('every level and exam is graded by its official table', async () => {
-  says(answer({ task: 5, coherence: 4, vocabulary: 3, structures: 2, language: 5, form: 1, accuracy: 4, interaction: 3, point1: 3, point2: 3, point3: 3, task1: 1, task2: 1, task3: 1, questions: 9 }));
-  const all = [['goethe', ['A1', 'A2', 'B1', 'B2']], ['oesd', ['A1', 'A2', 'B1', 'B2', 'C1', 'C2']]].flatMap(([exam, levels]) => levels.map(level => [exam, level]));
+  const passages = Object.fromEntries(Array.from({ length: 10 }, (_, i) => ['i' + (i + 1), 1]));
+  says(answer({ ...passages, structure: 8, task: 5, coherence: 4, vocabulary: 3, structures: 2, language: 5, form: 1, accuracy: 4, interaction: 3, point1: 3, point2: 3, point3: 3, task1: 1, task2: 1, task3: 1, questions: 9 }));
+  const all = ['goethe', 'oesd'].map(exam => [exam, ['A1', 'A2', 'B1', 'B2', 'C1', 'C2']]).flatMap(([exam, levels]) => levels.map(level => [exam, level]));
   for (const [exam, level] of all) for (const type of ['schreiben', 'sprechen']) {
     const { statusCode, body } = await call({ ...task, exam, level, type, part: '' });
     assert.equal(statusCode, 200, `${exam} ${level} ${type}`);
@@ -140,6 +141,18 @@ await it('ÖSD C1 and C2 writing: official points, lost words cost points, under
     assert.deepEqual([(await grade(level, 's2', 250)).score, (await grade(level, 's2', 200)).score, (await grade(level, 's2', 169)).score], [two, two - 3, 0], level);
   }
   assert.match(sent.body.input, /asks for at least 250 words/);
+});
+await it('Goethe C1 and C2 writing: official points, and nothing under half the words', async () => {
+  says(answer({ ...full, structure: 99 }));
+  const grade = async (level, part, n) => (await call({ ...task, exam: 'goethe', level, part, userText: words(n) })).body;
+  for (const [level, part, target, max] of [['C1', 's1', 230, 60], ['C1', 's2', 120, 40], ['C2', 's2', 350, 80]]) {
+    const [good, short] = [await grade(level, part, target), await grade(level, part, Math.ceil(target / 2) - 1)];
+    assert.deepEqual([good.score, good.maxScore, short.score], [max, max, 0], level + part);
+  }
+  const marks = Object.fromEntries(Array.from({ length: 10 }, (_, i) => ['i' + (i + 1), i < 4 ? 2 : i < 7 ? 1 : 0]));
+  says(answer(marks));
+  const { body } = await call({ ...task, exam: 'goethe', level: 'C2', part: 's1', userText: words(40) });
+  assert.deepEqual([body.score, body.maxScore, body.criteria.length], [11, 20, 10], 'ten passages with 2, 1 or 0');
 });
 await it('one ÖSD speaking task alone is not marked for the other two', async () => {
   says(answer(full));
