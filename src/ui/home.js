@@ -132,7 +132,7 @@
       showPicker();
     }
 
-    /* What each card of the "What's inside" section leads to. */
+    /* What the rows of the "Everything for your German exam" section lead to. */
     var INSIDE = {
       level: function (lv) { setLevel(lv); GG.go('vokabeln'); window.scrollTo(0, 0); },
       mock: function (test) {

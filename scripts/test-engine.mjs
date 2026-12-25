@@ -1305,7 +1305,7 @@ it('the browser bar colour matches the page background in both themes', () => {
   assert.ok(read('index.html').includes(`<meta name="theme-color" content="${dark}">`));
 });
 
-// ---- what's inside ----
+// ---- everything for your exam ----
 it('the overview counts words, mocks, topics and phrases from the data itself', () => {
   const GG = window.GG, before = GG.data.vokabeln, guide = GG.guide;
   vm.runInContext(read('data/vokabeln.js'), sandbox);
@@ -1326,9 +1326,14 @@ it('the overview counts words, mocks, topics and phrases from the data itself', 
     assert.equal(GG.Overview.facts({ specs, tests: lib.tests.slice(0, 1) }).mocks.length, 1);
   } finally { GG.data.vokabeln = before; }
 });
-it('the dots under the phone carousel follow the card in the middle', () => {
-  const centres = [182, 526, 870, 1214];   // 390 px wide, 85% cards
-  assert.deepEqual([195, 539, 883, 1169].map(x => window.GG.Overview.nearest(centres, x)), [0, 1, 2, 3]);
+it('the film is small, starts before it is fully loaded, and its line follows the scenes', () => {
+  const film = readFileSync(join(root, 'assets/demo.mp4')), poster = readFileSync(join(root, 'assets/demo.webp'));
+  assert.ok(film.length < 1.6e6 && poster.length < 9e4, `${film.length} ${poster.length}`);
+  assert.ok(film.indexOf('moov') < film.indexOf('mdat'), 'the index comes first');
+  const at = window.GG.Overview.sceneAt;
+  assert.equal(new Set([0, 7, 13, 22.6].map(at)).size, 4);
+  assert.equal(at(12.9), at(7));
+  assert.match(at(27.4), /result/);
 });
 it('modules that share a clock are one entry of the timetable, but only in a full mock', () => {
   const list = (key, together) => Array.from(S.timetable(S.resolveSpec(specs, key), together), b => b.modules.join('+') + ' ' + b.prep + '+' + b.minutes);

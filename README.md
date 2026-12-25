@@ -10,8 +10,9 @@ your browser. An account and AI grading are both optional.
 
 ## What's in it
 
-The home page sums this up under **What's inside**. Its numbers are counted from the data files, so a new
-word or test shows up there by itself.
+The home page sums this up under **Everything for your German exam**: a 27-second film of the app
+(`assets/demo.mp4`, no sound) and four rows that open. The numbers there are counted from the data files,
+so a new word or test shows up by itself. The film is a recording: record it again after a big redesign.
 
 ### Exam simulation
 

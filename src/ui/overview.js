@@ -1,5 +1,6 @@
-/* overview.js - "What's inside" on the home page: what the app offers, for new visitors.
-   Every number is counted from the loaded data, so it can never go out of date. */
+/* overview.js - "Everything for your German exam" on the home page: a short film of the app and
+   what it offers, for new visitors. Every number is counted from the loaded data, so it can
+   never go out of date. */
 (function (GG) {
   'use strict';
   var el = GG.el;
@@ -53,16 +54,25 @@
     return box;
   }
 
-  function card(name, big, title) {
-    var c = el('section', 'panel inside-card inside-' + name);
-    var head = el('div', 'inside-head');
+  /* One line per topic; a tap opens it. Browsers close the others by themselves (same name). */
+  function fold(name, title, big) {
+    var d = el('details', 'fold');
+    d.name = 'offer';
+    d.dataset.fold = name;
+    var head = el('summary', '');
     head.appendChild(icon(name));
-    var text = el('div', '');
+    var text = el('span', 'inside-text');
     text.appendChild(el('h3', '', title));
-    text.appendChild(el('div', 'muted sm', big));
+    text.appendChild(el('span', 'muted', big));
     head.appendChild(text);
-    c.appendChild(head);
-    return c;
+    var go = el('span', 'fold-arrow');
+    go.setAttribute('aria-hidden', 'true');
+    head.appendChild(go);
+    d.appendChild(head);
+    var body = el('div', 'fold-body');
+    d.appendChild(body);
+    d.body = body;
+    return d;
   }
 
   /* A row that leads somewhere: a badge or number, a name, a line underneath. */
@@ -81,36 +91,59 @@
     return b;
   }
 
-  /* Phones only (hidden by CSS elsewhere): dots under the cards that follow the swipe. */
-  function dots(box, grid) {
-    var cards = Array.prototype.slice.call(grid.children), bar = el('div', 'inside-dots');
-    var list = cards.map(function (c) {
-      var b = el('button', 'inside-dot');
-      b.type = 'button';
-      b.setAttribute('aria-label', 'Show ' + c.querySelector('h3').textContent);
-      b.addEventListener('click', function () {
-        var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        grid.scrollTo({ left: c.offsetLeft - cards[0].offsetLeft, behavior: still ? 'auto' : 'smooth' });
-      });
-      bar.appendChild(b);
-      return b;
-    });
-    function mark() {
-      var at = nearest(cards.map(function (c) { return c.offsetLeft - grid.offsetLeft + c.offsetWidth / 2; }), grid.scrollLeft + grid.clientWidth / 2);
-      list.forEach(function (b, i) {
-        if (i === at) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current');
-      });
-      if (grid.scrollLeft > 24) box.classList.add('swiped');
+  /* What the film shows from which second on. */
+  var SCENES = [
+    [0, 'Learn words with article, plural and example'],
+    [7, 'Sit a mock exam against the clock'],
+    [13, 'Write a text and get it graded by AI'],
+    [22.6, 'See your result and your predicted score']
+  ];
+  function sceneAt(s) { return SCENES.filter(function (x) { return x[0] <= s; }).pop()[1]; }
+
+  /* The film: real screens, no sound. It plays only while it is on screen, and never by
+     itself for people who asked for less motion or less data. The home page is drawn again
+     often, so there is one film for all of them and it goes on where it was. */
+  var film = null;
+  function demo() {
+    if (film) return film;
+    film = el('figure', 'demo');
+    var frame = el('div', 'demo-frame'), v = el('video', ''), b = el('button', 'demo-btn'), line = el('figcaption', 'demo-line', SCENES[0][1]);
+    v.muted = v.loop = v.playsInline = true;
+    v.setAttribute('muted', '');
+    v.setAttribute('playsinline', '');
+    v.preload = 'none';
+    v.width = 960; v.height = 720;
+    v.poster = 'assets/demo.webp';
+    v.src = 'assets/demo.mp4';
+    v.setAttribute('aria-label', 'Short film of the app without sound: a flashcard, a timed mock exam, a text graded by AI, and the result');
+    b.type = 'button';
+    var net = navigator.connection || {};
+    var wanted = !window.matchMedia('(prefers-reduced-motion: reduce)').matches && !net.saveData;
+    function show() {
+      film.classList.toggle('playing', !v.paused);
+      b.setAttribute('aria-label', v.paused ? 'Play the film' : 'Pause the film');
     }
-    grid.addEventListener('scroll', mark, { passive: true });
-    list[0].setAttribute('aria-current', 'true');
-    return bar;
+    function play() { var p = v.play(); if (p) p.catch(show); }
+    b.addEventListener('click', function () { wanted = v.paused; if (wanted) play(); else v.pause(); });
+    v.addEventListener('play', show);
+    v.addEventListener('pause', show);
+    v.addEventListener('timeupdate', function () { var now = sceneAt(v.currentTime); if (line.textContent !== now) line.textContent = now; });
+    v.addEventListener('error', function () { film.hidden = true; });
+    if (window.IntersectionObserver) {
+      new IntersectionObserver(function (list) {
+        if (!list[list.length - 1].isIntersecting) v.pause(); else if (wanted) play();
+      }, { threshold: 0.4 }).observe(frame);
+    }
+    show();
+    frame.appendChild(v);
+    frame.appendChild(b);
+    film.appendChild(frame);
+    film.appendChild(line);
+    return film;
   }
 
-  /* Which of the centres is closest to x. */
-  function nearest(centres, x) {
-    return centres.reduce(function (best, c, i) { return Math.abs(c - x) < Math.abs(centres[best] - x) ? i : best; }, 0);
-  }
+  /* The open row stays open when the page is drawn again. Wide screens start with the first one. */
+  var open;
 
   /* on: { level(level), mock(test), guide(tab, button) } */
   function section(f, on) {
@@ -119,18 +152,17 @@
     box.lang = 'en';
     box.setAttribute('aria-labelledby', 'inside-title');
     var top = el('div', 'inside-top');
-    var h = el('h2', '', 'What\'s inside');
+    var h = el('h2', '', 'Everything for your German exam');
     h.id = 'inside-title';
     top.appendChild(h);
     top.appendChild(el('p', 'muted sm', 'Free, in your browser, no account needed.'));
-    var hint = el('span', 'inside-hint', 'Swipe →');
-    hint.setAttribute('aria-hidden', 'true');
-    top.appendChild(hint);
     box.appendChild(top);
-    var grid = el('div', 'inside-grid');
+    var grid = el('div', 'offer');
+    grid.appendChild(demo());
+    var list = el('div', 'folds');
 
     var ready = f.levels.every(function (l) { return l.count; });
-    var words = card('words', ready ? num(f.total) + ' words with examples' : 'Reload the page to load the word lists', 'Vocabulary');
+    var words = fold('words', 'Vocabulary', ready ? num(f.total) + ' words with examples' : 'Reload the page to load the word lists');
     var pills = el('div', 'inside-levels');
     f.levels.forEach(function (l) {
       var b = el('button', 'inside-level');
@@ -142,28 +174,30 @@
       b.addEventListener('click', function () { on.level(l.level); });
       pills.appendChild(b);
     });
-    words.appendChild(pills);
-    words.appendChild(el('p', 'inside-foot muted', 'Pick a level to start its flashcards.'));
-    grid.appendChild(words);
+    words.body.appendChild(pills);
+    list.appendChild(words);
 
-    var mocks = card('mocks', f.mocks.length + ' full tests with real exam timing', 'Mock exams');
+    var mocks = fold('mocks', 'Mock exams', f.mocks.length + ' full tests, official timing and scoring');
+    var tests = el('div', 'inside-tests');
     f.mocks.forEach(function (m) {
-      mocks.appendChild(row(m.test.level, 'cefr', m.name + ' · ' + m.minutes + ' min', m.times.map(function (b) {
-        return b.modules.map(function (x) { return names[x]; }).join(' + ') + ' ' + (b.minutes + b.prep) + '′';
-      }).join(' · '), function () { on.mock(m.test); }));
+      var b = row(m.test.level, 'cefr', m.name.replace(' ' + m.test.level, ''), m.minutes + ' min', function () { on.mock(m.test); });
+      b.setAttribute('aria-label', m.name + ', ' + m.minutes + ' minutes: ' + m.times.map(function (t) {
+        return t.modules.map(function (x) { return names[x]; }).join(' and ') + ' ' + (t.minutes + t.prep);
+      }).join(', '));
+      tests.appendChild(b);
     });
-    mocks.appendChild(el('span', 'inside-badge', 'Goethe & ÖSD official scoring'));
-    grid.appendChild(mocks);
+    mocks.body.appendChild(tests);
+    list.appendChild(mocks);
 
-    var grammar = card('grammar', 'Short notes, always one tap away', 'Grammar & Redemittel');
-    grammar.appendChild(row(String(f.grammar), 'inside-num', 'Grammar topics, A1 to B2', 'Rules, tables and examples to hear',
+    var grammar = fold('grammar', 'Grammar & Redemittel', f.grammar + ' topics, ' + num(f.phrases) + ' phrases to hear');
+    grammar.body.appendChild(row(String(f.grammar), 'inside-num', 'Grammar topics, A1 to B2', 'Rules, tables and examples to hear',
       function (b) { on.guide('grammar', b); }));
-    grammar.appendChild(row(String(f.situations), 'inside-num', 'Everyday situations', num(f.phrases) + ' phrases, tap to hear',
+    grammar.body.appendChild(row(String(f.situations), 'inside-num', 'Everyday situations', num(f.phrases) + ' phrases, tap to hear',
       function (b) { on.guide('phrases', b); }));
-    grid.appendChild(grammar);
+    list.appendChild(grammar);
 
-    var tools = card('tools', 'Built for exam German', 'Smart study tools');
-    var list = el('ul', 'inside-list');
+    var tools = fold('tools', 'Smart study tools', 'Article tricks, weak words, predicted score');
+    var items = el('ul', 'inside-list');
     [['article', 'der, die, das', 'Tricks for ' + num(f.tricks) + ' nouns, ' + f.regional + ' notes on Austrian and Swiss words'],
      ['weak', 'Weak words', 'Practise only what you got wrong'],
      ['keys', 'Umlaut keys', 'ä ö ü ß wherever you type German'],
@@ -174,15 +208,26 @@
       text.appendChild(el('b', '', t[1]));
       text.appendChild(el('span', 'muted', t[2]));
       li.appendChild(text);
-      list.appendChild(li);
+      items.appendChild(li);
     });
-    tools.appendChild(list);
-    grid.appendChild(tools);
+    tools.body.appendChild(items);
+    list.appendChild(tools);
 
+    if (open === undefined) open = window.matchMedia('(min-width: 901px)').matches ? 'words' : '';
+    var folds = Array.prototype.slice.call(list.children);
+    folds.forEach(function (d) {
+      d.open = d.dataset.fold === open;
+      d.addEventListener('toggle', function () {
+        if (!d.open) { if (open === d.dataset.fold) open = ''; return; }
+        open = d.dataset.fold;
+        /* For browsers that do not close the others themselves. */
+        folds.forEach(function (x) { if (x !== d) x.open = false; });
+      });
+    });
+    grid.appendChild(list);
     box.appendChild(grid);
-    box.appendChild(dots(box, grid));
     return box;
   }
 
-  GG.Overview = { facts: facts, section: section, nearest: nearest };
+  GG.Overview = { facts: facts, section: section, sceneAt: sceneAt };
 })(window.GG);
