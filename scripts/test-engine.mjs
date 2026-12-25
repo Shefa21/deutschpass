@@ -1996,6 +1996,12 @@ it('every question leads to its rule, and every rule only to questions of its ow
     if (x.items) assert.ok(x.items.length >= 3 && x.items.every(i => levels.indexOf(i.l || i.verb.l) <= levels.indexOf(l)), l + ' ' + t[0]);
   }
   assert.ok(linked >= 20, String(linked));
+  // The connectors have enough for a full round, explained in both help languages.
+  for (const t of ['als or wenn', 'Contrast: obwohl, trotzdem, trotz', 'Purpose: um … zu and damit']) {
+    const { items } = exercise('B1', 'Connectors', t);
+    assert.ok(items.length >= 10, t + ' ' + items.length);
+    for (const it of items) for (const lang of ['en', 'bn']) assert.ok(window.GG.help.translate(it.why, lang), it.why);
+  }
 });
 
 console.log(`\n${count} tests passed`);
