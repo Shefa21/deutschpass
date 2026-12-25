@@ -222,8 +222,8 @@ Until then the button answers that AI grading is not switched on yet. All visito
 that one key. A copy of the app at another address works by itself; for a plain local server on port 8765,
 the app uses the live function.
 
-With বাংলা or Both as the help language, the AI writes every remark in English and in Bangla (`lang: "bn"` in the request), so changing
-the language later needs no second marking. With English or Off it writes English only.
+With বাংলা or Both as the help language, the text is marked in English and a second request puts the remarks into Bangla
+(`lang: "bn"`), so the points never depend on the language and changing it later needs no second marking. If the Bangla fails, the English is shown. With English or Off it writes English only.
 
 Every exam uses the official points table in `specs.json`, including the word minimums and the cases that
 score 0. Pronunciation is never rated, because only text is sent.

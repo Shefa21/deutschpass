@@ -230,24 +230,47 @@ await it('an answer that is not in German gets no points, whatever the model giv
   says(answer(A1, { inGerman: true }));
   assert.equal((await call(task)).body.score, 8.5);
 });
-await it('remarks come in Bangla too, but only when asked for', async () => {
-  const bn = { justificationBn: 'ভালো, 10-এর মধ্যে ৮।', tipBn: 'Only English', criteria: Object.entries(A1).map(([id, points]) => ({ id, points, reason: 'ok', reasonBn: 'ঠিক আছে।' })),
-    corrections: [{ original: 'ich kome', corrected: 'ich komme', explanation: 'mm', explanationBn: 'দুটি m।' }] };
-  says(answer(A1, bn));
+/* First the marking, then one answer per request for Bangla: a function (remarks => bangla by number) or an HTTP status. */
+const talks = (marking, ...then) => {
+  const asked = [];
+  globalThis.fetch = async (url, o) => {
+    const body = JSON.parse(o.body), next = asked.length ? then[asked.length - 1] : null;
+    asked.push(body);
+    if (typeof next === 'number') return new Response('{}', { status: next });
+    const list = next && JSON.parse(body.input.slice(body.input.indexOf('[\n')));
+    return new Response(JSON.stringify({ status: 'completed', output_text: JSON.stringify(next ? { remarks: list.map(r => ({ n: r.n, bangla: next(r) })) } : marking) }));
+  };
+  return asked;
+};
+await it('remarks come in Bangla too, but only when asked for, and the marking request stays the same', async () => {
+  let asked = talks(answer(A1), r => 'ঠিক আছে, 10-এর মধ্যে ৮। Dativএর পরে ' + r.n);
   const { body } = await call({ ...task, lang: 'bn' });
-  assert.deepEqual([body.justification, body.justificationBn], ['Good.', 'ভালো, 10-এর মধ্যে 8।'], 'digits as in the rest of the app');
-  assert.deepEqual([body.criteria[0].reasonBn, body.corrections[0].explanationBn, body.score], ['ঠিক আছে।', 'দুটি m।', 8.5]);
-  assert.ok(!('tipBn' in body) && body.tip, 'no Bangla: the English stays');
-  const shape = sent.body.response_format.schema;
-  for (const k of ['justificationBn', 'tipBn']) assert.ok(shape.required.includes(k), k);
-  assert.ok(shape.properties.criteria.items.required.includes('reasonBn') && shape.properties.corrections.items.required.includes('explanationBn'));
-  for (const rule of ['চলিত', 'ক্রিয়া', 'No English words', 'word by word', 'stay German only']) assert.ok(sent.body.input.includes(rule), rule);
+  const bangla = [body.justificationBn, ...body.criteria.map(c => c.reasonBn), body.corrections[0].explanationBn, body.tipBn];
+  assert.deepEqual(bangla, [1, 2, 3, 4, 5, 6, 7].map(n => 'ঠিক আছে, 10-এর মধ্যে 8। Dativ-এর পরে ' + n), 'digits and hyphens as in the rest of the app');
+  assert.deepEqual([body.score, body.justification, body.tried.length, asked.length], [8.5, 'Good.', 2, 2]);
+  for (const rule of ['চলিত', 'ক্রিয়া', 'No English words', 'word by word', 'ich kome → ich komme']) assert.ok(asked[1].input.includes(rule), rule);
+  assert.ok(!asked[1].input.includes(task.userText), 'the text itself is not sent again');
+  const marking = JSON.stringify(asked[0]);
   for (const lang of [undefined, 'en', 'xx', 5]) {
+    asked = talks(answer(A1));
     const plain = (await call({ ...task, lang })).body;
-    assert.ok(!/Bn"/.test(JSON.stringify(plain)) && !/Bangla/.test(JSON.stringify(sent.body)) && !/Bn"/.test(JSON.stringify(sent.body)), String(lang));
+    assert.ok(asked.length === 1 && !/Bn"/.test(JSON.stringify(plain)), String(lang));
+    assert.equal(JSON.stringify(asked[0]), marking, 'marked in the same way in every help language');
   }
-  says(answer(A1));
-  assert.equal((await call({ ...task, lang: 'bn' })).body.score, 8.5, 'an answer without the Bangla still counts');
+});
+await it('Bangla in a wrong script is asked for again; without any Bangla the marking still counts', async () => {
+  const broken = ['eine بدل গিয়ে einer', 'সাবordinate বাক্য', 'Only English', 'ঠিক আছে।'];
+  let asked = talks(answer(A1), r => broken[Math.min(r.n - 1, 3)], r => 'আবার ' + r.n);
+  const { body } = await call({ ...task, lang: 'bn' });
+  assert.deepEqual([body.justificationBn, body.criteria.map(c => c.reasonBn)], ['আবার 1', ['আবার 2', 'আবার 3', 'ঠিক আছে।', 'ঠিক আছে।']]);
+  assert.equal(JSON.parse(asked[2].input.slice(asked[2].input.indexOf('[\n'))).length, 3, 'only what is missing');
+  assert.notEqual(asked[1].model, asked[2].model);
+  for (const then of [[429, 503], [() => 'nur Deutsch', () => 'خوب'], [500, () => null]]) {
+    asked = talks(answer(A1), ...then);
+    const { statusCode, body } = await call({ ...task, lang: 'bn' });
+    assert.deepEqual([statusCode, body.score, body.tip, asked.length], [200, 8.5, 'Add a greeting.', 3]);
+    assert.ok(!/Bn"/.test(JSON.stringify(body)));
+  }
 });
 await it('an unreadable answer is an error, not a made-up score', async () => {
   for (const a of [{ criteria: [] }, null, 'x', { criteria: [{ id: 'point1', points: 'three' }] }]) { says(a); assert.equal((await call(task)).body.code, 'bad_answer'); }
