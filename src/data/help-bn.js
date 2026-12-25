@@ -192,6 +192,7 @@
     'Kriterium: Textaufbau / Textkohärenz': 'লেখার গঠন আর বাক্যের যোগ',
     'Kriterium: Lexik': 'শব্দভাণ্ডার',
     'Kriterium: Formale Richtigkeit': 'ব্যাকরণ আর বানান',
+    'Kriterium: Erfüllung der Aufgabe': 'কাজটা কতটা হয়েছে',
     'Kriterium: Erfüllung der Aufgabe 1': 'কাজ 1 কতটা হয়েছে',
     'Kriterium: Erfüllung der Aufgabe 2': 'কাজ 2 কতটা হয়েছে',
     'Kriterium: Erfüllung der Aufgabe 3': 'কাজ 3 কতটা হয়েছে',

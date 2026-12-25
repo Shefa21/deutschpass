@@ -205,7 +205,7 @@
   }
 
   function planPrompt(p, targetDate, now) {
-    return ['You are a German exam coach. From this timed mock exam, write a study plan in simple English.',
+    return ['You are a German exam coach. From this timed mock exam, write a study plan in ' + GG.Help.tongue() + '.',
       report(p, targetDate, now),
       'Give: a short summary; priorities (weakest modules first, with the reason); speed drills only for parts flagged slow or rushing;' +
       ' a 7-day plan of 20 to 45 minutes per day; grammar and vocabulary targets for this CEFR level; re-test milestones.',

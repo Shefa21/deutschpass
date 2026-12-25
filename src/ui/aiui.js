@@ -21,7 +21,17 @@
     return b;
   }
 
+  /* The remarks are written in English; menus.js shows the Bangla that came with them. */
+  function teach(r) {
+    function one(from, name) { GG.Menus.teach(from[name], from[name + 'Bn']); }
+    one(r, 'justification');
+    one(r, 'tip');
+    r.criteria.forEach(function (c) { one(c, 'reason'); });
+    (r.corrections || []).forEach(function (c) { one(c, 'explanation'); });
+  }
+
   function scoreBox(r, pass) {
+    teach(r);
     var box = el('div', 'ai-card');
     box.lang = 'en';
     var pct = Math.round(100 * r.score / r.maxScore);
@@ -175,14 +185,14 @@
   }
 
   /* For questions with a right answer: the question as a text for any AI chat. */
-  function copyButton(prompt) {
+  function copyButton(write) {
     var box = el('div', 'stack');
     var note = el('div', 'muted sm');
     note.lang = 'en';
     note.setAttribute('role', 'status');
     function byHand() {
       var area = el('textarea', 'input');
-      area.value = prompt;
+      area.value = write();
       area.rows = 8;
       clear(note);
       note.appendChild(el('div', '', 'Copy this text by hand:'));
@@ -191,7 +201,7 @@
     }
     var b = button('Copy question for an AI chat', 'btn ghost sm self-start', function () {
       if (!navigator.clipboard) return byHand();
-      navigator.clipboard.writeText(prompt).then(function () { note.textContent = 'Copied. Paste it into any AI chat to have it explained further.'; }, byHand);
+      navigator.clipboard.writeText(write()).then(function () { note.textContent = 'Copied. Paste it into any AI chat to have it explained further.'; }, byHand);
     });
     b.lang = 'en';
     box.appendChild(b);

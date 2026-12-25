@@ -16,6 +16,9 @@
     return l === 'bn' ? ['bn'] : l === 'both' ? ['en', 'bn'] : ['en'];
   }
 
+  /* The same as words, for a text that is copied into an AI chat. */
+  function tongue() { return { en: 'simple English', bn: 'simple Bangla', 'en bn': 'simple English and then in simple Bangla' }[langs().join(' ')]; }
+
   /* 'off', 'en', 'bn' or 'both'. */
   function choice() { return !on() ? 'off' : langs().length > 1 ? 'both' : langs()[0]; }
   function choose(v) {
@@ -99,7 +102,8 @@
     app.classList.toggle('help-bn', langs().indexOf('bn') !== -1);
     Array.prototype.forEach.call(app.querySelectorAll(SELECTOR), function (node) {
       /* "Sprache" or "Aufgabe" have a help line only as the name of a criterion. */
-      var text = (node.parentNode.className === 'criterion' ? 'Kriterium: ' : '') + ownText(node);
+      var name = node.parentNode.className === 'criterion' || (node.tagName === 'B' && node.closest('.ai-criteria'));
+      var text = (name ? 'Kriterium: ' : '') + ownText(node);
       var help = show ? line(text, /^(SPAN|B)$/.test(node.tagName)) : null;
       if (help !== null && node.closest(WORDS)) help = null;
       if (help === null) { if (node.hasAttribute('data-help')) node.removeAttribute('data-help'); }
@@ -114,6 +118,6 @@
     annotate();
   });
 
-  GG.Help = { wanted: wanted, on: on, langs: langs, choice: choice, choose: choose, line: line,
+  GG.Help = { wanted: wanted, on: on, langs: langs, tongue: tongue, choice: choice, choose: choose, line: line,
     tell: tell, bangla: bangla, addNotes: addNotes, loadNotes: loadNotes };
 })(window.GG);

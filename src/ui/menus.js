@@ -23,6 +23,12 @@
     rules.sort(function (a, b) { return b.size - a.size; });
   }
 
+  /* The Bangla that came with an English text, such as the remarks of the AI. */
+  function teach(en, bn) {
+    var key = String(en || '').replace(/\s+/g, ' ').trim();
+    if (key && bn && !texts.hasOwnProperty(key)) texts[key] = String(bn);
+  }
+
   function rule(en, bn) {
     var kinds = en.match(/\{[nt]?\}/g), fixed = en.split(/\{[nt]?\}/);
     return { kinds: kinds, bn: bn, size: fixed.join('').length, words: /[a-z]/i.test(fixed.join('')), find: new RegExp('^' + fixed.map(function (s, i) {
@@ -154,5 +160,5 @@
     }).observe(document.body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: NAMED });
   });
 
-  GG.Menus = { add: add, bangla: bangla, say: say, refresh: refresh };
+  GG.Menus = { add: add, teach: teach, bangla: bangla, say: say, refresh: refresh };
 })(window.GG);

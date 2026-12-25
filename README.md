@@ -67,7 +67,7 @@ the translated example sentences, the "Why der?" rules, the memory tricks, the G
 The word list can be searched in Bangla. Off means English meanings and no help lines.
 
 The menus, messages, settings, exam tips, the hints under the exam answers and the descriptions of the points are written in English. With বাংলা they appear in Bangla, with Both the Bangla stands under
-the English. Still in English only: what the AI writes.
+the English. The remarks of the AI follow the help language as well. A text that was marked in English stays in English until it is marked again.
 
 ### Vocabulary: A1 to B2
 
@@ -221,6 +221,9 @@ stay in the open tab and are gone after a reload.
 Until then the button answers that AI grading is not switched on yet. All visitors share the free limit of
 that one key. A copy of the app at another address works by itself; for a plain local server on port 8765,
 the app uses the live function.
+
+With বাংলা or Both as the help language, the AI writes every remark in English and in Bangla (`lang: "bn"` in the request), so changing
+the language later needs no second marking. With English or Off it writes English only.
 
 Every exam uses the official points table in `specs.json`, including the word minimums and the cases that
 score 0. Pronunciation is never rated, because only text is sent.

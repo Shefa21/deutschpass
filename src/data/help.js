@@ -147,6 +147,7 @@
     'Kriterium: Textaufbau / Textkohärenz': 'build of the text and links between sentences',
     'Kriterium: Lexik': 'vocabulary',
     'Kriterium: Formale Richtigkeit': 'grammar and spelling',
+    'Kriterium: Erfüllung der Aufgabe': 'how well you do the task',
     'Kriterium: Erfüllung der Aufgabe 1': 'how well you do task 1',
     'Kriterium: Erfüllung der Aufgabe 2': 'how well you do task 2',
     'Kriterium: Erfüllung der Aufgabe 3': 'how well you do task 3',

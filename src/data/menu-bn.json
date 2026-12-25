@@ -659,7 +659,9 @@
     "Lesen: {t}": "Lesen: {1}",
     "Schreiben: {t}": "Schreiben: {1}",
     "Sprechen: {t}": "Sprechen: {1}",
-    "{n} / {n} complete": "{1} / {2} শেষ"
+    "{n} / {n} complete": "{1} / {2} শেষ",
+    "The request could not be read.": "অনুরোধটা পড়া যায়নি।",
+    "AI grading only works inside the DeutschPass app.": "AI যাচাই শুধু DeutschPass অ্যাপের ভেতরে কাজ করে।"
   },
   "dates": {
     "Monday": "সোমবার",

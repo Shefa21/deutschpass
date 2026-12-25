@@ -229,6 +229,7 @@ figure.deck { margin: 0; }
 .ai-criteria { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
 .ai-criteria li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; padding: 9px 0; border-bottom: 1px solid var(--line); }
 .ai-criteria .muted { grid-column: 1 / -1; }
+.ai-criteria .muted[data-bn]::after { display: block; content: attr(data-bn); }
 .ai-points { font-weight: 700; font-variant-numeric: tabular-nums; }
 .ai-block { display: flex; flex-direction: column; gap: 8px; }
 .ai-fix { overflow-wrap: anywhere; }

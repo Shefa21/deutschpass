@@ -88,11 +88,20 @@
   function wordCount(text) { return (text || '').trim().split(/\s+/).filter(function (w) { return /[a-zäöüß]/i.test(w); }).length; }
   function wordsMissing(text, target) { return Math.max(0, Math.max(5, Math.ceil((target || 0) / 2)) - wordCount(text)); }
 
+  /* With Bangla as a help language the remarks come in English and in Bangla, so that a
+     later change of the language needs no second marking. */
+  function inLanguage(body) {
+    var out = {}, k;
+    for (k in body) out[k] = body[k];
+    if (GG.Help.langs().indexOf('bn') !== -1) out.lang = 'bn';
+    return out;
+  }
+
   function evaluate(body) {
     var abort = new AbortController();
     var timer = setTimeout(function () { abort.abort(); }, 65000);
     return fetch(address(location.host), {
-      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body), signal: abort.signal
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(inLanguage(body)), signal: abort.signal
     }).then(function (r) {
       return r.json().catch(function () { return null; }).then(function (data) {
         if (!r.ok || !usable(data)) throw new Error((data && typeof data.error === 'string' && data.error) || OFF);

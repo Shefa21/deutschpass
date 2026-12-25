@@ -320,6 +320,25 @@ it('a fully rated mock can pass', () => {
 });
 
 const AI = window.GG.AI;
+it('the AI is asked for Bangla only when it is a help language, and its Bangla is shown', () => {
+  const { Menus, Help, Store } = window.GG, before = { ...Store.settings }, old = {};
+  const body = { type: 'schreiben', userText: 'Hallo' }, sent = [];
+  const web = { location: { host: 'localhost:8765' }, AbortController, setTimeout: () => 0, fetch: (url, o) => { sent.push(JSON.parse(o.body)); return new Promise(() => {}); } };
+  for (const k of Object.keys(web)) { old[k] = sandbox[k]; sandbox[k] = web[k]; }
+  for (const [help, helpLang, lang, tongue] of [[true, 'en', undefined, 'simple English'], [true, 'bn', 'bn', 'simple Bangla'], [true, 'both', 'bn', 'simple English and then in simple Bangla'], [false, 'bn', undefined, 'simple English']]) {
+    Object.assign(Store.settings, { help, helpLang });
+    AI.evaluate(body);
+    assert.equal(sent.pop().lang, lang, helpLang);
+    assert.equal(Help.tongue(), tongue);
+  }
+  assert.equal(body.lang, undefined, 'the request itself is not changed');
+  Menus.teach('Watch the  verb forms.', 'ক্রিয়ার রূপ খেয়াল করুন।');
+  Menus.teach('No Bangla came.', undefined);
+  assert.deepEqual([Menus.bangla('Watch the verb forms.'), Menus.bangla('No Bangla came.')], ['ক্রিয়ার রূপ খেয়াল করুন।', '']);
+  for (const k of Object.keys(Store.settings)) delete Store.settings[k];
+  Object.assign(Store.settings, before);
+  Object.assign(sandbox, old);
+});
 it('a grading request names the task, never a key, and fits the server limits', () => {
   for (const t of [test, oesd, a2test]) {
     const spec = S.resolveSpec(specs, `${t.body}-${t.level.toLowerCase()}`);
@@ -708,8 +727,13 @@ it('every menu text and exam tip has Bangla', () => {
       }
     }
   }
-  const forAI = /^(src\/lib\/ai\.js|src\/engine\/diagnosis\.js): (Give|1 point|0 points|Other sol|" \/|The candidate|Role|Points|Possible|The partner|The plan|Exam date|days from|You are|From this|Give|a 7-day|Each task|"retry)|^src\/ui\/parts\.js: (I am learning|Explain|why the|Quote|MY|CORRECT)|^js\/sync\.js: no answer/;
+  const forAI = /^(src\/lib\/ai\.js|src\/engine\/diagnosis\.js): (Give|1 point|0 points|Other sol|" \/|The candidate|Role|Points|Possible|The partner|The plan|Exam date|days from|You are|From this|Give|a 7-day|Each task|"retry)|^src\/ui\/parts\.js: (I am learning|Explain|why the|Quote|MY|CORRECT)|^js\/sync\.js: no answer|^src\/ui\/help\.js: simple English and/;
   assert.deepEqual(missing.filter(m => !forAI.test(m)), []);
+
+  // Messages of the marking function reach the learner as well.
+  const fromServer = [...read('api/evaluate.js').matchAll(/new Problem\(\d+, '\w+', (?:field === 'prompt' \? '[^']+' : )?['`]([^'`]+)['`]/g)].map(m => m[1].replace(/\$\{[^}]+\}/g, '{n}'));
+  assert.ok(fromServer.length >= 10);
+  for (const m of fromServer) assert.ok(m === 'Only POST is supported.' || file.menu[m] || (m.match(/[^.!?]+[.!?]/g) || []).every(s => file.menu[s.trim()]), m);
 
   Menus.add(file);
   const same = (en, bn) => assert.equal(Menus.bangla(en), bn);

@@ -261,7 +261,7 @@
       if (r.en) { var en = el('span', 'muted', ' · ' + r.en); en.lang = 'en'; callout.appendChild(en); }
       box.appendChild(callout);
     });
-    if (!ok) box.appendChild(GG.AiUI.copyButton(explainPrompt(part, item, value, text)));
+    if (!ok) box.appendChild(GG.AiUI.copyButton(function () { return explainPrompt(part, item, value, text); }));
     return box;
   }
 
@@ -270,7 +270,7 @@
       return t.lines ? t.lines.map(function (l) { return (l.speaker || SPEAKERS[l.voice]) + ': ' + l.text; }).join('\n') : plain(t.body);
     }).join('\n\n');
     if (part.rows && part.type === 'corrections') passage += '\n\n' + lineText(part);
-    return ['I am learning German and got this exam question wrong. Explain in simple English, in at most 120 words, ' +
+    return ['I am learning German and got this exam question wrong. Explain in ' + GG.Help.tongue() + ', in at most 120 words, ' +
       'why the correct answer is right and why mine is not. Quote the decisive German words.',
       'TEXT\n' + passage,
       'QUESTION: ' + (item.prompt || ''),

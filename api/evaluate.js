@@ -2,9 +2,10 @@
    A Vercel Function (Node, no packages). The key is read from the environment
    variable GEMINI_API_KEY and never leaves the server.
 
-   Request:  { type: "schreiben" | "sprechen", level, exam: "goethe" | "oesd", part?, spec?, prompt, userText }
+   Request:  { type: "schreiben" | "sprechen", level, exam: "goethe" | "oesd", part?, spec?, lang?, prompt, userText }
              part is the task's id in specs.json (s1, p2, ...) and picks its rubric; spec names
              the exam there if its body has two at one level (oesd-b1-at).
+             lang "bn": every remark comes in Bangla too, as justificationBn, tipBn, reasonBn, explanationBn.
    Reply:    { score, maxScore, justification, corrections: [{ original, corrected, explanation }],
                betterAnswer, tip, criteria: [{ id, label, points, reason }], official, notRated, model, tried }
    Error:    { error, code, tried? }   tried = ["model result seconds"], to see why it was slow or failed */
@@ -76,7 +77,7 @@ function check(body) {
   if (!Object.hasOwn(EXAMS, exam)) throw bad('Unknown exam.');
   const own = Object.hasOwn(specs.exams, String(body.spec)) ? specs.exams[body.spec] : null;
   const out = {
-    type, level, exam, part: typeof part === 'string' ? part : '',
+    type, level, exam, part: typeof part === 'string' ? part : '', bangla: body.lang === 'bn',
     spec: own && own.body === exam && own.level === level ? body.spec : `${exam}-${level.toLowerCase()}`
   };
   for (const field of ['prompt', 'userText']) {
@@ -139,22 +140,27 @@ function promptFor(task, { rubric, target, atLeast }) {
       '- justification: the overall result in at most two short sentences of simple English.',
       `- corrections: the real language mistakes, at most 10, most important first. original = the candidate's exact words, corrected = correct German, explanation = a short reason in simple English. An empty list if there are none.`,
       `- betterAnswer: a natural, exam-ready German answer to this task at level ${task.level}, close to the candidate's own ideas and to the length the task asks for.`,
-      '- tip: the one next step that would raise the score most, in simple English.'
-    ].join('\n')
+      '- tip: the one next step that would raise the score most, in simple English.',
+      task.bangla ? '- reasonBn, justificationBn, explanationBn, tipBn: what reason, justification, explanation and tip say, in simple, natural Bangla (Bengali script, polite "আপনি") ' +
+        'for a learner from Bangladesh. Keep German words, quotations and grammar terms such as Dativ or Perfekt in German, and write numbers as 0-9. ' +
+        'Keep each as short as the English. original, corrected and betterAnswer stay German only.' : ''
+    ].filter(Boolean).join('\n')
   ].filter(Boolean).join('\n\n');
 }
 
-function schema() {
+/* bangla: each remark is asked for a second time, right after its English. */
+function schema(bangla) {
   const text = { type: 'string' };
+  const remark = name => ({ [name]: text, ...(bangla ? { [name + 'Bn']: text } : {}) });
   const object = properties => ({ type: 'object', properties, required: Object.keys(properties) });
   const list = items => ({ type: 'array', items });
   return object({
     inGerman: { type: 'boolean' },
-    criteria: list(object({ id: text, points: { type: 'number' }, reason: text })),
-    justification: text,
-    corrections: list(object({ original: text, corrected: text, explanation: text })),
+    criteria: list(object({ id: text, points: { type: 'number' }, ...remark('reason') })),
+    ...remark('justification'),
+    corrections: list(object({ original: text, corrected: text, ...remark('explanation') })),
     betterAnswer: text,
-    tip: text
+    ...remark('tip')
   });
 }
 
@@ -173,6 +179,11 @@ function resultFrom(text, task, { rubric, target, official, notRated }) {
   let raw;
   try { raw = JSON.parse(text.replace(/^\s*```(?:json)?|```\s*$/g, '')); } catch { throw unreadable(); }
   const say = (v, max = 1500) => (typeof v === 'string' ? v.trim().slice(0, max) : '');
+  /* A remark, and its Bangla if it was asked for and really is Bangla. */
+  const remark = (from, name, max) => {
+    const bn = task.bangla ? say(from[name + 'Bn'], max).replace(/[০-৯]/g, d => String(d.charCodeAt(0) - 0x09E6)) : '';
+    return { [name]: say(from[name], max), ...(/[\u0980-\u09FF]/.test(bn) ? { [name + 'Bn']: bn } : {}) };
+  };
   const array = v => (Array.isArray(v) ? v.filter(x => x && typeof x === 'object') : []);
   const rated = {};
   const criteria = rubric.criteria.map(c => {
@@ -181,30 +192,30 @@ function resultFrom(text, task, { rubric, target, official, notRated }) {
     rated[c.id] = raw.inGerman === false ? Math.min(...c.steps)
       : c.canFail && got.points <= -50 ? 'fail'
       : c.steps.reduce((best, s) => (Math.abs(s - got.points) < Math.abs(best - got.points) ? s : best));
-    return { id: c.id, label: c.label, points: rated[c.id], reason: say(got.reason, 400) };
+    return { id: c.id, label: c.label, points: rated[c.id], ...remark(got, 'reason', 400) };
   });
   const given = [rubric, id => rated[id], task.type === 'schreiben' ? task.userText : undefined, target];
   const score = Score.rubricPoints(...given);
   /* Why the total is 0 although a criterion may have points. */
   const zero = score > 0 ? null : raw.inGerman === false ? { why: 'language' } : Score.zeroReason(...given);
   return {
-    score, zero, maxScore: rubric.max, justification: say(raw.justification, 600),
+    score, zero, maxScore: rubric.max, ...remark(raw, 'justification', 600),
     corrections: array(raw.corrections).map(c => ({
-      original: say(c.original, 300), corrected: say(c.corrected, 300), explanation: say(c.explanation, 400)
+      original: say(c.original, 300), corrected: say(c.corrected, 300), ...remark(c, 'explanation', 400)
     })).filter(c => c.original && c.corrected && c.original !== c.corrected).slice(0, 10),
-    betterAnswer: say(raw.betterAnswer, 4000), tip: say(raw.tip, 600),
+    betterAnswer: say(raw.betterAnswer, 4000), ...remark(raw, 'tip', 600),
     criteria, official, notRated
   };
 }
 
-async function askGemini(prompt) {
+async function askGemini(prompt, bangla) {
   let problem;
   const tried = [];
   for (const model of MODELS) {
     const start = Date.now();
     const note = result => tried.push(`${model.id} ${result} ${((Date.now() - start) / 1000).toFixed(1)}s`);
     try {
-      const text = await askModel(model, prompt);
+      const text = await askModel(model, prompt, bangla);
       note('ok');
       return { text, model: model.id, tried };
     } catch (e) {
@@ -217,7 +228,7 @@ async function askGemini(prompt) {
   throw problem;
 }
 
-async function askModel(model, prompt) {
+async function askModel(model, prompt, bangla) {
   const key = process.env.GEMINI_API_KEY;
   if (!key) throw new Problem(503, 'not_configured', 'AI grading is not switched on yet. Please rate yourself with the criteria for now.');
   let res, data;
@@ -228,7 +239,7 @@ async function askModel(model, prompt) {
       body: JSON.stringify({
         model: model.id, input: prompt, store: false,
         generation_config: { thinking_level: 'low' },   /* the default is far slower */
-        response_format: { type: 'text', mime_type: 'application/json', schema: schema() }
+        response_format: { type: 'text', mime_type: 'application/json', schema: schema(bangla) }
       }),
       signal: AbortSignal.timeout(model.ms)
     });
@@ -274,7 +285,7 @@ async function handler(req, res) {
     const task = check(body);
     brake(String(req.headers['x-real-ip'] || req.headers['x-forwarded-for'] || 'unknown').split(',')[0].trim(), Date.now());
     const chosen = rubricFor(task);
-    const { text, model, tried } = await askGemini(promptFor(task, chosen));
+    const { text, model, tried } = await askGemini(promptFor(task, chosen), task.bangla);
     send(200, { ...resultFrom(text, task, chosen), model, tried });
   } catch (e) {
     if (!(e instanceof Problem)) console.error(e);
