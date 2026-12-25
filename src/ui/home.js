@@ -284,24 +284,29 @@
     function rules(test) {
       var spec = test ? specFor(lib, test) : GG.Session.resolveSpec(lib.specs, cfg.body + '-' + cfg.level.toLowerCase());
       if (!spec) return null;
+      /* One module: only its own time, points and rules. */
+      var one = cfg.mode === 'practice' && cfg.module;
+      function mine(m) { return !one || m === one; }
       var box = el('div', 'rules');
       box.appendChild(el('b', '', spec.name));
       var times = el('div', 'times');
-      GG.Session.timetable(spec, cfg.mode === 'mock').forEach(function (b) {
-        times.appendChild(el('span', 'time', b.modules.map(function (m) { return NAMES[m]; }).join(' + ') + ' ' +
+      GG.Session.timetable(spec, !one).filter(function (b) { return mine(b.modules[0]); }).forEach(function (b) {
+        if (one && !cfg.timed) times.appendChild(el('span', 'time', NAMES[one] + ' · Untimed'));
+        else times.appendChild(el('span', 'time', b.modules.map(function (m) { return NAMES[m]; }).join(' + ') + ' ' +
           (b.prep ? b.prep + '′ preparation + ' : '') + b.minutes + '′' + (b.modules.length > 1 ? ' together' : '')));
       });
-      var floors = (spec.order || GG.Session.ORDER).filter(function (m) { return spec.modules[m].min && spec.groups.some(function (g) {
+      var floors = (spec.order || GG.Session.ORDER).filter(function (m) { return mine(m) && spec.modules[m].min && spec.groups.some(function (g) {
         return g.modules.length > 1 && g.modules.indexOf(m) !== -1;
       }); });
       box.appendChild(times);
-      box.appendChild(el('div', 'muted sm', 'Pass: ' + spec.groups.map(function (g) {
+      var groups = spec.groups.filter(function (g) { return g.modules.some(mine); });
+      box.appendChild(el('div', 'muted sm', (one && groups[0].modules.length > 1 ? 'Counts towards: ' : 'Pass: ') + groups.map(function (g) {
         return g.label + ' ' + g.pass + '/' + g.max;
       }).join(' and ') + (floors.length ? ', with at least ' + floors.map(function (m) {
         return NAMES[m] + ' ' + spec.modules[m].min + '/' + spec.modules[m].rawMax;
       }).join(', ') : '') + ' · Dictionary ' +
         (spec.dictionary === null ? 'not confirmed' : spec.dictionary ? 'allowed' + (spec.dictionaryNote ? ' (' + spec.dictionaryNote + ')' : '') : 'not allowed')));
-      var each = spec.modules.schreiben.parts.filter(function (p) { return p.min; });
+      var each = !mine('schreiben') ? [] : spec.modules.schreiben.parts.filter(function (p) { return p.min; });
       if (each.length) box.appendChild(el('div', 'muted sm', 'Schreiben: at least ' + each.map(function (p, i) {
         return p.min + '/' + lib.specs.rubrics[p.score.rubric].max + ' in text ' + (i + 1);
       }).join(' and ') + ', or the whole module counts 0.'));
@@ -327,7 +332,7 @@
       }
       var tests = testsFor(lib, cfg.body, cfg.level);
       var test = tests.filter(function (t) { return t.id === cfg.testId; })[0] || tests[0];
-      var box = cfg.body !== 'combined' && rules(test);
+      var box = (cfg.body !== 'combined' || (test && cfg.mode === 'practice')) && rules(test);
       if (box) p.appendChild(box);
       var reason = '';
       if (cfg.mode === 'mock' && cfg.body === 'combined') {
@@ -352,7 +357,12 @@
         }));
         return p;
       }
-      var start = button(test && !reason ? 'Start ' + test.title : 'Start', 'btn primary wide', function () {
+      var name = test.title;
+      if (cfg.mode === 'practice') {
+        var time = specFor(lib, test).modules[cfg.module];
+        name = NAMES[cfg.module] + ' · ' + (cfg.timed ? (time.prepMinutes || 0) + time.minutes + ' min' : 'Untimed');
+      }
+      var start = button(reason ? 'Start' : 'Start ' + name, 'btn primary wide', function () {
         begin(test, { mode: cfg.mode, module: cfg.module, timed: cfg.timed });
       });
       start.disabled = !!reason;
