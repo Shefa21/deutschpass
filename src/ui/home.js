@@ -11,7 +11,7 @@
     spring: ['Frühlingsgefühle', 'Fresh start. A little every day goes a long way.'],
     summer: ['Schönen Sommer', 'Long days: room for one full mock this week.'],
     autumn: ['Goldener Herbst', 'Settle in. Steady practice builds exam calm.'],
-    winter: ['Schöne Winterzeit', 'Warm drink, quiet room, one module at a time.']
+    winter: ['Schöne Winterzeit', '']
   };
 
   var ICONS = {
@@ -233,7 +233,7 @@
       copy.appendChild(el('div', 'hello', g.hello));
       copy.appendChild(el('div', 'hero-tag', 'Goethe & ÖSD · A1–C2'));
       copy.appendChild(el('h1', '', 'Walk into your German exam knowing what to expect.'));
-      copy.appendChild(el('p', '', 'Goethe and ÖSD practice with real exam timing, pacing feedback and proof for every answer. ' + g.line));
+      copy.appendChild(el('p', '', 'Goethe and ÖSD practice with real exam timing, pacing feedback and proof for every answer.' + (g.line && ' ' + g.line)));
       var cta = el('div', 'cta');
       var fresh = beginner();   /* false, or how many answers there are so far */
       var mock = button('Start Timed Full Mock', 'btn big-btn ' + (fresh === false ? 'primary' : 'glass'), quickMock);
