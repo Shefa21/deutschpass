@@ -79,18 +79,24 @@
     card.appendChild(split);
   }
 
-  /* Two tasks to choose from: the text stays when the learner changes their mind. */
   function writing(card, part, o) {
-    if (!part.variants) return sheet(card, part, o);
+    if (part.variants) versions(card, part, o, sheet); else sheet(card, part, o);
+  }
+
+  /* Tasks to choose from: a text stays when the learner changes their mind. A part that
+     follows another one uses the choice made there and shows it only while it is open. */
+  function versions(card, part, o, show) {
+    var from = part.follows ? o.parts.filter(function (p) { return p.id === part.follows; })[0] : part;
     var inner = el('div', 'stack');
-    var pick = chooser({ id: part.id, choose: { count: 1, options: part.variants } }, o, paint);
+    var pick = chooser({ id: from.id, choose: { count: 1, options: from.variants } }, o, paint);
     pick.firstChild.remove();
     card.appendChild(pick);
     card.appendChild(inner);
     function paint() {
       clear(inner);
       var chosen = GG.Session.variant(part, o.session);
-      if (chosen) sheet(inner, chosen, o);
+      pick.hidden = from !== part && !!chosen;
+      if (chosen) show(inner, chosen, o);
       else inner.appendChild(el('p', 'muted sm', part.prompt || 'Wählen Sie zuerst eine Aufgabe.'));
     }
     paint();
@@ -104,16 +110,16 @@
     left.appendChild(task);
     (part.texts || []).forEach(function (t) { left.appendChild(GG.Parts.source(t)); });
     (part.texts ? left.appendChild(el('div', 'source')) : task).appendChild(points(part.points));
-    var right = el('div', 'stack');
+    var right = el('div', 'stack desk');
     var area = plain(el('textarea', 'input editor'));
     area.value = o.value(part.id) || '';
     area.setAttribute('aria-label', 'Dein Text');
     area.placeholder = 'Schreib hier deinen Text …';
     var count = el('div', 'muted sm');
-    var target = (o.rule.words || {}).target;
+    var target = (o.rule.words || {}).target, least = (o.rule.words || {}).atLeast;
     function recount() {
       var n = GG.Score.words(area.value);
-      count.textContent = n + (n === 1 ? ' Wort' : ' Wörter') + (target ? ' · Ziel: etwa ' + target : '');
+      count.textContent = n + (n === 1 ? ' Wort' : ' Wörter') + (target ? (least ? ' · Ziel: mindestens ' : ' · Ziel: etwa ') + target : '');
     }
     area.addEventListener('input', function () {
       /* Blank text counts as no answer. */
@@ -299,10 +305,18 @@
   }
 
   /* Planning together: the learner's own calendar, and a partner with another one. */
-  function planning(card, part) {
+  function planning(card, part, o) {
     var split = el('div', 'split');
+    (part.pictures || []).forEach(function (p) {
+      var fig = el('figure', 'deck'), img = el('img', 'scene-picture');
+      img.src = p.image;
+      img.alt = p.alt;
+      fig.appendChild(img);
+      fig.appendChild(el('figcaption', 'source-title', p.title));
+      split.appendChild(fig);
+    });
     (part.texts || []).forEach(function (t) { split.appendChild(GG.Parts.source(t)); });
-    if (part.partner) split.appendChild(partnerLines(el('div', 'deck'), 'Dein Partner sagt: höre und antworte', part.partner.lines));
+    if (part.partner && !o.prep) split.appendChild(partnerLines(el('div', 'deck'), part.sample ? 'Fragen nach deinem Vortrag: höre und antworte' : 'Dein Partner sagt: höre und antworte', part.partner.lines));
     if (split.children.length) card.appendChild(split);
   }
 
@@ -391,11 +405,12 @@
   }
 
   function speaking(card, part, o) {
+    if (part.variants) return versions(card, part, o, speaking);
     card.appendChild(el('p', '', part.prompt));
     card.appendChild(points(part.points));
     if (part.choose) choosing(card, part, o);
     if (part.scenes) scenes(card, part, o);
-    planning(card, part);
+    planning(card, part, o);
     cards(card, part, o);
     if (o.prep) return;
     card.appendChild(recorder(part, o));
@@ -524,6 +539,7 @@
   function model(part, o) {
     var d = el('details', 'phrases');
     d.appendChild(el('summary', '', 'Beispiele ansehen'));
+    if (part.sample) d.appendChild(el('p', 'sample-talk', part.sample));
     var all = [].concat(part.cards || []);
     (part.topics || []).forEach(function (t) { all = all.concat(t.cards); });
     all.forEach(function (c) { d.appendChild(el('p', '', (c.icon ? c.icon + ' ' : '') + c.question + ' – ' + c.reply)); });
@@ -544,6 +560,14 @@
     return d;
   }
 
+  /* The chosen task, or the first one where nothing was chosen. */
+  function version(part, o) {
+    if (!part.variants) return part;
+    var first = {};
+    first[part.follows || part.id] = [part.variants[0].for || part.variants[0].id];
+    return GG.Session.variant(part, o.session) || GG.Session.variant(part, { picks: first });
+  }
+
   function assess(o) {
     var m = o.module;
     var card = el('div', 'card');
@@ -551,7 +575,7 @@
     card.appendChild(el('p', 'muted sm', 'Sei streng mit dir. Erst wenn alle Kriterien bewertet sind, zählt das Modul.'));
     var answers = o.session.answers;
     o.test.modules[m].parts.forEach(function (whole, n) {
-      var part = GG.Session.variant(whole, o.session) || whole;
+      var part = version(whole, o);
       var box = el('div', 'question-box');
       box.appendChild(el('div', 'question', 'Teil ' + (n + 1)));
       var rule = o.spec.modules[m].parts.filter(function (r) { return r.id === part.id; })[0] || { score: {} };
@@ -574,7 +598,7 @@
         mine.appendChild(el('div', 'source-body', value || 'Kein Text: 0 Punkte.'));
         var sample = el('div', 'source');
         sample.appendChild(el('div', 'source-title', 'Beispiel'));
-        sample.appendChild(el('div', 'source-body', part.sample || part.variants[0].sample));
+        sample.appendChild(el('div', 'source-body', part.sample));
         split.appendChild(mine);
         split.appendChild(sample);
         box.appendChild(split);
@@ -608,7 +632,7 @@
       zeroNote(all, sheet);
       criteria(all, m, sheet, o);
       /* Only text is sent, so a sheet for pronunciation alone stays with the learner. */
-      if (sheet.criteria.some(function (c) { return c.id !== 'pronunciation'; })) all.appendChild(aiPanel(o, m, o.test.modules[m].parts));
+      if (sheet.criteria.some(function (c) { return c.id !== 'pronunciation'; })) all.appendChild(aiPanel(o, m, o.test.modules[m].parts.map(function (p) { return version(p, o); })));
       else all.appendChild(el('p', 'muted sm', 'Die KI hört deine Aussprache nicht. Hör dir deine Aufnahmen an und bewerte sie selbst.'));
       card.appendChild(all);
     }

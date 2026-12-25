@@ -36,7 +36,7 @@
     left.appendChild(dial);
     left.appendChild(el('div', 'ready-grade', p.score === null ? 'Not enough to go on' : p.grade.label));
     left.appendChild(el('div', 'muted sm', p.score === null
-      ? 'Take a mock, or answer ' + Math.max(1, 20 - p.answers) + ' more drill questions.'
+      ? GG.drillLevel(cfg.level) !== cfg.level ? 'Take a mock or a single module to see an estimate.' : 'Take a mock, or answer ' + Math.max(1, 20 - p.answers) + ' more drill questions.'
       : p.toPass ? p.toPass + ' points short of passing (' + p.pass + ')' : (p.score - p.pass) + ' points above the pass mark'));
     grid.appendChild(left);
 

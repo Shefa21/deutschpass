@@ -100,7 +100,7 @@
      and the predicted score show what you are actually practising. */
   function followLevels() {
     var cfg = GG.ExamStore.config(), levels = GG.activeLevels();
-    if (levels.indexOf(cfg.level) === -1) { cfg.level = levels[0]; GG.ExamStore.saveConfig(cfg); }
+    if (levels.indexOf(GG.drillLevel(cfg.level)) === -1) { cfg.level = levels[0]; GG.ExamStore.saveConfig(cfg); }
   }
 
   /* The creator line under every page; hidden during an exam (see CSS). */
@@ -128,7 +128,7 @@
     brand.appendChild(flag);
     var names = el('span', 'brandtext');
     names.appendChild(el('span', 'brandname', 'DeutschPass'));
-    names.appendChild(el('span', 'tagline', 'Goethe & ÖSD Exam Prep · A1–B2'));
+    names.appendChild(el('span', 'tagline', 'Goethe A1–B2 · ÖSD A1–C2'));
     brand.appendChild(names);
     brand.setAttribute('role', 'button');
     brand.setAttribute('tabindex', '0');
@@ -237,7 +237,7 @@
     if (GG.Sync) GG.Sync.init();
 
     /* Earlier versions could leave the two apart: the home page's choice wins. */
-    var level = GG.ExamStore.config().level;
+    var level = GG.drillLevel(GG.ExamStore.config().level);
     if (GG.activeLevels().indexOf(level) === -1) Store.setSetting('levels', [level]);
 
     GG.Words.load().catch(function () {

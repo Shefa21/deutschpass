@@ -103,6 +103,18 @@
         hoeren: ['Task 1 plays twice. Never answer everything the same way: that scores 0.', 'Task 2 plays once. Fill in the table while you listen, row by row.'],
         schreiben: ['Two texts of about 120 words in 90 minutes. In the letter of complaint use every note on the advert.', 'A general one- or two-language dictionary is allowed.'],
         sprechen: ['You get 15 minutes to prepare three tasks of about 5 minutes each.', 'Describe your picture first, then say what you think it means.', '0 points for vocabulary, clarity or accuracy fails the whole oral exam.']
+      },
+      'oesd-c1': {
+        lesen: ['Four tasks in 90 minutes: a long article, headings, missing passages and an advert with 15 gaps. You need at least 10 of 20 points.', 'In task 4 three right gaps make one point, so fill in every gap.', 'In task 3 two passages are left over. Look for words that point back: "solche", "andere", "stattdessen".'],
+        hoeren: ['Both recordings play twice. You get 2 minutes to read before task 1 and 90 seconds before task 2.', 'Task 2 is a note sheet: one word or a short phrase. The meaning counts, not the spelling.'],
+        schreiben: ['Two texts in 90 minutes. Each needs at least 7 of 15 points; below that the whole module counts 0.', 'In the reply use every note, but in your own words. Apologise where the firm is wrong and stay firm where it is right.', 'Text 2 needs 250 words. Every 20 words less cost a point, and under 170 words it counts 0.', 'Keep facts and your own opinion clearly apart. Only a German-German dictionary is allowed.'],
+        sprechen: ['20 minutes to prepare, 20 minutes alone with two examiners: a phone call, a discussion about two pictures and a short talk.', '0 points in any one of the six criteria fails the oral exam, so never skip a task.', 'In the talk say something about each point: the facts, your opinion, your home country, your own habits.']
+      },
+      'oesd-c2': {
+        lesen: ['Every module is marked on its own: at least 24 of 40 points in each.', 'Task 3: ten lines have one wrong word. Every correction beyond ten costs a point, so do not guess everywhere.', 'Task 4: write the missing ends of the lines. Here the spelling counts.'],
+        hoeren: ['Tasks 1 and 2 play only once, task 3 twice.', 'In task 1 correct five facts in a programme. Read it well first and look for times, places and prices.', 'In task 3 the meaning counts, not the spelling.'],
+        schreiben: ['Text 1 needs at least 10 of 18 points and text 2 at least 13 of 22; otherwise the whole module counts 0.', 'Text 2 starts with a heading and a short summary. It needs 250 words, and under 170 words it counts 0.', 'The notes are in everyday language. Turn them into polished sentences and leave nothing out.'],
+        sprechen: ['20 minutes to prepare, 15 to 20 minutes alone with two examiners: a phone call, a talk of 5 to 10 minutes and questions about it.', 'Prepare for the questions too: which objections could come, and what do you answer?', '0 points in any criterion fails the module.']
       }
     },
     /* The exam-day tab. Sources: the Goethe and ÖSD rules for running the exams
@@ -114,7 +126,7 @@
         'Your invitation or confirmation from the exam centre, printed if you can.',
         'Two or three dark ballpoint pens. No pencils and no erasable pens for your answers. Some centres hand out pens.',
         'A clear bottle of water, and glasses or medicine if you need them.',
-        'A dictionary only for ÖSD B2, where one- and two-language dictionaries are allowed and checked. In the other exams here they stay at home.',
+        'A dictionary only for ÖSD from B2 on, and it will be checked: one or two languages for B2, German-German only for C1 and C2. In the other exams here it stays at home.',
         'Phones and watches of every kind must be off and are handed in. Notes and course books stay in your bag.'
       ]],
       arrive: ['Before you go in', 'Arrive early, start calm', [
@@ -148,7 +160,9 @@
         'oesd-a2': 'A short break after Hören is possible.',
         'oesd-b1': 'At least 15 minutes of break after each written module. You can also take the modules on their own.',
         'oesd-b1-at': 'A break of about 15 minutes after Hören is recommended.',
-        'oesd-b2': 'At least 15 minutes of break after Hören.'
+        'oesd-b2': 'At least 15 minutes of break after Hören.',
+        'oesd-c1': 'At least 15 minutes of break after Hören.',
+        'oesd-c2': 'At least 15 minutes of break after each written module. You can also take the modules on their own.'
       }
     }
   };

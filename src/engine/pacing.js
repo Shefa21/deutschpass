@@ -25,7 +25,8 @@
       parts.forEach(function (p) { out[p.id] = { seconds: p.minutes * 60, official: true }; });
       return out;
     }
-    var pts = parts.map(function (p) { return partPoints(p, rubrics); });
+    /* share: a rough split where the exam gives only the total. */
+    var pts = parts.map(function (p) { return p.share || partPoints(p, rubrics); });
     if (pts.some(function (n) { return !n; })) pts = parts.map(function () { return 1; });
     var sum = pts.reduce(function (a, b) { return a + b; }, 0);
     parts.forEach(function (p, i) { out[p.id] = { seconds: total * pts[i] / sum, official: false }; });

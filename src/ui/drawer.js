@@ -3,7 +3,7 @@
 (function (GG) {
   'use strict';
   var el = GG.el, clear = GG.clear;
-  var LEVELS = ['A1', 'A2', 'B1', 'B2'];
+  var LEVELS = ['A1', 'A2', 'B1', 'B2'], HIGH = ['C1', 'C2'];   /* C1 and C2: exam tips and exam day only */
 
   /* s: the saved sitting or null; onExam: an exam screen is showing. */
   function allowed(s, onExam, now) {
@@ -24,7 +24,7 @@
   function context() {
     var s = GG.ExamStore.session();
     if (onExam() && s && s.phase !== 'finished') {
-      var found = /-(a1|a2|b1|b2)-/i.exec(s.testId);
+      var found = /-(a1|a2|b1|b2|c1|c2)-/i.exec(s.testId);
       return { module: s.modules[s.index], level: found && found[1].toUpperCase(), exam: s.testId.replace(/-\d+$/, '') };
     }
     var cfg = GG.ExamStore.config(), hash = location.hash.slice(1);
@@ -105,14 +105,15 @@
     top.appendChild(choices('guide-tabs', 'Section', [['tips', 'Exam tips'], ['grammar', 'Grammar'], ['phrases', 'Phrases'], ['day', 'Exam day']], tab,
       function (t) { tab = t; at = 0; }));
     if (tab === 'phrases') top.appendChild(el('p', 'guide-sub', 'Redemittel for A1 and up, by situation. Tap a phrase to hear it.'));
-    else top.appendChild(choices('guide-levels', 'Level', LEVELS.map(function (l) { return [l, l]; }), level,
+    else top.appendChild(choices('guide-levels', 'Level', (tab === 'grammar' ? LEVELS : LEVELS.concat(HIGH)).map(function (l) { return [l, l]; }), tab === 'grammar' ? GG.drillLevel(level) : level,
       function (l) { level = l; at = 0; }));
     panel.appendChild(top);
 
     panel.appendChild(el('div', 'guide-list'));
 
     if (tab === 'tips') {
-      var extra = level.toLowerCase() === where.exam.split('-')[1] ? GG.guide.exam[where.exam] || {} : {};
+      var extra = HIGH.indexOf(level) !== -1 ? GG.guide.exam['oesd-' + level.toLowerCase()]
+        : level.toLowerCase() === where.exam.split('-')[1] ? GG.guide.exam[where.exam] || {} : {};
       Object.keys(GG.guide.strategy).forEach(function (m) {
         var entry = GG.guide.strategy[m], tips = entry[1].concat(extra[m] || []);
         var body = section(MODULES[m][0], entry[0], MODULES[m][1] + ' · ' + tips.length + ' tips', m === where.module);
@@ -133,7 +134,7 @@
     } else if (tab === 'day') {
       day(where.exam.split('-')[0]);
     } else {
-      GG.guide.grammar[level].forEach(function (g, i) {
+      GG.guide.grammar[GG.drillLevel(level)].forEach(function (g, i) {
         var body = section(g.icon, g.title, g.topics.length + (g.topics.length === 1 ? ' rule' : ' rules'), i === at);
         g.topics.forEach(function (topic) {
           body.appendChild(el('h3', 'guide-topic', topic[0]));
@@ -160,7 +161,7 @@
     function add(key, open_) { section(icons[key], d[key][0], d[key][1], open_).appendChild(points(d[key][2])); }
     add('bring', true);
     add('arrive');
-    var body = section('🧭', 'Order of the modules', 'Goethe and ÖSD ' + level), asked = level;
+    var body = section('🧭', 'Order of the modules', (HIGH.indexOf(level) === -1 ? 'Goethe and ' : '') + 'ÖSD ' + level), asked = level;
     add('breaks');
     add('time');
     var list = panel.querySelector('.guide-list');

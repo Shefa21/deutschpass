@@ -50,7 +50,9 @@
      itself a gap is a numbered line. */
   var GAP = /\{([\w-]+?)(\d+)\}/g;
   function plain(body) { return (body || '').replace(GAP, '($2) _____'); }
-  function hasGaps(part) { return (part.texts || []).some(function (t) { return /\{[\w-]+\}/.test(t.body || ''); }); }
+  /* Notes to complete while listening stand on a sheet of their own, next to the talk. */
+  function gapTexts(part) { return part.sheet ? [part.sheet] : part.texts || []; }
+  function hasGaps(part) { return gapTexts(part).some(function (t) { return /\{[\w-]+\}/.test(t.body || ''); }); }
 
   /* The text an item's evidence comes from. */
   function sourceOf(part, item) {
@@ -102,9 +104,10 @@
   /* For the review: the texts of a part whose questions all belong to the whole text, with
      the right answers in the gaps. null for every other part. */
   function solved(part) {
+    if (part.type === 'corrections') return corrected(part);
     if (!hasGaps(part) && part.type !== 'offers') return null;
     var box = el('div', 'stack');
-    part.texts.forEach(function (t) {
+    part.texts.concat(part.sheet || []).forEach(function (t) {
       if (t.lines) return box.appendChild(source(t));
       var one = el('div', 'source'), body = el('div', 'source-body');
       if (t.title) one.appendChild(el('div', 'source-title', t.title));
@@ -118,6 +121,38 @@
       one.appendChild(body);
       box.appendChild(one);
     });
+    return box;
+  }
+
+  /* The lines of a text or a plan with mistakes in them. */
+  function lineName(row, i) { return row.label ? (row.head ? row.head + ', ' : '') + row.label : 'Zeile ' + (i + 1); }
+  function lineText(part) {
+    return part.rows.map(function (r, i) { return (r.label ? lineName(r, i) + ': ' : '') + r.text; }).join('\n');
+  }
+
+  /* For the review: every line, the wrong word crossed out and the right one behind it. */
+  function corrected(part) {
+    var box = el('div', 'stack'), one = el('div', 'source fix-solved' + (part.rows[0].label ? ' labelled' : ''));
+    (part.texts || []).forEach(function (t) { box.appendChild(source(t)); });
+    if (part.title) one.appendChild(el('div', 'source-title', part.title));
+    part.rows.forEach(function (r, i) {
+      var item = part.items.filter(function (x) { return x.row === i + 1; })[0];
+      var wrong = item ? item.wrong : r.wrong, right = item ? [].concat(item.answer)[0] : r.example;
+      if (r.head && (!i || part.rows[i - 1].head !== r.head)) one.appendChild(el('div', 'fix-head', r.head));
+      var line = el('div', 'fix-line');
+      line.appendChild(el('span', 'fix-no', r.label || String(i + 1)));
+      var text = el('span'), at = wrong ? r.text.indexOf(wrong) : -1;
+      text.appendChild(document.createTextNode(at === -1 ? r.text : r.text.slice(0, at)));
+      if (at !== -1) {
+        text.appendChild(el('s', '', wrong));
+        text.appendChild(document.createTextNode(' '));
+        text.appendChild(el('mark', '', right));
+        text.appendChild(document.createTextNode(r.text.slice(at + wrong.length)));
+      }
+      line.appendChild(text);
+      one.appendChild(line);
+    });
+    box.appendChild(one);
     return box;
   }
 
@@ -234,6 +269,7 @@
     var passage = (text ? [text] : part.texts || []).map(function (t) {
       return t.lines ? t.lines.map(function (l) { return (l.speaker || SPEAKERS[l.voice]) + ': ' + l.text; }).join('\n') : plain(t.body);
     }).join('\n\n');
+    if (part.rows && part.type === 'corrections') passage += '\n\n' + lineText(part);
     return ['I am learning German and got this exam question wrong. Explain in simple English, in at most 120 words, ' +
       'why the correct answer is right and why mine is not. Quote the decisive German words.',
       'TEXT\n' + passage,
@@ -282,7 +318,7 @@
 
   /* A text with gaps: answered right in the text, by typing or from a list. */
   function cloze(card, part, opts) {
-    var short = part.type === 'gap_text' && part.items.every(function (i) { return i.answer.every(function (a) { return a.length <= 4; }); });
+    var short = part.type === 'gap_text' && part.items.every(function (i) { return i.answer.every(function (a) { return a.length <= 5; }); });
     /* Whole sentences to choose from: a list box would cut them off. */
     var long = (part.options || []).some(function (o) { return o.text.length > 30; });
     if (part.options) {
@@ -329,7 +365,8 @@
       gap.appendChild(s);
       paint();
     }
-    part.texts.forEach(function (t) {
+    if (part.sheet && opts.play) part.texts.forEach(function (t) { card.appendChild(opts.play(t)); });
+    gapTexts(part).forEach(function (t) {
       var box = el('div', 'source'), body = el('div', 'source-body cloze' + (short ? ' cut' : ''));
       if (t.title) box.appendChild(el('div', 'source-title', t.title));
       t.body.split(/(\{[\w-]+\})/).forEach(function (piece) {
@@ -337,7 +374,7 @@
         if (!item) return body.appendChild(document.createTextNode(piece));
         var gap = el('span', 'gap-box');
         if (long) sentence(gap, item);
-        else gap.appendChild(part.type === 'gap_text' ? field(item, opts, short ? 'gap-short' : 'gap-word') : picker(item));
+        else gap.appendChild(part.type === 'gap_text' || part.type === 'notes' ? field(item, opts, short ? 'gap-short' : 'gap-word') : picker(item));
         /* Behind the box, so that it never looks like a part of the word. */
         gap.appendChild(el('sup', 'gap-no', String(part.items.indexOf(item) + 1)));
         body.appendChild(gap);
@@ -429,6 +466,65 @@
     card.appendChild(row);
   }
 
+  /* A text or a plan with some wrong lines: the right word is written next to the line,
+     as on paper. All written lines are kept under the part's id as "number:word", because
+     too many cost points. A line without a mistake takes the place of an item still open,
+     so the number of answers never tells which lines are right. */
+  function corrections(card, part, opts) {
+    if (opts.play) (part.texts || []).forEach(function (t) { card.appendChild(opts.play(t)); });
+    var all = {}, box = el('div', 'source fixes'), tally = el('div', 'muted sm');
+    (opts.value(part.id) || []).forEach(function (x) { var at = x.indexOf(':'); all[x.slice(0, at)] = x.slice(at + 1); });
+    function count() {
+      var n = Object.keys(all).length, most = part.items.length;
+      tally.textContent = n + ' von ' + most + ' Fehlern verbessert' + (n > most ? '. Das sind zu viele: Es gibt nur ' + most + ' Fehler.' : '');
+      tally.classList.toggle('over', n > most);
+    }
+    function store() {
+      var lines = Object.keys(all).sort(function (a, b) { return a - b; });
+      opts.onTicks(part.id, lines.length ? lines.map(function (n) { return n + ':' + all[n]; }) : '');
+      var wrong = lines.filter(function (n) { return !part.items.some(function (it) { return it.row === +n; }); });
+      part.items.forEach(function (it) {
+        var n = all[it.row] ? null : wrong.shift();
+        opts.onTicks(it.id, all[it.row] || (n ? lineName(part.rows[n - 1], n - 1) + ': ' + all[n] : ''));
+      });
+      count();
+    }
+    if (part.title) box.appendChild(el('div', 'source-title', part.title));
+    part.rows.forEach(function (r, i) {
+      if (r.head && (!i || part.rows[i - 1].head !== r.head)) box.appendChild(el('div', 'fix-head', r.head));
+      var line = el('label', 'fix-row' + (r.label ? ' labelled' : ''));
+      line.appendChild(el('span', 'fix-no', r.label || String(i + 1)));
+      line.appendChild(el('span', 'fix-text', r.text));
+      var input = el('input', 'input fix-input'), n = String(i + 1), sent;
+      input.setAttribute('aria-label', lineName(r, i) + ', richtig');
+      input.setAttribute('autocomplete', 'off');
+      input.setAttribute('autocapitalize', 'off');
+      input.spellcheck = false;
+      input.lang = 'de';
+      if (r.example) {
+        input.value = r.example;
+        input.disabled = true;
+        input.classList.add('fix-example');
+        input.setAttribute('aria-label', lineName(r, i) + ', Beispiel');
+      } else {
+        input.value = sent = all[n] || '';
+        input.addEventListener('blur', function () {
+          var v = input.value.trim();
+          if (v === sent) return;
+          sent = v;
+          if (v) all[n] = v; else delete all[n];
+          store();
+        });
+        opts.typed.push(input);
+      }
+      line.appendChild(input);
+      box.appendChild(line);
+    });
+    count();
+    card.appendChild(box);
+    card.appendChild(tally);
+  }
+
   function draw(card, part, opts) {
     var listening = !!opts.play;
     var items = part.items;
@@ -443,6 +539,7 @@
 
     if (hasGaps(part)) return cloze(card, part, opts);
     if (part.type === 'offers') return offers(card, part, opts);
+    if (part.type === 'corrections') return corrections(card, part, opts);
     var ads = sheet(part);
     if (ads) card.appendChild(ads);
     if (part.type === 'multi_select' && opts.onTicks) {
@@ -462,6 +559,6 @@
 
   GG.Parts = {
     offset: offset, render: render, question: question, solved: solved, feedback: feedback, source: source, sheet: sheet,
-    sourceOf: sourceOf, label: label, multiple: multiple, plain: plain, textById: textById
+    sourceOf: sourceOf, lineText: lineText, label: label, multiple: multiple, plain: plain, textById: textById
   };
 })(window.GG);

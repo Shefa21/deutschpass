@@ -22,7 +22,7 @@ const oesd = JSON.parse(read('src/data/exams/oesd-a1-01.json'));
 const oesdSpec = specs.exams['oesd-a1'];
 const a2test = JSON.parse(read('src/data/exams/goethe-a2-01.json'));
 const a2spec = specs.exams['goethe-a2'];
-const newTests = Object.fromEntries(['goethe-b1-01', 'oesd-b1-at-01', 'oesd-a2-01', 'goethe-b2-01', 'oesd-b2-01'].map(id => [id, JSON.parse(read(`src/data/exams/${id}.json`))]));
+const newTests = Object.fromEntries(['goethe-b1-01', 'oesd-b1-at-01', 'oesd-a2-01', 'goethe-b2-01', 'oesd-b2-01', 'oesd-c1-01', 'oesd-c2-01'].map(id => [id, JSON.parse(read(`src/data/exams/${id}.json`))]));
 const ctx = { spec: S.resolveSpec(specs, 'goethe-a1'), rubrics: specs.rubrics, test };
 const MIN = 60000;
 let count = 0;
@@ -1100,14 +1100,15 @@ it('a backup carries the exam date over', () => {
 
 // ---- the B1, B2 and ÖSD A2 mocks ----
 /* Every answer right, texts long enough, and the first of two writing tasks chosen. */
-const paper = (t, words = 130) => {
+const paper = (t, words = t.level[0] === 'C' ? 250 : 130) => {
   const answers = {}, picks = {}, self = {}, spec = S.specFor(specs, t);
   for (const [m, mod] of Object.entries(t.modules)) for (const p of mod.parts) {
     const rule = spec.modules[m].parts.find(r => r.id === p.id);
     if (p.type === 'writing') answers[p.id] = { value: wordsOf(words) };
-    if (p.variants) picks[p.id] = [p.variants[0].id];
+    if (p.variants && !p.follows) picks[p.id] = [p.variants[0].id];
     if (rule.score.kind === 'rubric') Object.assign(self, rate(p.id, rule.score.rubric, best));
     if (p.type === 'multi_select') answers[p.id] = { value: p.items.map(i => i.answer) };
+    if (p.type === 'corrections') answers[p.id] = { value: p.items.map(i => `${i.row}:${i.answer[0]}`) };
     for (const i of p.items ?? []) answers[i.id] = { value: Array.isArray(i.answer) && !(i.options || /grid_multi/.test(p.type)) ? i.answer[0] : i.answer };
   }
   const sheet = spec.modules.sprechen.moduleRubric;
@@ -1117,7 +1118,7 @@ const paper = (t, words = 130) => {
 };
 
 it('perfect new mocks reach every point, pass, and give a diagnosis', () => {
-  const totals = { 'goethe-b1-01': [100, 100, 100, 100], 'oesd-b1-at-01': [225, 75], 'oesd-a2-01': [70, 20], 'goethe-b2-01': [100, 100, 100, 100], 'oesd-b2-01': [70, 30] };
+  const totals = { 'goethe-b1-01': [100, 100, 100, 100], 'oesd-b1-at-01': [225, 75], 'oesd-a2-01': [70, 20], 'goethe-b2-01': [100, 100, 100, 100], 'oesd-b2-01': [70, 30], 'oesd-c1-01': [70, 30], 'oesd-c2-01': [40, 40, 40, 40] };
   for (const [id, t] of Object.entries(newTests)) {
     const x = paper(t), scores = x.scores();
     assert.equal(S.blockers(x.spec, t).length, 0, id);
@@ -1216,6 +1217,92 @@ it('ÖSD B1 Österreich and B2 writing: 0 in one criterion or off topic gives 0'
   assert.equal(G.verdicts(oral.spec, oral.scores())[1].status, 'fail');
 });
 
+it('ÖSD C1 and C2 writing: each text has its own minimum, and one below it takes the whole module', () => {
+  for (const [id, s1] of [['oesd-c1-01', 7], ['oesd-c2-01', 10]]) {
+    const x = paper(newTests[id]), writing = () => x.score('schreiben');
+    assert.deepEqual([writing().raw, writing().below.length], [writing().rawMax ?? writing().max, 0], id);
+    // Text 1 one point below its minimum, text 2 perfect.
+    const rubric = specs.rubrics[id.slice(0, 7) + '-writing-1'], full = rubric.max;
+    let down = full - (s1 - 1);
+    for (const c of rubric.criteria.slice(1)) { const off = Math.min(down, c.steps[0] - 1); x.self['s1:' + c.id] = c.steps[0] - off; down -= off; }
+    if (down) x.self['s1:task'] = -down;
+    assert.equal(writing().parts[0].points, s1 - 1, id);
+    assert.deepEqual([writing().raw, writing().floorMet, plain(writing().below)], [0, false, [{ part: 1, points: s1 - 1, min: s1 }]], id);
+    // One point more, and both texts count.
+    const lowered = rubric.criteria.slice(1).find(c => x.self['s1:' + c.id] < c.steps[0]);
+    x.self['s1:' + lowered.id]++;
+    assert.equal(writing().raw, s1 + specs.rubrics[id.slice(0, 7) + '-writing-2'].max, id);
+  }
+  for (const [n, off] of [[250, 0], [249, 1], [230, 1], [229, 2], [210, 2], [209, 3], [190, 3], [189, 4], [170, 4]]) {
+    assert.equal(paper(newTests['oesd-c1-01'], n).score('schreiben').parts[1].points, 15 - off, n + ' words');
+  }
+  assert.equal(paper(newTests['oesd-c2-01'], 169).score('schreiben').raw, 0, 'under 170 words: text 2 has 0, so the module has 0');
+});
+
+it('ÖSD C2 Lesen 3: a wrong line costs nothing until there are more than ten corrections', () => {
+  const x = paper(newTests['oesd-c2-01']), part = newTests['oesd-c2-01'].modules.lesen.parts[2], l3 = () => x.score('lesen').parts[2].points;
+  assert.equal(l3(), 10);
+  x.answers.l3.value = [...x.answers.l3.value, '2:keine'];
+  assert.equal(l3(), 9);
+  x.answers.l3.value = [...x.answers.l3.value, '3:Den', '5:die'];
+  assert.equal(l3(), 7);
+  // Ten corrections, two of them in lines without a mistake.
+  for (const i of part.items.slice(8)) x.answers[i.id].value = 'Zeile 2: keine';
+  x.answers.l3.value = x.answers.l3.value.slice(0, 10);
+  assert.equal(l3(), 8);
+});
+
+it('ÖSD C1 and C2 notes: small spelling mistakes are fine, other words are not', () => {
+  const psych = newTests['oesd-c1-01'].modules.hoeren.parts[1].items[6], years = newTests['oesd-c1-01'].modules.hoeren.parts[1].items[1];
+  for (const v of ['Psychologin', 'psychologin', 'Psichologin', 'Psycholgin']) assert.ok(G.correct(psych, v), v);
+  for (const v of ['Biologin', 'Archiv', '']) assert.ok(!G.correct(psych, v), v);
+  assert.ok(G.correct(years, '75') && G.correct(years, '75 Jahre') && !G.correct(years, '103'));
+  const cut = newTests['oesd-c2-01'].modules.lesen.parts[3].items[6];
+  assert.ok(G.correct(cut, 'chen') && !G.correct(cut, 'chn'), 'spelling counts in Lesen');
+});
+
+it('ÖSD C1: three gaps make a point, and an average C2 pass needs every module', () => {
+  const x = paper(newTests['oesd-c1-01']), items = newTests['oesd-c1-01'].modules.lesen.parts[3].items, l4 = () => x.score('lesen').parts[3].points;
+  delete x.answers[items[0].id];
+  assert.equal(l4(), 4);
+  for (const i of items.slice(0, 13)) delete x.answers[i.id];
+  assert.equal(l4(), 0);
+  const c2 = paper(newTests['oesd-c2-01']);
+  c2.self['sprechen:vocabulary'] = 0;
+  assert.deepEqual([...G.verdicts(c2.spec, c2.scores())].map(v => v.status), ['pass', 'pass', 'pass', 'fail']);
+});
+
+it('C1 and C2 are offered for ÖSD only, and the drills stay at B2', () => {
+  assert.deepEqual(['A1', 'B2', 'C1', 'C2'].map(window.GG.drillLevel), ['A1', 'B2', 'B2', 'B2']);
+  assert.deepEqual(plain([SP.levels('goethe'), SP.levels('oesd')]), [['A1', 'A2', 'B1', 'B2'], ['A1', 'A2', 'B1', 'B2', 'C1', 'C2']]);
+  const goal = body => SP.clean({ date: '2027-05-01', from: '2027-01-01', level: 'C1', body });
+  assert.equal(goal('goethe'), null);
+  assert.equal(goal('oesd').level, 'C1');
+  assert.ok(Object.values(newTests).every(t => t.level[0] !== 'C' || t.body === 'oesd'));
+});
+
+it('a talk and the questions after it belong to the same topic', () => {
+  const [, talk, questions] = newTests['oesd-c2-01'].modules.sprechen.parts;
+  assert.equal(S.variant(questions, {}), null);
+  for (const v of talk.variants) {
+    const s = { picks: { p2: [v.id] } };
+    assert.equal(S.variant(talk, s).sample, v.sample);
+    assert.equal(S.variant(questions, s).partner.lines.length, 4);
+    assert.equal(S.variant(questions, s).title, questions.variants.find(q => q.for === v.id).title);
+  }
+});
+
+it('every C1 and C2 task fits what the grading function accepts', () => {
+  const limits = /prompt: (\d+), userText: (\d+)/.exec(read('api/evaluate.js'));
+  for (const id of ['oesd-c1-01', 'oesd-c2-01']) for (const m of ['schreiben', 'sprechen']) {
+    const parts = newTests[id].modules[m].parts;
+    const n = p => Math.max(...(p.variants ? p.variants.map(v => window.GG.AI.taskText({ ...p, ...v }).length) : [window.GG.AI.taskText(p).length]));
+    if (m === 'schreiben') for (const p of parts) assert.ok(n(p) < +limits[1], id + p.id);
+    else assert.ok(parts.reduce((sum, p) => sum + n(p), 0) + 60 < +limits[1], id + ' speaking');
+    for (const p of parts) for (const v of p.variants ?? [p]) if (v.sample) assert.ok(v.sample.length < +limits[2] / 3, id + p.id);
+  }
+});
+
 it('the chosen writing task is filled in, and nothing is shown before the choice', () => {
   const part = newTests['oesd-b2-01'].modules.schreiben.parts[1], [a, b] = part.variants;
   assert.equal(S.variant(part, {}), null);
@@ -1234,6 +1321,7 @@ it('the new mocks: answers are spread, pictures exist, and partners have lines',
       assert.ok(Math.max(...Object.values(tally)) <= Math.ceil(p.items.length * 0.7), `${id} ${p.id} ${JSON.stringify(tally)}`);
     }
   }
+  for (const img of ['team', 'kueche']) assert.match(read(`src/data/exams/img/oesd-c1-01-${img}.svg`), /^<svg/);
   for (const img of ['tisch', 'baum', 'lernen']) assert.match(read(`src/data/exams/img/oesd-b2-01-${img}.svg`), /^<svg/);
 });
 
@@ -1317,7 +1405,7 @@ it('the overview counts words, mocks, topics and phrases from the data itself', 
     const count = Object.fromEntries(f.levels.map(l => [l.level, l.count]));
     assert.deepEqual([count.A1, count.A2, count.B1, count.B2], lists.map(l => l.length));
     assert.equal(f.total, count.A1 + count.A2 + count.B1 + count.B2, 'the levels add up to the total');
-    assert.deepEqual(plain(f.mocks.map(m => [m.name, m.minutes, m.modules])).sort(), [['Goethe A1', 80, 4], ['Goethe A2', 105, 4], ['Goethe B1', 195, 4], ['Goethe B2', 210, 4], ['ÖSD A1', 75, 4], ['ÖSD A2', 95, 4], ['ÖSD B1 Österreich', 185, 4], ['ÖSD B1', 195, 4], ['ÖSD B2', 245, 4]]);
+    assert.deepEqual(plain(f.mocks.map(m => [m.name, m.minutes, m.modules])).sort(), [['Goethe A1', 80, 4], ['Goethe A2', 105, 4], ['Goethe B1', 195, 4], ['Goethe B2', 210, 4], ['ÖSD A1', 75, 4], ['ÖSD A2', 95, 4], ['ÖSD B1 Österreich', 185, 4], ['ÖSD B1', 195, 4], ['ÖSD B2', 245, 4], ['ÖSD C1', 260, 4], ['ÖSD C2', 260, 4]]);
     assert.equal(f.grammar, ['A1', 'A2', 'B1', 'B2'].reduce((n, l) => n + guide.grammar[l].length, 0));
     assert.equal(f.situations, guide.phrases.length);
     assert.ok(f.tricks > 1000 && f.regional > 0);

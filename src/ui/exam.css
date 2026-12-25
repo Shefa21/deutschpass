@@ -130,10 +130,38 @@ mark { background: var(--mark); color: inherit; border-radius: 3px; padding: 1px
   .offer-name { display: block; }
 }
 
+/* ---------- a text or a plan with mistakes in it ------------------------ */
+.fixes { display: flex; flex-direction: column; }
+.fix-head { margin: 14px 0 4px; font-weight: 700; }
+.source-title + .fix-head { margin-top: 0; }
+.fix-row { display: grid; grid-template-columns: 26px minmax(0, 1fr) 170px; gap: 12px; align-items: center; padding: 5px 0; border-top: 1px solid var(--line); }
+.fix-row.labelled { grid-template-columns: 104px minmax(0, 1fr) 210px; }
+.source-title + .fix-row, .fix-head + .fix-row { border-top: 0; }
+.fix-no { color: var(--muted); font-size: 13.5px; font-variant-numeric: tabular-nums; }
+.fix-text { line-height: 1.5; }
+.exam .fix-row .fix-input { width: 100%; min-width: 0; padding: 6px 10px; min-height: 36px; font-size: 16px; border-color: color-mix(in srgb, var(--muted) 60%, transparent); }
+.exam .fix-row .fix-example { color: var(--ok); font-style: italic; opacity: 1; border-style: dashed; }
+.over { color: var(--no); font-weight: 650; }
+.fix-line { display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 12px; padding: 3px 0; line-height: 1.6; }
+.fix-solved.labelled .fix-line { grid-template-columns: 104px minmax(0, 1fr); }
+.fix-line s { color: var(--muted); }
+.sample-talk { white-space: pre-line; }
+figure.deck { margin: 0; }
+@media (max-width: 700px) {
+  .fix-row { grid-template-columns: 22px minmax(0, 1fr); gap: 4px 8px; padding: 9px 0; }
+  .fix-row.labelled { grid-template-columns: 96px minmax(0, 1fr); }
+  .fix-row .fix-input { grid-column: 2; }
+}
+
 /* ---------- Schreiben and Sprechen -------------------------------------- */
 .split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; align-items: start; }
 .points { margin: 0; padding-left: 20px; line-height: 1.8; }
 .exam textarea.editor { width: 100%; min-height: 260px; resize: vertical; font-family: inherit; font-size: 17px; line-height: 1.7; }
+/* Long letters: the text box stays in view while you scroll through the task. */
+@media (min-width: 761px) and (min-height: 700px) {
+  .split > .desk { position: sticky; top: 104px; }
+  .desk textarea.editor { min-height: 340px; }
+}
 .form-sheet { border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
 .form-title { background: var(--card2); padding: 12px 16px; font-weight: 700; }
 .form-row { display: grid; grid-template-columns: 130px minmax(0, 1fr); align-items: center; gap: 10px; padding: 9px 16px; border-top: 1px solid var(--line); }

@@ -32,7 +32,7 @@
 
   function levelOf(entry) {
     if (entry.level) return entry.level;
-    var m = /-(a1|a2|b1|b2)-/i.exec(entry.testId || '');
+    var m = /-(a1|a2|b1|b2|c1|c2)-/i.exec(entry.testId || '');
     return m ? m[1].toUpperCase() : null;
   }
   function bodyOf(entry) { return entry.body || String(entry.testId || '').split('-')[0]; }
@@ -60,7 +60,9 @@
   /* input: { level, body, spec, history (newest first), log: {signal: [0|1]} } */
   function predict(input) {
     var log = input.log || {};
-    var overall = input.body !== 'combined' && input.spec ? input.spec.overall : null;
+    var spec = input.body !== 'combined' && input.spec, overall = spec ? spec.overall : null;
+    /* Modules that all have the same official grades (ÖSD C2) lend them to the estimate. */
+    if (spec && !overall && spec.groups.length > 1 && spec.groups.every(function (g) { return g.grades; })) overall = spec.groups[0];
     var pass = overall ? Math.round(100 * overall.pass / overall.max) : PASS;
     var history = (input.history || []).filter(function (e) {
       return levelOf(e) === input.level && (input.body === 'combined' || !input.body || bodyOf(e) === input.body);

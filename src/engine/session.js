@@ -27,16 +27,17 @@
   function specKey(test) { return test.spec || test.body + '-' + test.level.toLowerCase(); }
   function specFor(specs, test) { return resolveSpec(specs, specKey(test)); }
 
-  /* Two writing tasks to choose from: the part with the chosen one filled in, or null
-     while nothing is chosen. Other parts come back unchanged. */
+  /* Several topics to choose from: the part with the chosen one filled in, or null
+     while nothing is chosen. Other parts come back unchanged. A part that `follows`
+     another one takes the choice made there ("for" names it). */
   function variant(part, s) {
     if (!part.variants) return part;
-    var id = ((s.picks || {})[part.id] || [])[0];
-    var v = part.variants.filter(function (x) { return x.id === id; })[0];
+    var id = ((s.picks || {})[part.follows || part.id] || [])[0];
+    var v = part.variants.filter(function (x) { return (x.for || x.id) === id; })[0];
     if (!v) return null;
     var out = {}, k;
     for (k in part) if (k !== 'variants') out[k] = part[k];
-    for (k in v) if (k !== 'id') out[k] = v[k];
+    for (k in v) if (k !== 'id' && k !== 'for') out[k] = v[k];
     return out;
   }
 

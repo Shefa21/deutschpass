@@ -227,6 +227,7 @@ body.view-home .stage, body.view-exam .stage { min-height: 0; }
 .panel .chip { padding: 7px 14px; font-size: 13px; }
 
 .levels { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.levels.six { grid-template-columns: repeat(3, 1fr); }
 .level { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding: 12px; cursor: pointer;
   background: var(--card2); border: 1px solid var(--line); border-radius: 14px; color: var(--text); font-family: inherit;
   transition: transform 0.15s, border-color 0.15s; }
@@ -269,6 +270,10 @@ button:focus-visible, .brand:focus-visible, input:focus-visible { outline: 2px s
   /* The level choice moves from "Your exam" to the top of the page. */
   .quick-levels { display: block; margin-bottom: 12px; }
   .quick-levels .levels { grid-template-columns: repeat(4, 1fr); gap: 6px; }
+  .quick-levels .levels.six { grid-template-columns: repeat(6, 1fr); gap: 5px; }
+  .quick-levels .six .level { padding-inline: 0; }
+  .quick-levels .six .ready { text-transform: capitalize; }
+  .quick-levels .six .ready-more { display: none; }
   .quick-levels .level { align-items: center; gap: 3px; padding: 8px 4px; background: var(--card); }
   .quick-levels .level-name { font-size: 17px; line-height: 1.2; }
   .quick-levels .ready { padding: 0; border: 0; font-size: 11px; }

@@ -1,0 +1,1396 @@
+{
+  "id": "oesd-c1-01",
+  "title": "ÖSD C1 Model Test 1",
+  "body": "oesd",
+  "level": "C1",
+  "modules": {
+    "lesen": {
+      "parts": [
+        {
+          "id": "l1",
+          "type": "multiple_choice",
+          "instructions": "Lesen, Aufgabe 1: Lesen Sie zuerst den Text und lösen Sie dann die 5 Aufgaben. Für jede Aufgabe gibt es nur eine richtige Lösung (A, B oder C).",
+          "texts": [
+            {
+              "id": "l1-t1",
+              "title": "Nur Bares ist Wahres?",
+              "body": "Wer in Wien ein Beisl, in München eine Bäckerei oder in Luzern einen Marktstand betritt, stößt nicht selten auf ein kleines handgeschriebenes Schild: „Nur Barzahlung“. Besucher aus Skandinavien reagieren darauf mit ungläubigem Staunen. Dort bezahlt man selbst die Zeitung am Kiosk und die Spende in der Kirche mit dem Telefon. Im deutschsprachigen Raum dagegen hält sich die Liebe zu Münzen und Scheinen mit einer Beharrlichkeit, die sich allein mit technischer Rückständigkeit nicht erklären lässt.\n\nDie Soziologin Miriam Leitgeb hat für eine Untersuchung rund 1.200 Personen zwei Wochen lang Buch darüber führen lassen, wann sie wie bezahlten und weshalb. Ihr überraschendster Befund: Nicht das Alter gab den Ausschlag, sondern die Höhe des Einkommens. Menschen mit knappem Budget griffen deutlich häufiger zu Scheinen, und zwar quer durch alle Generationen. „Wer am Monatsanfang drei Umschläge füllt, einen für Lebensmittel, einen für die Kinder, einen für alles andere, der sieht auf einen Blick, was noch möglich ist“, sagt Leitgeb. Eine App könne das zwar auch, doch müsse man sie eben öffnen, und genau davor scheuten sich viele, wenn das Geld knapp werde.\n\nDass Bargeld das Ausgeben erschwert, ist in der Psychologie seit Langem bekannt. Wer einen Fünfziger aus der Hand gibt, empfindet einen kleinen Verlust; wer eine Karte an ein Gerät hält, spürt so gut wie nichts. Händler wissen das zu schätzen, Schuldnerberatungen weniger. Allerdings warnt Leitgeb davor, aus diesem Effekt eine moralische Überlegenheit abzuleiten. Unter ihren Befragten fanden sich auch solche, die ihr Geld gerade deshalb rascher ausgaben, weil es „ohnehin schon in der Tasche“ war und auf keinem Konto mehr aufschien.\n\nDas politische Argument für das Bargeld lautet meist Freiheit. Jede Kartenzahlung hinterlässt eine Spur, und aus vielen Spuren entsteht ein Bild: was jemand isst, welche Medikamente er braucht, wo er sich am Samstagabend aufhält. Kritiker halten dem entgegen, dass die meisten Menschen solche Daten beim Einkaufen im Internet oder über Kundenkarten ohnehin bedenkenlos preisgeben. Das stimmt, trifft den Kern der Sache aber nicht. Entscheidend ist weniger, ob jemand anonym zahlt, als vielmehr, ob er es könnte, wenn er wollte.\n\nWeniger beachtet wird, was die Aufrechterhaltung dieser Wahlmöglichkeit kostet. Geld muss gedruckt, gezählt, bewacht und durchs Land gefahren werden. Je seltener es benutzt wird, desto teurer kommt jede einzelne Zahlung, und desto eher schließen Banken ihre Automaten, gerade in entlegenen Tälern. So entsteht ein Kreislauf: Weil der nächste Automat zwanzig Kilometer entfernt ist, steigen auch jene um, die gar nicht umsteigen wollten. Am Ende heißt es dann, die Nachfrage sei eben zurückgegangen.\n\nWie schnell sich die Stimmung drehen kann, zeigte sich im vergangenen Winter in einer Kärntner Gemeinde, in der nach einem Schneesturm für anderthalb Tage der Strom ausfiel. Im Supermarkt funktionierte keine Kasse, doch der Bäcker nebenan verkaufte weiter, schrieb die Beträge in ein Schulheft und gab das Wechselgeld aus einer Keksdose heraus. Seither, so erzählt man, haben im Ort auch überzeugte Kartenzahler wieder einen Schein hinter der Handyhülle stecken.\n\nLeitgeb hält wenig davon, eine Zahlungsart gegen die andere auszuspielen. Eine Gesellschaft, die nur noch eine einzige Möglichkeit kenne, sei verletzlich, ganz gleich, welche es sei. Sie selbst, gesteht sie lachend, habe am Tag unseres Gesprächs keinen Cent dabeigehabt und sich den Kaffee bezahlen lassen. In bar, versteht sich."
+            }
+          ],
+          "items": [
+            {
+              "id": "l1-1",
+              "textId": "l1-t1",
+              "prompt": "Dass im deutschsprachigen Raum noch so oft bar bezahlt wird, …",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "liegt in erster Linie an veralteten Geräten."
+                },
+                {
+                  "id": "B",
+                  "text": "hat nicht nur technische Gründe."
+                },
+                {
+                  "id": "C",
+                  "text": "gilt in Skandinavien als vorbildlich."
+                }
+              ],
+              "answer": "B",
+              "evidence": "die sich allein mit technischer Rückständigkeit nicht erklären lässt",
+              "trap": "\"Allein … nicht\" = not only. Technology plays a part, but it is not the whole reason. The Scandinavians are amazed, not impressed.",
+              "regional": [
+                {
+                  "term": "Beisl",
+                  "standard": "Kneipe, einfaches Lokal",
+                  "region": "AT",
+                  "en": "a small, simple pub or restaurant"
+                }
+              ]
+            },
+            {
+              "id": "l1-2",
+              "textId": "l1-t1",
+              "prompt": "Wie jemand bezahlt, hängt laut Miriam Leitgeb vor allem davon ab, …",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "zu welcher Generation er gehört."
+                },
+                {
+                  "id": "B",
+                  "text": "ob er mit Apps umgehen kann."
+                },
+                {
+                  "id": "C",
+                  "text": "wie viel Geld er zur Verfügung hat."
+                }
+              ],
+              "answer": "C",
+              "evidence": "Nicht das Alter gab den Ausschlag, sondern die Höhe des Einkommens.",
+              "trap": "\"Den Ausschlag geben\" = to be decisive. \"Nicht …, sondern …\": age is named only to be ruled out."
+            },
+            {
+              "id": "l1-3",
+              "textId": "l1-t1",
+              "prompt": "Dass man mit Bargeld sparsamer umgeht, …",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "traf nicht auf alle Befragten zu."
+                },
+                {
+                  "id": "B",
+                  "text": "ist eine neue Erkenntnis der Psychologie."
+                },
+                {
+                  "id": "C",
+                  "text": "beweist für Leitgeb, dass Barzahler vernünftiger sind."
+                }
+              ],
+              "answer": "A",
+              "evidence": "Unter ihren Befragten fanden sich auch solche, die ihr Geld gerade deshalb rascher ausgaben",
+              "trap": "C is exactly what she warns against: \"warnt davor, … eine moralische Überlegenheit abzuleiten\". B: \"seit Langem bekannt\" is the opposite of new.",
+              "regional": [
+                {
+                  "term": "aufschien",
+                  "standard": "erschien, zu sehen war (aufscheinen)",
+                  "region": "AT",
+                  "en": "to appear, for example on a bill or an account"
+                }
+              ]
+            },
+            {
+              "id": "l1-4",
+              "textId": "l1-t1",
+              "prompt": "Beim Schutz persönlicher Daten kommt es nach Ansicht des Autors darauf an, dass man …",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "im Internet weniger über sich verrät."
+                },
+                {
+                  "id": "B",
+                  "text": "anonym bezahlen kann, wenn man möchte."
+                },
+                {
+                  "id": "C",
+                  "text": "auf Kundenkarten verzichtet."
+                }
+              ],
+              "answer": "B",
+              "evidence": "ob er es könnte, wenn er wollte",
+              "trap": "A and C sound sensible, but the text only says that people do give away such data. Its own point comes after \"Entscheidend ist weniger …, als vielmehr …\"."
+            },
+            {
+              "id": "l1-5",
+              "textId": "l1-t1",
+              "prompt": "Dass auf dem Land weniger bar bezahlt wird, …",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "liegt zum Teil daran, dass dort Automaten verschwinden."
+                },
+                {
+                  "id": "B",
+                  "text": "entspricht dem Wunsch der Bevölkerung."
+                },
+                {
+                  "id": "C",
+                  "text": "hat zu einem längeren Stromausfall geführt."
+                }
+              ],
+              "answer": "A",
+              "evidence": "steigen auch jene um, die gar nicht umsteigen wollten",
+              "trap": "B is what \"heißt es dann\": people claim that the demand has gone down. The writer describes a circle in which the closures come first."
+            }
+          ]
+        },
+        {
+          "id": "l2",
+          "type": "matching",
+          "instructions": "Lesen, Aufgabe 2: Lesen Sie zuerst die 10 Überschriften und dann die 5 Texte. Welche Überschrift (A bis K) passt am besten zu welchem Text? Pro Text passt nur eine Überschrift.",
+          "options": [
+            {
+              "id": "A",
+              "text": "Pilz-Apps lassen kaum noch Fragen offen"
+            },
+            {
+              "id": "B",
+              "text": "Im Theater darf es auch einmal unruhig sein"
+            },
+            {
+              "id": "C",
+              "text": "Bahn baut Stellen in der Verwaltung ab"
+            },
+            {
+              "id": "D",
+              "text": "Eine Gemeinde verdient an der Dunkelheit"
+            },
+            {
+              "id": "E",
+              "text": "Alte Sorten: bekömmlich, aber unpraktisch"
+            },
+            {
+              "id": "F",
+              "text": "Vom Schreibtisch in den Führerstand"
+            },
+            {
+              "id": "G",
+              "text": "Theater klagen über rücksichtsloses Publikum"
+            },
+            {
+              "id": "H",
+              "text": "Ein Trend aus dem Netz mit Folgen für die Gesundheit"
+            },
+            {
+              "id": "I",
+              "text": "Ohne Straßenlicht steigt die Zahl der Einbrüche"
+            },
+            {
+              "id": "K",
+              "text": "Handel entdeckt das Obst von früher wieder"
+            }
+          ],
+          "texts": [
+            {
+              "id": "l2-t1",
+              "title": "Text 1",
+              "body": "Seit im Netz Videos kursieren, in denen junge Menschen mit vollen Körben aus dem Wald treten, erleben die Pilzvereine einen ungeahnten Zulauf. Die Kehrseite bekommen die Spitäler zu spüren: In der vergangenen Saison mussten dort fast doppelt so viele Patienten behandelt werden wie im Jahr davor. Die Vereine raten dringend davon ab, sich bei der Bestimmung auf das Handy zu verlassen, und bieten ihre Beratungsstunden nun täglich an."
+            },
+            {
+              "id": "l2-t2",
+              "title": "Text 2",
+              "body": "An zwei Abenden im Monat gelten im Linzer Kellertheater andere Regeln. Das Licht im Saal wird nur gedämpft, wer aufstehen muss, steht auf, und niemand dreht sich empört um, wenn jemand mitten in der Szene etwas ruft. Gedacht war das Angebot für Menschen, denen das lange Stillsitzen schwerfällt. Inzwischen kaufen auch Familien und Theaterneulinge gezielt Karten dafür. Selbst das Ensemble schwärmt: Man spiele an diesen Abenden freier."
+            },
+            {
+              "id": "l2-t3",
+              "title": "Text 3",
+              "body": "Eigentlich war Jasmin Roth Grafikerin. Heute lenkt sie Regionalzüge durch das Rheintal, und ein Einzelfall ist sie damit nicht: Weil in den kommenden Jahren jeder dritte Lokführer in Pension geht, werben die Bahnen gezielt um Menschen, die bereits einen anderen Beruf ausgeübt haben. Die Ausbildung dauert knapp ein Jahr und wird vom ersten Tag an bezahlt. Abschreckend wirkt auf viele nur der Dienstplan, denn der beginnt mitunter um drei Uhr früh."
+            },
+            {
+              "id": "l2-t4",
+              "title": "Text 4",
+              "body": "Als der Gemeinderat vor fünf Jahren beschloss, die Straßenlampen ab 23 Uhr abzuschalten, ging es schlicht um die Stromrechnung. Die Befürchtung, dass nun häufiger eingebrochen würde, hat sich nicht bewahrheitet. Dafür kam etwas, womit niemand gerechnet hatte: Gäste mit Fernrohren. Mittlerweile sind die beiden Gasthöfe sogar im November ausgebucht, die Volksschule vermietet ihren Turnsaal für Vorträge, und der Bürgermeister spricht von der einträglichsten Sparmaßnahme seiner Amtszeit."
+            },
+            {
+              "id": "l2-t5",
+              "title": "Text 5",
+              "body": "Wer nach einem Apfel aus dem Supermarkt ein Kribbeln im Mund spürt, verträgt Großmutters Äpfel häufig problemlos. Der Grund dürften bestimmte Pflanzenstoffe sein, die den modernen Züchtungen fehlen, weil sie das Fruchtfleisch rasch braun werden lassen und leicht bitter schmecken. Für die großen Ketten kommt eine Rückkehr trotzdem kaum infrage: Die Früchte fallen unterschiedlich groß aus, bekommen schnell Druckstellen und lassen sich nur wenige Wochen lagern."
+            }
+          ],
+          "items": [
+            {
+              "id": "l2-1",
+              "textId": "l2-t1",
+              "prompt": "Welche Überschrift passt zu Text 1?",
+              "answer": "H",
+              "evidence": [
+                "Seit im Netz Videos kursieren",
+                "fast doppelt so viele Patienten"
+              ],
+              "trap": "A turns the text around: the clubs advise against trusting a phone. H needs both halves, the trend and the illness.",
+              "regional": [
+                {
+                  "term": "Spitäler",
+                  "standard": "Krankenhäuser",
+                  "region": "AT",
+                  "en": "hospitals; also used in Switzerland"
+                }
+              ]
+            },
+            {
+              "id": "l2-2",
+              "textId": "l2-t2",
+              "prompt": "Welche Überschrift passt zu Text 2?",
+              "answer": "B",
+              "evidence": [
+                "niemand dreht sich empört um, wenn jemand mitten in der Szene etwas ruft"
+              ],
+              "trap": "G is about noise in the theatre too, but here nobody complains: \"Selbst das Ensemble schwärmt.\""
+            },
+            {
+              "id": "l2-3",
+              "textId": "l2-t3",
+              "prompt": "Welche Überschrift passt zu Text 3?",
+              "answer": "F",
+              "evidence": [
+                "Eigentlich war Jasmin Roth Grafikerin. Heute lenkt sie Regionalzüge"
+              ],
+              "trap": "C also mentions the railway, but the text is about people being hired, not about jobs being cut.",
+              "regional": [
+                {
+                  "term": "Pension",
+                  "standard": "Rente",
+                  "region": "AT",
+                  "en": "retirement; in Germany \"Pension\" is only for civil servants"
+                }
+              ]
+            },
+            {
+              "id": "l2-4",
+              "textId": "l2-t4",
+              "prompt": "Welche Überschrift passt zu Text 4?",
+              "answer": "D",
+              "evidence": [
+                "sind die beiden Gasthöfe sogar im November ausgebucht",
+                "der einträglichsten Sparmaßnahme"
+              ],
+              "trap": "I picks up the fear of burglaries, but that \"hat sich nicht bewahrheitet\". \"Einträglich\" = profitable.",
+              "regional": [
+                {
+                  "term": "Turnsaal",
+                  "standard": "Turnhalle",
+                  "region": "AT",
+                  "en": "school gym"
+                }
+              ]
+            },
+            {
+              "id": "l2-5",
+              "textId": "l2-t5",
+              "prompt": "Welche Überschrift passt zu Text 5?",
+              "answer": "E",
+              "evidence": [
+                "verträgt Großmutters Äpfel häufig problemlos",
+                "lassen sich nur wenige Wochen lagern"
+              ],
+              "trap": "K says the opposite of the text: for the big chains a return is \"kaum infrage\"."
+            }
+          ]
+        },
+        {
+          "id": "l3",
+          "type": "matching",
+          "instructions": "Lesen, Aufgabe 3: Im folgenden Text fehlen fünf Stellen. Welche Textstelle (A bis G) passt in welche Lücke? Zwei Textstellen bleiben übrig.",
+          "options": [
+            {
+              "id": "A",
+              "text": "Mit Ausleihzahlen allein lässt sich ihr Nutzen freilich kaum noch belegen."
+            },
+            {
+              "id": "B",
+              "text": "Der Eintritt ist allerdings für viele zu teuer geworden."
+            },
+            {
+              "id": "C",
+              "text": "Ein Buch aus dem Regal hat keiner von ihnen in der Hand."
+            },
+            {
+              "id": "D",
+              "text": "Doch die Grabreden kamen verfrüht."
+            },
+            {
+              "id": "E",
+              "text": "Nicht alle kommen damit zurecht, und manche haben sich bereits eine andere Stelle gesucht."
+            },
+            {
+              "id": "F",
+              "text": "Deshalb mussten die meisten Häuser in den letzten Jahren schließen."
+            },
+            {
+              "id": "G",
+              "text": "Solche Orte sind in den Innenstädten selten geworden."
+            }
+          ],
+          "texts": [
+            {
+              "id": "l3-t1",
+              "title": "Das zweite Wohnzimmer",
+              "body": "Als die ersten Bücher auf Bildschirmen erschienen, schien das Schicksal der Bibliotheken besiegelt. Wozu noch ein Gebäude heizen, wenn der gesamte Bestand in eine Hosentasche passt? {l3-1} Vielerorts zählt man heute mehr Besucher als vor der Jahrtausendwende, obwohl die Zahl der ausgeliehenen Bücher zurückgeht.\n\nDieser scheinbare Widerspruch löst sich auf, wenn man an einem verregneten Dienstag die Hauptbücherei einer mittelgroßen Stadt betritt. Im Erdgeschoss bereiten sich drei Schülerinnen auf eine Prüfung vor, daneben hat ein Pensionist seinen Laptop aufgeklappt, am Fenster übt eine Gruppe deutsche Verben. {l3-2} Was sie hierher zieht, ist der Raum selbst: warm, hell, ruhig und vor allem kostenlos.\n\nStadtforscher sprechen von „dritten Orten“. Gemeint sind Plätze jenseits von Wohnung und Arbeitsplatz, an denen man sich aufhalten darf, ohne etwas konsumieren zu müssen. {l3-3} Umso mehr Gewicht kommt den wenigen zu, die geblieben sind.\n\nFür das Personal bedeutet der Wandel eine Umstellung. Wer diesen Beruf ergriffen hat, weil er gern liest, findet sich plötzlich als Gastgeber, Computerhelfer und gelegentlich auch als Sozialarbeiter wieder. {l3-4} Andere empfinden die neue Rolle als Bereicherung und möchten nicht mehr zurück.\n\nBleibt die Frage nach dem Geld. Da Bibliotheken keinen Gewinn abwerfen, stehen sie bei jeder Budgetdebatte aufs Neue auf dem Prüfstand. {l3-5} Eine Stadt im Burgenland ist deshalb dazu übergegangen, neben den Entlehnungen auch die Stunden zu zählen, die Menschen im Haus verbringen. Das Ergebnis hat selbst die Sparsamsten im Gemeinderat verstummen lassen."
+            }
+          ],
+          "items": [
+            {
+              "id": "l3-1",
+              "textId": "l3-t1",
+              "prompt": "Lücke 1: nach „in eine Hosentasche passt?“",
+              "answer": "D",
+              "trap": "The next sentence reports more visitors, so a turn is needed: \"Doch\". F would mean that the sceptics were right."
+            },
+            {
+              "id": "l3-2",
+              "textId": "l3-t1",
+              "prompt": "Lücke 2: nach „übt eine Gruppe deutsche Verben“",
+              "answer": "C",
+              "trap": "\"Keiner von ihnen\" points back to the people just described. \"Was sie hierher zieht\" then explains why they come all the same."
+            },
+            {
+              "id": "l3-3",
+              "textId": "l3-t1",
+              "prompt": "Lücke 3: nach „ohne etwas konsumieren zu müssen“",
+              "answer": "G",
+              "trap": "\"Solche Orte\" takes up the definition, and \"den wenigen …, die geblieben sind\" needs \"selten geworden\" before it."
+            },
+            {
+              "id": "l3-4",
+              "textId": "l3-t1",
+              "prompt": "Lücke 4: nach „als Sozialarbeiter wieder“",
+              "answer": "E",
+              "trap": "\"Andere empfinden …\" needs a first group in front of it: \"Nicht alle …, und manche …\"."
+            },
+            {
+              "id": "l3-5",
+              "textId": "l3-t1",
+              "prompt": "Lücke 5: nach „auf dem Prüfstand“",
+              "answer": "A",
+              "trap": "The town now counts hours as well, \"deshalb\": lending figures on their own no longer prove anything. B cannot be right, because entry is free.",
+              "regional": [
+                {
+                  "term": "Entlehnung",
+                  "standard": "Ausleihe",
+                  "region": "AT",
+                  "en": "borrowing a book from a library"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "l4",
+          "type": "gap_text",
+          "instructions": "Lesen, Aufgabe 4: Ergänzen Sie den Werbetext. In jede Lücke passt genau ein Wort.",
+          "texts": [
+            {
+              "id": "l4-t1",
+              "title": "Selbst gemacht: ein Wochenende in der Werkstatt",
+              "body": "Liebe Interessentinnen und Interessenten,\n\nhaben Sie sich schon einmal darüber geärgert, {l4-1} ein Stuhl nach zwei Jahren wackelt? Und haben Sie ihn weggeworfen, {l4-2} ihn zu reparieren? Damit sind Sie nicht allein, denn viele von uns haben nie gelernt, {l4-3} Holz und Werkzeug umzugehen.\n\nGenau hier setzen unsere Wochenendkurse {l4-4}. Unter der Anleitung erfahrener Tischlerinnen und Tischler fertigen Sie in nur zwei Tagen ein Möbelstück, {l4-5} Sie am Sonntagabend mit nach Hause nehmen. Vorkenntnisse sind {l4-6} erforderlich: Unsere Kurse richten sich sowohl an Anfänger {l4-7} auch an Fortgeschrittene.\n\nDamit wir auf {l4-8} Einzelnen eingehen können, nehmen wir höchstens acht Personen auf. {l4-9} früher Sie sich anmelden, desto größer ist die Auswahl an Terminen.\n\nDas Material ist im Preis inbegriffen, ebenso {l4-10} das Mittagessen. Sollten Sie verhindert {l4-11}, genügt eine Nachricht bis eine Woche vor Kursbeginn, und Sie bekommen Ihr {l4-12} zurück.\n\nSie suchen ein Geschenk für jemanden, {l4-13} schon alles hat? Unsere Gutscheine sind drei Jahre {l4-14} gültig.\n\nÜberzeugen Sie sich {l4-15} und besuchen Sie uns am Tag der offenen Tür!\n\nIhre Werkstatt am Inn"
+            }
+          ],
+          "items": [
+            {
+              "id": "l4-1",
+              "textId": "l4-t1",
+              "prompt": "Lücke 1: „darüber geärgert, ___ ein Stuhl nach zwei Jahren wackelt“",
+              "answer": [
+                "dass",
+                "wenn"
+              ],
+              "trap": "\"Darüber\" announces a clause: what you are annoyed about."
+            },
+            {
+              "id": "l4-2",
+              "textId": "l4-t1",
+              "prompt": "Lücke 2: „weggeworfen, ___ ihn zu reparieren“",
+              "answer": [
+                "statt",
+                "anstatt"
+              ],
+              "trap": "\"(An)statt … zu …\": the thing you did not do."
+            },
+            {
+              "id": "l4-3",
+              "textId": "l4-t1",
+              "prompt": "Lücke 3: „gelernt, ___ Holz und Werkzeug umzugehen“",
+              "answer": [
+                "mit"
+              ],
+              "trap": "\"Umgehen mit\" + dative."
+            },
+            {
+              "id": "l4-4",
+              "textId": "l4-t1",
+              "prompt": "Lücke 4: „hier setzen unsere Wochenendkurse ___“",
+              "answer": [
+                "an"
+              ],
+              "trap": "A separable verb: \"ansetzen\" = to start at this point."
+            },
+            {
+              "id": "l4-5",
+              "textId": "l4-t1",
+              "prompt": "Lücke 5: „ein Möbelstück, ___ Sie … mit nach Hause nehmen“",
+              "answer": [
+                "das",
+                "welches"
+              ],
+              "trap": "Relative pronoun, neuter accusative: \"das Möbelstück\"."
+            },
+            {
+              "id": "l4-6",
+              "textId": "l4-t1",
+              "prompt": "Lücke 6: „Vorkenntnisse sind ___ erforderlich“",
+              "answer": [
+                "nicht"
+              ],
+              "trap": "The colon explains it: beginners are welcome too, so no experience is needed. \"Keine\" would have to stand before the noun."
+            },
+            {
+              "id": "l4-7",
+              "textId": "l4-t1",
+              "prompt": "Lücke 7: „sowohl an Anfänger ___ auch an Fortgeschrittene“",
+              "answer": [
+                "als"
+              ],
+              "trap": "A fixed pair: \"sowohl … als auch\"."
+            },
+            {
+              "id": "l4-8",
+              "textId": "l4-t1",
+              "prompt": "Lücke 8: „auf ___ Einzelnen eingehen“",
+              "answer": [
+                "jeden"
+              ],
+              "trap": "\"Eingehen auf\" + accusative; the ending of \"Einzelnen\" shows masculine: \"jeden\"."
+            },
+            {
+              "id": "l4-9",
+              "textId": "l4-t1",
+              "prompt": "Lücke 9: „___ früher Sie sich anmelden, desto größer …“",
+              "answer": [
+                "Je",
+                "je"
+              ],
+              "trap": "\"Je …, desto …\" with two comparatives."
+            },
+            {
+              "id": "l4-10",
+              "textId": "l4-t1",
+              "prompt": "Lücke 10: „ebenso ___ das Mittagessen“",
+              "answer": [
+                "wie"
+              ],
+              "trap": "\"Ebenso wie\" = just like."
+            },
+            {
+              "id": "l4-11",
+              "textId": "l4-t1",
+              "prompt": "Lücke 11: „Sollten Sie verhindert ___“",
+              "answer": [
+                "sein"
+              ],
+              "trap": "\"Sollten Sie … sein\" = in case you are. The infinitive comes last."
+            },
+            {
+              "id": "l4-12",
+              "textId": "l4-t1",
+              "prompt": "Lücke 12: „Sie bekommen Ihr ___ zurück“",
+              "answer": [
+                "Geld"
+              ],
+              "trap": "A noun, neuter, that you can get back after cancelling. \"Betrag\" would need \"Ihren\"."
+            },
+            {
+              "id": "l4-13",
+              "textId": "l4-t1",
+              "prompt": "Lücke 13: „für jemanden, ___ schon alles hat“",
+              "answer": [
+                "der"
+              ],
+              "trap": "\"Jemand\" is masculine, and in its own clause it is the subject: \"der\", not \"den\"."
+            },
+            {
+              "id": "l4-14",
+              "textId": "l4-t1",
+              "prompt": "Lücke 14: „drei Jahre ___ gültig“",
+              "answer": [
+                "lang"
+              ],
+              "trap": "A length of time in the accusative with \"lang\"."
+            },
+            {
+              "id": "l4-15",
+              "textId": "l4-t1",
+              "prompt": "Lücke 15: „Überzeugen Sie sich ___“",
+              "answer": [
+                "selbst",
+                "selber"
+              ],
+              "trap": "\"Sich selbst überzeugen\" = see for yourself."
+            }
+          ]
+        }
+      ]
+    },
+    "hoeren": {
+      "parts": [
+        {
+          "id": "h1",
+          "type": "multiple_choice",
+          "instructions": "Hören, Aufgabe 1: Sie hören eine Radiosendung in vier Abschnitten. Lesen Sie zuerst die 10 Aufgaben und wählen Sie beim Hören die richtige Lösung (A, B oder C). Sie hören die Sendung zweimal.",
+          "texts": [
+            {
+              "id": "h1-t1",
+              "title": "Abschnitt 1: Der ungeliebte Sinn",
+              "lines": [
+                {
+                  "speaker": "Moderator",
+                  "voice": "m",
+                  "text": "Guten Abend und willkommen bei „Kopfsache“. Stellen Sie sich vor, Sie müssten auf einen Ihrer Sinne verzichten. Welcher wäre es? In Umfragen antwortet die Mehrheit ohne langes Zögern: der Geruchssinn. Unter jungen Leuten würde ihn angeblich sogar jeder Zweite hergeben, wenn er dafür sein Handy behalten dürfte. Bei mir im Studio ist die Geruchsforscherin Helene Zauner. Frau Zauner, kränkt Sie das?"
+                },
+                {
+                  "speaker": "Helene Zauner",
+                  "voice": "f",
+                  "text": "Ach, gekränkt bin ich längst nicht mehr. Wir wissen einfach nicht, was uns entgeht, bis es weg ist. Das hat auch mit unserer Geschichte zu tun: Die Philosophen der Aufklärung hielten das Riechen für tierisch, für etwas, das der vernünftige Mensch hinter sich lassen sollte. Und bis heute fehlen uns die Worte. Für Farben haben wir Blau und Rot, beim Geruch sagen wir: Es riecht nach Kaffee, nach Regen. Wir nennen also die Quelle, nicht den Geruch selbst."
+                },
+                {
+                  "speaker": "Moderator",
+                  "voice": "m",
+                  "text": "Dabei heißt es doch immer, der Mensch rieche im Vergleich zum Hund ohnehin miserabel."
+                },
+                {
+                  "speaker": "Helene Zauner",
+                  "voice": "f",
+                  "text": "Das stand lange in den Lehrbüchern, ist so aber nicht haltbar. Bei manchen Stoffen, etwa in reifen Bananen, sind wir sogar empfindlicher als der Hund. Was uns unterscheidet, ist weniger die Nase als die Übung. Der Hund schnüffelt den ganzen Tag, wir halten unsere Nase nur dann irgendwohin, wenn wir fürchten, dass die Milch sauer ist."
+                }
+              ]
+            },
+            {
+              "id": "h1-t2",
+              "title": "Abschnitt 2: Wenn alles nach Karton schmeckt",
+              "lines": [
+                {
+                  "speaker": "Moderator",
+                  "voice": "m",
+                  "text": "Was es bedeutet, wenn der Geruch verschwindet, weiß Tobias Egger, Koch in einem Gasthof bei Bregenz. Herr Egger, vor vier Jahren hatten Sie eine Grippe."
+                },
+                {
+                  "speaker": "Tobias Egger",
+                  "voice": "m",
+                  "text": "Eine ganz gewöhnliche, ja. Nach einer Woche stand ich wieder in der Küche, und alles schmeckte nach Karton. Zuerst dachte ich, das gibt sich. Als nach zwei Monaten noch immer nichts besser war, bin ich zum Arzt, und der hat mir erklärt, dass die Nervenzellen in der Nase beschädigt sind. Süß, salzig, sauer, bitter, das ging noch. Aber was ein Gericht ausmacht, das kommt ja fast alles über die Nase."
+                },
+                {
+                  "speaker": "Moderator",
+                  "voice": "m",
+                  "text": "Für einen Koch eine Katastrophe."
+                },
+                {
+                  "speaker": "Tobias Egger",
+                  "voice": "m",
+                  "text": "Beruflich war es erstaunlicherweise gar nicht das Schlimmste. Ich koche seit zwanzig Jahren, meine Hände wussten, was sie tun, und abgeschmeckt hat eben meine Kollegin. Schlimm war es daheim. Meine Tochter war damals ein halbes Jahr alt, und ich habe sie nicht mehr gerochen. Das klingt vielleicht komisch, aber ich hatte bei ihr das Gefühl, hinter einer Glasscheibe zu stehen. Und dann diese Unsicherheit: Rieche ich nach Schweiß? Brennt gerade etwas an? Ich habe mich immer mehr zurückgezogen."
+                },
+                {
+                  "speaker": "Moderator",
+                  "voice": "m",
+                  "text": "Heute riechen Sie wieder."
+                },
+                {
+                  "speaker": "Tobias Egger",
+                  "voice": "m",
+                  "text": "Zu vielleicht siebzig Prozent. Ich habe jeden Morgen und jeden Abend an vier kleinen Fläschchen gerochen, Zitrone, Rose, Eukalyptus und Nelke, fast ein Jahr lang. Am Anfang kommt man sich dabei ziemlich lächerlich vor. Nach drei Monaten hätte ich beinahe aufgehört, da war noch gar nichts. Das Erste, was dann zurückkam, war übrigens nicht die Rose, sondern der Geruch von nassem Hund. Ich habe mich noch nie so über einen nassen Hund gefreut."
+                }
+              ]
+            },
+            {
+              "id": "h1-t3",
+              "title": "Abschnitt 3: Erinnern und verkaufen",
+              "lines": [
+                {
+                  "speaker": "Moderator",
+                  "voice": "m",
+                  "text": "Frau Zauner, warum versetzt uns ein Geruch manchmal so heftig in die Kindheit zurück?"
+                },
+                {
+                  "speaker": "Helene Zauner",
+                  "voice": "f",
+                  "text": "Weil Gerüche im Gehirn einen besonders kurzen Weg haben, direkt zu den Bereichen, in denen Gefühle und Erinnerungen verarbeitet werden. Man darf sich das aber nicht als zuverlässiges Archiv vorstellen. In unseren Versuchen waren die Erinnerungen, die durch Gerüche ausgelöst wurden, keineswegs genauer als andere. Sie waren nur gefühlvoller, und deshalb halten wir sie für wahrer."
+                },
+                {
+                  "speaker": "Moderator",
+                  "voice": "m",
+                  "text": "Das macht sich auch der Handel zunutze. Man riecht frisches Brot, wo gar nicht gebacken wird."
+                },
+                {
+                  "speaker": "Helene Zauner",
+                  "voice": "f",
+                  "text": "Ja, Raumduft ist ein großes Geschäft. Seine Wirkung wird allerdings gern übertrieben. Ein angenehmer Duft sorgt dafür, dass Kunden etwas länger im Laden bleiben, das lässt sich messen. Dass sie deswegen auch mehr kaufen, konnte bislang kaum jemand sauber nachweisen. Und wenn der Duft nicht zum Geschäft passt, wenn es zwischen den Laufschuhen nach Zimt riecht, dann kehrt sich die Wirkung sogar um."
+                }
+              ]
+            },
+            {
+              "id": "h1-t4",
+              "title": "Abschnitt 4: Mit der Nase durch Basel",
+              "lines": [
+                {
+                  "speaker": "Moderator",
+                  "voice": "m",
+                  "text": "Zum Schluss gehen wir an die frische Luft, oder an das, was man dafür hält. In Basel führt Nora Stäheli Gruppen mit der Nase durch die Stadt. Frau Stäheli, was erwartet einen da?"
+                },
+                {
+                  "speaker": "Nora Stäheli",
+                  "voice": "f",
+                  "text": "Zuerst einmal Ruhe. Die Leute dürfen die erste halbe Stunde nicht reden. Nicht, weil ich so streng bin, sondern weil wir sonst sofort zu urteilen beginnen: gut, schlecht, igitt! Wir gehen vom Rhein durch die Altstadt bis zu einem Hinterhof, in dem früher Leder verarbeitet wurde. Dort riecht man heute nichts mehr, und genau darüber sprechen wir dann: Was ist alles verschwunden, seit unsere Städte sauber geworden sind?"
+                },
+                {
+                  "speaker": "Moderator",
+                  "voice": "m",
+                  "text": "Vermissen wird den Gestank aber niemand."
+                },
+                {
+                  "speaker": "Nora Stäheli",
+                  "voice": "f",
+                  "text": "Den Gestank nicht. Aber mit ihm ist auch die Vielfalt verloren gegangen. Überall dasselbe Waschmittel, derselbe Kaffee zum Mitnehmen. Ich lasse deshalb alle einen Geruch aufschreiben, den es in ihrer Kindheit gab und heute nicht mehr. Daraus ist inzwischen eine Sammlung mit über tausend Karten entstanden. Eine Ausstellung habe ich abgelehnt, hinter Glas kann man schließlich nicht riechen. Aber ein Buch wird es geben, im Frühjahr."
+                },
+                {
+                  "speaker": "Moderator",
+                  "voice": "m",
+                  "text": "Darauf sind wir gespannt. Ich danke Ihnen allen für das Gespräch."
+                }
+              ]
+            }
+          ],
+          "items": [
+            {
+              "id": "h1-1",
+              "textId": "h1-t1",
+              "prompt": "Viele Menschen würden am ehesten auf den Geruchssinn verzichten, weil …",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "ihnen nicht klar ist, was sie an ihm haben."
+                },
+                {
+                  "id": "B",
+                  "text": "ihnen Gerüche meist unangenehm sind."
+                },
+                {
+                  "id": "C",
+                  "text": "er mit dem Alter ohnehin nachlässt."
+                }
+              ],
+              "answer": "A",
+              "evidence": "Wir wissen einfach nicht, was uns entgeht, bis es weg ist.",
+              "trap": "\"Was uns entgeht\" = what we are missing. Bad smells and age are not given as reasons."
+            },
+            {
+              "id": "h1-2",
+              "textId": "h1-t1",
+              "prompt": "Über unsere Sprache sagt Helene Zauner, dass …",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "sie für Gerüche mehr Wörter hat als für Farben."
+                },
+                {
+                  "id": "B",
+                  "text": "wir Gerüche nach ihrer Herkunft benennen."
+                },
+                {
+                  "id": "C",
+                  "text": "Philosophen die Wörter für Gerüche geprägt haben."
+                }
+              ],
+              "answer": "B",
+              "evidence": "Wir nennen also die Quelle, nicht den Geruch selbst.",
+              "trap": "\"Quelle\" = source: we say what it smells of. The philosophers looked down on smelling."
+            },
+            {
+              "id": "h1-3",
+              "textId": "h1-t1",
+              "prompt": "Verglichen mit dem Hund …",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "riecht der Mensch jeden Stoff schlechter."
+                },
+                {
+                  "id": "B",
+                  "text": "kann der Mensch Gerüche besser lernen."
+                },
+                {
+                  "id": "C",
+                  "text": "setzt der Mensch seine Nase zu selten ein."
+                }
+              ],
+              "answer": "C",
+              "evidence": "Was uns unterscheidet, ist weniger die Nase als die Übung.",
+              "trap": "A is the old textbook opinion: \"ist so aber nicht haltbar\". \"Weniger … als …\" = not so much … but rather …"
+            },
+            {
+              "id": "h1-4",
+              "textId": "h1-t2",
+              "prompt": "Nach seiner Grippe konnte Tobias Egger …",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "überhaupt nichts mehr schmecken."
+                },
+                {
+                  "id": "B",
+                  "text": "nur noch einfache Geschmacksrichtungen erkennen."
+                },
+                {
+                  "id": "C",
+                  "text": "zwei Monate lang nicht arbeiten."
+                }
+              ],
+              "answer": "B",
+              "evidence": "Süß, salzig, sauer, bitter, das ging noch.",
+              "trap": "\"Alles schmeckte nach Karton\" sounds like A, but sweet, salty, sour and bitter still worked. The two months were his wait before he saw a doctor."
+            },
+            {
+              "id": "h1-5",
+              "textId": "h1-t2",
+              "prompt": "Am meisten belastete ihn, dass …",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "er sich seinem Kind fern fühlte."
+                },
+                {
+                  "id": "B",
+                  "text": "er auf seine Kollegin angewiesen war."
+                },
+                {
+                  "id": "C",
+                  "text": "ihm beim Kochen Fehler passierten."
+                }
+              ],
+              "answer": "A",
+              "evidence": "ich hatte bei ihr das Gefühl, hinter einer Glasscheibe zu stehen",
+              "trap": "Work was \"gar nicht das Schlimmste\". \"Schlimm war es daheim\" introduces the answer."
+            },
+            {
+              "id": "h1-6",
+              "textId": "h1-t2",
+              "prompt": "Das Training mit den Fläschchen …",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "wirkte schon nach wenigen Wochen."
+                },
+                {
+                  "id": "B",
+                  "text": "machte ihm von Beginn an Spaß."
+                },
+                {
+                  "id": "C",
+                  "text": "verlangte ihm viel Geduld ab."
+                }
+              ],
+              "answer": "C",
+              "evidence": "Nach drei Monaten hätte ich beinahe aufgehört, da war noch gar nichts.",
+              "trap": "At first he felt \"lächerlich\", and after three months there was still no result."
+            },
+            {
+              "id": "h1-7",
+              "textId": "h1-t3",
+              "prompt": "Erinnerungen, die ein Geruch weckt, sind …",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "mit stärkeren Gefühlen verbunden."
+                },
+                {
+                  "id": "B",
+                  "text": "genauer als andere Erinnerungen."
+                },
+                {
+                  "id": "C",
+                  "text": "fast immer Kindheitserinnerungen."
+                }
+              ],
+              "answer": "A",
+              "evidence": "Sie waren nur gefühlvoller, und deshalb halten wir sie für wahrer.",
+              "trap": "We only think they are truer: \"keineswegs genauer als andere\". Childhood is the presenter's example."
+            },
+            {
+              "id": "h1-8",
+              "textId": "h1-t3",
+              "prompt": "Den Einsatz von Düften in Geschäften beurteilt Helene Zauner so:",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "Er steigert nachweislich den Umsatz."
+                },
+                {
+                  "id": "B",
+                  "text": "Er vertreibt die meisten Kunden."
+                },
+                {
+                  "id": "C",
+                  "text": "Er bringt weniger, als behauptet wird."
+                }
+              ],
+              "answer": "C",
+              "evidence": "Seine Wirkung wird allerdings gern übertrieben.",
+              "trap": "It can be measured that people stay longer, but not that they buy more. Only the wrong scent has the opposite effect."
+            },
+            {
+              "id": "h1-9",
+              "textId": "h1-t4",
+              "prompt": "Am Anfang des Spaziergangs wird geschwiegen, damit die Teilnehmer …",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "die Anwohner nicht stören."
+                },
+                {
+                  "id": "B",
+                  "text": "Gerüche nicht vorschnell bewerten."
+                },
+                {
+                  "id": "C",
+                  "text": "den Erklärungen besser folgen können."
+                }
+              ],
+              "answer": "B",
+              "evidence": "weil wir sonst sofort zu urteilen beginnen",
+              "trap": "\"Nicht, weil …, sondern weil …\": the real reason comes second."
+            },
+            {
+              "id": "h1-10",
+              "textId": "h1-t4",
+              "prompt": "Die Sammlung mit den Karten …",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "wird demnächst veröffentlicht."
+                },
+                {
+                  "id": "B",
+                  "text": "ist in einer Ausstellung zu sehen."
+                },
+                {
+                  "id": "C",
+                  "text": "soll nicht weiter wachsen."
+                }
+              ],
+              "answer": "A",
+              "evidence": "Aber ein Buch wird es geben, im Frühjahr.",
+              "trap": "She turned the exhibition down (\"abgelehnt\"). After \"aber\" comes what will happen instead."
+            }
+          ]
+        },
+        {
+          "id": "h2",
+          "type": "notes",
+          "instructions": "Hören, Aufgabe 2: Sie hören die Leiterin eines Stadtarchivs bei einem Informationsabend. Ergänzen Sie beim Hören das Notizblatt mit einem Wort oder kurzen Stichwörtern. Rechtschreibfehler zählen nicht. Sie hören den Vortrag zweimal.",
+          "texts": [
+            {
+              "id": "h2-t1",
+              "title": "Informationsabend im Stadtarchiv",
+              "lines": [
+                {
+                  "speaker": "Karin Brunner",
+                  "voice": "f",
+                  "text": "Guten Abend und herzlich willkommen im Stadtarchiv! Mein Name ist Karin Brunner, ich leite das Projekt „Erzählte Stadt“. Es freut mich, dass sich so viele von Ihnen vorstellen können, ehrenamtlich mitzumachen. Ich möchte Ihnen heute erklären, worum es geht, was wir von Ihnen erwarten und was Sie von uns erwarten dürfen."
+                },
+                {
+                  "speaker": "Karin Brunner",
+                  "voice": "f",
+                  "text": "Zuerst zum Ziel. In unseren Regalen liegen Verträge, Baupläne und Protokolle. Was uns fehlt, ist der Alltag. Wie hat man gewohnt, was wurde gekocht, worüber hat man gestritten? Das steht in keiner Akte. Darum befragen wir seit drei Jahren ältere Menschen aus der Stadt. Unsere Gesprächspartner sind mindestens fünfundsiebzig, die älteste war hundertdrei."
+                },
+                {
+                  "speaker": "Karin Brunner",
+                  "voice": "f",
+                  "text": "Nun zum Ablauf. Niemand von Ihnen geht allein hin, Sie arbeiten immer zu zweit: Eine Person führt das Gespräch, die andere kümmert sich um die Technik. Ein Interview dauert ungefähr anderthalb Stunden. Länger sollte es nicht sein, denn das Erzählen strengt mehr an, als man glaubt. Und wir laden die Leute nicht zu uns ins Archiv ein, sondern besuchen sie zu Hause. In der eigenen Küche erzählt es sich leichter, und oft wird dann noch ein Fotoalbum aus dem Kasten geholt."
+                },
+                {
+                  "speaker": "Karin Brunner",
+                  "voice": "f",
+                  "text": "Was macht ein gutes Interview aus? Am wichtigsten ist: Halten Sie Pausen aus! Wenn jemand schweigt, wollen wir am liebsten sofort die nächste Frage stellen. Tun Sie es nicht. Nach der Stille kommt häufig das Eigentliche. Und noch etwas: Wenn sich jemand bei einer Jahreszahl irrt, dann korrigieren Sie ihn bitte nicht. Das prüfen wir später in Ruhe nach."
+                },
+                {
+                  "speaker": "Karin Brunner",
+                  "voice": "f",
+                  "text": "Manchmal kommen auch schmerzhafte Dinge zur Sprache, eine Flucht, der Verlust eines Kindes. Dann dürfen Sie das Gespräch jederzeit abbrechen. Außerdem haben wir eine Psychologin, die Sie anrufen können, auch dann, wenn Sie selbst etwas nicht mehr loslässt."
+                },
+                {
+                  "speaker": "Karin Brunner",
+                  "voice": "f",
+                  "text": "Rechtlich ist eine Sache unverzichtbar: Bevor Sie auf Aufnahme drücken, brauchen Sie eine Unterschrift. Ohne unterschriebene Einverständniserklärung dürfen wir nichts speichern, da sind wir streng. Die Leute können darin übrigens auch festlegen, dass ihre Geschichte erst nach ihrem Tod veröffentlicht wird."
+                },
+                {
+                  "speaker": "Karin Brunner",
+                  "voice": "f",
+                  "text": "Was bieten wir Ihnen? Zuerst eine Einschulung an zwei Samstagen, bei der Sie das Aufnahmegerät kennenlernen und miteinander üben. Die Fahrtkosten werden Ihnen ersetzt. Ein Honorar können wir leider nicht zahlen, dafür haben Sie freien Eintritt in alle Museen der Stadt. Im Gegenzug bitten wir Sie, mindestens ein Jahr dabeizubleiben."
+                },
+                {
+                  "speaker": "Karin Brunner",
+                  "voice": "f",
+                  "text": "Und was geschieht mit den Aufnahmen? Sie werden abgetippt und stehen dann der Forschung zur Verfügung. Kurze Ausschnitte kann man in der Stadt hören, an Bushaltestellen zum Beispiel. Wer aber am häufigsten danach fragt, das sind die Schulen. Darüber freuen wir uns besonders, denn so kommen die Jungen mit den Alten ins Gespräch."
+                },
+                {
+                  "speaker": "Karin Brunner",
+                  "voice": "f",
+                  "text": "Wenn Sie mitmachen möchten, füllen Sie bitte das Formular aus, das beim Ausgang liegt. Wir melden uns bis Ende des Monats bei Ihnen. Vielen Dank!"
+                }
+              ]
+            }
+          ],
+          "sheet": {
+            "title": "Notizblatt: „Erzählte Stadt“",
+            "body": "ZIEL\n• Das Archiv hat Akten, es fehlt: {h2-1}\n• Die Befragten sind mindestens {h2-2} Jahre alt.\n\nABLAUF\n• Man arbeitet immer {h2-3}.\n• Ort der Gespräche: bei den Leuten {h2-4}\n\nTIPPS FÜR DAS GESPRÄCH\n• Am wichtigsten: {h2-5} aushalten\n• Falsche Jahreszahlen nicht {h2-6}\n• Hilfe bei belastenden Themen: eine {h2-7}\n\nRECHTLICHES\n• Vor der Aufnahme braucht man eine {h2-8}.\n\nANGEBOT DES ARCHIVS\n• Einschulung an zwei {h2-9}, Fahrtkosten, freier Eintritt in Museen\n\nNUTZUNG\n• Am meisten interessieren sich dafür: die {h2-10}"
+          },
+          "items": [
+            {
+              "id": "h2-1",
+              "textId": "h2-t1",
+              "prompt": "Es fehlt: …",
+              "answer": [
+                "der Alltag",
+                "Alltag",
+                "Alltagsleben",
+                "das Alltagsleben",
+                "Alltagsgeschichten"
+              ],
+              "freeSpelling": true,
+              "evidence": "Was uns fehlt, ist der Alltag.",
+              "trap": "Contracts and plans are what the archive already has. The gap is named after \"Was uns fehlt\"."
+            },
+            {
+              "id": "h2-2",
+              "textId": "h2-t1",
+              "prompt": "mindestens … Jahre alt",
+              "answer": [
+                "75",
+                "fünfundsiebzig",
+                "75 Jahre",
+                "fünfundsiebzig Jahre"
+              ],
+              "freeSpelling": true,
+              "evidence": "Unsere Gesprächspartner sind mindestens fünfundsiebzig",
+              "trap": "Two ages: 103 was the oldest person, 75 is the minimum."
+            },
+            {
+              "id": "h2-3",
+              "textId": "h2-t1",
+              "prompt": "Man arbeitet immer …",
+              "answer": [
+                "zu zweit",
+                "in Paaren",
+                "mit einem Partner",
+                "im Zweierteam",
+                "in Zweierteams",
+                "zweit",
+                "zusammen",
+                "als Team",
+                "im Team"
+              ],
+              "freeSpelling": true,
+              "evidence": "Sie arbeiten immer zu zweit",
+              "trap": "\"Zu zweit\" = in pairs."
+            },
+            {
+              "id": "h2-4",
+              "textId": "h2-t1",
+              "prompt": "Ort: bei den Leuten …",
+              "answer": [
+                "zu Hause",
+                "zuhause",
+                "daheim",
+                "in der Wohnung",
+                "in der Küche"
+              ],
+              "freeSpelling": true,
+              "evidence": "sondern besuchen sie zu Hause",
+              "trap": "\"Nicht zu uns ins Archiv …, sondern …\": the archive is the place that is ruled out.",
+              "regional": [
+                {
+                  "term": "Kasten",
+                  "standard": "Schrank",
+                  "region": "AT",
+                  "en": "cupboard, wardrobe"
+                }
+              ]
+            },
+            {
+              "id": "h2-5",
+              "textId": "h2-t1",
+              "prompt": "Am wichtigsten: … aushalten",
+              "answer": [
+                "Pausen",
+                "die Pausen",
+                "Pause",
+                "Stille",
+                "die Stille",
+                "Schweigen",
+                "das Schweigen"
+              ],
+              "freeSpelling": true,
+              "evidence": "Halten Sie Pausen aus!",
+              "trap": "\"Etwas aushalten\" = to put up with it, not to end it at once."
+            },
+            {
+              "id": "h2-6",
+              "textId": "h2-t1",
+              "prompt": "Falsche Jahreszahlen nicht …",
+              "answer": [
+                "korrigieren",
+                "verbessern",
+                "berichtigen",
+                "ausbessern"
+              ],
+              "freeSpelling": true,
+              "evidence": "dann korrigieren Sie ihn bitte nicht",
+              "trap": "The archive checks the dates later."
+            },
+            {
+              "id": "h2-7",
+              "textId": "h2-t1",
+              "prompt": "eine …",
+              "answer": [
+                "Psychologin",
+                "Psychologe",
+                "Therapeutin"
+              ],
+              "freeSpelling": true,
+              "evidence": "Außerdem haben wir eine Psychologin, die Sie anrufen können",
+              "trap": "The helpers can call her for themselves too."
+            },
+            {
+              "id": "h2-8",
+              "textId": "h2-t1",
+              "prompt": "Vor der Aufnahme braucht man eine …",
+              "answer": [
+                "Unterschrift",
+                "Einverständniserklärung",
+                "unterschriebene Einverständniserklärung",
+                "Einwilligung",
+                "Erlaubnis",
+                "Zustimmung"
+              ],
+              "freeSpelling": true,
+              "evidence": "brauchen Sie eine Unterschrift",
+              "trap": "\"Unverzichtbar\" = you cannot do without it. Any word for the signed consent is right."
+            },
+            {
+              "id": "h2-9",
+              "textId": "h2-t1",
+              "prompt": "Einschulung an zwei …",
+              "answer": [
+                "Samstagen",
+                "Samstage",
+                "Samstag"
+              ],
+              "freeSpelling": true,
+              "evidence": "eine Einschulung an zwei Samstagen",
+              "trap": "The sheet needs the dative plural, but in this task only the meaning counts.",
+              "regional": [
+                {
+                  "term": "Einschulung",
+                  "standard": "Einführung, Schulung",
+                  "region": "AT",
+                  "en": "training for a new task; in Germany it means starting school"
+                }
+              ]
+            },
+            {
+              "id": "h2-10",
+              "textId": "h2-t1",
+              "prompt": "die …",
+              "answer": [
+                "Schulen",
+                "Schule",
+                "Lehrer",
+                "Schüler",
+                "Lehrkräfte"
+              ],
+              "freeSpelling": true,
+              "evidence": "Wer aber am häufigsten danach fragt, das sind die Schulen.",
+              "trap": "Research and bus stops come first in the talk. \"Am häufigsten\" marks the answer."
+            }
+          ]
+        }
+      ]
+    },
+    "schreiben": {
+      "parts": [
+        {
+          "id": "s1",
+          "type": "writing",
+          "situations": [
+            "mail"
+          ],
+          "instructions": "Schreiben, Aufgabe 1: Beantworten Sie ein Beschwerdemail. Verwenden Sie dabei alle Notizen, aber formulieren Sie sie mit eigenen Worten. Empfohlene Zeit: circa 40 Minuten.",
+          "prompt": "Sie arbeiten beim Reiseveranstalter „Donauradler Reisen“ in Linz und haben das folgende Mail bekommen. Ihre Chefin hat dazu Notizen gemacht und bittet Sie, dem Kunden zu antworten. Schreiben Sie ein formelles Mail: Entschuldigen Sie sich, wo es nötig ist, und bleiben Sie dort höflich, aber bestimmt, wo die Firma im Recht ist. Vergessen Sie nicht Anrede, Einleitung und Schluss.",
+          "texts": [
+            {
+              "id": "s1-t1",
+              "title": "Das Mail des Kunden",
+              "body": "Von: Martin Kessler\nAn: Donauradler Reisen, Linz\nBetreff: Radreise Passau–Wien, Buchung 4471\n\nSehr geehrte Damen und Herren,\n\nim Juni habe ich mit meiner Frau an Ihrer einwöchigen Radreise von Passau nach Wien teilgenommen. Leider muss ich Ihnen mitteilen, dass vieles nicht unseren Erwartungen entsprach.\n\n(1) In Passau standen statt der gebuchten E-Bikes gewöhnliche Tourenräder bereit. Erst am dritten Tag wurden sie ausgetauscht.\n\n(2) Das Hotel in Grein lag vier Kilometer vom Radweg entfernt, und zwar steil bergauf. Davon war nie die Rede gewesen!\n\n(3) In Melk traf unser Gepäck erst um 21 Uhr ein, sodass wir in Radkleidung zu Abend essen mussten.\n\n(4) An zwei Tagen regnete es ununterbrochen, doch niemand bot uns ein Ersatzprogramm an.\n\n(5) Ich erwarte, dass Sie uns die Hälfte des Reisepreises erstatten. Andernfalls werde ich im Internet über meine Erfahrungen berichten.\n\nMit freundlichen Grüßen\nMartin Kessler"
+            },
+            {
+              "id": "s1-t2",
+              "title": "Notizen Ihrer Chefin",
+              "body": "zu 1: stimmt leider! Panne beim Verleiher. Leihgebühr für 2 Tage zurück = 112 €\nzu 2: steht im Programm auf Seite 4. Shuttlebus wäre gratis gewesen, ein Anruf hätte genügt\nzu 3: Unfall auf der Bundesstraße, Fahrer im Stau. Wirklich unangenehm → entschuldigen\nzu 4: Wetter = nicht unsere Schuld, siehe Reisebedingungen Punkt 7\nzu 5: Hälfte? Nein! Höchstens zusätzlich Gutschein über 150 € für die nächste Reise\nDrohung mit Internet: nicht darauf eingehen, höflich bleiben"
+            }
+          ],
+          "points": [
+            "falsche Räder und Rückzahlung",
+            "Lage des Hotels in Grein",
+            "verspätetes Gepäck",
+            "Regentage",
+            "Forderung und Angebot der Firma"
+          ],
+          "sample": "Betreff: Ihre Radreise Passau–Wien, Buchung 4471\n\nSehr geehrter Herr Kessler,\n\nvielen Dank für Ihre ausführliche Rückmeldung zu Ihrer Reise im Juni. Dass Sie die Tage an der Donau nicht so genießen konnten, wie Sie es sich gewünscht hatten, bedauern wir sehr. Gerne nehmen wir zu den einzelnen Punkten Stellung.\n\nWas die Räder betrifft, sind Sie völlig zu Recht verärgert. Durch einen Fehler unseres Verleihers standen die gebuchten E-Bikes nicht rechtzeitig bereit. Dafür möchten wir uns in aller Form entschuldigen. Selbstverständlich erstatten wir Ihnen die Leihgebühr für die beiden ersten Tage in der Höhe von 112 Euro.\n\nEbenso unangenehm ist uns, dass Sie in Melk so lange auf Ihr Gepäck warten mussten. Wegen eines Unfalls auf der Bundesstraße steckte unser Fahrer stundenlang im Stau.\n\nAuf die Lage des Hotels in Grein weisen wir hingegen auf Seite 4 des Reiseprogramms hin. Dort finden Sie auch die Information, dass Gäste kostenlos vom Radweg abgeholt werden, sofern sie kurz anrufen. Es tut uns leid, falls Sie dies übersehen haben.\n\nFür das Wetter können wir leider keine Verantwortung übernehmen. Wie Sie Punkt 7 unserer Reisebedingungen entnehmen können, besteht bei Regen kein Anspruch auf ein Ersatzprogramm.\n\nWir bitten daher um Verständnis, dass wir Ihnen nicht die Hälfte des Reisepreises zurückzahlen können. Als Zeichen unseres Bedauerns bieten wir Ihnen jedoch zusätzlich zur Leihgebühr einen Gutschein über 150 Euro für Ihre nächste Reise an. Sollten Sie damit einverstanden sein, genügt eine kurze Antwort mit Ihrer Kontonummer.\n\nWir würden uns freuen, Sie und Ihre Frau wieder bei uns begrüßen zu dürfen.\n\nMit freundlichen Grüßen\nLejla Hadžić\nDonauradler Reisen"
+        },
+        {
+          "id": "s2",
+          "type": "writing",
+          "situations": [
+            "mail"
+          ],
+          "instructions": "Schreiben, Aufgabe 2: Wählen Sie Thema A, B oder C und schreiben Sie einen Text (mindestens 250 Wörter). Empfohlene Zeit: circa 50 Minuten.",
+          "prompt": "Lesen Sie die drei Themen und wählen Sie eines.",
+          "variants": [
+            {
+              "id": "s2-a",
+              "title": "Thema A: Einen Vortrag verschriftlichen",
+              "prompt": "Sie haben bei einer Tagung über freiwillige Arbeit gesprochen und dabei eine Statistik erläutert. Für die Tagungszeitung sollen Sie Ihren Vortrag nun als Text verfassen. Beschreiben Sie die wichtigsten Ergebnisse, erklären Sie mögliche Ursachen und ziehen Sie Schlüsse daraus. Trennen Sie dabei klar zwischen den Zahlen und Ihrer eigenen Meinung.",
+              "texts": [
+                {
+                  "id": "s2-a-t1",
+                  "title": "Freiwillige Arbeit früher und heute",
+                  "body": "Umfrage unter 1.500 Erwachsenen einer Region\n\nWer arbeitet freiwillig mit?\nvor 20 Jahren: 38 %\nheute: 44 %\n\nWie lange bleibt man dabei?\nlänger als fünf Jahre: früher 61 %, heute 34 %\nfür ein einzelnes Projekt: früher 12 %, heute 37 %\n\nWarum hilft man? (heute, mehrere Antworten möglich)\num anderen zu helfen: 71 %\num Leute kennenzulernen: 58 %\num etwas zu lernen: 46 %\n\nWas hält davon ab?\nzu wenig Zeit: 63 %\n„Mich hat nie jemand gefragt.“: 41 %"
+                }
+              ],
+              "points": [
+                "Einleitung und Thema",
+                "die wichtigsten Zahlen",
+                "mögliche Gründe für die Veränderung",
+                "Ihre Schlussfolgerungen"
+              ],
+              "sample": "Freiwillig, aber anders\n\n„Früher haben sich die Menschen noch füreinander eingesetzt.“ Diesen Satz hört man oft. Die Umfrage, die ich auf unserer Tagung vorgestellt habe, zeigt jedoch ein anderes Bild.\n\nVor zwanzig Jahren arbeiteten 38 Prozent der Befragten freiwillig in einem Verein oder einer Organisation mit, heute sind es 44 Prozent. Die Hilfsbereitschaft hat also nicht ab-, sondern zugenommen. Verändert hat sich allerdings die Form. Während früher fast zwei Drittel länger als fünf Jahre dabeiblieben, ist es heute nur noch rund ein Drittel. Dafür hat sich der Anteil derer, die bei einem einzelnen Projekt mitmachen, mehr als verdreifacht.\n\nInteressant sind auch die Gründe. An erster Stelle steht mit 71 Prozent nach wie vor der Wunsch, anderen zu helfen. Mehr als die Hälfte möchte aber zugleich Menschen kennenlernen, und fast ebenso viele wollen etwas lernen. Wer hilft, darf meiner Ansicht nach durchaus auch selbst etwas davon haben.\n\nFür die Vereine ist diese Entwicklung nicht einfach. Eine Feuerwehr kann nicht mit Leuten planen, die nur drei Wochen Zeit haben, denn sie braucht Erfahrung und Verlässlichkeit. Andererseits ließen sich viele Aufgaben so aufteilen, dass auch ein kurzer Einsatz sinnvoll ist.\n\nAm meisten beeindruckt hat mich eine Zahl, die leicht übersehen wird: 41 Prozent derjenigen, die nicht mitmachen, geben an, sie seien nie gefragt worden. Darin liegt für mich die wichtigste Schlussfolgerung. Statt über den Egoismus der Jungen zu klagen, sollten wir sie ansprechen, und zwar persönlich. Ich selbst bin zu meinem Ehrenamt nur gekommen, weil eine Nachbarin an meiner Tür geläutet hat. Ein Plakat hätte ich vermutlich gar nicht bemerkt.\n\nFreiwilligkeit stirbt also nicht aus. Sie sieht nur anders aus als früher, und darauf sollten wir uns einstellen."
+            },
+            {
+              "id": "s2-b",
+              "title": "Thema B: Stellung nehmen",
+              "prompt": "In einer Tageszeitung haben Sie den folgenden Artikel gelesen. Schreiben Sie eine Stellungnahme an die Redaktion: Fassen Sie kurz zusammen, worum es geht, gehen Sie auf die Argumente beider Seiten ein und begründen Sie Ihre eigene Meinung.",
+              "texts": [
+                {
+                  "id": "s2-b-t1",
+                  "title": "Zeitungsartikel",
+                  "body": "Kaffeehaus verbannt Laptops\n\nWien. Im Café Rosenkranz ist am Wochenende Schluss mit dem Arbeiten: Von Freitag, 16 Uhr, bis Sonntagabend dürfen Gäste keine Laptops mehr aufklappen. „Manche sitzen fünf Stunden bei einem kleinen Braunen und führen Videogespräche, während andere vor der Tür auf einen Platz warten“, sagt Inhaberin Paula Rosenkranz. Ein Kaffeehaus sei kein Büro, sondern ein Ort, an dem man einander noch in die Augen schaue.\n\nDie Reaktionen sind geteilt. Stammgäste applaudieren, Studierende sprechen von Ausgrenzung: Wer in einer kleinen Wohnung lebe, sei auf solche Plätze angewiesen. Außerdem sei im Wiener Kaffeehaus immer schon gearbeitet worden, die halbe Literatur der Stadt sei dort entstanden. Zwei Lokale in der Nachbarschaft werben seither ausdrücklich mit Steckdosen an jedem Tisch."
+                }
+              ],
+              "points": [
+                "Worum geht es?",
+                "Argumente für und gegen die Regel",
+                "Ihre Meinung mit Begründung",
+                "Vorschlag oder Ausblick"
+              ],
+              "sample": "Stellungnahme zum Artikel „Kaffeehaus verbannt Laptops“\n\nMit großem Interesse habe ich Ihren Bericht über das Café Rosenkranz gelesen, das am Wochenende keine Laptops mehr duldet. Obwohl ich selbst häufig in Kaffeehäusern arbeite, halte ich die Entscheidung für nachvollziehbar.\n\nZunächst zu den Fakten: Betroffen sind lediglich die Tage von Freitagnachmittag bis Sonntagabend. Von einem Verbot des Arbeitens, wie es manche Kritiker darstellen, kann also keine Rede sein. Wer unter der Woche seine Seminararbeit schreiben möchte, darf das weiterhin tun.\n\nDass sich Studierende ausgegrenzt fühlen, kann ich dennoch verstehen. In einer Wohngemeinschaft findet man oft keinen ruhigen Platz, und nicht jede Bibliothek hat am Sonntag geöffnet. Daran ist aber nicht die Inhaberin eines Lokals schuld. Sie muss Miete und Personal bezahlen, und das gelingt kaum, wenn ein Tisch fünf Stunden lang für einen einzigen kleinen Braunen besetzt ist.\n\nOft wird darauf hingewiesen, dass im Kaffeehaus schon immer gearbeitet wurde. Das trifft zu, doch der Vergleich hinkt. Die Dichter von damals haben zwar geschrieben, sie haben aber auch gestritten, Zeitung gelesen und ihre Tischnachbarn beobachtet. Vor allem haben sie keine Videogespräche geführt, die der ganze Raum mithören musste.\n\nWas mich an der Debatte stört, ist der scharfe Ton. Eine Lösung wäre meines Erachtens ganz einfach: ein paar Tische, die auch am Samstag für Laptops reserviert sind, und der Rest für alle, die reden oder schauen wollen. So käme jeder zu seinem Recht.\n\nLetzten Endes entscheiden ohnehin die Gäste. Wenn zwei Nachbarlokale mit Steckdosen werben und das Café Rosenkranz mit Ruhe, dann hat die Stadt an Auswahl gewonnen. Ich werde jedenfalls beide besuchen: das eine mit Computer, das andere mit einem guten Buch."
+            },
+            {
+              "id": "s2-c",
+              "title": "Thema C: Einen Text kommentieren",
+              "prompt": "In „Lesen, Aufgabe 1“ haben Sie einen Text über das Bargeld gelesen. Schreiben Sie einen Kommentar dazu: Geben Sie die wichtigsten Gedanken mit eigenen Worten wieder, sagen Sie, was Sie überzeugt und was nicht, und erklären Sie Ihren Standpunkt mit Beispielen.",
+              "texts": [
+                {
+                  "id": "s2-c-t1",
+                  "title": "Nur Bares ist Wahres?",
+                  "body": "Wer in Wien ein Beisl, in München eine Bäckerei oder in Luzern einen Marktstand betritt, stößt nicht selten auf ein kleines handgeschriebenes Schild: „Nur Barzahlung“. Besucher aus Skandinavien reagieren darauf mit ungläubigem Staunen. Dort bezahlt man selbst die Zeitung am Kiosk und die Spende in der Kirche mit dem Telefon. Im deutschsprachigen Raum dagegen hält sich die Liebe zu Münzen und Scheinen mit einer Beharrlichkeit, die sich allein mit technischer Rückständigkeit nicht erklären lässt.\n\nDie Soziologin Miriam Leitgeb hat für eine Untersuchung rund 1.200 Personen zwei Wochen lang Buch darüber führen lassen, wann sie wie bezahlten und weshalb. Ihr überraschendster Befund: Nicht das Alter gab den Ausschlag, sondern die Höhe des Einkommens. Menschen mit knappem Budget griffen deutlich häufiger zu Scheinen, und zwar quer durch alle Generationen. „Wer am Monatsanfang drei Umschläge füllt, einen für Lebensmittel, einen für die Kinder, einen für alles andere, der sieht auf einen Blick, was noch möglich ist“, sagt Leitgeb. Eine App könne das zwar auch, doch müsse man sie eben öffnen, und genau davor scheuten sich viele, wenn das Geld knapp werde.\n\nDass Bargeld das Ausgeben erschwert, ist in der Psychologie seit Langem bekannt. Wer einen Fünfziger aus der Hand gibt, empfindet einen kleinen Verlust; wer eine Karte an ein Gerät hält, spürt so gut wie nichts. Händler wissen das zu schätzen, Schuldnerberatungen weniger. Allerdings warnt Leitgeb davor, aus diesem Effekt eine moralische Überlegenheit abzuleiten. Unter ihren Befragten fanden sich auch solche, die ihr Geld gerade deshalb rascher ausgaben, weil es „ohnehin schon in der Tasche“ war und auf keinem Konto mehr aufschien.\n\nDas politische Argument für das Bargeld lautet meist Freiheit. Jede Kartenzahlung hinterlässt eine Spur, und aus vielen Spuren entsteht ein Bild: was jemand isst, welche Medikamente er braucht, wo er sich am Samstagabend aufhält. Kritiker halten dem entgegen, dass die meisten Menschen solche Daten beim Einkaufen im Internet oder über Kundenkarten ohnehin bedenkenlos preisgeben. Das stimmt, trifft den Kern der Sache aber nicht. Entscheidend ist weniger, ob jemand anonym zahlt, als vielmehr, ob er es könnte, wenn er wollte.\n\nWeniger beachtet wird, was die Aufrechterhaltung dieser Wahlmöglichkeit kostet. Geld muss gedruckt, gezählt, bewacht und durchs Land gefahren werden. Je seltener es benutzt wird, desto teurer kommt jede einzelne Zahlung, und desto eher schließen Banken ihre Automaten, gerade in entlegenen Tälern. So entsteht ein Kreislauf: Weil der nächste Automat zwanzig Kilometer entfernt ist, steigen auch jene um, die gar nicht umsteigen wollten. Am Ende heißt es dann, die Nachfrage sei eben zurückgegangen.\n\nWie schnell sich die Stimmung drehen kann, zeigte sich im vergangenen Winter in einer Kärntner Gemeinde, in der nach einem Schneesturm für anderthalb Tage der Strom ausfiel. Im Supermarkt funktionierte keine Kasse, doch der Bäcker nebenan verkaufte weiter, schrieb die Beträge in ein Schulheft und gab das Wechselgeld aus einer Keksdose heraus. Seither, so erzählt man, haben im Ort auch überzeugte Kartenzahler wieder einen Schein hinter der Handyhülle stecken.\n\nLeitgeb hält wenig davon, eine Zahlungsart gegen die andere auszuspielen. Eine Gesellschaft, die nur noch eine einzige Möglichkeit kenne, sei verletzlich, ganz gleich, welche es sei. Sie selbst, gesteht sie lachend, habe am Tag unseres Gesprächs keinen Cent dabeigehabt und sich den Kaffee bezahlen lassen. In bar, versteht sich."
+                }
+              ],
+              "points": [
+                "Hauptgedanken des Textes",
+                "Was überzeugt Sie, was nicht?",
+                "eigene Erfahrungen oder Beispiele",
+                "Ihr Standpunkt"
+              ],
+              "sample": "Ein Schein für alle Fälle\n\nDer Artikel „Nur Bares ist Wahres?“ geht der Frage nach, warum die Menschen im deutschsprachigen Raum so sehr an Münzen und Scheinen hängen. Die Autorin oder der Autor kommt zu dem Schluss, dass es dabei weniger um Gewohnheit geht als um Überblick, Freiheit und Sicherheit.\n\nBesonders überzeugt hat mich das Beispiel mit den Umschlägen. Dass vor allem Menschen mit wenig Geld bar bezahlen, wird in der öffentlichen Diskussion gern vergessen. Wer das Bargeld abschaffen möchte, denkt meist an Bequemlichkeit und nicht an eine Familie, die in der letzten Woche des Monats jeden Euro zählen muss. Als Studentin habe ich es selbst so gemacht: Was in der Geldbörse war, durfte ich ausgeben, mehr nicht.\n\nWeniger einleuchtend finde ich das Argument der Freiheit. Zwar stimmt es, dass jede Kartenzahlung Spuren hinterlässt. Gleichzeitig verraten wir auf unseren Handys täglich weit mehr über uns. Es wäre daher sinnvoller, strengere Regeln für den Umgang mit Daten zu verlangen, als sich allein auf den Geldschein zu verlassen.\n\nAm wichtigsten scheint mir der Hinweis auf den Stromausfall zu sein. In meiner Heimat habe ich erlebt, dass drei Tage lang kein Automat funktionierte. Wer damals nichts im Haus hatte, musste sich bei den Nachbarn etwas leihen. Seither habe ich immer einen kleinen Betrag in der Schublade.\n\nIch teile deshalb die Meinung der Soziologin, dass man die eine Möglichkeit nicht gegen die andere ausspielen sollte. Im Alltag zahle ich fast immer mit dem Telefon, weil es schnell geht. Dennoch möchte ich nicht in einem Land leben, in dem ich gar keine andere Wahl mehr habe. Damit das so bleibt, müssten allerdings auch jene ab und zu einen Schein in die Hand nehmen, die ihn verteidigen. Nur zu fordern, dass es ihn geben soll, genügt nicht."
+            }
+          ]
+        }
+      ]
+    },
+    "sprechen": {
+      "parts": [
+        {
+          "id": "p1",
+          "type": "speaking",
+          "situations": [
+            "sorry",
+            "time"
+          ],
+          "instructions": "Sprechen, Aufgabe 1: Am Telefon etwas klären. Dauer: circa fünf Minuten.",
+          "prompt": "Sie haben der Volkshochschule in Klagenfurt zugesagt, am kommenden Samstag einen ganztägigen Kochkurs mit Gerichten aus Ihrer Heimat zu leiten. Nun müssen Sie absagen, weil Sie beruflich ins Ausland fahren. Der Kurs ist ausgebucht. Rufen Sie Frau Gruber von der Volkshochschule an, entschuldigen Sie sich und finden Sie mit ihr eine Lösung.",
+          "points": [
+            "sich melden und den Grund des Anrufs nennen",
+            "sich höflich entschuldigen und erklären, was passiert ist",
+            "mindestens zwei Lösungen vorschlagen",
+            "auf Einwände eingehen und das Ergebnis zusammenfassen"
+          ],
+          "partner": {
+            "lines": [
+              {
+                "question": "Volkshochschule Klagenfurt, Gruber, grüß Gott!",
+                "reply": "Grüß Gott, Frau Gruber, hier spricht Dario Conti. Ich leite am Samstag bei Ihnen den Kochkurs „Sizilien auf dem Teller“. Hätten Sie kurz Zeit für mich? Ich habe leider ein Anliegen, das mir sehr unangenehm ist."
+              },
+              {
+                "question": "Herr Conti, natürlich. Es ist doch hoffentlich nichts passiert?",
+                "reply": "Mir geht es gut, danke. Es ist nur so: Meine Firma schickt mich am Freitag überraschend nach Rotterdam, weil dort eine Anlage ausgefallen ist. Ich habe versucht, das abzuwenden, aber es gibt niemanden, der mich vertreten könnte. Ich muss den Kurs am Samstag daher absagen und möchte mich dafür aufrichtig entschuldigen."
+              },
+              {
+                "question": "Oje. Das trifft uns hart, der Kurs ist seit Wochen ausgebucht. Zwölf Leute haben schon bezahlt, und die Lebensmittel sind auch bestellt!",
+                "reply": "Das ist mir bewusst, und ich möchte Sie damit nicht allein lassen. Ich hätte zwei Vorschläge. Entweder wir verschieben den Kurs um zwei Wochen, oder meine Schwester übernimmt ihn. Sie hat jahrelang ein kleines Restaurant in Villach geführt und kennt alle Rezepte."
+              },
+              {
+                "question": "Ihre Schwester in Ehren, aber die Leute haben sich ausdrücklich wegen Ihnen angemeldet. Und in zwei Wochen ist die Küche vergeben.",
+                "reply": "Das verstehe ich. Wie wäre es dann mit einer Verbindung aus beidem? Meine Schwester hält den Kurs am Samstag, und ich lade alle Teilnehmer im November zu einem kostenlosen Abend ein, an dem wir gemeinsam Nachspeisen zubereiten. So geht niemand leer aus."
+              },
+              {
+                "question": "Das klingt schon besser. Aber was mache ich mit denen, die damit nicht einverstanden sind?",
+                "reply": "Denen sollten wir das Geld zurückgeben, das fände ich nur fair. Auf mein Honorar für Samstag verzichte ich selbstverständlich. Soll ich ein kurzes Mail an die Gruppe schreiben, damit Sie nicht alle anrufen müssen?"
+              },
+              {
+                "question": "Das wäre mir eine große Hilfe. Also gut, machen wir es so.",
+                "reply": "Ich danke Ihnen sehr für Ihr Verständnis. Dann halte ich fest: Meine Schwester kommt am Samstag um neun, ich schicke Ihnen noch heute das Mail und melde mich wegen des Termins im November. Auf Wiederhören, Frau Gruber!"
+              }
+            ]
+          },
+          "phrases": [
+            "Ich habe leider ein Anliegen, das mir sehr unangenehm ist.",
+            "Ich möchte mich dafür aufrichtig entschuldigen.",
+            "Das ist mir bewusst, und ich möchte Sie damit nicht allein lassen.",
+            "Wäre es denkbar, dass wir ... ?",
+            "Wie wäre es mit einer Verbindung aus beidem?",
+            "Dann halte ich fest: ..."
+          ]
+        },
+        {
+          "id": "p2",
+          "type": "speaking",
+          "situations": [
+            "picture",
+            "like"
+          ],
+          "instructions": "Sprechen, Aufgabe 2: Gemeinsam etwas entscheiden. Dauer: circa fünf Minuten.",
+          "prompt": "Sie arbeiten in der Redaktion einer Kundenzeitschrift. Für die Titelgeschichte „Wie wir in Zukunft arbeiten“ stehen zwei Bilder zur Auswahl. Diskutieren Sie mit Ihrer Kollegin, welches sich besser eignet. Begründen Sie Ihre Meinung, gehen Sie auf ihre Argumente ein und einigen Sie sich am Ende.",
+          "pictures": [
+            {
+              "title": "Bild 1: Das Team",
+              "image": "src/data/exams/img/oesd-c1-01-team.svg",
+              "alt": "Vier Personen stehen in einem hellen Büro vor einer Wand mit bunten Zetteln. Eine Frau zeigt auf einen Zettel, die anderen hören zu oder lachen."
+            },
+            {
+              "title": "Bild 2: Am Küchentisch",
+              "image": "src/data/exams/img/oesd-c1-01-kueche.svg",
+              "alt": "Eine Frau sitzt am Abend allein mit einem Laptop am Küchentisch. Neben ihr stehen eine Tasse und ein Teller, auf dem Fensterbrett liegt eine Katze, draußen ist es dunkel."
+            }
+          ],
+          "points": [
+            "Was zeigen die Bilder, und wie wirken sie?",
+            "Welches passt besser zum Titel und zu den Lesern?",
+            "Argumente der Kollegin aufgreifen",
+            "eine gemeinsame Entscheidung treffen"
+          ],
+          "partner": {
+            "lines": [
+              {
+                "question": "Also, für mich ist die Sache klar: Wir nehmen das Team. Das ist farbenfroh, da ist Leben drin!",
+                "reply": "Farbenfroh ist es, da gebe ich dir recht. Aber findest du nicht, dass man solche Bilder schon hundertmal gesehen hat? Junge Leute vor einer Wand mit bunten Zetteln, das könnte auch die Werbung einer Bank sein."
+              },
+              {
+                "question": "Mag sein, aber es zeigt immerhin Zusammenarbeit. Und darum geht es doch in unserem Artikel, oder?",
+                "reply": "Nur zum Teil. Der Artikel handelt vor allem davon, dass Arbeit und Privatleben ineinander übergehen. Genau das sieht man auf dem zweiten Bild: Laptop, Teller, Katze, und draußen ist es längst dunkel."
+              },
+              {
+                "question": "Aber die Frau wirkt so einsam. Willst du unsere Leser gleich auf der Titelseite deprimieren?",
+                "reply": "Ich sehe sie gar nicht so negativ. Man weiß nicht, ob sie erschöpft ist oder froh, dass sie zu Hause sein kann. Gerade weil das offenbleibt, schaut man länger hin und will den Artikel lesen."
+              },
+              {
+                "question": "Hm. Der Chef wird trotzdem sagen, dass ein Titelbild freundlich sein muss.",
+                "reply": "Das ist ein berechtigter Einwand. Wir könnten den Ausschnitt so wählen, dass die Katze und das warme Licht der Lampe stärker ins Auge fallen. Dann wirkt das Ganze gleich weniger düster."
+              },
+              {
+                "question": "Gut, damit könnte ich leben. Und mein Bild werfen wir weg?",
+                "reply": "Auf keinen Fall! Ich schlage vor, dass wir es im Heft verwenden, auf der Seite über gemeinsame Bürotage. Die beiden Bilder ergänzen einander nämlich gut. Einverstanden?"
+              }
+            ]
+          },
+          "phrases": [
+            "Da gebe ich dir recht, aber ...",
+            "Findest du nicht, dass ... ?",
+            "Gerade weil ..., ...",
+            "Das ist ein berechtigter Einwand.",
+            "Damit könnte ich leben.",
+            "Ich schlage vor, dass wir ..."
+          ]
+        },
+        {
+          "id": "p3",
+          "type": "speaking",
+          "situations": [
+            "picture"
+          ],
+          "instructions": "Sprechen, Aufgabe 3: Ein Kurzreferat halten. Dauer: circa zehn Minuten, davon etwa fünf für das Referat und der Rest für Fragen dazu.",
+          "prompt": "Halten Sie ein kurzes Referat zum Thema „Reisen: Lust oder Last?“. Verwenden Sie dafür die Umfrage und die Zeitungsmeldung. Sprechen Sie frei und beantworten Sie danach die Fragen.",
+          "texts": [
+            {
+              "id": "p3-t1",
+              "title": "Umfrage",
+              "body": "„Was ist Ihnen auf Reisen wichtig?“ (Umfrage unter 2.000 Erwachsenen, mehrere Antworten möglich)\n\nErholung: 68 %\ngutes Essen: 57 %\nKontakt zu Einheimischen: 31 %\neine umweltfreundliche Anreise: 24 %\n\n„Würden Sie für das Klima auf eine Flugreise verzichten?“\nja, auf jeden Fall: 19 %\nvielleicht, wenn die Bahn billiger wäre: 47 %\nnein: 34 %"
+            },
+            {
+              "id": "p3-t2",
+              "title": "Zeitungsmeldung",
+              "body": "Hallo, ist hier jemand?\n\nEin Bergdorf mit 700 Einwohnern zählte im vergangenen Sommer an manchen Tagen 9.000 Besucher. Die meisten bleiben kaum eine Stunde: aussteigen, fotografieren, weiterfahren. Nun verlangt die Gemeinde von Reisebussen eine Gebühr und lässt höchstens fünfzig pro Tag zu. „Wir wollen keine Gäste loswerden“, betont die Bürgermeisterin, „wir wollen welche, die bleiben.“"
+            }
+          ],
+          "points": [
+            "Begrüßung, Thema und Aufbau",
+            "wichtige Informationen aus Umfrage und Meldung",
+            "Ihre Meinung mit Begründung",
+            "Vergleich mit Ihrem Heimatland",
+            "Ihre eigenen Gewohnheiten",
+            "Schluss und Dank"
+          ],
+          "sample": "Sehr geehrte Damen und Herren, ich freue mich, dass Sie gekommen sind. Mein Thema lautet „Reisen: Lust oder Last?“. Zuerst gebe ich Ihnen einen Überblick über eine Umfrage, dann berichte ich von einem Dorf, das unter seinen Gästen leidet, und zum Schluss sage ich Ihnen, was ich selbst davon halte.\n\nZunächst zu den Zahlen. Gut zwei Drittel der Befragten wollen sich im Urlaub vor allem erholen, und mehr als die Hälfte legt Wert auf gutes Essen. Eine umweltfreundliche Anreise ist dagegen nur jedem Vierten wichtig. Auffällig ist, dass fast die Hälfte auf das Fliegen verzichten würde, allerdings nur, wenn die Bahn billiger wäre. Daraus schließe ich, dass es nicht am guten Willen fehlt, sondern am Angebot.\n\nWelche Folgen der Tourismus haben kann, zeigt die Zeitungsmeldung. In einem Dorf mit 700 Einwohnern steigen täglich Tausende aus dem Bus, machen ein Foto und fahren weiter. Die Gemeinde verlangt nun eine Gebühr. Ich halte das für richtig, denn wer nur eine Stunde bleibt, lässt kaum Geld im Ort, aber viel Lärm und Müll.\n\nIn meiner Heimat Portugal kennen wir das Problem ebenfalls. In der Altstadt von Porto finden junge Familien kaum noch Wohnungen, weil sie an Gäste vermietet werden. Andererseits leben viele meiner Verwandten vom Tourismus. Ganz ohne Besucher möchte dort niemand sein.\n\nUnd wie reise ich selbst? Seltener als früher, dafür länger. Im letzten Sommer war ich drei Wochen in einem einzigen Tal in Tirol und kannte am Ende sogar den Briefträger.\n\nZusammenfassend möchte ich sagen: Reisen bleibt eine Lust, solange wir es nicht mit Sammeln verwechseln. Vielen Dank für Ihre Aufmerksamkeit. Gerne beantworte ich jetzt Ihre Fragen.",
+          "partner": {
+            "lines": [
+              {
+                "question": "Vielen Dank für Ihr Referat. Glauben Sie wirklich, dass eine Gebühr für Busse etwas ändert? Die Veranstalter fahren doch einfach ins nächste Dorf.",
+                "reply": "Diese Gefahr besteht durchaus. Deshalb müssten sich die Gemeinden einer Region absprechen. Wenn nur ein Dorf handelt, wird das Problem lediglich verschoben."
+              },
+              {
+                "question": "Und was sagen Sie jemandem, der nur eine Woche Urlaub hat und trotzdem etwas von der Welt sehen will?",
+                "reply": "Dem würde ich keinesfalls ein schlechtes Gewissen machen. Aber auch in einer Woche kann man an einem Ort bleiben, statt fünf Städte abzuhaken. Man sieht weniger und erlebt mehr."
+              }
+            ]
+          },
+          "phrases": [
+            "Mein Thema lautet ... Zuerst ..., dann ... und zum Schluss ...",
+            "Auffällig ist, dass ...",
+            "Daraus schließe ich, dass ...",
+            "In meiner Heimat ist es ähnlich / ganz anders: ...",
+            "Zusammenfassend möchte ich sagen: ...",
+            "Gerne beantworte ich jetzt Ihre Fragen."
+          ]
+        }
+      ]
+    }
+  }
+}

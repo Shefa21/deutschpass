@@ -39,7 +39,20 @@
     "oesd-b1-at-gb": { "title": "ÖSD Zertifikat Deutsch Österreich B1, Gesamtbogen Vers. 2.0", "date": "2026-06-05", "url": "https://osd.at/wp-content/uploads/2026/08/ZDOe-B1-GB_Ver.2.0_05_06_26.pdf" },
     "oesd-b1-at-dfb": { "title": "Durchführungsbestimmungen ÖSD Zertifikat Deutsch Österreich B1", "date": "2023-10", "url": "https://www.osd.at/wp-content/uploads/2023/09/ZDO-B1-Durchfuhrungsbestimmungen_10_2023.pdf" },
     "oesd-b2-aws": { "title": "ÖSD Zertifikat B2, Auswertungsbogen Schriftliche Prüfung Vers. 2.0", "date": "2017", "url": "https://osd.at/wp-content/uploads/2018/10/zb2_eq_fq_auswertungsbogen_schriftlich.pdf" },
-    "oesd-b2-awm": { "title": "ÖSD Zertifikat B2, Auswertungsbogen Mündliche Prüfung Vers. 2.0", "date": "2017-06-26", "url": "https://osd.at/wp-content/uploads/2018/10/zb2_eq_fq_auswertungsbogen_muendlich.pdf" }
+    "oesd-b2-awm": { "title": "ÖSD Zertifikat B2, Auswertungsbogen Mündliche Prüfung Vers. 2.0", "date": "2017-06-26", "url": "https://osd.at/wp-content/uploads/2018/10/zb2_eq_fq_auswertungsbogen_muendlich.pdf" },
+    "ref-zc1": { "title": "ÖSD Zertifikat C1, Modellsatz", "file": "references/ZC1_Modellsatz.zip" },
+    "oesd-c1-gb": { "title": "ÖSD Zertifikat C1, Gesamtbogen Vers. 2.0", "date": "2026-06-05", "url": "https://osd.at/wp-content/uploads/2026/08/ZC1-GB_Ver.2.0_05_06_26.pdf" },
+    "oesd-c1-dfb": { "title": "Durchführungsbestimmungen ÖSD Zertifikat C1", "date": "2023-10", "url": "https://www.osd.at/wp-content/uploads/2023/09/ZC1-Durchfuhrungsbestimmungen_10_2023.pdf" },
+    "oesd-c1-lv": { "title": "ÖSD Zertifikat C1, Modellsatz Lesen", "date": "2026-12", "url": "https://osd.at/wp-content/uploads/2026/12/ZC1-Modellsatz-Homepage-LV.pdf" },
+    "oesd-c1-sa": { "title": "ÖSD Zertifikat C1, Modellsatz Schreiben", "date": "2026-12", "url": "https://osd.at/wp-content/uploads/2026/12/ZC1-Modellsatz-Homepage-SA.pdf" },
+    "oesd-c1-ma": { "title": "ÖSD Zertifikat C1, Modellsatz Sprechen", "date": "2026-12", "url": "https://osd.at/wp-content/uploads/2026/12/ZC1-Modellsatz-Homepage-MA.pdf" },
+    "oesd-c1-aws": { "title": "ÖSD Zertifikat C1, Auswertungsbogen Schreiben Vers. 5.0", "date": "2026-09-11", "url": "https://osd.at/wp-content/uploads/2026/10/ZC1-AW_s_Ver.5.0_WEB_11_09_26.pdf" },
+    "oesd-c1-awm": { "title": "ÖSD Zertifikat C1, Auswertungsbogen Sprechen Vers. 4.0", "date": "2026-09-11", "url": "https://osd.at/wp-content/uploads/2026/10/ZC1-AW_m_Ver.4.0_WEB_11_09_26.pdf" },
+    "ref-zc2": { "title": "ÖSD Zertifikat C2, Modellsatz", "file": "references/ZC2_Modellsatz.zip" },
+    "oesd-c2-gb": { "title": "ÖSD Zertifikat C2, Gesamtbogen Vers. 2.0", "date": "2026-06-05", "url": "https://osd.at/wp-content/uploads/2026/10/ZC2-GB_Ver.2.0_05_06_26.pdf" },
+    "oesd-c2-dfb": { "title": "Durchführungsbestimmungen ÖSD Zertifikat C2", "date": "2026-08", "url": "https://osd.at/wp-content/uploads/2026/10/ZC2-Durchfuehrungsbestimmungen_08_2026.pdf" },
+    "oesd-c2-aws": { "title": "ÖSD Zertifikat C2, Auswertungsbogen Schreiben Vers. 4.0", "date": "2025-05-27", "url": "https://www.osd.at/wp-content/uploads/2025/09/ZC2-AW-Schreiben_Ver.4.0_27_05_25.pdf" },
+    "oesd-c2-awm": { "title": "ÖSD Zertifikat C2, Auswertungsbogen Sprechen Vers. 3.0", "date": "2025-09-24", "url": "https://www.osd.at/wp-content/uploads/2025/09/ZC2-AW-Sprechen_WEB_Ver.3.0_24_09_25.pdf" }
   },
   "rubrics": {
     "goethe-a1-writing": {
@@ -258,6 +271,70 @@
         { "id": "vocabulary", "label": "Ausdruck, Redemittel", "steps": [7, 6, 5, 4, 3, 2, 1, 0], "note": "7-6: sure, precise, varied. 5-4: mostly. 3-2: in part. 1-0: hardly." },
         { "id": "pronunciation", "label": "Verständlichkeit, Aussprache und Intonation, Flüssigkeit", "steps": [7, 6, 5, 4, 3, 2, 1, 0] },
         { "id": "accuracy", "label": "Formale Richtigkeit", "steps": [7, 6, 5, 4, 3, 2, 1, 0], "note": "7-6: a wide range of structures, few mistakes. 5-4: mostly. 3-2: in part. 1-0: hardly." }
+      ]
+    },
+    "oesd-c1-writing-1": {
+      "max": 15, "source": "oesd-c1-aws", "zeroIfZero": ["form", "coherence", "vocabulary", "accuracy"],
+      "criteria": [
+        { "id": "task", "label": "Aufgabe", "steps": [0, -1, -2, -3], "canFail": true, "note": "Points are only taken off, up to 3. All the notes are used in your own words and get enough room." },
+        { "id": "form", "label": "Kommunikative Angemessenheit / Textsorte", "steps": [3, 2, 1, 0], "note": "A formal reply: greeting and closing, polite and professional even where you disagree; the reader is addressed throughout." },
+        { "id": "coherence", "label": "Textaufbau / Textkohärenz", "steps": [2, 1, 0], "note": "Coherent and logical, clearly divided, with linking words and references that hold the text together." },
+        { "id": "vocabulary", "label": "Lexik / Ausdruck", "steps": [5, 4, 3, 2, 1, 0], "note": "Choice of words always sure, exact and varied, and right for the occasion." },
+        { "id": "accuracy", "label": "Formale Richtigkeit", "steps": [5, 4, 3, 2, 1, 0], "note": "Few mistakes, and complex structures used well." }
+      ]
+    },
+    "oesd-c1-writing-2": {
+      "max": 15, "source": "oesd-c1-aws",
+      "lengthDeductions": [{ "minWords": 250, "points": 0 }, { "minWords": 230, "points": -1 }, { "minWords": 210, "points": -2 }, { "minWords": 190, "points": -3 }, { "minWords": 170, "points": -4 }], "failBelowWords": 170, "zeroIfZero": ["form", "coherence", "vocabulary", "accuracy"],
+      "criteria": [
+        { "id": "task", "label": "Aufgabe", "steps": [0, -1, -2, -3], "canFail": true, "note": "Points are only taken off, up to 3. All points are covered in your own words and get enough room. Facts and your own opinion are kept apart, and arguments have reasons." },
+        { "id": "form", "label": "Kommunikative Angemessenheit / Textsorte", "steps": [2, 1, 0], "note": "A text for the public that informs, argues and comments, in a suitable style." },
+        { "id": "coherence", "label": "Textaufbau / Textkohärenz", "steps": [3, 2, 1, 0], "note": "Coherent and logical, clearly divided, with linking words and references that hold the text together." },
+        { "id": "vocabulary", "label": "Lexik / Ausdruck", "steps": [5, 4, 3, 2, 1, 0], "note": "Choice of words always sure, exact and varied, and right for the occasion." },
+        { "id": "accuracy", "label": "Formale Richtigkeit", "steps": [5, 4, 3, 2, 1, 0], "note": "Few mistakes, and complex structures used well." }
+      ]
+    },
+    "oesd-c1-speaking": {
+      "max": 30, "source": "oesd-c1-awm", "zeroIfZero": ["task1", "task2", "task3", "vocabulary", "pronunciation", "accuracy"],
+      "criteria": [
+        { "id": "task1", "label": "Aufgabe 1: sich am Telefon entschuldigen und etwas aushandeln", "steps": [3, 2, 1, 0], "note": "You open the call, apologise politely, suggest solutions and react to objections. 3: fully done. 2: mostly. 1-0: only in part." },
+        { "id": "task2", "label": "Aufgabe 2: diskutieren, argumentieren, überzeugen", "steps": [3, 2, 1, 0], "note": "You weigh up both sides, react to your partner and reach a decision or a compromise. 3: fully done. 2: mostly. 1-0: only in part." },
+        { "id": "task3", "label": "Aufgabe 3: Kurzreferat", "steps": [3, 2, 1, 0], "note": "You explain the handout, give your view and round the talk off. 3: fully done. 2: mostly. 1-0: only in part." },
+        { "id": "vocabulary", "label": "Ausdruck, Redemittel", "steps": [7, 6, 5, 4, 3, 2, 1, 0], "note": "7-6: fully. 5-4: mostly. 3-2: in part. 1-0: hardly. A wide range of words; gaps are easily talked around." },
+        { "id": "pronunciation", "label": "Verständlichkeit, Aussprache und Intonation, Flüssigkeit", "steps": [7, 6, 5, 4, 3, 2, 1, 0], "note": "7-6: fully. 5-4: mostly. 3-2: in part. 1-0: hardly. Almost effortless and easy to follow; an accent is fine." },
+        { "id": "accuracy", "label": "Formale Richtigkeit", "steps": [7, 6, 5, 4, 3, 2, 1, 0], "note": "7-6: fully. 5-4: mostly. 3-2: in part. 1-0: hardly. Mistakes are rare, also in longer turns with complex sentences." }
+      ]
+    },
+    "oesd-c2-writing-1": {
+      "max": 18, "source": "oesd-c2-aws", "zeroIfZero": ["form", "coherence", "vocabulary", "accuracy"],
+      "criteria": [
+        { "id": "task", "label": "Aufgabe", "steps": [0, -1, -2, -3], "canFail": true, "note": "Points are only taken off, up to 3. All the notes are used in your own words and get enough room." },
+        { "id": "form", "label": "Kommunikative Angemessenheit / Textsorte", "steps": [3, 2, 1, 0], "note": "Formal correspondence: the register is sure from start to end, and every question of the reader gets a clear answer." },
+        { "id": "coherence", "label": "Textaufbau / Textkohärenz", "steps": [3, 2, 1, 0], "note": "Coherent and logical, clearly divided, with linking words and references that hold the text together." },
+        { "id": "vocabulary", "label": "Lexik / Ausdruck", "steps": [6, 5, 4, 3, 2, 1, 0], "note": "Exact, varied and idiomatic; finer shades of meaning come through." },
+        { "id": "accuracy", "label": "Formale Richtigkeit", "steps": [6, 5, 4, 3, 2, 1, 0], "note": "Almost free of mistakes, even in long and complex sentences." }
+      ]
+    },
+    "oesd-c2-writing-2": {
+      "max": 22, "source": "oesd-c2-aws",
+      "lengthDeductions": [{ "minWords": 250, "points": 0 }, { "minWords": 230, "points": -1 }, { "minWords": 210, "points": -2 }, { "minWords": 190, "points": -3 }, { "minWords": 170, "points": -4 }], "failBelowWords": 170, "zeroIfZero": ["form", "coherence", "vocabulary", "accuracy"],
+      "criteria": [
+        { "id": "task", "label": "Aufgabe", "steps": [0, -1, -2, -3], "canFail": true, "note": "Points are only taken off, up to 3. All points are covered in your own words and get enough room." },
+        { "id": "form", "label": "Kommunikative Angemessenheit / Textsorte", "steps": [5, 4, 3, 2, 1, 0], "note": "An information text for the public: heading, short summary, then details; pleasant to read." },
+        { "id": "coherence", "label": "Textaufbau / Textkohärenz", "steps": [5, 4, 3, 2, 1, 0], "note": "Coherent and logical, clearly divided, with linking words and references that hold the text together." },
+        { "id": "vocabulary", "label": "Lexik / Ausdruck", "steps": [6, 5, 4, 3, 2, 1, 0], "note": "Exact, varied and idiomatic; finer shades of meaning come through." },
+        { "id": "accuracy", "label": "Formale Richtigkeit", "steps": [6, 5, 4, 3, 2, 1, 0], "note": "Almost free of mistakes, even in long and complex sentences." }
+      ]
+    },
+    "oesd-c2-speaking": {
+      "max": 40, "source": "oesd-c2-awm", "zeroIfZero": ["task1", "task2", "task3", "vocabulary", "pronunciation", "accuracy"],
+      "criteria": [
+        { "id": "task1", "label": "Aufgabe 1: ein Problem am Telefon klären", "steps": [6, 5, 4, 3, 2, 1, 0], "note": "You deal with an unpleasant situation politely, hold your line and negotiate a solution. 6-5: fully. 4-3: mostly. 2-1: in part. 0: hardly." },
+        { "id": "task2", "label": "Aufgabe 2: Präsentation zu einem Thema", "steps": [7, 6, 5, 4, 3, 2, 1, 0], "note": "You turn the handout into a clear, well-built talk for this audience. 7-6: fully. 5-4: mostly. 3-2: in part. 1-0: hardly." },
+        { "id": "task3", "label": "Aufgabe 3: überzeugend argumentieren", "steps": [6, 5, 4, 3, 2, 1, 0], "note": "You take up questions, answer counter-arguments and give reasons for your position. 6-5: fully. 4-3: mostly. 2-1: in part. 0: hardly." },
+        { "id": "vocabulary", "label": "Ausdruck, Redemittel", "steps": [7, 6, 5, 4, 3, 2, 1, 0], "note": "7-6: fully. 5-4: mostly. 3-2: in part. 1-0: hardly. Long, well-linked turns with fine shades of meaning." },
+        { "id": "pronunciation", "label": "Verständlichkeit, Aussprache und Intonation, Flüssigkeit", "steps": [7, 6, 5, 4, 3, 2, 1, 0], "note": "7-6: fully. 5-4: mostly. 3-2: in part. 1-0: hardly. Natural and effortless; stress carries meaning." },
+        { "id": "accuracy", "label": "Formale Richtigkeit", "steps": [7, 6, 5, 4, 3, 2, 1, 0], "note": "7-6: fully. 5-4: mostly. 3-2: in part. 1-0: hardly. Almost always correct, even in complex sentences." }
       ]
     }
   },
@@ -544,6 +621,81 @@
           { "id": "p1", "type": "speaking", "minutes": 5, "score": { "kind": "module" } },
           { "id": "p2", "type": "speaking", "minutes": 5, "score": { "kind": "module" } },
           { "id": "p3", "type": "speaking", "minutes": 5, "score": { "kind": "module" } }
+        ] }
+      }
+    },
+    "oesd-c1": {
+      "body": "oesd", "level": "C1", "name": "ÖSD Zertifikat C1",
+      "order": ["lesen", "hoeren", "schreiben", "sprechen"],
+      "sources": ["ref-zc1", "oesd-c1-gb", "oesd-c1-dfb", "oesd-c1-lv", "oesd-c1-sa", "oesd-c1-ma", "oesd-c1-aws", "oesd-c1-awm"],
+      "dictionary": true, "dictionaryNote": "German only", "regionalGerman": true,
+      "unverified": [],
+      "groups": [
+        { "id": "written", "label": "Schriftliche Prüfung", "modules": ["lesen", "hoeren", "schreiben"], "max": 70, "pass": 42, "rounding": "none",
+          "grades": [{ "min": 62, "label": "Sehr gut bestanden" }, { "min": 53, "label": "Gut bestanden" }, { "min": 42, "label": "Bestanden" }] },
+        { "id": "oral", "label": "Mündliche Prüfung", "modules": ["sprechen"], "max": 30, "pass": 18, "rounding": "none",
+          "grades": [{ "min": 27, "label": "Sehr gut bestanden" }, { "min": 23, "label": "Gut bestanden" }, { "min": 18, "label": "Bestanden" }] }
+      ],
+      "overall": { "max": 100, "pass": 60,
+        "grades": [{ "min": 88, "label": "Sehr gut bestanden" }, { "min": 75, "label": "Gut bestanden" }, { "min": 60, "label": "Bestanden" }] },
+      "modules": {
+        "lesen": { "minutes": 90, "rawMax": 20, "factor": 1, "min": 10, "parts": [
+          { "id": "l1", "type": "multiple_choice", "items": 5, "options": 3, "score": { "kind": "table", "table": [0, 1, 2, 3, 4, 5] } },
+          { "id": "l2", "type": "matching", "items": 5, "options": 10, "score": { "kind": "table", "table": [0, 1, 2, 3, 4, 5] } },
+          { "id": "l3", "type": "matching", "items": 5, "options": 7, "score": { "kind": "table", "table": [0, 1, 2, 3, 4, 5] } },
+          { "id": "l4", "type": "gap_text", "items": 15, "score": { "kind": "table", "table": [0, 0, 0, 1, 1, 1, 2, 2, 2, 3, 3, 3, 4, 4, 4, 5] } }
+        ] },
+        "hoeren": { "minutes": 40, "rawMax": 20, "factor": 1, "min": 10, "parts": [
+          { "id": "h1", "type": "multiple_choice", "items": 10, "options": 3, "plays": 2, "readSeconds": 120, "score": { "kind": "perItem", "points": 1 } },
+          { "id": "h2", "type": "notes", "items": 10, "plays": 2, "readSeconds": 90, "score": { "kind": "perItem", "points": 1 } }
+        ] },
+        "schreiben": { "minutes": 90, "rawMax": 30, "factor": 1, "min": 15, "parts": [
+          { "id": "s1", "type": "writing", "min": 7, "score": { "kind": "rubric", "rubric": "oesd-c1-writing-1" } },
+          { "id": "s2", "type": "writing", "variants": 3, "min": 7, "words": { "target": 250, "atLeast": true }, "score": { "kind": "rubric", "rubric": "oesd-c1-writing-2" } }
+        ] },
+        "sprechen": { "minutes": 20, "prepMinutes": 20, "setting": "individual", "rawMax": 30, "factor": 1, "min": 18, "moduleRubric": "oesd-c1-speaking", "parts": [
+          { "id": "p1", "type": "speaking", "minutes": 5, "score": { "kind": "module" } },
+          { "id": "p2", "type": "speaking", "minutes": 5, "score": { "kind": "module" } },
+          { "id": "p3", "type": "speaking", "minutes": 10, "score": { "kind": "module" } }
+        ] }
+      }
+    },
+    "oesd-c2": {
+      "body": "oesd", "level": "C2", "name": "ÖSD Zertifikat C2",
+      "order": ["lesen", "hoeren", "schreiben", "sprechen"],
+      "sources": ["ref-zc2", "oesd-c2-gb", "oesd-c2-dfb", "oesd-c2-aws", "oesd-c2-awm"],
+      "dictionary": true, "dictionaryNote": "German only", "regionalGerman": true,
+      "unverified": [],
+      "groups": [
+        { "id": "lesen", "label": "Modul Lesen", "modules": ["lesen"], "max": 40, "pass": 24, "rounding": "none",
+          "grades": [{ "min": 36, "label": "Sehr gut" }, { "min": 30, "label": "Gut" }, { "min": 24, "label": "Bestanden" }] },
+        { "id": "hoeren", "label": "Modul Hören", "modules": ["hoeren"], "max": 40, "pass": 24, "rounding": "none",
+          "grades": [{ "min": 36, "label": "Sehr gut" }, { "min": 30, "label": "Gut" }, { "min": 24, "label": "Bestanden" }] },
+        { "id": "schreiben", "label": "Modul Schreiben", "modules": ["schreiben"], "max": 40, "pass": 24, "rounding": "none",
+          "grades": [{ "min": 36, "label": "Sehr gut" }, { "min": 30, "label": "Gut" }, { "min": 24, "label": "Bestanden" }] },
+        { "id": "sprechen", "label": "Modul Sprechen", "modules": ["sprechen"], "max": 40, "pass": 24, "rounding": "none",
+          "grades": [{ "min": 36, "label": "Sehr gut" }, { "min": 30, "label": "Gut" }, { "min": 24, "label": "Bestanden" }] }
+      ],
+      "modules": {
+        "lesen": { "minutes": 90, "rawMax": 40, "factor": 1, "min": 24, "parts": [
+          { "id": "l1", "type": "multiple_choice", "items": 5, "options": 3, "score": { "kind": "table", "table": [0, 2, 4, 6, 8, 10] } },
+          { "id": "l2", "type": "matching", "items": 5, "options": 7, "score": { "kind": "table", "table": [0, 2, 4, 6, 8, 10] } },
+          { "id": "l3", "type": "corrections", "items": 10, "score": { "kind": "table", "table": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10], "extra": { "above": 10, "deduct": 1 } } },
+          { "id": "l4", "type": "gap_text", "items": 20, "score": { "kind": "table", "table": [0, 1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6, 6, 7, 7, 8, 8, 9, 9, 10, 10] } }
+        ] },
+        "hoeren": { "minutes": 40, "rawMax": 40, "factor": 1, "min": 24, "parts": [
+          { "id": "h1", "type": "corrections", "items": 5, "plays": 1, "readSeconds": 90, "score": { "kind": "table", "table": [0, 3, 6, 9, 12, 15] } },
+          { "id": "h2", "type": "multiple_choice", "items": 10, "options": 3, "plays": 1, "readSeconds": 120, "score": { "kind": "table", "table": [0, 1, 2, 3, 4, 5, 6, 7, 9, 11, 13] } },
+          { "id": "h3", "type": "notes", "items": 10, "plays": 2, "readSeconds": 90, "score": { "kind": "table", "table": [0, 1, 2, 3, 4, 5, 6, 7, 9, 10, 12] } }
+        ] },
+        "schreiben": { "minutes": 90, "rawMax": 40, "factor": 1, "min": 24, "parts": [
+          { "id": "s1", "type": "writing", "min": 10, "score": { "kind": "rubric", "rubric": "oesd-c2-writing-1" } },
+          { "id": "s2", "type": "writing", "variants": 2, "min": 13, "words": { "target": 250, "atLeast": true }, "score": { "kind": "rubric", "rubric": "oesd-c2-writing-2" } }
+        ] },
+        "sprechen": { "minutes": 20, "prepMinutes": 20, "setting": "individual", "rawMax": 40, "factor": 1, "min": 24, "moduleRubric": "oesd-c2-speaking", "parts": [
+          { "id": "p1", "type": "speaking", "share": 5, "score": { "kind": "module" } },
+          { "id": "p2", "type": "speaking", "share": 10, "variants": 2, "score": { "kind": "module" } },
+          { "id": "p3", "type": "speaking", "share": 5, "variants": 2, "score": { "kind": "module" } }
         ] }
       }
     }

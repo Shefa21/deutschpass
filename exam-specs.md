@@ -1,4 +1,4 @@
-# Exam specifications: Goethe and ÖSD, A1 to B2
+# Exam specifications: Goethe A1 to B2, ÖSD A1 to C2
 
 Checked 25 December 2026. This page is for people; the app reads the same rules from
 [`src/data/specs.json`](src/data/specs.json). If you change a rule, change both and run
@@ -19,10 +19,14 @@ preparation time, and ÖSD's pass mark is **not** 60% at every level.
 | ÖSD B1 | 60 of 100 in **each** module | n/a | [O5] [O6] |
 | ÖSD B1 Österreich (ZDÖ B1) | written 135 of 225 **and** oral 45 of 75 | none | [O11] [O12] |
 | ÖSD B2 | written 42 of 70 **and** oral 18 of 30 | Lesen 10/20, Hören 10/20, Schreiben 15/30 | [O7] [O8] |
+| ÖSD C1 | written 42 of 70 **and** oral 18 of 30 | Lesen 10/20, Hören 10/20, Schreiben 15/30 and 7/15 in each text | [O17] [O18] |
+| ÖSD C2 | 24 of 40 in **each** module | Schreiben 10/18 in text 1 and 13/22 in text 2 | [O21] [O22] |
 
 - **Goethe A1 and A2 are not modular.** Only B1 and above have independent modules.
-- **ÖSD A1, A2 and B2 have two modules**, written and oral. Within the written module, parts
+- **ÖSD A1, A2, B2 and C1 have two modules**, written and oral. Within the written module, parts
   compensate for each other, but missing any floor fails the whole written module.
+- **ÖSD C1 and C2, Schreiben:** a text under its own minimum makes the whole Schreiben result 0.
+- **ÖSD C2 has four modules** that are passed one by one, without a total.
 - **ÖSD B1 Österreich is a different exam.** "ÖSD Zertifikat Deutsch Österreich B1" (ZDÖ B1) is not the
   joint B1: other tasks, other points, and two modules (written, oral) instead of four. Age 16 and over.
 - **B1 is a joint exam** by Goethe-Institut, ÖSD and the University of Fribourg, so both
@@ -42,6 +46,8 @@ Minutes. Hören and Sprechen times are approximate in the regulations.
 | ÖSD A1 | 25 | 10 | 20 | 10, individual | 10 | no |
 | ÖSD A2 | 30 | 15 | 30 | 10, pair or individual | 10 | no |
 | ÖSD B2 | 90 | 30 | 90 | 20, pair (15 individual) | 15 | **yes**, general mono- or bilingual |
+| ÖSD C1 | 90 | 40 | 90 | 20, individual | 20 | **yes**, German only |
+| ÖSD C2 | 90 | 40 | 90 | 20, individual | 20 | **yes**, German only |
 
 Goethe A1: the app runs Lesen and Schreiben on one shared 45-minute clock in a full mock (`shared` in
 `specs.json`); the 25 and 20 minutes above are the recommended split and the single-module limits.
@@ -55,7 +61,8 @@ Goethe A1: the app runs Lesen and Schreiben on one shared 45-minute clock in a f
 | B1 (both), Goethe B2 | Lesen, Hören, Schreiben, Sprechen | at least 15 minutes between written modules |
 | ÖSD A1, A2 | Lesen, Hören, Schreiben, Sprechen | an optional short one after Hören |
 | ÖSD B1 Österreich | Lesen, Hören, Schreiben, Sprechen | about 15 minutes after Hören, recommended |
-| ÖSD B2 | Lesen, Hören, Schreiben, Sprechen | at least 15 minutes after Hören |
+| ÖSD B2, C1 | Lesen, Hören, Schreiben, Sprechen | at least 15 minutes after Hören |
+| ÖSD C2 | Lesen, Hören, Schreiben, Sprechen | at least 15 minutes after each written module |
 
 ### Grades (ÖSD)
 
@@ -65,9 +72,11 @@ Points from which each grade starts: written / oral / total.
 |---|---|---|---|---|
 | ÖSD A2 | 62 / 18 / 80 | 50 / 15 / 64 | n/a | 35 / 10 / 45 |
 | ÖSD B1 Österreich | 203 / 67.5 / 270 | 180 / 60 / 240 | 158 / 52.5 / 210 | 135 / 45 / 180 ("Ausreichend") |
-| ÖSD B2 | 62 / 27 / 88 | 53 / 23 / 75 | n/a | 42 / 18 / 60 |
+| ÖSD B2, C1 | 62 / 27 / 88 | 53 / 23 / 75 | n/a | 42 / 18 / 60 |
 
-Both exams must be passed. A total above the pass mark does not make up for a failed one.
+ÖSD C2 grades each module: *Sehr gut* from 36, *Gut* from 30, *Bestanden* from 24 of 40.
+
+Everywhere else both exams must be passed. A total above the pass mark does not make up for a failed one.
 
 ## Part by part
 
@@ -202,6 +211,35 @@ Hören 2 is first counted in measuring points: a written cell is worth 1, a tick
 1 (one error) or 0. The most is 45, and the official table turns that into 0 to 10 points
 (43–45 = 10, 24–28 = 5; the whole table is in `specs.json`).
 
+### ÖSD C1
+
+| Part | Task | Items | Points |
+|---|---|---|---|
+| Lesen 1 | a-b-c on an article | 5 | 5 |
+| Lesen 2 | Match 5 texts to 10 headings | 5 | 5 |
+| Lesen 3 | Put 5 of 7 passages back into a text | 5 | 5 |
+| Lesen 4 | One missing word per gap | 15 | 5, table (3 gaps = 1 point) |
+| Hören 1 | Radio programme, a-b-c. Played twice, 2 minutes to read | 10 | 10 |
+| Hören 2 | Talk, complete a note sheet. Played twice, 90 seconds to read. Spelling does not count | 10 | 10 |
+| Schreiben 1 | Formal reply to a complaint that uses all the notes, about 40 minutes | | 15 |
+| Schreiben 2 | One of three topics, **at least** 250 words, about 50 minutes | | 15 |
+| Sprechen 1–3 | Phone call with an apology / choose between two pictures together / short talk from a handout, with questions; about 5, 5 and 10 minutes | | 30 in total |
+
+### ÖSD C2
+
+| Part | Task | Items | Points |
+|---|---|---|---|
+| Lesen 1 | a-b-c on an article | 5 | 10 |
+| Lesen 2 | Put 5 of 7 passages back into a text | 5 | 10 |
+| Lesen 3 | Find and correct 10 wrong words. Each correction beyond the tenth loses 1 point | 10 | 10 |
+| Lesen 4 | Restore the cut-off right margin. Spelling counts | 20 | 10, table |
+| Hören 1 | Message with changes: correct 5 details in a draft. Played **once**, 90 seconds to read | 5 | 15 |
+| Hören 2 | Radio programme, a-b-c. Played **once**, 2 minutes to read | 10 | 13, table |
+| Hören 3 | Talk, complete a summary. Played twice, 90 seconds to read | 10 | 12, table |
+| Schreiben 1 | Formal letter that uses all the notes, about 35 minutes | | 18 |
+| Schreiben 2 | Information text, A or B, **at least** 250 words, about 55 minutes | | 22 |
+| Sprechen 1–3 | Settle a problem / present one of two topics for 5 to 10 minutes / defend your position on the same topic | | 40 in total |
+
 ## Marking criteria
 
 | Exam | Schreiben | Sprechen |
@@ -213,6 +251,8 @@ Hören 2 is first counted in measuring points: a written cell is worth 1, a tick
 | B1 (both) | Tables below. 0 for Erfüllung makes the whole task 0 | Tables below, plus Aussprache 16 for the module |
 | ÖSD B1 Österreich [O13] [O14] | Task (0 to −4), text type 3, coherence 2, vocabulary 5, accuracy 5; total × 3. Off topic, or 0 in one of the last four: everything 0 | One sheet: task 1 3, task 2 4, task 3 4, vocabulary 7, clarity 5, accuracy 7; total × 2.5 |
 | ÖSD B2 [O15] [O16] | Task (0 to −3), then for text 1 / 2: text type 3 / 2, coherence 2 / 3, vocabulary 5, accuracy 5. Off topic, or 0 in one of the last four: 0. Under half the words scores 0 for text 2 only | One sheet: tasks 1–3 3 each, vocabulary 7, clarity 7, accuracy 7. 0 in one of the last three fails the oral exam |
+| ÖSD C1 [O19] [O20] | Task (0 to −3), then for text 1 / 2: text type 3 / 2, coherence 2 / 3, vocabulary 5, accuracy 5. Off topic, or 0 in one of the last four: 0. Text 2 loses 1 point under 250 words, 2 under 230, 3 under 210, 4 under 190, and is 0 under 170 | One sheet: tasks 1–3 3 each, vocabulary 7, clarity 7, accuracy 7. 0 anywhere fails the oral exam |
+| ÖSD C2 [O23] [O24] | As C1, with text type 3 / 5, coherence 3 / 5, vocabulary 6, accuracy 6 | One sheet: tasks 6, 7 and 6, vocabulary 7, clarity 7, accuracy 7. 0 anywhere fails the module |
 | Goethe B2 [G4] | Tables below. 0 for Erfüllung makes the whole task 0 | Tables below, plus Aussprache 16 for the module |
 
 ### B1 (Goethe and ÖSD), points per criterion
@@ -256,22 +296,7 @@ Nothing at the moment. A missing rule goes on this list and into `unverified` in
 won't offer a timed full mock for that exam until it is confirmed.
 
 Every exam here has a model test and complete rules: Goethe A1, A2, B1 and B2,
-and ÖSD A1, A2, B1, B1 Österreich and B2. Goethe B1 and ÖSD B1 share one test, because it is the same paper.
-
-## C1 and C2, for later
-
-From the ÖSD practice papers. The app has no C levels yet, so these rules are only written down here.
-
-| | ÖSD C1 | ÖSD C2 |
-|---|---|---|
-| Lesen | 90 min, 20 points: 4 tasks × 5 (task 4: 15 one-word gaps) | 90 min, 40 points: 4 tasks × 10 (task 3: find 10 wrong words; task 4: cut-off margin, 20 gaps) |
-| Hören | about 40 min, 20 points: a-b-c, 10 items, 2 min to read; notes, 10 items. Both play twice | about 40 min, 40 points: correct 5 statements (15); a-b-c, 10 items (13); summary with gaps, 10 items (12) |
-| Schreiben | 90 min, 15 + 15 points: formal reply; text of at least 250 words | 90 min, 18 + 22 points: formal letter; text of at least 250 words, A or B |
-| Sprechen | 15–20 min, 20 min to prepare, 30 points: phone call / discussion / short talk | 15–20 min, 20 min to prepare, 40 points: meeting / presentation of 5–10 min / discussion |
-| Minimum | 10 of 20 in Lesen and in Hören | 24 of 40 in Lesen and in Hören |
-
-Before building them: marking sheets for Schreiben and Sprechen, the pass marks of the current score
-sheets, and the Goethe C1 and C2 papers are still missing.
+and ÖSD A1, A2, B1, B1 Österreich, B2, C1 and C2. Goethe B1 and ÖSD B1 share one test, because it is the same paper.
 
 ## Conflicts and app decisions
 
@@ -282,8 +307,8 @@ sheets, and the Goethe C1 and C2 papers are still missing.
 - **Module order.** Only Goethe A1 recommends Hören first [G1]. The rules for Goethe A2 [G6], Goethe B1
   and B2 [G3] and all ÖSD levels [O2, O4, O6, O8] recommend Lesen, Hören, Schreiben. Exam centres may change the order.
 - **Exam day.** The checklist in the drawer uses the same documents: photo ID, phones and watches handed
-  in, non-erasable pens, a dictionary only at ÖSD B2, and the breaks (Goethe A1 and A2 none; Goethe B1/B2 and
-  ÖSD B1 at least 15 minutes between modules; ÖSD B2 at least 15 minutes after Hören; ÖSD A1/A2 an
+  in, non-erasable pens, a dictionary only at ÖSD B2, C1 and C2, and the breaks (Goethe A1 and A2 none; Goethe B1/B2 and
+  ÖSD B1 at least 15 minutes between modules; ÖSD B2 and C1 at least 15 minutes after Hören; ÖSD C2 at least 15 minutes after each written module; ÖSD A1/A2 an
   optional one after Hören). Arriving about 30 minutes early, the invitation and the water bottle come
   from pages of single Goethe exam centres.
 - **ÖSD B2 floors.** Older papers and websites say 7 for Lesen and Hören. The June 2026 score
@@ -294,7 +319,12 @@ sheets, and the Goethe C1 and C2 papers are still missing.
   separate preparation, so the app uses 0 minutes.
 - **Goethe regional German.** "Standard German only" comes from the project brief, not from a
   regulation.
-- **Part time limits.** Only B1, Goethe B2 and ÖSD B1 Österreich publish minutes per part. Elsewhere the exam times the whole
+- **ÖSD C2 Sprechen.** Only the length of the talk is published (5 to 10 minutes). The app's split of the
+  20 minutes into 5, 10 and 5 is its own estimate.
+- **ÖSD C1 and C2 notes.** Spelling mistakes do not count in Hören. The app accepts one wrong letter in words
+  of five letters or more and two from nine letters on; a human marker may be more generous.
+- **Goethe C1 and C2** are not in the app: their papers and rules have not been checked.
+- **Part time limits.** Only B1, Goethe B2 and ÖSD B1 Österreich publish minutes per part, and ÖSD C1 for Sprechen. Elsewhere the exam times the whole
   module, so the app's part targets are its own, shared out by points.
 
 ## Reference papers
@@ -324,3 +354,11 @@ C1 and C2. It is git-ignored because the papers are copyrighted. Practice items 
 [O14]: https://www.osd.at/wp-content/uploads/2025/09/ZDO-B1-AW_m_Ver.4.0_WEB_13_08_25.pdf
 [O15]: https://osd.at/wp-content/uploads/2018/10/zb2_eq_fq_auswertungsbogen_schriftlich.pdf
 [O16]: https://osd.at/wp-content/uploads/2018/10/zb2_eq_fq_auswertungsbogen_muendlich.pdf
+[O17]: https://osd.at/wp-content/uploads/2026/08/ZC1-GB_Ver.2.0_05_06_26.pdf
+[O18]: https://www.osd.at/wp-content/uploads/2023/09/ZC1-Durchfuhrungsbestimmungen_10_2023.pdf
+[O19]: https://osd.at/wp-content/uploads/2026/10/ZC1-AW_s_Ver.5.0_WEB_11_09_26.pdf
+[O20]: https://osd.at/wp-content/uploads/2026/10/ZC1-AW_m_Ver.4.0_WEB_11_09_26.pdf
+[O21]: https://osd.at/wp-content/uploads/2026/10/ZC2-GB_Ver.2.0_05_06_26.pdf
+[O22]: https://osd.at/wp-content/uploads/2026/10/ZC2-Durchfuehrungsbestimmungen_08_2026.pdf
+[O23]: https://www.osd.at/wp-content/uploads/2025/09/ZC2-AW-Schreiben_Ver.4.0_27_05_25.pdf
+[O24]: https://www.osd.at/wp-content/uploads/2025/09/ZC2-AW-Sprechen_WEB_Ver.3.0_24_09_25.pdf

@@ -12,7 +12,7 @@ const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const EXAMS = join(ROOT, 'src/data/exams');
 const MODULES = ['lesen', 'hoeren', 'schreiben', 'sprechen'];
 const TYPES = ['true_false', 'yes_no', 'multiple_choice', 'matching', 'multi_select',
-  'grid_single', 'grid_multi', 'notes', 'form', 'gap_text', 'mixed', 'offers', 'writing', 'speaking'];
+  'grid_single', 'grid_multi', 'notes', 'form', 'gap_text', 'mixed', 'offers', 'corrections', 'writing', 'speaking'];
 const SHARED_OPTIONS = ['matching', 'multi_select', 'grid_single', 'grid_multi'];
 // These belong in specs.json. A copy in a test file could silently disagree with it.
 const RULE_KEYS = ['minutes', 'prepMinutes', 'plays', 'pass', 'min', 'max', 'factor', 'score'];
@@ -112,6 +112,7 @@ export function validateSpecs(specs) {
           if (t.some((v, i) => i && v < t[i - 1])) err(pa, 'table goes down as answers go up');
         }
         const max = partMax(p, specs);
+        if (p.min > max) err(pa, 'the minimum is above the maximum');
         if (max === null) err(pa, 'cannot work out the maximum score'); else total += max;
       }
       if (total !== mod.rawMax) err(at, `parts add up to ${total}, rawMax is ${mod.rawMax}`);
@@ -230,8 +231,11 @@ export function validateExam(test, specs, fileName) {
       options = checkOptions(part.options, at, rule?.options);
       if (m === 'lesen') for (const o of list(part.options)) if (filled(o?.text)) texts.set(o.id, squash(o.text));
     }
-    if (!texts.size) err(at, '"texts" is missing or empty');
-    const gaps = [...texts.values()].flatMap(t => [...t.matchAll(/\{([\w-]+)\}/g)].map(x => x[1]));
+    // A text or a plan with mistakes in it: its lines can be quoted too.
+    if (part.type === 'corrections') texts.set(`${part.id}-rows`, squash(list(part.rows).map(r => r?.text ?? '').join(' ')));
+    if (!texts.size || (m === 'hoeren' && !list(part.texts).length)) err(at, '"texts" is missing or empty');
+    if (part.sheet && (part.type !== 'notes' || !filled(part.sheet.title) || !filled(part.sheet.body))) err(at, '"sheet" belongs to notes and needs a "title" and a "body"');
+    const gaps = (part.sheet ? [part.sheet.body ?? ''] : [...texts.values()]).flatMap(t => [...t.matchAll(/\{([\w-]+)\}/g)].map(x => x[1]));
 
     const items = list(part.items);
     if (!items.length) return err(at, '"items" is missing or empty');
@@ -245,10 +249,11 @@ export function validateExam(test, specs, fileName) {
       noRuleKeys(item, ia);
       if (!filled(item.prompt)) err(ia, '"prompt" is missing');
       checkAnswer(item, part, rule, options, used, ia);
-      checkFeedback(item, m, texts, ia, gaps.length > 0 || part.type === 'offers');
+      checkFeedback(item, m, texts, ia, (gaps.length > 0 && !part.sheet) || part.type === 'offers' || (part.type === 'corrections' && m === 'lesen'));
     }
     if ((gaps.length || part.type === 'gap_text') && gaps.join() !== items.map(i => i?.id).join()) err(at, 'the gaps {id} in the text must be the items, in the same order');
     if (part.type === 'offers') checkOffers(part, items, rule, at);
+    if (part.type === 'corrections') checkCorrections(part, items, at);
     if (part.type === 'form') checkForm(part, items, at);
   }
 
@@ -263,6 +268,23 @@ export function validateExam(test, specs, fileName) {
       const ticks = items.filter(i => i?.row === r.id && i.options);
       const boxes = ticks.reduce((n, i) => n + i.options.length, 0), on = ticks.reduce((n, i) => n + list(i.answer).length, 0);
       if (ticks.length && (!on || on === boxes)) err(at, `row "${r.id}" cannot have every box or no box as the answer; it would score 0`);
+    }
+  }
+
+  // Every line holds one mistake at most, and the examples are solved already.
+  function checkCorrections(part, items, at) {
+    const rows = list(part.rows), taken = new Set();
+    if (!rows.length || rows.some(r => !filled(r?.text))) return err(at, '"rows" need a "text" each');
+    if (!rows.some(r => r.example)) err(at, 'needs an example row');
+    for (const [i, r] of rows.entries()) if (r.example !== undefined && !(filled(r.example) && filled(r.wrong) && r.text.includes(r.wrong))) err(`${at} row ${i + 1}`, 'an example needs the "wrong" word of its line');
+    for (const item of items) {
+      const row = rows[item?.row - 1], ia = `${at} item ${item?.id}`;
+      if (!row) { err(ia, `row ${item?.row} does not exist`); continue; }
+      if (row.example || taken.has(item.row)) err(ia, `row ${item.row} already has a mistake or an example`);
+      taken.add(item.row);
+      if (!filled(item.wrong) || row.text.split(item.wrong).length !== 2) err(ia, '"wrong" must be in its line exactly once');
+      if (list(item.answer).includes(item.wrong)) err(ia, 'the wrong word cannot be an answer');
+      if (!filled(item.trap)) err(ia, '"trap" is missing');
     }
   }
 
@@ -321,7 +343,7 @@ export function validateExam(test, specs, fileName) {
       case 'form':
         if (item.options) return oneOf([...checkOptions(item.options, at)]);
     }
-    // notes, form, gap_text, offers: accepted spellings
+    // notes, form, gap_text, offers, corrections: accepted spellings
     if (!Array.isArray(a) || !a.length || !a.every(filled)) err(at, 'answer must be a list of accepted answers');
   }
 
@@ -376,6 +398,9 @@ export function validateExam(test, specs, fileName) {
   function checkTask(part, at, m, rule) {
     if (list(part.variants).length !== (rule?.variants ?? 0)) return err(at, `needs ${rule?.variants ?? 0} "variants"`);
     if (part.variants) {
+      // "follows": the choice was made in an earlier part, and "for" names it.
+      const from = part.follows && list(list(test.modules[m].parts).find(p => p?.id === part.follows)?.variants).map(v => v?.id);
+      if (part.follows && from.join() !== part.variants.map(v => v?.for).join()) err(at, `variants do not match the topics of "${part.follows}"`);
       for (const v of part.variants) {
         claim(v?.id, `${at} variant`);
         if (!filled(v?.title)) err(`${at} variant ${v?.id}`, '"title" is missing');
@@ -390,6 +415,7 @@ export function validateExam(test, specs, fileName) {
     if (part.situations !== undefined && (!list(part.situations).length || !part.situations.every(filled))) err(at, '"situations" must list groups of useful phrases');
     checkChoice(part, at, m);
     if (part.partner && (!list(part.partner.lines).length || part.partner.lines.some(l => !filled(l?.question) || !filled(l?.reply)))) err(at, '"partner" needs "lines" with "question" and "reply"');
+    for (const p of list(part.pictures)) if (!filled(p?.title) || !filled(p?.alt) || !filled(p?.image) || !existsSync(join(ROOT, p.image))) err(at, 'every picture needs a "title", an existing image and an "alt"');
     if (!filled(part.prompt)) err(at, '"prompt" is missing');
     if (!list(part.points).length || !part.points.every(filled)) err(at, '"points" must list what to cover');
     if (part.type === 'writing' && !filled(part.sample)) err(at, '"sample" answer is missing');

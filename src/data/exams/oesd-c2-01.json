@@ -1,0 +1,1660 @@
+{
+  "id": "oesd-c2-01",
+  "title": "ÖSD C2 Model Test 1",
+  "body": "oesd",
+  "level": "C2",
+  "modules": {
+    "lesen": {
+      "parts": [
+        {
+          "id": "l1",
+          "type": "multiple_choice",
+          "instructions": "Lesen, Aufgabe 1: Lesen Sie zuerst den Text und lösen Sie dann die 5 Aufgaben. Für jede Aufgabe gibt es nur eine richtige Lösung (A, B oder C).",
+          "texts": [
+            {
+              "id": "l1-t1",
+              "title": "Das Häkchen, das keiner setzt",
+              "body": "Es gehört zum Selbstbild des modernen Menschen, dass er wählt. Er wählt seinen Beruf, seinen Stromanbieter und den Klingelton seines Telefons, und wehe dem, der ihm dabei hineinreden möchte. Umso unbehaglicher ist die Einsicht, dass ein beträchtlicher Teil dieser Entscheidungen nie getroffen wurde. Sie sind uns zugefallen, weil irgendjemand irgendwann ein Kästchen angekreuzt hat und wir es dabei beließen.\n\nDas Paradebeispiel liefert die Medizin. Wer in Österreich stirbt, gilt als Organspender, sofern er nicht zu Lebzeiten widersprochen hat. Jenseits der Grenze, in Bayern, verhält es sich umgekehrt: Dort muss eine Zustimmung vorliegen, sei es vom Verstorbenen selbst oder von seinen Angehörigen. Niemand wird ernsthaft behaupten, die Salzburger seien um so vieles selbstloser als ihre Nachbarn in Freilassing. Sie haben bloß ein anderes Formular nicht ausgefüllt.\n\nErklärungen dafür gibt es zuhauf. Bequemlichkeit ist die naheliegendste und vermutlich die oberflächlichste. Aufschlussreicher ist der Gedanke, dass wir eine Voreinstellung als unausgesprochenen Rat verstehen: Es wird sich schon jemand etwas dabei gedacht haben. Hinzu kommt, dass Verluste schwerer wiegen als Gewinne. Wer vom Vorgegebenen abweicht, übernimmt die Verantwortung für das, was danach kommt; wer nichts tut, dem kann man später auch nichts vorwerfen, am allerwenigsten er selbst.\n\nBehörden und Unternehmen haben daraus ihre Schlüsse gezogen. Eine kleine Stadt in der Ostschweiz stellte ihre Haushalte vor einigen Jahren kurzerhand auf Ökostrom um und überließ es jedem, zum billigeren Tarif zurückzukehren. Neun von zehn blieben. Sie blieben kurioserweise selbst dann noch, als der Preisunterschied, der anfangs kaum ins Gewicht gefallen war, spürbar anwuchs. Der Stadtrat feierte das als Triumph des Umweltbewusstseins. Man könnte es ebenso gut als Beleg dafür nehmen, dass die wenigsten ihre Stromrechnung lesen.\n\nAn diesem Punkt pflegt sich die Debatte zu erhitzen. Die einen sehen in der klug gesetzten Voreinstellung einen sanften Stups zum Guten, der niemandem etwas verbietet. Die anderen wittern Bevormundung, gerade weil der Stups so sanft ist, dass man ihn nicht bemerkt: Gegen ein Verbot kann man demonstrieren, gegen ein Häkchen nicht. Beide Lager übersehen, dass es einen neutralen Ausgangspunkt gar nicht gibt. Irgendetwas muss gelten, solange niemand etwas sagt, und dieses Irgendetwas ist immer schon eine Entscheidung, nur eben die eines anderen.\n\nDaraus folgt freilich nicht, dass alles erlaubt wäre. Es macht einen Unterschied, ob eine Voreinstellung dem nützt, für den sie gilt, oder dem, der sie festgelegt hat. Wer beim Kauf einer Fahrkarte unbemerkt eine Reiseversicherung miterwirbt, ist nicht angestupst, sondern hereingelegt worden. Ein brauchbarer Prüfstein ist die Frage, ob der Urheber bereit wäre, sein Häkchen öffentlich zu begründen. Die meisten Versicherungsverkäufer wären es vermutlich nicht.\n\nWas also tun? Jede Einstellung eigenhändig zu prüfen, wäre ein sicherer Weg in den Wahnsinn; ein Leben ohne Vorgaben hieße, jeden Morgen aufs Neue zu beschließen, dass man Schuhe trägt. Vielleicht genügt es, sich ab und zu eine einzige Gewohnheit vorzunehmen und zu fragen, ob man sie heute noch einmal wählen würde. Ich habe es mit der Tageszeitung versucht, die ich seit neunzehn Jahren beziehe. Das Ergebnis dieser Prüfung möchte ich der Redaktion, in deren Blatt diese Zeilen erscheinen, lieber verschweigen."
+            }
+          ],
+          "items": [
+            {
+              "id": "l1-1",
+              "textId": "l1-t1",
+              "prompt": "Zu Beginn stellt der Autor fest, dass der moderne Mensch …",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "weniger selbst entscheidet, als er glaubt."
+                },
+                {
+                  "id": "B",
+                  "text": "von zu vielen Möglichkeiten überfordert ist."
+                },
+                {
+                  "id": "C",
+                  "text": "sich bei Entscheidungen gern beraten lässt."
+                }
+              ],
+              "answer": "A",
+              "evidence": "dass ein beträchtlicher Teil dieser Entscheidungen nie getroffen wurde",
+              "trap": "C is the opposite: \"wehe dem, der ihm dabei hineinreden möchte\". Being overwhelmed is not mentioned."
+            },
+            {
+              "id": "l1-2",
+              "textId": "l1-t1",
+              "prompt": "Der Vergleich zwischen Salzburg und Freilassing soll zeigen, dass …",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "die Hilfsbereitschaft von Region zu Region schwankt."
+                },
+                {
+                  "id": "B",
+                  "text": "das Verhalten von der jeweiligen Regelung abhängt."
+                },
+                {
+                  "id": "C",
+                  "text": "das bayerische Verfahren zu umständlich ist."
+                }
+              ],
+              "answer": "B",
+              "evidence": "Sie haben bloß ein anderes Formular nicht ausgefüllt.",
+              "trap": "A is ruled out with irony: \"Niemand wird ernsthaft behaupten …\". People on both sides do the same thing, namely nothing."
+            },
+            {
+              "id": "l1-3",
+              "textId": "l1-t1",
+              "prompt": "Wer eine Voreinstellung ändert, …",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "muss meist mit höheren Kosten rechnen."
+                },
+                {
+                  "id": "B",
+                  "text": "folgt damit oft einem fremden Rat."
+                },
+                {
+                  "id": "C",
+                  "text": "hat sich die Folgen selbst zuzuschreiben."
+                }
+              ],
+              "answer": "C",
+              "evidence": "Wer vom Vorgegebenen abweicht, übernimmt die Verantwortung für das, was danach kommt",
+              "trap": "The silent advice (B) is to leave the setting as it is. \"Sich etwas zuzuschreiben haben\" = to have only oneself to blame."
+            },
+            {
+              "id": "l1-4",
+              "textId": "l1-t1",
+              "prompt": "Dass so viele Haushalte beim Ökostrom blieben, …",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "führt der Autor auf den günstigen Preis zurück."
+                },
+                {
+                  "id": "B",
+                  "text": "deutet der Autor anders als der Stadtrat."
+                },
+                {
+                  "id": "C",
+                  "text": "hält der Autor für einen Erfolg der Aufklärung."
+                }
+              ],
+              "answer": "B",
+              "evidence": "Man könnte es ebenso gut als Beleg dafür nehmen, dass die wenigsten ihre Stromrechnung lesen.",
+              "trap": "The council sees \"Triumph des Umweltbewusstseins\"; the writer suspects inattention. The green tariff was the dearer one."
+            },
+            {
+              "id": "l1-5",
+              "textId": "l1-t1",
+              "prompt": "Ob eine Voreinstellung vertretbar ist, hängt für den Autor davon ab, …",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "ob sie neutral formuliert ist."
+                },
+                {
+                  "id": "B",
+                  "text": "ob man sie rückgängig machen kann."
+                },
+                {
+                  "id": "C",
+                  "text": "in wessen Interesse sie liegt."
+                }
+              ],
+              "answer": "C",
+              "evidence": "ob eine Voreinstellung dem nützt, für den sie gilt, oder dem, der sie festgelegt hat",
+              "trap": "A neutral starting point does not exist, he says (A). B is an argument of the supporters, not his own test."
+            }
+          ]
+        },
+        {
+          "id": "l2",
+          "type": "matching",
+          "instructions": "Lesen, Aufgabe 2: Im folgenden Text fehlen fünf Stellen. Welche Textstelle (A bis G) passt in welche Lücke? Zwei Textstellen bleiben übrig.",
+          "options": [
+            {
+              "id": "A",
+              "text": "Glücklicherweise gab es davon in der Umgebung mehr als genug."
+            },
+            {
+              "id": "B",
+              "text": "Dieses Verfahren verschlang Unmengen von Brennholz."
+            },
+            {
+              "id": "C",
+              "text": "Wo das Salz bis dahin gesotten worden war, wurde es fortan nur noch auf den Weg geschickt."
+            },
+            {
+              "id": "D",
+              "text": "Der Grund dafür liegt unmittelbar unter den Schuhsohlen."
+            },
+            {
+              "id": "E",
+              "text": "Damit war der Vorrat im Berg endgültig erschöpft."
+            },
+            {
+              "id": "F",
+              "text": "Geriet die Bohrung auch nur eine Handbreit schief, war die Arbeit von Tagen verloren."
+            },
+            {
+              "id": "G",
+              "text": "Stattdessen verfiel man auf die umgekehrte Lösung."
+            }
+          ],
+          "texts": [
+            {
+              "id": "l2-t1",
+              "title": "Vierzig Kilometer Holz",
+              "body": "Wer von Hallstatt aus den Soleweg entlangwandert, sieht zunächst nur Wald, Fels und tief unter sich den See. Erst nach einer Weile fällt auf, wie ungewöhnlich gleichmäßig der Weg verläuft: Er führt bergab, aber so sacht, dass man es in den Beinen kaum spürt. {l2-1} Man geht auf einer Rohrleitung.\n\nIhre Geschichte beginnt mit einem Mangel, allerdings nicht mit einem Mangel an Salz. Davon besaß der Hallstätter Berg mehr als genug. Um es zu gewinnen, leitete man Wasser hinein, bis es sich mit Salz vollgesogen hatte, und verkochte diese Sole anschließend in riesigen Pfannen. {l2-2} Gegen Ende des 16. Jahrhunderts waren die Hänge rund um den Ort so weit kahl geschlagen, dass die Öfen auszugehen drohten.\n\nNun hätte man, wie andernorts üblich, das Holz von immer weiter her zum Salz schaffen können. {l2-3} Wenn sich Sole ohnehin wie Wasser verhält, warum sie nicht einfach talwärts rinnen lassen, dorthin, wo die Wälder noch dicht sind? So entstand ab 1595 in nur zwölf Jahren eine rund vierzig Kilometer lange Leitung bis nach Ebensee, zusammengesetzt aus etwa 13.000 ausgehöhlten Baumstämmen.\n\nWas sich heute wie ein Geniestreich liest, war für die Beteiligten vor allem Schinderei. Jeder Stamm musste von Hand der Länge nach durchbohrt, auf die Trasse geschleppt und mit dem nächsten verbunden werden. {l2-4} Und kaum war das letzte Stück verlegt, begannen die ersten zu faulen, sodass an der Leitung genau genommen nie zu bauen aufgehört wurde.\n\nFür Ebensee bedeutete sie den Aufstieg, für Hallstatt einen schleichenden Bedeutungsverlust. {l2-5} Geblieben ist dem Ort, wovon man damals nichts ahnte: enge Gassen und alte Holzhäuser, die heute mehr Menschen anziehen, als manchem Einheimischen lieb ist. Durch die Rohre fließt übrigens noch immer Sole, nur sind sie längst aus Kunststoff."
+            }
+          ],
+          "items": [
+            {
+              "id": "l2-1",
+              "textId": "l2-t1",
+              "prompt": "Lücke 1: nach „in den Beinen kaum spürt“",
+              "answer": "D",
+              "trap": "The text has just described something odd. \"Der Grund dafür\" announces the explanation, and the pipe under your feet is it."
+            },
+            {
+              "id": "l2-2",
+              "textId": "l2-t1",
+              "prompt": "Lücke 2: nach „in riesigen Pfannen“",
+              "answer": "B",
+              "trap": "\"Dieses Verfahren\" sums up the boiling, and the bare slopes in the next sentence are its result. A would contradict them."
+            },
+            {
+              "id": "l2-3",
+              "textId": "l2-t1",
+              "prompt": "Lücke 3: nach „zum Salz schaffen können“",
+              "answer": "G",
+              "trap": "\"Nun hätte man … können\" describes what was not done. \"Stattdessen\" follows, and \"umgekehrt\" fits: salt to the wood, not wood to the salt."
+            },
+            {
+              "id": "l2-4",
+              "textId": "l2-t1",
+              "prompt": "Lücke 4: nach „mit dem nächsten verbunden werden“",
+              "answer": "F",
+              "trap": "It stays with the drilling by hand and shows why it was drudgery (\"Schinderei\")."
+            },
+            {
+              "id": "l2-5",
+              "textId": "l2-t1",
+              "prompt": "Lücke 5: nach „einen schleichenden Bedeutungsverlust“",
+              "answer": "C",
+              "trap": "It says what Hallstatt lost: the boiling. E is wrong, because brine still flows from there today."
+            }
+          ]
+        },
+        {
+          "id": "l3",
+          "type": "corrections",
+          "title": "Presseaussendung: Das Taxi, das auf Zuruf kommt",
+          "instructions": "Lesen, Aufgabe 3: Korrigieren Sie die Presseaussendung. In 10 Zeilen ist ein Wort falsch. Schreiben Sie die richtige Form neben die Zeile. In jeder Zeile ist höchstens ein Fehler. Es müssen keine Wörter ergänzt oder umgestellt werden. Wer mehr als 10 Zeilen verbessert, verliert für jede weitere Zeile einen Punkt. Zeile 1 und Zeile 4 sind Beispiele.",
+          "rows": [
+            {
+              "text": "Wer nach Mitternacht nach Hause wollte, hatte bisher oft keinen",
+              "wrong": "keinen",
+              "example": "keine"
+            },
+            {
+              "text": "andere Wahl, als zu Fuß zu gehen. Damit ist ab März Schluss:"
+            },
+            {
+              "text": "Das neue Nachttaxi der Stadtwerke fährt nicht nach Fahrplan,"
+            },
+            {
+              "text": "sondern holt die Fahrgäste dort ab, wo sie sich gerade befindet.",
+              "wrong": "befindet",
+              "example": "befinden"
+            },
+            {
+              "text": "Bestellt wird per App oder telefonisch. Ein Computer fasst"
+            },
+            {
+              "text": "ähnliche Wünsche zusammen, sodass sich mehreren Personen einen"
+            },
+            {
+              "text": "Wagen teilen. Das spart nicht nur Kosten, sondern leistet auch"
+            },
+            {
+              "text": "einen Beitrag zur Klimaschutz, zumal ausschließlich Elektroautos"
+            },
+            {
+              "text": "unterwegs sind. Je mehr Menschen mitfahren, desto günstig wird"
+            },
+            {
+              "text": "es für alle: Der Preis liegt zwischen zwei und sechs Euro."
+            },
+            {
+              "text": "Den Beschluss dazu hat der Gemeinderat bereits im Herbst getan,"
+            },
+            {
+              "text": "und zwar einstimmig. „Wir bedienen ein Gebiet, dass vom"
+            },
+            {
+              "text": "Linienverkehr bisher völlig vernachlässigt wurde“, erklärt"
+            },
+            {
+              "text": "Projektleiterin Ines Kofler. An der Planung seien auch"
+            },
+            {
+              "text": "Jugendliche beteiligen gewesen, deren Vorschläge man gern"
+            },
+            {
+              "text": "aufgegriffen habe. So wartet das Taxi auf Wunsch so lange, bis"
+            },
+            {
+              "text": "ein Fahrgast die Haustür hinter sich geschlossen hat."
+            },
+            {
+              "text": "Dank einen Zuschuss des Landes ist der Versuch für ein Jahr"
+            },
+            {
+              "text": "finanziert. Sollte sich das Angebot bis zum kommenden Winter"
+            },
+            {
+              "text": "bewährt, wird es auf die Nachbargemeinden ausgeweitet. Für"
+            },
+            {
+              "text": "Personen mit Rollstuhl stehen zwei eigens umgebaute Wagen zu"
+            },
+            {
+              "text": "Verfügung. Sie müssen allerdings mindestens eine Stunde im"
+            },
+            {
+              "text": "Voraus bestellt werden. Rückfragen beantwortet die Stadtwerke"
+            },
+            {
+              "text": "unter der kostenlosen Nummer 0800 20 40 60."
+            }
+          ],
+          "items": [
+            {
+              "id": "l3-1",
+              "row": 6,
+              "wrong": "mehreren",
+              "prompt": "Zeile 6: „ähnliche Wünsche zusammen, sodass sich mehreren Personen einen“",
+              "answer": [
+                "mehrere"
+              ],
+              "trap": "\"Personen\" is the subject: they share a car. \"Sich\" is the dative, so the people need the nominative."
+            },
+            {
+              "id": "l3-2",
+              "row": 8,
+              "wrong": "zur",
+              "prompt": "Zeile 8: „einen Beitrag zur Klimaschutz, zumal ausschließlich Elektroautos“",
+              "answer": [
+                "zum"
+              ],
+              "trap": "\"Der Klimaschutz\" is masculine: \"zu dem\" becomes \"zum\"."
+            },
+            {
+              "id": "l3-3",
+              "row": 9,
+              "wrong": "günstig",
+              "prompt": "Zeile 9: „unterwegs sind. Je mehr Menschen mitfahren, desto günstig wird“",
+              "answer": [
+                "günstiger",
+                "billiger"
+              ],
+              "trap": "\"Je …, desto …\" needs two comparatives."
+            },
+            {
+              "id": "l3-4",
+              "row": 11,
+              "wrong": "getan",
+              "prompt": "Zeile 11: „Den Beschluss dazu hat der Gemeinderat bereits im Herbst getan,“",
+              "answer": [
+                "gefasst"
+              ],
+              "trap": "A fixed expression: \"einen Beschluss fassen\"."
+            },
+            {
+              "id": "l3-5",
+              "row": 12,
+              "wrong": "dass",
+              "prompt": "Zeile 12: „und zwar einstimmig. „Wir bedienen ein Gebiet, dass vom“",
+              "answer": [
+                "das",
+                "welches"
+              ],
+              "trap": "A relative pronoun for \"das Gebiet\", not the conjunction. Test: \"welches\" would fit too."
+            },
+            {
+              "id": "l3-6",
+              "row": 15,
+              "wrong": "beteiligen",
+              "prompt": "Zeile 15: „Jugendliche beteiligen gewesen, deren Vorschläge man gern“",
+              "answer": [
+                "beteiligt"
+              ],
+              "trap": "\"Beteiligt sein an\": the participle, with \"gewesen\" for the past."
+            },
+            {
+              "id": "l3-7",
+              "row": 18,
+              "wrong": "einen",
+              "prompt": "Zeile 18: „Dank einen Zuschuss des Landes ist der Versuch für ein Jahr“",
+              "answer": [
+                "einem"
+              ],
+              "trap": "\"Dank\" takes the dative or the genitive. \"Zuschuss\" has no genitive ending here, so it is the dative."
+            },
+            {
+              "id": "l3-8",
+              "row": 20,
+              "wrong": "bewährt",
+              "prompt": "Zeile 20: „bewährt, wird es auf die Nachbargemeinden ausgeweitet. Für“",
+              "answer": [
+                "bewähren"
+              ],
+              "trap": "\"Sollte sich das Angebot …\": after \"sollte\" comes the infinitive, even across two lines."
+            },
+            {
+              "id": "l3-9",
+              "row": 21,
+              "wrong": "zu",
+              "prompt": "Zeile 21: „Personen mit Rollstuhl stehen zwei eigens umgebaute Wagen zu“",
+              "answer": [
+                "zur"
+              ],
+              "trap": "\"Zur Verfügung stehen\": the article is part of the expression."
+            },
+            {
+              "id": "l3-10",
+              "row": 23,
+              "wrong": "beantwortet",
+              "prompt": "Zeile 23: „Voraus bestellt werden. Rückfragen beantwortet die Stadtwerke“",
+              "answer": [
+                "beantworten"
+              ],
+              "trap": "The subject comes after the verb: \"die Stadtwerke\", plural. \"Rückfragen\" is the object."
+            }
+          ]
+        },
+        {
+          "id": "l4",
+          "type": "gap_text",
+          "instructions": "Lesen, Aufgabe 4: Eine Zeitungskolumne wurde schlecht kopiert, der rechte Rand fehlt. Ergänzen Sie die 20 abgeschnittenen Wörter. Hier zählt auch die Rechtschreibung.",
+          "texts": [
+            {
+              "id": "l4-t1",
+              "title": "Fünf Stockwerke Schweigen",
+              "body": "Es gibt Orte, an denen der Mensch verstummt, obw{l4-1}\nihm niemand den Mund verboten hat. Der Aufzug i{l4-2}\nso ein Ort. Kaum schließt sich die Tür, senken al{l4-3}\nden Blick, betrachten ihre Schuhe oder studieren m{l4-4}\ngrößter Hingabe die Anzeige mit den Stockwerk{l4-5},\nals stünde dort etwas Neues. Fachleute erklären di{l4-6}\nmit der erzwungenen Nähe: Wer einander nicht auswei{l4-7}\nkann, tut so, als wäre der andere gar nicht vorhand{l4-8}.\nAuf der Straße halten wir zu Fremden mindestens ei{l4-9}\nMeter Abstand, im Aufzug bleibt davon gerade noch ei{l4-10}\nHandbreit. Den fehlenden Rest ersetzen wir dur{l4-11}\nSchweigen. In unserem Bürohaus hat nun ein Unbekann{l4-12}\ndiese Ordnung gestört. Seit Anfang Mai klebt jed{l4-13}\nMontag ein Zettel neben den Knöpfen, auf dem ei{l4-14}\nFrage steht. „Was haben Sie zuletzt verlor{l4-15}?“\nlautete die erste. Zwei Tage lang geschah nic{l4-16},\ndann sagte im dritten Stock jemand: „Meinen Schi{l4-17}.“\nSeither wird gesprochen, gestritten und gelac{l4-18},\nund manche fahren absichtlich ein Stockwerk zu we{l4-19}.\nDie Hausverwaltung hat den Urheber aufgeforde{l4-20},\nsich zu melden. Gemeldet haben sich bisher elf Personen."
+            }
+          ],
+          "items": [
+            {
+              "id": "l4-1",
+              "textId": "l4-t1",
+              "prompt": "Zeile 1: „obw…“",
+              "answer": [
+                "ohl"
+              ],
+              "trap": "A concession: people fall silent although nobody forbids them to talk."
+            },
+            {
+              "id": "l4-2",
+              "textId": "l4-t1",
+              "prompt": "Zeile 2: „i…“",
+              "answer": [
+                "st"
+              ],
+              "trap": "Singular subject: \"der Aufzug\"."
+            },
+            {
+              "id": "l4-3",
+              "textId": "l4-t1",
+              "prompt": "Zeile 3: „al…“",
+              "answer": [
+                "le"
+              ],
+              "trap": "Subject of \"senken\", so plural."
+            },
+            {
+              "id": "l4-4",
+              "textId": "l4-t1",
+              "prompt": "Zeile 4: „m…“",
+              "answer": [
+                "it"
+              ],
+              "trap": "\"Mit größter Hingabe\" = with the greatest devotion."
+            },
+            {
+              "id": "l4-5",
+              "textId": "l4-t1",
+              "prompt": "Zeile 5: „Stockwerk…“",
+              "answer": [
+                "en"
+              ],
+              "trap": "After \"mit den\": dative plural with -n."
+            },
+            {
+              "id": "l4-6",
+              "textId": "l4-t1",
+              "prompt": "Zeile 6: „di…“",
+              "answer": [
+                "es"
+              ],
+              "trap": "\"Dies\" stands for the whole behaviour just described."
+            },
+            {
+              "id": "l4-7",
+              "textId": "l4-t1",
+              "prompt": "Zeile 7: „auswei…“",
+              "answer": [
+                "chen"
+              ],
+              "trap": "Infinitive with \"kann\" in the next line."
+            },
+            {
+              "id": "l4-8",
+              "textId": "l4-t1",
+              "prompt": "Zeile 8: „vorhand…“",
+              "answer": [
+                "en"
+              ],
+              "trap": "\"Vorhanden\" never changes after \"sein\"."
+            },
+            {
+              "id": "l4-9",
+              "textId": "l4-t1",
+              "prompt": "Zeile 9: „ei…“",
+              "answer": [
+                "nen"
+              ],
+              "trap": "\"Der Meter\", accusative."
+            },
+            {
+              "id": "l4-10",
+              "textId": "l4-t1",
+              "prompt": "Zeile 10: „ei…“",
+              "answer": [
+                "ne"
+              ],
+              "trap": "\"Die Handbreit\", nominative: it is the subject of \"bleibt\"."
+            },
+            {
+              "id": "l4-11",
+              "textId": "l4-t1",
+              "prompt": "Zeile 11: „dur…“",
+              "answer": [
+                "ch"
+              ],
+              "trap": "\"Ersetzen durch\" + accusative."
+            },
+            {
+              "id": "l4-12",
+              "textId": "l4-t1",
+              "prompt": "Zeile 12: „Unbekann…“",
+              "answer": [
+                "ter"
+              ],
+              "trap": "Like an adjective after \"ein\": masculine nominative, \"-er\"."
+            },
+            {
+              "id": "l4-13",
+              "textId": "l4-t1",
+              "prompt": "Zeile 13: „jed…“",
+              "answer": [
+                "en"
+              ],
+              "trap": "A point in time in the accusative: \"jeden Montag\"."
+            },
+            {
+              "id": "l4-14",
+              "textId": "l4-t1",
+              "prompt": "Zeile 14: „ei…“",
+              "answer": [
+                "ne"
+              ],
+              "trap": "\"Die Frage\", nominative."
+            },
+            {
+              "id": "l4-15",
+              "textId": "l4-t1",
+              "prompt": "Zeile 15: „verlor…“",
+              "answer": [
+                "en"
+              ],
+              "trap": "Participle of \"verlieren\"."
+            },
+            {
+              "id": "l4-16",
+              "textId": "l4-t1",
+              "prompt": "Zeile 16: „nic…“",
+              "answer": [
+                "hts"
+              ],
+              "trap": "Subject of \"geschah\": nothing happened. \"Nicht\" would leave the sentence without a subject."
+            },
+            {
+              "id": "l4-17",
+              "textId": "l4-t1",
+              "prompt": "Zeile 17: „Schi…“",
+              "answer": [
+                "rm"
+              ],
+              "trap": "The answer to what was lost: masculine, because of \"meinen\"."
+            },
+            {
+              "id": "l4-18",
+              "textId": "l4-t1",
+              "prompt": "Zeile 18: „gelac…“",
+              "answer": [
+                "ht"
+              ],
+              "trap": "Third participle in the row: \"gelacht\"."
+            },
+            {
+              "id": "l4-19",
+              "textId": "l4-t1",
+              "prompt": "Zeile 19: „we…“",
+              "answer": [
+                "it"
+              ],
+              "trap": "\"Zu weit\" = one floor too far, to go on talking."
+            },
+            {
+              "id": "l4-20",
+              "textId": "l4-t1",
+              "prompt": "Zeile 20: „aufgeforde…“",
+              "answer": [
+                "rt"
+              ],
+              "trap": "Perfect tense with \"hat\": \"aufgefordert\"."
+            }
+          ]
+        }
+      ]
+    },
+    "hoeren": {
+      "parts": [
+        {
+          "id": "h1",
+          "type": "corrections",
+          "title": "Entwurf: Literaturtage am See",
+          "instructions": "Hören, Aufgabe 1: Sie arbeiten beim Kulturverein und haben ein Programm entworfen. Ein Kollege hat Ihnen eine Nachricht aufs Band gesprochen. 5 Angaben im Programm sind falsch. Schreiben Sie beim Hören die richtige Information daneben. Die erste Zeile ist ein Beispiel. Sie hören die Nachricht einmal.",
+          "texts": [
+            {
+              "id": "h1-t1",
+              "title": "Nachricht: Änderungen im Programm",
+              "lines": [
+                {
+                  "speaker": "Florian",
+                  "voice": "m",
+                  "text": "Hallo Jana, hier ist Florian vom Kulturverein. Ich erreiche dich leider nicht, deshalb spreche ich dir aufs Band. Ich habe gerade den Entwurf für unser Programm vor mir, schön ist er geworden! Ein paar Dinge stimmen aber nicht mehr. Kannst du das ausbessern, bevor es heute Abend in die Druckerei geht?"
+                },
+                {
+                  "speaker": "Florian",
+                  "voice": "m",
+                  "text": "Also, der Reihe nach. Die Eröffnung am Freitag: Da haben wir ja lange gestritten, halb acht oder acht. Es bleibt jetzt bei acht Uhr, Milena Kraus kommt mit dem Zug aus Graz und schafft es nicht früher. Dass sie im Pfarrsaal liest, passt. Beim Eintritt steht noch der Preis vom Vorjahr. Zwölf Euro, das geht sich heuer leider nicht mehr aus, wir müssen fünfzehn verlangen."
+                },
+                {
+                  "speaker": "Florian",
+                  "voice": "m",
+                  "text": "Dann der Samstag. Die Schreibwerkstatt mit Andreas Thaler beginnt wie geplant um zehn. Nur in die Volksschule können wir nicht, dort wird der Boden abgeschliffen. Die Bücherei stellt uns aber ihren Leseraum zur Verfügung, da ist es ohnehin gemütlicher. Was die Leute mitbringen sollen, hast du richtig geschrieben: Heft und Stift, Computer sind ja ausdrücklich nicht erwünscht."
+                },
+                {
+                  "speaker": "Florian",
+                  "voice": "m",
+                  "text": "Jetzt das Literaturschiff. Treffpunkt beim Strandbad, das ist klar, und die Musik, Geige und Akkordeon, ist auch fix. Aber der Kapitän hat mich gestern angerufen: Er muss um sieben wieder anlegen, weil danach eine Hochzeit an Bord kommt. Wir fahren daher eine halbe Stunde früher los, also um halb fünf statt um fünf. Und noch etwas: Bei Regen fällt die Lesung nicht aus! Das war letztes Jahr so, und alle waren enttäuscht. Diesmal weichen wir in den Pfarrsaal aus."
+                },
+                {
+                  "speaker": "Florian",
+                  "voice": "m",
+                  "text": "Bleibt der Sonntag, das Frühstück mit Büchern. Neun Uhr, Gasthof Seeblick, alles richtig. Frau Moser vom Gasthof braucht nur die Zahl der Gäste ein bisschen früher, sie muss ja einkaufen. Donnerstag ist ihr zu spät, bitte schreib also: Anmeldung bis Mittwoch."
+                },
+                {
+                  "speaker": "Florian",
+                  "voice": "m",
+                  "text": "So, das war's, glaube ich. Ah, das Thema habe ich vergessen, Krimis aus den Alpen, ja, das bleibt. Ruf mich an, wenn etwas unklar ist. Danke dir, baba!"
+                }
+              ]
+            }
+          ],
+          "rows": [
+            {
+              "head": "Freitag: Eröffnungslesung",
+              "label": "Beginn",
+              "text": "19.30 Uhr",
+              "wrong": "19.30 Uhr",
+              "example": "20 Uhr"
+            },
+            {
+              "head": "Freitag: Eröffnungslesung",
+              "label": "Ort",
+              "text": "Pfarrsaal"
+            },
+            {
+              "head": "Freitag: Eröffnungslesung",
+              "label": "Es liest",
+              "text": "Milena Kraus, Graz"
+            },
+            {
+              "head": "Freitag: Eröffnungslesung",
+              "label": "Eintritt",
+              "text": "12 Euro"
+            },
+            {
+              "head": "Samstag: Schreibwerkstatt",
+              "label": "Beginn",
+              "text": "10 Uhr"
+            },
+            {
+              "head": "Samstag: Schreibwerkstatt",
+              "label": "Ort",
+              "text": "Volksschule"
+            },
+            {
+              "head": "Samstag: Schreibwerkstatt",
+              "label": "Leitung",
+              "text": "Andreas Thaler"
+            },
+            {
+              "head": "Samstag: Schreibwerkstatt",
+              "label": "Mitbringen",
+              "text": "Heft und Stift"
+            },
+            {
+              "head": "Samstag: Literaturschiff",
+              "label": "Treffpunkt",
+              "text": "beim Strandbad"
+            },
+            {
+              "head": "Samstag: Literaturschiff",
+              "label": "Abfahrt",
+              "text": "17 Uhr"
+            },
+            {
+              "head": "Samstag: Literaturschiff",
+              "label": "Musik",
+              "text": "Geige und Akkordeon"
+            },
+            {
+              "head": "Samstag: Literaturschiff",
+              "label": "Bei Regen",
+              "text": "keine Lesung"
+            },
+            {
+              "head": "Sonntag: Frühstück mit Büchern",
+              "label": "Beginn",
+              "text": "9 Uhr"
+            },
+            {
+              "head": "Sonntag: Frühstück mit Büchern",
+              "label": "Ort",
+              "text": "Gasthof Seeblick"
+            },
+            {
+              "head": "Sonntag: Frühstück mit Büchern",
+              "label": "Thema",
+              "text": "Krimis aus den Alpen"
+            },
+            {
+              "head": "Sonntag: Frühstück mit Büchern",
+              "label": "Anmeldung",
+              "text": "bis Donnerstag"
+            }
+          ],
+          "items": [
+            {
+              "id": "h1-1",
+              "textId": "h1-t1",
+              "row": 4,
+              "wrong": "12 Euro",
+              "prompt": "Freitag: Eröffnungslesung, Eintritt: 12 Euro",
+              "answer": [
+                "15 Euro",
+                "15",
+                "fünfzehn Euro",
+                "fünfzehn",
+                "€ 15"
+              ],
+              "freeSpelling": true,
+              "evidence": "wir müssen fünfzehn verlangen",
+              "trap": "Twelve is last year's price: \"geht sich heuer nicht mehr aus\".",
+              "regional": [
+                {
+                  "term": "geht sich heuer leider nicht mehr aus",
+                  "standard": "reicht dieses Jahr leider nicht mehr",
+                  "region": "AT",
+                  "en": "\"sich ausgehen\" = to be enough, to work out; \"heuer\" = this year"
+                }
+              ]
+            },
+            {
+              "id": "h1-2",
+              "textId": "h1-t1",
+              "row": 6,
+              "wrong": "Volksschule",
+              "prompt": "Samstag: Schreibwerkstatt, Ort: Volksschule",
+              "answer": [
+                "Bücherei",
+                "Leseraum",
+                "Leseraum der Bücherei",
+                "Bibliothek",
+                "in der Bücherei",
+                "Bücherei, Leseraum",
+                "Leseraum Bücherei"
+              ],
+              "freeSpelling": true,
+              "evidence": "Die Bücherei stellt uns aber ihren Leseraum zur Verfügung",
+              "trap": "The school is closed for work on the floor; the new place comes after \"aber\".",
+              "regional": [
+                {
+                  "term": "Volksschule",
+                  "standard": "Grundschule",
+                  "region": "AT",
+                  "en": "primary school"
+                }
+              ]
+            },
+            {
+              "id": "h1-3",
+              "textId": "h1-t1",
+              "row": 10,
+              "wrong": "17 Uhr",
+              "prompt": "Samstag: Literaturschiff, Abfahrt: 17 Uhr",
+              "answer": [
+                "16.30 Uhr",
+                "16.30",
+                "16:30 Uhr",
+                "halb fünf",
+                "4.30 Uhr",
+                "um halb fünf"
+              ],
+              "freeSpelling": true,
+              "evidence": "also um halb fünf statt um fünf",
+              "trap": "\"Halb fünf\" is 4.30, not 5.30. Seven o'clock is when the ship has to be back."
+            },
+            {
+              "id": "h1-4",
+              "textId": "h1-t1",
+              "row": 12,
+              "wrong": "keine Lesung",
+              "prompt": "Samstag: Literaturschiff, Bei Regen: keine Lesung",
+              "answer": [
+                "im Pfarrsaal",
+                "Pfarrsaal",
+                "Lesung im Pfarrsaal",
+                "in den Pfarrsaal",
+                "Ausweichen in den Pfarrsaal"
+              ],
+              "freeSpelling": true,
+              "evidence": "Diesmal weichen wir in den Pfarrsaal aus.",
+              "trap": "\"Ausweichen\" = to move to another place. Cancelling was last year's rule."
+            },
+            {
+              "id": "h1-5",
+              "textId": "h1-t1",
+              "row": 16,
+              "wrong": "bis Donnerstag",
+              "prompt": "Sonntag: Frühstück mit Büchern, Anmeldung: bis Donnerstag",
+              "answer": [
+                "bis Mittwoch",
+                "Mittwoch",
+                "Mi",
+                "bis Mi"
+              ],
+              "freeSpelling": true,
+              "evidence": "Anmeldung bis Mittwoch",
+              "trap": "Thursday is named only as too late."
+            }
+          ]
+        },
+        {
+          "id": "h2",
+          "type": "multiple_choice",
+          "instructions": "Hören, Aufgabe 2: Sie hören eine Radiosendung in drei Abschnitten. Lesen Sie zuerst die 10 Aufgaben und wählen Sie beim Hören die richtige Lösung (A, B oder C). Sie hören die Sendung einmal.",
+          "texts": [
+            {
+              "id": "h2-t1",
+              "title": "Abschnitt 1: Die Karte im Kopf",
+              "lines": [
+                {
+                  "speaker": "Moderatorin",
+                  "voice": "f",
+                  "text": "Herzlich willkommen zu „Hörbar klüger“. Wer in einer fremden Stadt ankommt, zückt heute das Handy und folgt einem blauen Punkt. Das Verlaufen haben wir damit abgeschafft, könnte man meinen. Mein erster Gast, der Hirnforscher Paul Winkler, bedauert das. Herr Winkler, was ist denn so schön daran, sich zu verirren?"
+                },
+                {
+                  "speaker": "Paul Winkler",
+                  "voice": "m",
+                  "text": "Schön ist daran zunächst gar nichts, man schwitzt, man ärgert sich, man kommt zu spät. Aber man lernt dabei. Unser Gehirn legt nämlich nur dann eine innere Karte an, wenn es selbst Entscheidungen treffen muss: links oder rechts, an der Kirche vorbei oder durch den Park. Wer bloß Anweisungen ausführt, kommt zwar an, weiß hinterher aber nicht, wo er gewesen ist."
+                },
+                {
+                  "speaker": "Moderatorin",
+                  "voice": "f",
+                  "text": "Lässt sich das belegen?"
+                },
+                {
+                  "speaker": "Paul Winkler",
+                  "voice": "m",
+                  "text": "Wir haben Versuchspersonen durch ein Viertel geschickt, das keine von ihnen kannte, die eine Hälfte mit Navigationsgerät, die andere mit einem Stadtplan aus Papier. Die mit dem Plan brauchten länger, das war zu erwarten, und sie haben deutlich mehr geflucht. Als wir beide Gruppen am nächsten Tag baten, den Weg aufzuzeichnen, war es genau umgekehrt. Und unter den Kartenlesern schnitten ausgerechnet jene am besten ab, die sich unterwegs einmal gründlich verlaufen hatten."
+                },
+                {
+                  "speaker": "Moderatorin",
+                  "voice": "f",
+                  "text": "Dann stimmt es also, dass uns das Handy dumm macht?"
+                },
+                {
+                  "speaker": "Paul Winkler",
+                  "voice": "m",
+                  "text": "Solche Sätze verkaufen sich gut, unterschreiben würde ich sie nicht. Eine Fähigkeit, die man nicht gebraucht, rostet ein, aber sie geht nicht verloren. Menschen über siebzig, die nach Jahren wieder ohne Gerät unterwegs waren, hatten schon nach drei Wochen beinahe ihr altes Niveau erreicht. Ein anderes Märchen ist übrigens, dass sich Frauen von Natur aus schlechter orientieren. In Ländern, in denen Mädchen genauso frei herumstreifen dürfen wie Buben, verschwindet der Unterschied fast völlig."
+                }
+              ]
+            },
+            {
+              "id": "h2-t2",
+              "title": "Abschnitt 2: Wenn die Linie an der Felswand endet",
+              "lines": [
+                {
+                  "speaker": "Moderatorin",
+                  "voice": "f",
+                  "text": "Weniger harmlos ist das Verirren im Gebirge. Kathrin Moosbrugger ist seit achtzehn Jahren bei der Bergrettung in Vorarlberg. Frau Moosbrugger, wie oft rücken Sie wegen Menschen aus, die einfach nicht mehr weiterwissen?"
+                },
+                {
+                  "speaker": "Kathrin Moosbrugger",
+                  "voice": "f",
+                  "text": "Im Sommer inzwischen fast jedes Wochenende. Und wissen Sie, was mich dabei wundert? Das sind nicht die Leichtsinnigen in Turnschuhen, von denen immer in der Zeitung steht. Die kehren meistens rechtzeitig um, weil sie es mit der Angst zu tun bekommen. Wir holen die gut Ausgerüsteten: teure Jacke, teure Schuhe, Route aus dem Internet. Und dann endet die Linie am Bildschirm vor einer Felswand, weil derjenige, der sie hochgeladen hat, dort hinaufgeklettert ist."
+                },
+                {
+                  "speaker": "Moderatorin",
+                  "voice": "f",
+                  "text": "Was raten Sie?"
+                },
+                {
+                  "speaker": "Kathrin Moosbrugger",
+                  "voice": "f",
+                  "text": "Sich öfter umzudrehen. Das klingt banal, aber ein Weg sieht beim Zurückgehen völlig anders aus. Wer alle Viertelstunden einmal zurückschaut, erkennt ihn wieder. Und wenn man merkt, dass etwas nicht stimmt: stehen bleiben, etwas essen, nachdenken. Die meisten machen das Gegenteil und gehen schneller. Es ist ihnen peinlich, und sie hoffen, dass hinter der nächsten Kurve alles wieder gut wird."
+                },
+                {
+                  "speaker": "Moderatorin",
+                  "voice": "f",
+                  "text": "Müssen die Leute für so einen Einsatz eigentlich bezahlen?"
+                },
+                {
+                  "speaker": "Kathrin Moosbrugger",
+                  "voice": "f",
+                  "text": "Wenn jemand unverletzt ist, grundsätzlich ja, und das kann ins Geld gehen, sofern man nicht versichert ist. Ich finde das auch in Ordnung. Was ich nicht möchte, ist, dass jemand aus Angst vor der Rechnung zu spät anruft. Ein Einsatz bei Tageslicht ist für alle ungefährlicher als einer um Mitternacht, auch für uns."
+                }
+              ]
+            },
+            {
+              "id": "h2-t3",
+              "title": "Abschnitt 3: Die Kunst des Weglassens",
+              "lines": [
+                {
+                  "speaker": "Moderatorin",
+                  "voice": "f",
+                  "text": "Karten lügen nicht, heißt es. Livia Caduff zeichnet in Bern Karten und behauptet das Gegenteil."
+                },
+                {
+                  "speaker": "Livia Caduff",
+                  "voice": "f",
+                  "text": "Jede Karte lügt, sonst wäre sie unbrauchbar. Würden wir eine Bergstraße im richtigen Maßstab einzeichnen, wäre sie dünner als ein Haar. Also machen wir sie breiter, und dafür muss das Haus daneben ein Stück zur Seite rücken. Manche Kurven lassen wir weg, kleine Bäche auch. Die Kunst besteht nicht im Zeigen, sondern im Weglassen."
+                },
+                {
+                  "speaker": "Moderatorin",
+                  "voice": "f",
+                  "text": "Und wer entscheidet, was wegbleibt?"
+                },
+                {
+                  "speaker": "Livia Caduff",
+                  "voice": "f",
+                  "text": "Genau das ist die spannende Frage. Auf den Karten, die man gratis am Handy hat, erscheint vor allem das, was Geld bringt: Cafés, Hotels, Tankstellen. Der Brunnen, an dem Sie Ihre Flasche füllen könnten, fehlt. Dahinter steckt keine böse Absicht, er bezahlt eben nichts. Bei uns dagegen wurde einmal zwei Tage lang darüber diskutiert, ob eine einzelne Linde in der Karte bleiben soll, weil sich alle an ihr orientieren."
+                },
+                {
+                  "speaker": "Moderatorin",
+                  "voice": "f",
+                  "text": "Und, ist sie geblieben?"
+                },
+                {
+                  "speaker": "Livia Caduff",
+                  "voice": "f",
+                  "text": "Ja, sie steht bis heute darin, obwohl der Sturm sie vor drei Jahren umgeworfen hat. Die Wanderer haben sich beschwert, und daraufhin hat die Gemeinde an derselben Stelle einen neuen Baum gepflanzt, damit die Karte wieder stimmt."
+                },
+                {
+                  "speaker": "Moderatorin",
+                  "voice": "f",
+                  "text": "Eine schönere Pointe hätten wir nicht erfinden können. Vielen Dank Ihnen allen, und kommen Sie gut nach Hause!"
+                }
+              ]
+            }
+          ],
+          "items": [
+            {
+              "id": "h2-1",
+              "textId": "h2-t1",
+              "prompt": "Eine innere Karte entsteht laut Paul Winkler, wenn man …",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "klare Anweisungen befolgt."
+                },
+                {
+                  "id": "B",
+                  "text": "den Weg selbst bestimmt."
+                },
+                {
+                  "id": "C",
+                  "text": "dieselbe Strecke mehrmals geht."
+                }
+              ],
+              "answer": "B",
+              "evidence": "wenn es selbst Entscheidungen treffen muss",
+              "trap": "Following instructions is what does not work: \"Wer bloß Anweisungen ausführt …\". Repetition is not mentioned."
+            },
+            {
+              "id": "h2-2",
+              "textId": "h2-t1",
+              "prompt": "Am besten konnten sich im Versuch jene an den Weg erinnern, die …",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "ihn am schnellsten zurückgelegt hatten."
+                },
+                {
+                  "id": "B",
+                  "text": "ein Navigationsgerät benutzt hatten."
+                },
+                {
+                  "id": "C",
+                  "text": "zwischendurch falsch gegangen waren."
+                }
+              ],
+              "answer": "C",
+              "evidence": "die sich unterwegs einmal gründlich verlaufen hatten",
+              "trap": "\"War es genau umgekehrt\": the group with the paper map did better the next day, and in it those who had got lost."
+            },
+            {
+              "id": "h2-3",
+              "textId": "h2-t1",
+              "prompt": "Dass Handys dumm machen, …",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "ist für ihn eine Übertreibung."
+                },
+                {
+                  "id": "B",
+                  "text": "haben seine Versuche bestätigt."
+                },
+                {
+                  "id": "C",
+                  "text": "trifft für ihn nur auf Ältere zu."
+                }
+              ],
+              "answer": "A",
+              "evidence": "Solche Sätze verkaufen sich gut, unterschreiben würde ich sie nicht.",
+              "trap": "\"Unterschreiben\" here = to agree with. The people over seventy are his proof that the ability comes back."
+            },
+            {
+              "id": "h2-4",
+              "textId": "h2-t1",
+              "prompt": "Wie gut sich Frauen und Männer zurechtfinden, hängt seiner Meinung nach mit … zusammen.",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "ihrem Alter"
+                },
+                {
+                  "id": "B",
+                  "text": "ihrer Erziehung"
+                },
+                {
+                  "id": "C",
+                  "text": "ihren Anlagen"
+                }
+              ],
+              "answer": "B",
+              "evidence": "In Ländern, in denen Mädchen genauso frei herumstreifen dürfen wie Buben, verschwindet der Unterschied fast völlig.",
+              "trap": "\"Von Natur aus\" is the fairy tale he rejects. What counts is how freely children may move about.",
+              "regional": [
+                {
+                  "term": "Bub",
+                  "standard": "Junge",
+                  "region": "AT",
+                  "en": "boy; also used in southern Germany and Switzerland"
+                }
+              ]
+            },
+            {
+              "id": "h2-5",
+              "textId": "h2-t2",
+              "prompt": "Kathrin Moosbrugger rettet vor allem Wanderer, die …",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "schlecht ausgerüstet sind."
+                },
+                {
+                  "id": "B",
+                  "text": "sich auf fremde Angaben verlassen."
+                },
+                {
+                  "id": "C",
+                  "text": "aus Angst nicht mehr weitergehen."
+                }
+              ],
+              "answer": "B",
+              "evidence": "Route aus dem Internet",
+              "trap": "The people in trainers get frightened and turn back in time. The well-equipped follow somebody else's line."
+            },
+            {
+              "id": "h2-6",
+              "textId": "h2-t2",
+              "prompt": "Wer sich verirrt hat, …",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "beeilt sich häufig, statt innezuhalten."
+                },
+                {
+                  "id": "B",
+                  "text": "ruft meist sofort die Bergrettung."
+                },
+                {
+                  "id": "C",
+                  "text": "geht in der Regel denselben Weg zurück."
+                }
+              ],
+              "answer": "A",
+              "evidence": "Die meisten machen das Gegenteil und gehen schneller.",
+              "trap": "\"Das Gegenteil\" of stopping, eating and thinking. Turning round is her advice, not what people do."
+            },
+            {
+              "id": "h2-7",
+              "textId": "h2-t2",
+              "prompt": "Über die Kosten eines Einsatzes sagt sie, dass sie …",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "abgeschafft werden sollten."
+                },
+                {
+                  "id": "B",
+                  "text": "auch Verletzte treffen sollten."
+                },
+                {
+                  "id": "C",
+                  "text": "niemanden vom Anrufen abhalten dürfen."
+                }
+              ],
+              "answer": "C",
+              "evidence": "Was ich nicht möchte, ist, dass jemand aus Angst vor der Rechnung zu spät anruft.",
+              "trap": "She finds the bill \"in Ordnung\". Her only worry is that people wait too long."
+            },
+            {
+              "id": "h2-8",
+              "textId": "h2-t3",
+              "prompt": "Damit eine Karte brauchbar ist, muss sie laut Livia Caduff …",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "die Wirklichkeit vereinfachen."
+                },
+                {
+                  "id": "B",
+                  "text": "alles im richtigen Verhältnis zeigen."
+                },
+                {
+                  "id": "C",
+                  "text": "möglichst viele Einzelheiten enthalten."
+                }
+              ],
+              "answer": "A",
+              "evidence": "Die Kunst besteht nicht im Zeigen, sondern im Weglassen.",
+              "trap": "In the right proportion a mountain road would be thinner than a hair. So she widens, moves and leaves out."
+            },
+            {
+              "id": "h2-9",
+              "textId": "h2-t3",
+              "prompt": "An kostenlosen Karten am Handy fällt ihr auf, dass …",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "sie absichtlich in die Irre führen."
+                },
+                {
+                  "id": "B",
+                  "text": "sie zu wenige Lokale anzeigen."
+                },
+                {
+                  "id": "C",
+                  "text": "Geschäftsinteressen die Auswahl prägen."
+                }
+              ],
+              "answer": "C",
+              "evidence": "erscheint vor allem das, was Geld bringt",
+              "trap": "\"Keine böse Absicht\" rules out A. The drinking fountain is missing because nobody pays for it."
+            },
+            {
+              "id": "h2-10",
+              "textId": "h2-t3",
+              "prompt": "Die Linde auf der Karte …",
+              "options": [
+                {
+                  "id": "A",
+                  "text": "wurde nach dem Sturm entfernt."
+                },
+                {
+                  "id": "B",
+                  "text": "gab den Anstoß, einen neuen Baum zu setzen."
+                },
+                {
+                  "id": "C",
+                  "text": "dient niemandem mehr zur Orientierung."
+                }
+              ],
+              "answer": "B",
+              "evidence": "daraufhin hat die Gemeinde an derselben Stelle einen neuen Baum gepflanzt",
+              "trap": "The joke: reality was changed to fit the map. \"Daraufhin\" = as a result."
+            }
+          ]
+        },
+        {
+          "id": "h3",
+          "type": "notes",
+          "instructions": "Hören, Aufgabe 3: Sie hören einen Vortrag über den Zufall in der Wissenschaft. Ergänzen Sie beim Hören die Zusammenfassung mit einem Wort oder kurzen Stichwörtern. Rechtschreibfehler zählen nicht. Sie hören den Vortrag zweimal.",
+          "texts": [
+            {
+              "id": "h3-t1",
+              "title": "Vortrag: Glückliche Zufälle",
+              "lines": [
+                {
+                  "speaker": "Redner",
+                  "voice": "m",
+                  "text": "Meine Damen und Herren, guten Abend! Ich spreche heute über etwas, das in keinem Forschungsantrag vorkommt, obwohl es die Wissenschaft antreibt: über den Zufall. Dafür gibt es ein hübsches Fremdwort, Serendipität, das auf ein altes persisches Märchen zurückgeht. Darin entdecken drei Prinzen auf ihrer Reise ständig Dinge, nach denen sie gar nicht gesucht haben."
+                },
+                {
+                  "speaker": "Redner",
+                  "voice": "m",
+                  "text": "Das bekannteste Beispiel ist rasch erzählt. Im Sommer 1928 fährt Alexander Fleming in die Ferien und lässt in seinem Labor in London eine Schale mit Bakterien stehen. Als er zurückkommt, hat sich darin Schimmel gebildet, und rund um den Schimmel sind die Bakterien verschwunden. So begann die Geschichte des Penicillins. Was gern verschwiegen wird: Bis daraus ein Medikament wurde, vergingen mehr als zehn Jahre, und die Arbeit erledigten andere."
+                },
+                {
+                  "speaker": "Redner",
+                  "voice": "m",
+                  "text": "Weniger dramatisch, aber ebenso lehrreich ist der Klettverschluss. Der Schweizer Ingenieur Georges de Mestral ging mit seinem Hund spazieren und musste ihm danach mühsam die Kletten aus dem Fell ziehen. Das haben Tausende vor ihm getan. Er aber legte eine unter das Mikroskop und sah winzige Haken."
+                },
+                {
+                  "speaker": "Redner",
+                  "voice": "m",
+                  "text": "Damit bin ich bei meiner These: Der Zufall allein bewirkt nichts. Er braucht jemanden, der stutzt. Louis Pasteur hat das auf eine berühmte Formel gebracht: Der Zufall begünstige nur den vorbereiteten Geist. Wer nicht weiß, wie etwas normalerweise aussieht, dem fällt auch nicht auf, wenn es einmal anders ist."
+                },
+                {
+                  "speaker": "Redner",
+                  "voice": "m",
+                  "text": "Kann man den Zufall also fördern? Ich meine, ja, und zwar auf dreierlei Weise. Erstens durch Begegnungen. In vielen Instituten entstehen die besten Ideen nicht im Sitzungszimmer, sondern an der Kaffeemaschine, weil dort die Chemikerin neben dem Historiker wartet. Ein Institut, das ich kenne, hat deshalb im ganzen Haus nur eine einzige aufgestellt."
+                },
+                {
+                  "speaker": "Redner",
+                  "voice": "m",
+                  "text": "Zweitens durch Zeit. Manche Firmen erlauben ihren Leuten, einen Teil der Arbeitszeit für eigene Ideen zu verwenden, ohne dass sie darüber Rechenschaft ablegen müssen. Das kostet Geld, gewiss. Aber gerade aus solchen Stunden sind Produkte hervorgegangen, an die niemand geglaubt hätte."
+                },
+                {
+                  "speaker": "Redner",
+                  "voice": "m",
+                  "text": "Und drittens, das liegt mir am meisten am Herzen, durch einen anderen Umgang mit Fehlern. In den Fachzeitschriften liest man fast nur von Erfolgen. Ein misslungenes Experiment verschwindet in der Schublade, und an der nächsten Universität macht jemand denselben Versuch noch einmal. Ich wünsche mir daher eine Zeitschrift, in der ausschließlich Misserfolge stehen."
+                },
+                {
+                  "speaker": "Redner",
+                  "voice": "m",
+                  "text": "Erlauben Sie mir zum Schluss eine Warnung. Im Rückblick klingt jede dieser Geschichten so, als hätte es gar nicht anders kommen können. Wir erzählen von den glücklichen Zufällen und vergessen die vielen, bei denen niemand hingeschaut hat. Wie oft wir ein Penicillin schon in den Abfluss gespült haben, werden wir nie erfahren. Seien Sie also neugierig, vor allem dann, wenn etwas schiefgeht. Und werfen Sie nicht alles gleich weg. Vielen Dank!"
+                }
+              ]
+            }
+          ],
+          "sheet": {
+            "title": "Zusammenfassung: Der Zufall in der Forschung",
+            "body": "BEGRIFF „SERENDIPITÄT“\n• stammt aus einem persischen {h3-1}\n\nBEISPIEL PENICILLIN (1928)\n• Bakterien verschwinden rund um den {h3-2}.\n• Dauer bis zum Medikament: mehr als {h3-3}\n\nBEISPIEL KLETTVERSCHLUSS\n• Erfinder zieht Kletten aus dem Fell von seinem {h3-4}.\n• unter dem Mikroskop zu sehen: kleine {h3-5}\n\nTHESE\n• Der Zufall hilft nur, wenn man {h3-6} ist.\n\nWIE FÖRDERT MAN DEN ZUFALL?\n• Begegnungen, zum Beispiel an der {h3-7}\n• freie Arbeitszeit für {h3-8}\n• neue Zeitschrift nur für {h3-9}\n\nRAT ZUM SCHLUSS\n• neugierig bleiben, vor allem wenn etwas {h3-10}"
+          },
+          "items": [
+            {
+              "id": "h3-1",
+              "textId": "h3-t1",
+              "prompt": "stammt aus einem persischen …",
+              "answer": [
+                "Märchen",
+                "Geschichte",
+                "Erzählung"
+              ],
+              "freeSpelling": true,
+              "evidence": "das auf ein altes persisches Märchen zurückgeht",
+              "trap": "\"Zurückgehen auf\" = to come from. The princes are the heroes, not the source."
+            },
+            {
+              "id": "h3-2",
+              "textId": "h3-t1",
+              "prompt": "rund um den …",
+              "answer": [
+                "Schimmel",
+                "Schimmelpilz",
+                "Pilz"
+              ],
+              "freeSpelling": true,
+              "evidence": "rund um den Schimmel sind die Bakterien verschwunden",
+              "trap": "\"Schimmel\" = mould (and also a white horse, but not in a laboratory)."
+            },
+            {
+              "id": "h3-3",
+              "textId": "h3-t1",
+              "prompt": "mehr als …",
+              "answer": [
+                "zehn Jahre",
+                "10 Jahre",
+                "zehn Jahren",
+                "10",
+                "ein Jahrzehnt",
+                "zehn"
+              ],
+              "freeSpelling": true,
+              "evidence": "vergingen mehr als zehn Jahre",
+              "trap": "1928 is the discovery, not the medicine."
+            },
+            {
+              "id": "h3-4",
+              "textId": "h3-t1",
+              "prompt": "aus dem Fell von seinem …",
+              "answer": [
+                "Hund",
+                "Hunde"
+              ],
+              "freeSpelling": true,
+              "evidence": "ging mit seinem Hund spazieren",
+              "trap": "\"Ihm\" in the talk is the dog."
+            },
+            {
+              "id": "h3-5",
+              "textId": "h3-t1",
+              "prompt": "kleine …",
+              "answer": [
+                "Haken",
+                "Häkchen"
+              ],
+              "freeSpelling": true,
+              "evidence": "sah winzige Haken",
+              "trap": "\"Winzig\" = tiny, \"klein\" on the sheet."
+            },
+            {
+              "id": "h3-6",
+              "textId": "h3-t1",
+              "prompt": "wenn man … ist",
+              "answer": [
+                "vorbereitet",
+                "gut vorbereitet",
+                "aufmerksam",
+                "fachkundig"
+              ],
+              "freeSpelling": true,
+              "evidence": "Der Zufall begünstige nur den vorbereiteten Geist.",
+              "trap": "The sheet needs the word without an ending: \"vorbereitet\"."
+            },
+            {
+              "id": "h3-7",
+              "textId": "h3-t1",
+              "prompt": "an der …",
+              "answer": [
+                "Kaffeemaschine",
+                "Kaffeeautomat",
+                "Kaffeemaschinen"
+              ],
+              "freeSpelling": true,
+              "evidence": "sondern an der Kaffeemaschine",
+              "trap": "\"Nicht im Sitzungszimmer, sondern …\": the place comes second."
+            },
+            {
+              "id": "h3-8",
+              "textId": "h3-t1",
+              "prompt": "freie Arbeitszeit für …",
+              "answer": [
+                "eigene Ideen",
+                "eigene Projekte",
+                "Ideen",
+                "eigene Einfälle"
+              ],
+              "freeSpelling": true,
+              "evidence": "einen Teil der Arbeitszeit für eigene Ideen zu verwenden",
+              "trap": "The point is that nobody has to report on it."
+            },
+            {
+              "id": "h3-9",
+              "textId": "h3-t1",
+              "prompt": "nur für …",
+              "answer": [
+                "Misserfolge",
+                "Fehler",
+                "misslungene Experimente",
+                "gescheiterte Versuche",
+                "misslungene Versuche",
+                "gescheiterte Experimente"
+              ],
+              "freeSpelling": true,
+              "evidence": "in der ausschließlich Misserfolge stehen",
+              "trap": "Today's journals print successes; he wants the opposite."
+            },
+            {
+              "id": "h3-10",
+              "textId": "h3-t1",
+              "prompt": "wenn etwas …",
+              "answer": [
+                "schiefgeht",
+                "schief geht",
+                "schiefläuft",
+                "schief läuft",
+                "misslingt",
+                "nicht klappt",
+                "nicht funktioniert",
+                "danebengeht"
+              ],
+              "freeSpelling": true,
+              "evidence": "vor allem dann, wenn etwas schiefgeht",
+              "trap": "\"Schiefgehen\" = to go wrong. Any expression with this meaning counts."
+            }
+          ]
+        }
+      ]
+    },
+    "schreiben": {
+      "parts": [
+        {
+          "id": "s1",
+          "type": "writing",
+          "situations": [
+            "mail"
+          ],
+          "instructions": "Schreiben, Aufgabe 1: Beantworten Sie eine Anfrage. Verwenden Sie dabei alle sechs Notizen, aber formulieren Sie sie mit eigenen Worten und in einem passenden Stil. Empfohlene Zeit: circa 35 Minuten.",
+          "prompt": "Sie arbeiten im Büro des Seminarhotels „Schloss Sankt Veit“. Eine Firma aus der Schweiz hat die folgende Anfrage geschickt, und ein Kollege hat Ihnen dazu Notizen gemacht. Schreiben Sie ein formelles Antwortmail, in dem Sie auf alle Fragen eingehen und für Ihr Haus werben. Vergessen Sie nicht Anrede, Einleitung und Schluss.",
+          "texts": [
+            {
+              "id": "s1-t1",
+              "title": "Die Anfrage",
+              "body": "Von: Seraina Cadonau, Alpina Optik AG, Chur\nAn: Seminarhotel Schloss Sankt Veit, Steiermark\nBetreff: Anfrage Jahrestagung\n\nSehr geehrte Damen und Herren,\n\nein Geschäftspartner hat uns Ihr Haus empfohlen. Wir suchen einen Ort für unsere dreitägige Jahrestagung mit rund 80 Personen aus sechs Ländern und hätten vorab einige Fragen:\n\n(1) Wäre Ihr Haus vom 14. bis 16. Oktober verfügbar?\n(2) Könnten alle Teilnehmenden bei Ihnen übernachten?\n(3) Wie gelangt man vom nächsten Flughafen zu Ihnen?\n(4) Die Vorträge sollen ins Englische gedolmetscht werden. Ist das technisch möglich, und müssten wir einen Techniker mitbringen?\n(5) Was könnten Sie uns für die beiden Abende vorschlagen?\n(6) Gewähren Sie bei einer Gruppe dieser Größe einen Preisnachlass? Und bis wann könnten wir notfalls kostenlos absagen?\n\nFür eine baldige Antwort wären wir Ihnen sehr verbunden.\n\nFreundliche Grüsse\nSeraina Cadonau"
+            },
+            {
+              "id": "s1-t2",
+              "title": "Notizen Ihres Kollegen",
+              "body": "1  14.–16. leider weg (Chortreffen). 21.–23. Oktober noch frei, halten wir bis Monatsende\n2  nur 62 Zimmer! Rest im Gasthof gegenüber, 5 Min. zu Fuß, gleicher Preis, Frühstück bei uns\n3  Flughafen Graz, 50 Min. Ab 10 Leuten schicken wir gratis Kleinbus, brauchen dafür Ankunftszeiten\n4  Techniker nicht nötig, Hr. Loidl ist immer im Haus. Aber: keine Kabinen fürs Dolmetschen → Firma in Graz, Adresse schicken\n5  Weinkeller mit Verkostung + Orgelkonzert in der Schlosskirche kommen immer gut an. Bitte nicht beides an einem Abend!\n6  8 % erst ab 100 Personen, da ist die Chefin eisern. Dafür Kaffeepausen gratis. Absage bis 6 Wochen vorher kostet nichts"
+            }
+          ],
+          "points": [
+            "Termin",
+            "Zimmer",
+            "Anreise",
+            "Technik und Dolmetschen",
+            "Abendprogramm",
+            "Preis und Absage"
+          ],
+          "sample": "Betreff: Ihre Jahrestagung im Oktober\n\nSehr geehrte Frau Cadonau,\n\nherzlichen Dank für Ihre Anfrage und Ihr Interesse an unserem Haus. Es würde uns außerordentlich freuen, Sie und Ihre Kolleginnen und Kollegen bei uns begrüßen zu dürfen.\n\nBedauerlicherweise ist das Schloss an dem von Ihnen gewünschten Termin bereits vergeben. Als Alternative könnten wir Ihnen jedoch den 21. bis 23. Oktober anbieten. Diese Tage halten wir bis zum Ende des Monats gerne für Sie frei.\n\nIn unserem Haus stehen 62 Zimmer zur Verfügung. Die übrigen Gäste würden wir im gegenüberliegenden Gasthof unterbringen, der in fünf Gehminuten zu erreichen ist. Der Preis ist derselbe, und das Frühstück nehmen selbstverständlich alle gemeinsam bei uns ein.\n\nVom Flughafen Graz fährt man rund fünfzig Minuten. Gruppen ab zehn Personen holen wir kostenlos mit einem Kleinbus ab, sofern Sie uns die Ankunftszeiten rechtzeitig mitteilen.\n\nUm die Technik brauchen Sie sich nicht zu kümmern, denn unser Mitarbeiter Herr Loidl ist während der gesamten Tagung vor Ort. Über Dolmetschkabinen verfügen wir allerdings nicht. Wir arbeiten in solchen Fällen mit einem erfahrenen Grazer Unternehmen zusammen, dessen Adresse ich Ihnen gerne zukommen lasse.\n\nWas die Abende betrifft, so empfehlen wir Ihnen am ersten Tag eine Weinverkostung in unserem historischen Keller und am zweiten ein Orgelkonzert in der Schlosskirche. Beides erfreut sich bei unseren Gästen großer Beliebtheit.\n\nEinen Preisnachlass von acht Prozent können wir leider erst ab hundert Personen gewähren. Entgegenkommen möchten wir Ihnen dennoch: Sämtliche Kaffeepausen gehen auf unsere Rechnung. Sollten sich Ihre Pläne ändern, ist eine Absage bis sechs Wochen vor Beginn kostenfrei.\n\nFür weitere Auskünfte stehe ich Ihnen jederzeit gerne zur Verfügung und würde mich freuen, bald wieder von Ihnen zu hören.\n\nMit freundlichen Grüßen\nTomasz Zieliński\nSeminarhotel Schloss Sankt Veit"
+        },
+        {
+          "id": "s2",
+          "type": "writing",
+          "instructions": "Schreiben, Aufgabe 2: Wählen Sie Thema A oder B und verfassen Sie einen Informationstext mit mindestens 250 Wörtern. Beginnen Sie mit einer Überschrift und einer kurzen Zusammenfassung. Empfohlene Zeit: circa 55 Minuten.",
+          "prompt": "Lesen Sie beide Themen und wählen Sie eines.",
+          "variants": [
+            {
+              "id": "s2-a",
+              "title": "Thema A: Haus der Dinge",
+              "prompt": "Sie arbeiten für ein neues städtisches Projekt und sollen für die Stadtzeitung einen Text schreiben, der die Bevölkerung informiert und zum Mitmachen einlädt. Verwenden Sie dafür die folgenden Stichwörter, aber schreiben Sie einen zusammenhängenden, lebendigen Text in eigenen Worten.",
+              "texts": [
+                {
+                  "id": "s2-a-t1",
+                  "title": "Stichwörter",
+                  "body": "Projekt „Haus der Dinge“, Eröffnung am 3. Mai, ehemalige Tabakfabrik\n\n• 1.400 m², Träger: Stadt + zwei Sozialvereine\n• Erdgeschoss: Gebrauchtwaren (Möbel, Geschirr, Räder), alles geprüft, 6 Monate Garantie\n• 1. Stock: Werkstätten. Dienstag und Samstag wird gemeinsam repariert, Fachleute helfen, Kosten: nur Ersatzteile\n• „Bibliothek der Dinge“: Bohrmaschine, Zelt, Nähmaschine … ausleihen, 40 € pro Jahr\n• 22 Arbeitsplätze, vor allem für Menschen, die lange keine Arbeit hatten\n• jährlich landen in der Stadt 900 Tonnen brauchbare Dinge im Müll\n• Spenden: abgeben Mo–Fr, Abholung großer Möbel gratis. Keine Matratzen!\n• Café mit Kuchen vom Vortag, zum halben Preis\n• noch gesucht: Freiwillige, die gern reparieren oder erklären"
+                }
+              ],
+              "points": [
+                "Überschrift und kurze Zusammenfassung",
+                "Hintergrund und Ziel des Projekts",
+                "die verschiedenen Angebote",
+                "Nutzen für die Stadt und die Menschen",
+                "Einladung zum Mitmachen"
+              ],
+              "sample": "Zu schade zum Wegwerfen: Das „Haus der Dinge“ öffnet seine Tore\n\nKaufen, reparieren, ausleihen: In der ehemaligen Tabakfabrik eröffnet am 3. Mai ein Ort, an dem alte Dinge ein zweites Leben bekommen und Menschen eine neue Chance. Alle sind herzlich eingeladen.\n\nRund 900 Tonnen Gegenstände, die noch tadellos funktionieren, landen in unserer Stadt Jahr für Jahr im Müll. Das muss nicht sein, finden die Stadt und zwei Sozialvereine. Gemeinsam haben sie auf 1.400 Quadratmetern ein Haus geschaffen, das es in dieser Form bei uns noch nicht gegeben hat.\n\nIm Erdgeschoss erwartet Sie ein Kaufhaus der besonderen Art. Ob Esstisch, Kaffeeservice oder Fahrrad: Jedes Stück wurde von Fachleuten geprüft, und Sie erhalten darauf sechs Monate Garantie.\n\nEine Etage höher wird gehämmert, gelötet und genäht. Jeden Dienstag und Samstag können Sie Ihren defekten Toaster oder Ihre Lieblingsjacke mitbringen und unter kundiger Anleitung selbst instand setzen. Bezahlen müssen Sie lediglich die Ersatzteile.\n\nSie brauchen eine Bohrmaschine, aber nur für zwei Löcher? Dafür gibt es die „Bibliothek der Dinge“. Für 40 Euro im Jahr leihen Sie dort alles aus, was sonst elf Monate lang im Keller verstaubt, vom Zelt bis zur Nähmaschine.\n\nAuch wer hier arbeitet, profitiert: 22 Menschen, die lange vergeblich eine Stelle gesucht haben, finden im „Haus der Dinge“ eine sinnvolle Beschäftigung.\n\nSie möchten etwas spenden? Wir nehmen Ihre Schätze von Montag bis Freitag entgegen, große Möbel holen wir sogar kostenlos bei Ihnen ab. Nur auf Matratzen müssen wir aus hygienischen Gründen verzichten.\n\nUnd wenn Sie vom Stöbern müde sind, lädt unser Café zu Kuchen vom Vortag ein, der zum halben Preis mindestens doppelt so gut schmeckt.\n\nÜbrigens suchen wir noch Freiwillige, die gern reparieren oder anderen etwas erklären. Kommen Sie vorbei und sprechen Sie uns an. Wir freuen uns auf Sie!"
+            },
+            {
+              "id": "s2-b",
+              "title": "Thema B: Zimmer mit Familienanschluss",
+              "prompt": "Sie arbeiten für ein neues Wohnprogramm und sollen für eine Broschüre einen Text schreiben, der ältere Menschen und Studierende informiert und für die Idee gewinnt. Verwenden Sie dafür die folgenden Stichwörter, aber schreiben Sie einen zusammenhängenden, lebendigen Text in eigenen Worten.",
+              "texts": [
+                {
+                  "id": "s2-b-t1",
+                  "title": "Stichwörter",
+                  "body": "Programm „Zimmer mit Familienanschluss“, Start im Herbst\n\n• Idee: Studierende wohnen bei älteren Menschen\n• keine Miete, dafür Hilfe: pro Quadratmeter Zimmer 1 Stunde im Monat, plus Strom und Heizung\n• Hilfe = Einkaufen, Garten, Computer, Gesellschaft. Keine Pflege!\n• 1.200 Studierende suchen, 3.000 Senioren in der Stadt leben allein in großen Wohnungen\n• Vermittlung: Fragebogen, Hausbesuch, zwei Wochen Probewohnen, schriftliche Vereinbarung\n• Betreuung: fixe Ansprechpartnerin, auch bei Streit; beide Seiten können mit einem Monat Frist aufhören\n• Test im Vorjahr: 18 Paare, 15 wohnen noch zusammen\n• Zitat Frau Ertl, 81: „Ich habe wieder jemanden, mit dem ich mich über die Nachrichten ärgern kann.“\n• Informationsabend: 9. September, 18 Uhr, Rathaus; Vermittlung kostenlos"
+                }
+              ],
+              "points": [
+                "Überschrift und kurze Zusammenfassung",
+                "Hintergrund: zwei Probleme, eine Lösung",
+                "Regeln und Ablauf",
+                "Erfahrungen aus dem Versuch",
+                "Einladung zum Informationsabend"
+              ],
+              "sample": "Zimmer mit Familienanschluss: Jung und Alt unter einem Dach\n\nDie einen suchen verzweifelt ein Zimmer, bei den anderen stehen mehrere leer. Ein neues Programm bringt ab Herbst beide zusammen. Miete wird keine verlangt, wohl aber ein wenig Zeit.\n\nRund 3.000 ältere Menschen leben in unserer Stadt allein in einer großen Wohnung. Gleichzeitig sind etwa 1.200 Studierende auf der Suche nach einer bezahlbaren Bleibe. Was liegt also näher, als aus zwei Sorgen eine Lösung zu machen?\n\nDas Prinzip ist denkbar einfach. Für jeden Quadratmeter Zimmer hilft die junge Mitbewohnerin oder der junge Mitbewohner eine Stunde im Monat. Wer 15 Quadratmeter bewohnt, erledigt also 15 Stunden lang Einkäufe, mäht den Rasen, erklärt das neue Handy oder leistet einfach Gesellschaft. Hinzu kommen lediglich die Kosten für Strom und Heizung. Pflegerische Aufgaben sind ausdrücklich ausgeschlossen.\n\nDamit aus Fremden gute Mitbewohner werden, nehmen wir uns für die Vermittlung Zeit. Nach einem Fragebogen und einem Hausbesuch wohnen beide zwei Wochen auf Probe zusammen. Erst dann wird eine schriftliche Vereinbarung unterzeichnet. Danach lassen wir Sie nicht allein: Eine fixe Ansprechpartnerin steht Ihnen zur Seite, auch wenn es einmal Streit gibt. Und sollte es wirklich nicht passen, können beide Seiten die Vereinbarung mit einer Frist von einem Monat beenden.\n\nDass die Idee funktioniert, zeigt der Versuch im vergangenen Jahr. Von 18 Wohnpaaren leben 15 bis heute zusammen. „Ich habe wieder jemanden, mit dem ich mich über die Nachrichten ärgern kann“, erzählt Frau Ertl, 81, die ihr früheres Nähzimmer an einen Physikstudenten vergeben hat.\n\nSind Sie neugierig geworden? Dann besuchen Sie unseren Informationsabend am 9. September um 18 Uhr im Rathaus. Dort beantworten wir Ihre Fragen und stellen Ihnen einige der Wohnpaare persönlich vor. Die Vermittlung ist für beide Seiten kostenlos. Verlieren können Sie dabei also nichts, höchstens Ihr leeres Zimmer."
+            }
+          ]
+        }
+      ]
+    },
+    "sprechen": {
+      "parts": [
+        {
+          "id": "p1",
+          "type": "speaking",
+          "situations": [
+            "sorry"
+          ],
+          "instructions": "Sprechen, Aufgabe 1: Am Telefon ein Problem klären. Dauer: circa fünf Minuten.",
+          "prompt": "Ihre Firma feiert am Samstag ihr 50-jähriges Bestehen. Heute, am Dienstag, sind die 300 Festschriften aus der Druckerei gekommen. Auf dem Umschlag steht der Name der Gründerin falsch: „Hedwig Maier“ statt „Hedwig Mayr“. Rufen Sie den Leiter der Druckerei an. Schildern Sie das Problem, verlangen Sie eine Lösung bis Samstag und bestehen Sie darauf, dass Ihrer Firma keine Mehrkosten entstehen. Bleiben Sie auch dann sachlich, wenn er die Verantwortung zurückweist.",
+          "points": [
+            "Problem und Folgen klar darstellen",
+            "Verantwortung klären",
+            "Lösung bis Samstag und Kosten aushandeln",
+            "das Ergebnis verbindlich festhalten"
+          ],
+          "partner": {
+            "lines": [
+              {
+                "question": "Druckerei Haberl, Haberl am Apparat.",
+                "reply": "Guten Tag, Herr Haberl, hier spricht Aylin Demir von der Firma Mayr Holzbau. Ich rufe wegen der Festschriften an, die heute früh bei uns eingetroffen sind. Da gibt es leider ein ernstes Problem."
+              },
+              {
+                "question": "Ein Problem? Die sind doch wunderschön geworden!",
+                "reply": "Die Gestaltung ist wirklich gelungen, das möchte ich gar nicht bestreiten. Umso ärgerlicher ist es, dass ausgerechnet auf dem Umschlag der Name unserer Gründerin falsch geschrieben ist: Maier mit a-i-e-r statt Mayr mit a-y-r. Am Samstag sitzt ihre Tochter in der ersten Reihe. Sie werden verstehen, dass wir ihr das unmöglich in die Hand drücken können."
+              },
+              {
+                "question": "Moment. Sie haben doch von uns einen Probedruck bekommen und ihn freigegeben. Damit ist die Sache für uns erledigt.",
+                "reply": "Den Probedruck habe ich vor mir liegen, und darauf steht der Name richtig. Der Fehler muss also danach passiert sein, vermutlich, als bei Ihnen die Schrift ausgetauscht wurde. Ich schicke Ihnen gerne sofort ein Foto davon."
+              },
+              {
+                "question": "Hm. Das müsste ich mir ansehen. Aber selbst wenn: 300 Stück neu drucken bis Samstag, das ist völlig ausgeschlossen. Unsere Maschinen sind ausgelastet.",
+                "reply": "Dass Sie nicht alles stehen und liegen lassen können, ist mir klar. Es geht aber nicht um das ganze Heft, sondern nur um den Umschlag. Wäre es denkbar, dass Sie lediglich diesen neu drucken und die Hefte frisch binden?"
+              },
+              {
+                "question": "Theoretisch schon. Aber die Nachtschicht muss mir jemand bezahlen. Sagen wir, wir teilen uns die Kosten?",
+                "reply": "Damit kann ich mich leider nicht einverstanden erklären. Der Fehler ist nachweislich nicht bei uns entstanden, und wir haben fristgerecht bezahlt. Ich mache Ihnen einen anderen Vorschlag: Wir holen die Hefte selbst ab, dann sparen Sie die Lieferung. Und beim nächsten Auftrag, dem Katalog im Herbst, denken wir selbstverständlich wieder an Sie."
+              },
+              {
+                "question": "Sie verhandeln hart, Frau Demir. Also gut, Freitagabend, aber nicht vor sechs.",
+                "reply": "Freitag um sechs passt ausgezeichnet, vielen Dank für Ihr Entgegenkommen. Ich fasse zusammen: 300 neue Umschläge mit dem richtigen Namen, gebunden und ohne Mehrkosten, Abholung am Freitag um achtzehn Uhr. Darf ich Sie bitten, mir das noch heute kurz schriftlich zu bestätigen?"
+              }
+            ]
+          },
+          "phrases": [
+            "Das möchte ich gar nicht bestreiten. Umso ärgerlicher ist es, dass ...",
+            "Sie werden verstehen, dass ...",
+            "Dass Sie ..., ist mir klar. Es geht aber nicht um ..., sondern um ...",
+            "Damit kann ich mich leider nicht einverstanden erklären.",
+            "Ich mache Ihnen einen anderen Vorschlag: ...",
+            "Darf ich Sie bitten, mir das schriftlich zu bestätigen?"
+          ]
+        },
+        {
+          "id": "p2",
+          "type": "speaking",
+          "instructions": "Sprechen, Aufgabe 2: Eine Präsentation halten. Dauer: fünf bis zehn Minuten.",
+          "prompt": "Wählen Sie eines der beiden Themen. Es gilt auch für Aufgabe 3.",
+          "phrases": [
+            "Damit bin ich bei der Frage, über die ich heute sprechen möchte: ...",
+            "Das Ergebnis lässt aufhorchen: ...",
+            "So weit, so erfreulich. Nachdenklich stimmen sollte uns aber, dass ...",
+            "... bringt es auf den Punkt: ...",
+            "Daraus ziehe ich folgenden Schluss: ...",
+            "... ist weder ... noch ..."
+          ],
+          "variants": [
+            {
+              "id": "p2-a",
+              "title": "Thema A: Weniger arbeiten, besser leben?",
+              "prompt": "Halten Sie bei einer Fachtagung einen Vortrag zum Thema „Weniger arbeiten, besser leben? Die Vier-Tage-Woche auf dem Prüfstand“. Verwenden Sie dafür das Material, ordnen Sie es ein und vertreten Sie am Ende eine klare Position. Sprechen Sie frei.",
+              "texts": [
+                {
+                  "id": "p2-a-t1",
+                  "title": "Material zum Vortrag",
+                  "body": "Versuch in 40 Betrieben: 32 statt 40 Stunden, gleicher Lohn, sechs Monate\n\nUmsatz: unverändert (+1 %)\nKrankenstände: −28 %\nKündigungen: −45 %\n„Ich schaffe meine Arbeit in vier Tagen“: 62 %\n„Die Arbeit ist dichter und anstrengender geworden“: 39 %\n\nStimmen\n\nUnternehmerin: „Wir haben die Hälfte der Besprechungen gestrichen. Vermisst hat sie niemand.“\n\nLeiter eines Pflegeheims: „Einen Bericht kann man schneller schreiben. Einen Menschen kann man nicht schneller waschen.“\n\nÖkonom: „Wer mit weniger Arbeit gleich viel verdienen will, muss erklären, wer die Rechnung bezahlt.“"
+                }
+              ],
+              "points": [
+                "Begrüßung, Thema und Aufbau",
+                "wichtige Informationen aus dem Material",
+                "Argumente beider Seiten",
+                "Ihre Position mit Begründung",
+                "Beispiele, auch aus Ihrem Heimatland",
+                "Schluss und Überleitung zu den Fragen"
+              ],
+              "sample": "Sehr geehrte Damen und Herren, liebe Kolleginnen und Kollegen,\n\nwann haben Sie zuletzt am Freitagnachmittag etwas wirklich Wichtiges geleistet? Wenn Sie jetzt zögern, sind Sie bei meinem Thema schon angekommen: Weniger arbeiten, besser leben? Ich möchte Ihnen zuerst einen Versuch vorstellen, danach die Einwände prüfen und Ihnen am Ende sagen, wo ich selbst stehe.\n\nIn 40 Betrieben wurde ein halbes Jahr lang nur 32 Stunden gearbeitet, bei vollem Lohn. Das Ergebnis lässt aufhorchen: Der Umsatz blieb gleich, die Krankenstände gingen um mehr als ein Viertel zurück, und fast halb so viele Menschen kündigten. Offenbar steckt in einer gewöhnlichen Arbeitswoche mehr Leerlauf, als wir uns eingestehen. Eine Unternehmerin berichtet, sie habe die Hälfte der Besprechungen gestrichen, und vermisst habe sie niemand.\n\nSo weit, so erfreulich. Zwei Dinge sollten uns aber nachdenklich stimmen. Erstens empfinden fast vier von zehn Beschäftigten ihre Arbeit nun als anstrengender. Wer dasselbe in kürzerer Zeit erledigt, hat eben keine Pause mehr, um mit der Kollegin über das Wochenende zu reden, und auch das ist ein Verlust. Zweitens gibt es Berufe, in denen sich Zeit nicht einsparen lässt. Der Leiter eines Pflegeheims bringt es auf den Punkt: Einen Bericht könne man schneller schreiben, einen Menschen aber nicht schneller waschen.\n\nDaraus ziehe ich folgenden Schluss. Die Vier-Tage-Woche ist weder ein Wundermittel noch eine Träumerei. In Büros halte ich sie für machbar und überfällig. In der Pflege, in der Schule und im Verkehr dagegen brauchte man dafür mehr Personal, und das kostet Geld. Diese Rechnung müssen wir als Gesellschaft offen auf den Tisch legen, sonst haben am Ende die einen den Freitag frei und die anderen arbeiten für sie mit.\n\nIn meiner Heimat, der Ukraine, würde man über diese Debatte vermutlich den Kopf schütteln, denn dort haben viele Menschen zwei Berufe. Gerade deshalb weiß ich, was freie Zeit wert ist.\n\nIch danke Ihnen für Ihre Aufmerksamkeit und bin gespannt auf Ihre Fragen."
+            },
+            {
+              "id": "p2-b",
+              "title": "Thema B: Brauchen Schulen noch Noten?",
+              "prompt": "Halten Sie bei einem Elternabend mit Podiumsdiskussion einen Vortrag zum Thema „Brauchen Schulen noch Noten?“. Verwenden Sie dafür das Material, ordnen Sie es ein und vertreten Sie am Ende eine klare Position. Sprechen Sie frei.",
+              "texts": [
+                {
+                  "id": "p2-b-t1",
+                  "title": "Material zum Vortrag",
+                  "body": "Umfrage unter 1.000 Eltern: Sollen Noten in der Volksschule abgeschafft werden?\nja: 37 %   nein: 54 %   weiß nicht: 9 %\n\nEin Versuch: Derselbe Aufsatz wurde von 40 Lehrkräften benotet\nNote 1: 4-mal   Note 2: 15-mal   Note 3: 14-mal   Note 4: 6-mal   Note 5: 1-mal\n\nStimmen\n\nLehrerin: „Sobald eine Note unter dem Text steht, liest niemand mehr, was ich dazu geschrieben habe.“\n\nVater: „Meine Tochter will wissen, wo sie steht. Drei Seiten Beurteilung in schönen Worten helfen ihr dabei nicht.“\n\nSchüler, 17: „Ich lerne für die Note. Am Tag danach ist alles weg.“"
+                }
+              ],
+              "points": [
+                "Begrüßung, Thema und Aufbau",
+                "wichtige Informationen aus dem Material",
+                "Argumente beider Seiten",
+                "Ihre Position mit Begründung",
+                "Beispiele, auch aus Ihrem Heimatland",
+                "Schluss und Überleitung zu den Fragen"
+              ],
+              "sample": "Sehr geehrte Damen und Herren,\n\nstellen Sie sich vor, Sie geben denselben Aufsatz vierzig Lehrkräften und bekommen dafür alle Noten zurück, die es gibt, von „Sehr gut“ bis „Nicht genügend“. Genau das ist in einem Versuch geschehen. Damit bin ich bei der Frage, über die ich heute sprechen möchte: Brauchen Schulen noch Noten? Ich beginne mit dem, was dagegenspricht, komme dann zu den Argumenten der Befürworter und schließe mit einem Vorschlag.\n\nDer Versuch, den ich eben erwähnt habe, erschüttert das wichtigste Argument für Noten, nämlich ihre Objektivität. Eine Zahl wirkt exakt, sie ist es aber nicht. Dazu kommt, was eine Lehrerin beobachtet: Sobald eine Note unter dem Text steht, liest niemand mehr die Anmerkungen. Und ein Siebzehnjähriger gibt offen zu, dass er für die Note lernt und am Tag danach alles vergessen hat. Man könnte überspitzt sagen: Die Note misst das Lernen nicht nur schlecht, sie steht ihm im Weg.\n\nTrotzdem spricht sich mehr als die Hälfte der befragten Eltern dafür aus, die Noten in der Volksschule beizubehalten. Das sollte man nicht als rückständig abtun. Der Vater, der sagt, seine Tochter wolle wissen, wo sie steht, hat einen Punkt. Schöne Worte können ebenso ungenau sein wie Zahlen, und manchmal verstecken sie sogar, dass ein Kind dringend Hilfe braucht.\n\nMein Vorschlag lautet daher: In den ersten vier Schuljahren verzichten wir auf Noten und führen stattdessen zweimal im Jahr ein Gespräch, an dem Kind, Eltern und Lehrkraft teilnehmen. Später, wenn es um Abschlüsse geht, halte ich Noten für vertretbar, sofern Arbeiten von zwei Personen beurteilt werden.\n\nIn Finnland, wo ich zur Schule gegangen bin, habe ich in den ersten Jahren kaum eine Note bekommen. Dass ich nichts gelernt hätte, hat mir noch niemand vorgeworfen.\n\nVielen Dank fürs Zuhören. Ich freue mich auf eine lebhafte Diskussion."
+            }
+          ]
+        },
+        {
+          "id": "p3",
+          "type": "speaking",
+          "follows": "p2",
+          "instructions": "Sprechen, Aufgabe 3: Die eigene Position verteidigen. Dauer: circa fünf Minuten.",
+          "prompt": "Wählen Sie zuerst in Aufgabe 2 ein Thema.",
+          "phrases": [
+            "Mit diesem Einwand habe ich gerechnet.",
+            "Das ist nur auf den ersten Blick ein Widerspruch: ...",
+            "Ich muss Ihnen insofern recht geben, als ...",
+            "Da möchte ich ein Missverständnis ausräumen: ...",
+            "Selbst wenn man annimmt, dass ..., bleibt ...",
+            "Lassen Sie es mich an einem Beispiel verdeutlichen."
+          ],
+          "variants": [
+            {
+              "id": "p3-a",
+              "for": "p2-a",
+              "title": "Fragen zu Thema A",
+              "prompt": "Nach Ihrem Vortrag über die Vier-Tage-Woche stellt das Publikum kritische Fragen. Beantworten Sie sie und verteidigen Sie Ihre Position.",
+              "points": [
+                "auf jede Frage direkt eingehen",
+                "Gegenargumente aufgreifen und entkräften",
+                "die eigene Position begründen und verdeutlichen",
+                "ruhig und höflich bleiben"
+              ],
+              "partner": {
+                "lines": [
+                  {
+                    "question": "Vielen Dank. Aber seien wir ehrlich: Ein halbes Jahr, 40 Betriebe, die sich freiwillig gemeldet haben. Das beweist doch überhaupt nichts!",
+                    "reply": "Mit diesem Einwand habe ich gerechnet, und er ist berechtigt. Wer sich freiwillig meldet, will natürlich, dass es klappt. Ich behaupte daher auch nicht, dass es überall so ausginge. Der Versuch widerlegt aber die Behauptung, dass es unmöglich sei, und das ist schon eine ganze Menge."
+                  },
+                  {
+                    "question": "Und wer pflegt meine Mutter am Freitag, wenn alle freihaben?",
+                    "reply": "Da möchte ich ein Missverständnis ausräumen: Niemand verlangt, dass alle am selben Tag zu Hause bleiben. In der Pflege bräuchte man allerdings tatsächlich mehr Personal. Umgekehrt frage ich mich, wer Ihre Mutter in zehn Jahren pflegt, wenn die Leute diesen Beruf weiterhin nach kurzer Zeit erschöpft aufgeben."
+                  },
+                  {
+                    "question": "Sie sagen selbst, dass die Arbeit für viele anstrengender geworden ist. Ist das nicht ein Widerspruch zu Ihrem „besser leben“?",
+                    "reply": "Nur auf den ersten Blick. Ein anstrengender Tag, auf den ein freier folgt, ist für die meisten leichter zu ertragen als fünf halb anstrengende. Ich gebe Ihnen aber insofern recht, als man die Aufgaben wirklich verringern muss und nicht bloß die Stunden."
+                  },
+                  {
+                    "question": "Andere Länder arbeiten immer mehr, und wir legen uns in die Hängematte?",
+                    "reply": "Das ist ein schönes Bild, aber Fleiß misst man nicht in Stunden, sonst müsste das langsamste Unternehmen das beste sein. Entscheidend ist, was am Ende herauskommt. Und ausgeruhte Menschen machen nachweislich weniger Fehler."
+                  }
+                ]
+              }
+            },
+            {
+              "id": "p3-b",
+              "for": "p2-b",
+              "title": "Fragen zu Thema B",
+              "prompt": "Nach Ihrem Vortrag über Schulnoten stellt das Publikum kritische Fragen. Beantworten Sie sie und verteidigen Sie Ihre Position.",
+              "points": [
+                "auf jede Frage direkt eingehen",
+                "Gegenargumente aufgreifen und entkräften",
+                "die eigene Position begründen und verdeutlichen",
+                "ruhig und höflich bleiben"
+              ],
+              "partner": {
+                "lines": [
+                  {
+                    "question": "Bei allem Respekt: Das Leben ist ein Wettbewerb. Wenn wir den Kindern das vorenthalten, erleben sie später ein böses Erwachen.",
+                    "reply": "Dass Kinder lernen müssen, mit Niederlagen umzugehen, bestreite ich nicht. Das tun sie aber jeden Tag, auf dem Fußballplatz und beim Kartenspielen. Die Frage ist, ob ein siebenjähriges Kind schon beim Lesenlernen verlieren muss. Ich meine: nein."
+                  },
+                  {
+                    "question": "Und wie soll eine Lehrerin mit 25 Kindern zweimal im Jahr ausführliche Gespräche führen? Wann denn, bitte?",
+                    "reply": "Das ist ein wunder Punkt. Es geht nur, wenn man an anderer Stelle Zeit gewinnt, etwa indem die schriftlichen Zeugnisse in diesen Jahren entfallen. Selbst wenn es ein wenig mehr Aufwand bleibt: Eine halbe Stunde Gespräch sagt mir über mein Kind mehr als eine Zwei in Mathematik."
+                  },
+                  {
+                    "question": "Sie halten Noten für ungerecht, wollen sie in den oberen Klassen aber behalten. Das passt doch nicht zusammen!",
+                    "reply": "Ich verstehe, dass das zunächst widersprüchlich klingt. Bei einem Abschluss braucht man jedoch irgendeine Form des Vergleichs, und jede andere hätte ähnliche Schwächen. Deshalb mein Vorschlag, dass zwei Personen unabhängig voneinander beurteilen. Das macht Noten nicht perfekt, aber deutlich fairer."
+                  },
+                  {
+                    "question": "Mein Sohn lernt überhaupt nur, wenn eine Prüfung ansteht. Ohne Noten macht der gar nichts mehr.",
+                    "reply": "Das kenne ich, offen gestanden, auch von mir. Aber lassen Sie mich zurückfragen: Hat er als kleines Kind auch nur für Noten Fahrrad fahren gelernt? Diese Neugier ist nicht verschwunden, sie wurde ihm eher abgewöhnt. Man wird Geduld brauchen, bis sie wiederkommt."
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

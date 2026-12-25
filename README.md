@@ -1,8 +1,8 @@
 # DeutschPass
 
-**Goethe & ÖSD Exam Prep · A1–B2**
+**Goethe A1–B2 · ÖSD A1–C2**
 
-DeutschPass trains for the **Goethe-Zertifikat** and the **ÖSD Zertifikat** alike, A1 to B2: timed mock
+DeutschPass trains for the **Goethe-Zertifikat** and the **ÖSD Zertifikat** alike, A1 to B2, and for ÖSD C1 and C2: timed mock
 exams that show where you lose points and time, a predicted grade, and a path of short daily drills.
 
 No build step, no dependencies, no framework: plain HTML, CSS and JavaScript. Progress is saved in
@@ -48,9 +48,10 @@ The skyline in the hero is drawn in code (`src/ui/skyline.js`), without image fi
   minimum points per part, separate passes for the written and the oral exam, and notes on Austrian
   and Swiss words after you answer.
 
-**Current coverage:** the exam rules in [`src/data/specs.json`](src/data/specs.json) span Goethe and
-ÖSD A1–B2. There is a **model test for every exam**: Goethe A1, A2, B1 and B2, and
-ÖSD A1, A2, B1, B1 Österreich and B2. Goethe B1 and ÖSD B1 are the same paper.
+**Current coverage:** the exam rules in [`src/data/specs.json`](src/data/specs.json) span Goethe
+A1–B2 and ÖSD A1–C2. There is a **model test for every exam**: Goethe A1, A2, B1 and B2, and
+ÖSD A1, A2, B1, B1 Österreich, B2, C1 and C2. Words, grammar and drills end at B2; at C1 and C2 the
+app uses the B2 ones. Goethe B1 and ÖSD B1 are the same paper.
 See [`exam-specs.md`](exam-specs.md) for the rules and their sources.
 
 The time targets per part are the app's own estimate where the exam does not set them.
@@ -233,7 +234,7 @@ score 0. Pronunciation is never rated, because only text is sent.
 
 1. Copy [`src/data/exams/goethe-a1-01.json`](src/data/exams/goethe-a1-01.json) to a new file named
    after its `id`, for example `goethe-a1-02.json`.
-2. Set `id`, `title`, `body` (`goethe` or `oesd`) and `level` (`A1`–`B2`), then replace the content.
+2. Set `id`, `title`, `body` (`goethe` or `oesd`) and `level` (`A1`–`C2`), then replace the content.
 3. Add the file name to [`src/data/exams/index.json`](src/data/exams/index.json).
 4. Run `node scripts/validate-exams.mjs` and fix what it reports.
 5. Reload the app and do a run of each module.
@@ -283,6 +284,12 @@ A Lesen part:
   `phrases` and, where used, `cards`, `topics`, or for planning together a calendar in `texts` and
   the other person's `partner.lines`. Both can name `situations`: ids of the phrase groups
   in [`src/data/guide-a1.js`](src/data/guide-a1.js).
+- **Corrections** (`corrections`): `rows` with `text`, or `head`, `label` and `text`; a row with `example` shows a
+  corrected sample. Each item names its `row` (counted from 1), the `wrong` words in it and the accepted `answer` list.
+- **Choice of topic:** `variants` on a writing or speaking part. A part with `follows: "p2"` takes the topic
+  chosen in `p2`: each of its variants names it in `for`.
+- `freeSpelling: true` on an item accepts small spelling mistakes, `sheet: true` on a gap text shows a note
+  sheet, and `pictures` puts pictures into a speaking task.
 - `regional`: notes on Austrian or Swiss words, a list on the item, for example
   `[{ "term": "Velo", "standard": "das Fahrrad", "region": "CH", "en": "bicycle" }]`.
 
@@ -291,11 +298,8 @@ rules in `specs.json`; otherwise it is practice only.
 
 ### Limits to know before writing for another exam
 
-Only Goethe A1, ÖSD A1 and Goethe A2 have been run from start to finish. The validator accepts more than the app handles:
-
-- `multi_select` shows as a single choice, and `gap_text` has no layout of its own.
-- The length and automatic-fail rules are tested for ÖSD A1 and Goethe A2 only. Check the scoring of
-  ÖSD A2 writing before adding a test for it.
+Every exam in `specs.json` has one test that uses all its task types, so copy the one of the same exam. There are
+no rules for Goethe C1 and C2 yet.
 
 ## Keyboard
 

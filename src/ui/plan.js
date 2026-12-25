@@ -62,11 +62,11 @@
       r.appendChild(control);
       card.appendChild(r);
     }
-    function choice(cls, key, values) {
+    function choice(cls, key, values, then) {
       var c = el('div', cls);
       c.setAttribute('role', 'group');
       values.forEach(function (v) {
-        var b = button(v[1], '', function () { pick[key] = v[0]; paint(); });
+        var b = button(v[1], '', function () { pick[key] = v[0]; paint(); if (then) then(); });
         c.appendChild(b);
         b.paint = function () { b.className = pick[key] === v[0] ? 'on' : ''; b.setAttribute('aria-pressed', String(pick[key] === v[0])); };
       });
@@ -80,8 +80,18 @@
     date.max = GG.shiftDay(today, P.MAX_DAYS);
     date.value = goal && P.daysLeft(goal.date, today) >= 0 ? goal.date : '';
     row('Date', date);
-    row('Exam', choice('set-seg', 'body', [['goethe', 'Goethe'], ['oesd', 'ÖSD']]));
-    row('Level', choice('set-chips', 'level', P.LEVELS.map(function (l) { return [l, l]; })));
+    /* ÖSD has more levels here than Goethe. */
+    var chips;
+    function levelChips() {
+      var all = P.levels(pick.body), old = chips;
+      if (all.indexOf(pick.level) === -1) pick.level = GG.drillLevel(pick.level);
+      chips = choice('set-chips' + (all.length > 4 ? ' six' : ''), 'level', all.map(function (l) { return [l, l]; }));
+      if (!old) return row('Level', chips);
+      chips.setAttribute('aria-labelledby', 'plan-level');
+      old.parentNode.replaceChild(chips, old);
+    }
+    row('Exam', choice('set-seg', 'body', [['goethe', 'Goethe'], ['oesd', 'ÖSD']], levelChips));
+    levelChips();
     body.appendChild(card);
     var note = el('p', 'set-note err');
     note.setAttribute('role', 'alert');
@@ -138,10 +148,10 @@
     }
     var predicted = GG.Predict.predict({ level: goal.level, body: goal.body, spec: spec, history: GG.ExamStore.history(), log: GG.Store.skill().log[goal.level] || {} });
     var plan = P.build({
-      goal: goal, today: GG.today(), words: wordState(goal.level), weakest: predicted.weakest,
+      goal: goal, today: GG.today(), words: wordState(GG.drillLevel(goal.level)), weakest: predicted.weakest,
       mistakes: GG.ExamStore.mistakes().length, modules: modules,
       mock: full ? GG.Session.timetable(spec, true).reduce(function (n, b) { return n + b.minutes + b.prep; }, 0) : 0,
-      grammar: GG.guide.grammar[goal.level].map(function (g) { return g.title; })
+      grammar: GG.guide.grammar[GG.drillLevel(goal.level)].map(function (g) { return g.title; })
     });
     if (plan) { plan.test = test; plan.weakPct = predicted.weakest ? Math.round(predicted.modules.filter(function (m) { return m.id === predicted.weakest; })[0].pct) : null; }
     return plan;
@@ -213,12 +223,14 @@
     }
     box.appendChild(el('h3', '', 'Your pace'));
     fact(String(s.cards), 'word cards a day' + (s.fresh ? ', ' + s.fresh + ' of them new' : ''));
-    fact(s.open.toLocaleString('en'), goal.level + ' words you do not know safely yet');
+    fact(s.open.toLocaleString('en'), GG.drillLevel(goal.level) + ' words you do not know safely yet');
     if (plan.weakest) fact(plan.weakPct + ' %', 'in ' + P.NAMES[plan.weakest] + ', your weakest skill so far');
     if (s.reach < s.unseen) {
       box.appendChild(el('p', 'muted xs', 'Realistic for the time left: about ' + s.reach.toLocaleString('en') + ' of the ' + s.unseen.toLocaleString('en') +
         ' words you have not met. The exam also tests how you use the words you know.'));
     }
+    if (GG.drillLevel(goal.level) !== goal.level) box.appendChild(el('p', 'muted xs', 'The word lists and the grammar here end at B2, the base for ' + goal.level +
+      '. For the rest, read newspapers and listen to German radio every day.'));
     if (!plan.weakest) box.appendChild(el('p', 'muted xs', 'Practise a few skills or take a mock, and the plan will put your weakest one first.'));
     if (GG.Store.settings.goal === s.goal) box.appendChild(el('p', 'muted sm', 'Daily goal: ' + s.goal + ' answers ✓'));
     else box.appendChild(button('Set daily goal to ' + s.goal + ' answers', 'btn sm self-start', function () { on.goal(s.goal); }));

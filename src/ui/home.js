@@ -6,7 +6,7 @@
 
   var NAMES = { hoeren: 'Hören', lesen: 'Lesen', schreiben: 'Schreiben', sprechen: 'Sprechen' };
   var BODIES = [['goethe', 'Goethe'], ['oesd', 'ÖSD'], ['combined', 'Combined']];
-  var LEVELS = ['A1', 'A2', 'B1', 'B2'];
+  var LEVELS = ['A1', 'A2', 'B1', 'B2'], HIGH = ['C1', 'C2'];
   var GREETING = {
     spring: ['Frühlingsgefühle', 'Fresh start. A little every day goes a long way.'],
     summer: ['Schönen Sommer', 'Long days: room for one full mock this week.'],
@@ -52,6 +52,10 @@
     return lib.tests.filter(function (t) {
       return t.level === level && (body === 'combined' || t.body === body);
     });
+  }
+  /* C1 and C2 have no drills, so they show only where there is a model test. */
+  function levelsFor(lib, body) {
+    return LEVELS.concat(HIGH.filter(function (lv) { return testsFor(lib, body, lv).length; }));
   }
   function mockable(lib, tests) {
     return tests.filter(function (t) { return !GG.Session.blockers(specFor(lib, t), t).length; });
@@ -105,7 +109,12 @@
 
     function set(k, v) { cfg[k] = v; GG.ExamStore.saveConfig(cfg); draw(); }
     /* The level picked on this page is the drill level too; ⚙ can still mix several. */
-    function setLevel(lv) { note = ''; GG.Store.setSetting('levels', [lv]); set('level', lv); }
+    function setLevel(lv) { note = ''; GG.Store.setSetting('levels', [GG.drillLevel(lv)]); set('level', lv); }
+    function setBody(body) {
+      note = '';
+      if (levelsFor(lib, body).indexOf(cfg.level) === -1) cfg.level = GG.drillLevel(cfg.level);
+      set('body', body);
+    }
     function showPicker() {
       var picker = root.querySelector('.p-exam');
       if (picker) picker.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
@@ -167,7 +176,8 @@
     function openTask(plan, goal, t, from) {
       if (t.id === 'grammar') return GG.Drawer.open('grammar', goal.level, from, t.index);
       if (t.id === 'phrases' || t.id === 'day') return GG.Drawer.open(t.id, goal.level, from);
-      if (GG.activeLevels().indexOf(goal.level) === -1) GG.Store.setSetting('levels', [goal.level]);
+      var drill = GG.drillLevel(goal.level);
+      if (GG.activeLevels().indexOf(drill) === -1) GG.Store.setSetting('levels', [drill]);
       cfg.body = goal.body;
       cfg.level = goal.level;
       GG.ExamStore.saveConfig(cfg);
@@ -221,7 +231,7 @@
       var g = greeting(new Date());
       var copy = el('div', 'hero-copy');
       copy.appendChild(el('div', 'hello', g.hello));
-      copy.appendChild(el('div', 'hero-tag', 'Goethe & ÖSD Exam Prep · A1–B2'));
+      copy.appendChild(el('div', 'hero-tag', 'Goethe A1–B2 · ÖSD A1–C2'));
       copy.appendChild(el('h1', '', 'Walk into your German exam knowing what to expect.'));
       copy.appendChild(el('p', '', 'Goethe and ÖSD practice with real exam timing, pacing feedback and proof for every answer. ' + g.line));
       var cta = el('div', 'cta');
@@ -253,14 +263,18 @@
 
     /* ---------- exam picker --------------------------------------------- */
     function levelCards() {
-      var grid = el('div', 'levels');
-      LEVELS.forEach(function (lv) {
+      var all = levelsFor(lib, cfg.body), grid = el('div', 'levels' + (all.length > 4 ? ' six' : ''));
+      all.forEach(function (lv) {
         var tests = testsFor(lib, cfg.body, lv);
         var kind = mockable(lib, tests).length ? ['Full mock', 'full']
           : tests.length ? ['Practice test', 'part'] : ['Skill path', 'drill'];
         var b = button('', 'level' + (cfg.level === lv ? ' on' : ''), function () { setLevel(lv); });
         b.appendChild(el('span', 'level-name', lv));
-        b.appendChild(el('span', 'ready ready-' + kind[1], kind[0]));
+        /* Six levels in a row on a phone leave room for one word. */
+        var badge = el('span', 'ready ready-' + kind[1]), at = kind[0].indexOf(' ');
+        badge.appendChild(el('span', 'ready-more', kind[0].slice(0, at + 1)));
+        badge.appendChild(document.createTextNode(kind[0].slice(at + 1)));
+        b.appendChild(badge);
         b.setAttribute('aria-pressed', cfg.level === lv ? 'true' : 'false');
         grid.appendChild(b);
       });
@@ -286,14 +300,18 @@
       }).join(' and ') + (floors.length ? ', with at least ' + floors.map(function (m) {
         return NAMES[m] + ' ' + spec.modules[m].min + '/' + spec.modules[m].rawMax;
       }).join(', ') : '') + ' · Dictionary ' +
-        (spec.dictionary === null ? 'not confirmed' : spec.dictionary ? 'allowed' : 'not allowed')));
+        (spec.dictionary === null ? 'not confirmed' : spec.dictionary ? 'allowed' + (spec.dictionaryNote ? ' (' + spec.dictionaryNote + ')' : '') : 'not allowed')));
+      var each = spec.modules.schreiben.parts.filter(function (p) { return p.min; });
+      if (each.length) box.appendChild(el('div', 'muted sm', 'Schreiben: at least ' + each.map(function (p, i) {
+        return p.min + '/' + lib.specs.rubrics[p.score.rubric].max + ' in text ' + (i + 1);
+      }).join(' and ') + ', or the whole module counts 0.'));
       return box;
     }
 
     function picker() {
       var p = panel('p-exam', 'Your exam');
       p.appendChild(label('Exam body'));
-      p.appendChild(chips(BODIES, cfg.body, function (v) { note = ''; set('body', v); }));
+      p.appendChild(chips(BODIES, cfg.body, setBody));
       var levels = el('div', 'pick-level');
       levels.appendChild(label('Level'));
       levels.appendChild(levelCards());
@@ -366,7 +384,7 @@
       var p = panel('p-mock', 'Last mock');
       var last = GG.ExamStore.history().filter(function (h) { return h.mode === 'mock'; })[0];
       if (!last) {
-        p.appendChild(el('p', 'muted sm', 'Nothing yet. A full A1 mock takes about 80 minutes and shows your scores and your pace.'));
+        p.appendChild(el('p', 'muted sm', 'Nothing yet. A full mock shows your scores and your pace.'));
         return p;
       }
       p.appendChild(el('div', 'muted sm', last.title + ' · ' + new Date(last.at).toLocaleDateString()));

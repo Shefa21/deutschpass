@@ -4,7 +4,7 @@
 (function (GG) {
   'use strict';
 
-  var LEVELS = ['A1', 'A2', 'B1', 'B2'], BODIES = { goethe: 'Goethe', oesd: 'ÖSD' };
+  var LEVELS = ['A1', 'A2', 'B1', 'B2'], HIGH = { oesd: ['C1', 'C2'] }, BODIES = { goethe: 'Goethe', oesd: 'ÖSD' };
   var NAMES = { hoeren: 'Hören', lesen: 'Lesen', schreiben: 'Schreiben', sprechen: 'Sprechen' };
   var GOALS = [20, 30, 50, 80];      /* the daily goals offered in the settings */
   var MAX_DAYS = 730;
@@ -19,6 +19,9 @@
     light: 'Light review', today: 'Exam day'
   };
 
+  /* The levels an exam body has here. */
+  function levels(body) { return LEVELS.concat(HIGH[body] || []); }
+
   /* Days since 1970, or null if there is no such day. */
   function dayNumber(day) {
     var p = /^(\d{4})-(\d\d)-(\d\d)$/.exec(day || '');
@@ -31,7 +34,7 @@
 
   /* A saved exam goal, or null if it is missing or damaged. */
   function clean(g) {
-    if (!g || dayNumber(g.date) === null || LEVELS.indexOf(g.level) === -1 || !BODIES.hasOwnProperty(g.body)) return null;
+    if (!g || dayNumber(g.date) === null || !BODIES.hasOwnProperty(g.body) || levels(g.body).indexOf(g.level) === -1) return null;
     var from = dayNumber(g.from) === null || dayNumber(g.from) > dayNumber(g.date) ? g.date : g.from;
     return { date: g.date, body: g.body, level: g.level, from: from };
   }
@@ -193,7 +196,7 @@
   function beginner(answers, mocks) { return !mocks && answers < BEGINNER; }
 
   GG.StudyPlan = {
-    LEVELS: LEVELS, BODIES: BODIES, NAMES: NAMES, MAX_DAYS: MAX_DAYS, clean: clean, problem: problem, goal: goal, name: name, daysLeft: daysLeft,
+    LEVELS: LEVELS, levels: levels, BODIES: BODIES, NAMES: NAMES, MAX_DAYS: MAX_DAYS, clean: clean, problem: problem, goal: goal, name: name, daysLeft: daysLeft,
     countdown: countdown, phases: phases, modeOf: modeOf, pace: pace, focus: focus, build: build, beginner: beginner
   };
 })(window.GG);

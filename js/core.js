@@ -418,6 +418,8 @@ window.GG = window.GG || {};
     var l = Store.settings.levels;
     return (l && l.length) ? l : ['A1'];
   }
+  /* C1 and C2 are exams without word lists or drills of their own: B2 is the base for them. */
+  function drillLevel(level) { return level === 'C1' || level === 'C2' ? 'B2' : level; }
   function byLevel(list) {
     var lv = activeLevels();
     var out = list.filter(function (x) { return lv.indexOf(x.l) !== -1; });
@@ -460,5 +462,5 @@ window.GG = window.GG || {};
   GG.normalize = normalize; GG.answerMatches = answerMatches;
   GG.dayTotals = dayTotals; GG.storageKeys = KEY; GG.saveRaw = save;
   GG.Store = Store; GG.SRS = SRS; GG.Sound = Sound; GG.Speech = Speech;
-  GG.activeLevels = activeLevels; GG.byLevel = byLevel; GG.levelWords = levelWords;
+  GG.activeLevels = activeLevels; GG.drillLevel = drillLevel; GG.byLevel = byLevel; GG.levelWords = levelWords;
 })(window.GG);

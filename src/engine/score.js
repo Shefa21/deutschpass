@@ -10,6 +10,26 @@
   /* Phone numbers, times and dates: only the digits count, not how they are grouped. */
   function digits(s) { return /^[\d\s\/().:+-]+$/.test(s) ? String(s).replace(/\D/g, '') : ''; }
 
+  /* Notes at C1 and C2: spelling mistakes do not count there, so one slip in a word of
+     five letters or more is accepted, two from nine on. A small word in front is no matter. */
+  function core(s) { return GG.normalize(s).replace(/^((der|die|das|den|dem|ein|eine|einen|einem|einer|zu|zur|zum|in|im|am|an|um|ab|bis|bei|beim) )+/, ''); }
+  function near(value, answer) {
+    var a = core(value), b = core(answer), most = b.length > 8 ? 2 : b.length > 4 ? 1 : 0;
+    if (!most || /\d/.test(b) || Math.abs(a.length - b.length) > most) return a === b;
+    var row = [], i, j, last, keep;
+    for (j = 0; j <= b.length; j++) row[j] = j;
+    for (i = 1; i <= a.length; i++) {
+      last = row[0];
+      row[0] = i;
+      for (j = 1; j <= b.length; j++) {
+        keep = row[j];
+        row[j] = Math.min(row[j] + 1, row[j - 1] + 1, last + (a[i - 1] === b[j - 1] ? 0 : 1));
+        last = keep;
+      }
+    }
+    return row[b.length] <= most;
+  }
+
   function correct(item, value) {
     if (value === undefined || value === null || value === '') return false;
     if (Array.isArray(value)) {
@@ -18,7 +38,7 @@
     }
     if (Array.isArray(item.answer)) {
       return item.answer.some(function (a) {
-        return GG.answerMatches(value, a) || (digits(a) !== '' && digits(a) === digits(value));
+        return GG.answerMatches(value, a) || (item.freeSpelling && near(value, a)) || (digits(a) !== '' && digits(a) === digits(value));
       });
     }
     return value === item.answer;
@@ -56,6 +76,8 @@
       var ticks = s.overSelect ? (given(answers, p.id) || []).length : 0;
       if (ticks && ticks > s.overSelect.zeroAbove) points = 0;
       else if (ticks && ticks === s.overSelect.deductAt) points = Math.max(0, points - s.overSelect.deduct);
+      /* ÖSD C2 Lesen 3: every correction beyond the ten mistakes costs a point. */
+      if (s.extra) points = Math.max(0, points - s.extra.deduct * Math.max(0, (given(answers, p.id) || []).length - s.extra.above));
     } else if (s.kind === 'cells') {
       points = s.table[cells(p, answers)];
       max = s.table[s.table.length - 1];
@@ -146,15 +168,20 @@
     /* ÖSD marks all speaking tasks together, on one sheet. */
     var sheet = mod.moduleRubric ? selfPart(m, (rubrics || {})[mod.moduleRubric], self || {}) : { points: 0 };
     if (!sheet || parts.some(function (p) { return !p; })) return null;
+    /* ÖSD C1 and C2: each text has its own minimum. One below it, and Schreiben brings nothing. */
+    var below = parts.map(function (p, i) {
+      var min = (mod.parts.filter(function (r) { return r.id === p.id; })[0] || {}).min;
+      return min && p.points < min ? { part: i + 1, points: p.points, min: min } : null;
+    }).filter(Boolean);
     function add(k) { return parts.reduce(function (n, p) { return n + (p[k] || 0); }, k === 'points' ? sheet.points : 0); }
     /* Goethe A2 rounds the raw points of Schreiben and Sprechen before anything else. */
-    var raw = rounded(add('points'), mod.rounding);
+    var raw = below.length ? 0 : rounded(add('points'), mod.rounding);
     return {
       self: !auto,
       parts: parts, right: auto ? add('right') : null, total: auto ? add('total') : null,
       raw: raw, rawMax: mod.rawMax,
       points: raw * mod.factor, max: mod.rawMax * mod.factor,
-      floorMet: raw >= (mod.min || 0), floor: mod.min || 0
+      floorMet: raw >= (mod.min || 0), floor: mod.min || 0, below: below
     };
   }
 

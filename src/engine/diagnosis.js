@@ -7,7 +7,7 @@
   var TYPES = {
     true_false: 'Richtig/Falsch', yes_no: 'Ja/Nein', multiple_choice: 'Multiple choice', matching: 'Matching',
     grid_single: 'Matching people', grid_multi: 'Grid', multi_select: 'Multiple selection', notes: 'Note taking', form: 'Form filling',
-    mixed: 'Short texts', gap_text: 'Gap text', offers: 'Comparing offers'
+    mixed: 'Short texts', gap_text: 'Gap text', offers: 'Comparing offers', corrections: 'Finding mistakes'
   };
   var PACE = { slow: 'Too Slow', rushing: 'Rushing', skipped: 'Parts skipped', ok: 'Balanced', balanced: 'Balanced' };
   var ACTIONS = ['vokabeln', 'artikel', 'verben', 'kasus', 'lesen', 'hoeren', 'schreiben', 'sprechen', 'retry', 'exam'];

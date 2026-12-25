@@ -552,7 +552,10 @@
       var line = v.label + ': ' + num(v.points) + ' von ' + v.max + ' Punkten';
       if (v.status === 'pass') line += ' · bestanden ✓';
       else if (v.status === 'fail') line += ' · nicht bestanden' + (v.floorFailed ? ' (Mindestpunkte verfehlt: ' + v.scored.filter(function (m) { return !scores[m].floorMet; })
-        .map(function (m) { return GG.ExamNames[m] + ' ' + num(scores[m].raw) + ', nötig ' + scores[m].floor; }).join('; ') + ')' : '');
+        .map(function (m) {
+          return scores[m].below.length ? scores[m].below.map(function (b) { return GG.ExamNames[m] + ' Aufgabe ' + b.part + ': ' + num(b.points) + ', nötig ' + b.min; }).join('; ') + ', deshalb zählt ' + GG.ExamNames[m] + ' 0 Punkte'
+            : GG.ExamNames[m] + ' ' + num(scores[m].raw) + ', nötig ' + scores[m].floor;
+        }).join('; ') + ')' : '');
       else {
         var openNames = v.open.map(function (m) { return GG.ExamNames[m]; }).join(' + ');
         var least = v.open.filter(function (m) { return v.scored.length + v.open.length > 1 && ctx.spec.modules[m].min; })

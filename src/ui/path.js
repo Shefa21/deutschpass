@@ -67,8 +67,8 @@
   }
 
   /* icons: {drill: svg path} */
-  function panel(level, icons) {
-    var free = isFree();
+  function panel(exam, icons) {
+    var free = isFree(), level = GG.drillLevel(exam);
     var list = states(GG.Store.skill().n, level, seenBefore(), free);
     var box = el('section', 'panel p-path');
     var head = el('div', 'ready-head');
@@ -76,12 +76,13 @@
     var done = list.filter(function (s) { return s.state === 'done'; }).length;
     head.appendChild(modeSwitch(free, function (on) {
       setFree(on);
-      var fresh = panel(level, icons);
+      var fresh = panel(exam, icons);
       box.parentNode.replaceChild(fresh, box);
       fresh.querySelector('.path-mode .on').focus({ preventScroll: true });
     }));
     head.appendChild(el('span', 'conf conf-none path-done', done + ' / ' + list.length + ' complete'));
     box.appendChild(head);
+    if (level !== exam) box.appendChild(el('p', 'muted sm', 'The words and drills end at ' + level + '. They are the base for ' + exam + ', so make sure they are safe.'));
 
     var track = el('div', 'path');
 

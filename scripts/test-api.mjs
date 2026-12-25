@@ -83,7 +83,8 @@ await it('speaking is graded from text, without pronunciation', async () => {
 });
 await it('every level and exam is graded by its official table', async () => {
   says(answer({ task: 5, coherence: 4, vocabulary: 3, structures: 2, language: 5, form: 1, accuracy: 4, interaction: 3, point1: 3, point2: 3, point3: 3, task1: 1, task2: 1, task3: 1, questions: 9 }));
-  for (const exam of ['goethe', 'oesd']) for (const level of ['A1', 'A2', 'B1', 'B2']) for (const type of ['schreiben', 'sprechen']) {
+  const all = [['goethe', ['A1', 'A2', 'B1', 'B2']], ['oesd', ['A1', 'A2', 'B1', 'B2', 'C1', 'C2']]].flatMap(([exam, levels]) => levels.map(level => [exam, level]));
+  for (const [exam, level] of all) for (const type of ['schreiben', 'sprechen']) {
     const { statusCode, body } = await call({ ...task, exam, level, type, part: '' });
     assert.equal(statusCode, 200, `${exam} ${level} ${type}`);
     assert.ok(body.score >= 0 && body.score <= body.maxScore);
@@ -131,6 +132,15 @@ await it('ÖSD B1 Österreich has its own table and no word count', async () => 
   says(answer({ ...full, accuracy: 0 }));
   assert.equal((await call(at)).body.score, 0);
 });
+await it('ÖSD C1 and C2 writing: official points, lost words cost points, under 170 words nothing', async () => {
+  says(answer({ ...full, task: 0 }));
+  const grade = async (level, part, n) => (await call({ ...task, exam: 'oesd', level, part, userText: words(n) })).body;
+  for (const [level, one, two] of [['C1', 15, 15], ['C2', 18, 22]]) {
+    assert.deepEqual([(await grade(level, 's1', 200)).score, (await grade(level, 's1', 200)).maxScore], [one, one], level);
+    assert.deepEqual([(await grade(level, 's2', 250)).score, (await grade(level, 's2', 200)).score, (await grade(level, 's2', 169)).score], [two, two - 3, 0], level);
+  }
+  assert.match(sent.body.input, /asks for at least 250 words/);
+});
 await it('one ÖSD speaking task alone is not marked for the other two', async () => {
   says(answer(full));
   const { body } = await call({ ...task, type: 'sprechen', exam: 'oesd', level: 'B2', part: 'p2' });
@@ -141,9 +151,9 @@ await it('bad requests are refused before anything is sent', async () => {
   const status = async (body, o) => (await call(body, o)).statusCode;
   assert.equal(await status(null), 400);
   assert.equal(await status(new Error('broken JSON')), 400);
-  for (const wrong of [{ type: 'lesen' }, { level: 'C1' }, { exam: 'constructor' }, { prompt: '' }, { userText: '   ' }, { userText: 5 }]) assert.equal(await status({ ...task, ...wrong }), 400, JSON.stringify(wrong));
-  assert.equal(await status({ ...task, userText: 'a'.repeat(4001) }), 413);
-  assert.equal(await status({ ...task, prompt: 'a'.repeat(6001) }), 413);
+  for (const wrong of [{ type: 'lesen' }, { level: 'C3' }, { exam: 'constructor' }, { prompt: '' }, { userText: '   ' }, { userText: 5 }]) assert.equal(await status({ ...task, ...wrong }), 400, JSON.stringify(wrong));
+  assert.equal(await status({ ...task, userText: 'a'.repeat(12001) }), 413);
+  assert.equal(await status({ ...task, prompt: 'a'.repeat(14001) }), 413);
   assert.equal(await status(task, { method: 'GET' }), 405);
   assert.equal(sent, null);
 });

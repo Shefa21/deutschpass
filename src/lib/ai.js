@@ -15,6 +15,7 @@
   function taskText(part) {
     var out = [part.instructions || '', part.prompt || ''];
     (part.texts || []).forEach(function (t) { out.push((t.title ? t.title + '\n' : '') + t.body); });
+    (part.pictures || []).forEach(function (p) { out.push('Picture ' + p.title + ' (' + p.alt + ')'); });
     if (part.choose) out.push('The candidate chooses ' + part.choose.count + ' of: ' +
       part.choose.options.map(function (o) { return o.title + (o.alt ? ' (' + o.alt + ')' : '') + (o.question ? ' [asked afterwards: ' + o.question + ']' : '');
       }).join('; '));
