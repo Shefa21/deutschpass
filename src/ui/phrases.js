@@ -11,45 +11,55 @@
 
   function byId(id) { return GG.guide.phrases.filter(function (g) { return g.id === id; })[0]; }
 
-  /* One phrase: a button that says it, with the English underneath. */
-  function line(pair, english) {
+  /* A translation in the learner's help languages: [lang, text]. English where there is no Bangla. */
+  function inLangs(english, bangla) {
+    var langs = bangla ? GG.Help.langs() : ['en'];
+    return langs.map(function (l) { return [l, l === 'bn' ? bangla : english]; });
+  }
+
+  /* One phrase: a button that says it, with the translation underneath. */
+  function line(pair, help) {
     var b = el('button', 'phrase');
     b.type = 'button';
     var de = el('span', 'phrase-de', pair[0]);
     de.lang = 'de';
     b.appendChild(de);
-    if (english) { var en = el('span', 'phrase-en', pair[1]); en.lang = 'en'; b.appendChild(en); }
+    if (help) inLangs(pair[1], GG.help.bn.phrases[pair[0]]).forEach(function (t) {
+      var s = el('span', 'phrase-en', t[1]);
+      s.lang = t[0];
+      b.appendChild(s);
+    });
     b.addEventListener('click', function () { GG.Speech.say(spoken(pair[0])); });
     return b;
   }
 
-  function list(group, english) {
+  function list(group, help) {
     var box = el('div', 'phrase-list');
-    group.lines.forEach(function (l) { box.appendChild(line(l, english)); });
+    group.lines.forEach(function (l) { box.appendChild(line(l, help)); });
     return box;
   }
 
   function fold(title, sub) {
     var d = el('details', 'phrase-group'), s = el('summary', '');
     s.appendChild(el('span', '', title));
-    if (sub) { var t = el('span', 'muted sm', sub); t.lang = 'en'; s.appendChild(t); }
+    (sub || []).forEach(function (x) { var t = el('span', 'muted sm', x[1]); t.lang = x[0]; s.appendChild(t); });
     d.appendChild(s);
     return d;
   }
 
   /* The groups that fit a task, then every other group for that skill. */
   function bank(ids, skill) {
-    var english = GG.Help.on(), box = el('div', 'phrase-bank');
+    var help = GG.Help.on(), titles = GG.help.bn.titles, box = el('div', 'phrase-bank');
     function add(to, g) {
-      var d = fold(g.icon + ' ' + g.de, english ? g.title : '');
-      d.appendChild(list(g, english));
+      var d = fold(g.icon + ' ' + g.de, help && inLangs(g.title, titles[g.id]));
+      d.appendChild(list(g, help));
       to.appendChild(d);
     }
     var first = (ids || []).map(byId).filter(Boolean);
     first.forEach(function (g) { add(box, g); });
     var rest = GG.guide.phrases.filter(function (g) { return first.indexOf(g) === -1 && g.skills.indexOf(skill) !== -1; });
     if (rest.length) {
-      var more = fold('Mehr Situationen', english ? 'More situations' : '');
+      var more = fold('Mehr Situationen', help && inLangs('More situations', titles.more));
       rest.forEach(function (g) { add(more, g); });
       box.appendChild(more);
     }

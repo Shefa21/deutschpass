@@ -1,5 +1,6 @@
 /* help.js - English for the German the app uses to give instructions and
-   feedback. Exercise content (questions, texts, answers) is left in German. */
+   feedback. Exercise content (questions, texts, answers) is left in German.
+   The Bangla for the same lines is in help-bn.js: a new line here needs one there. */
 (function (GG) {
   'use strict';
 
@@ -339,30 +340,35 @@
 
   var WORDS = { Nomen: 'noun', Verb: 'verb', Adjektiv: 'adjective', Adverb: 'adverb', 'Präposition': 'preposition',
     Konjunktion: 'connector', Pronomen: 'pronoun or small word', Zahl: 'number', Ausdruck: 'phrase' };
+  var WORDS_BN = { Nomen: 'বিশেষ্য', Verb: 'ক্রিয়া', Adjektiv: 'বিশেষণ', Adverb: 'ক্রিয়াবিশেষণ', 'Präposition': 'অব্যয় (পদান্বয়ী)',
+    Konjunktion: 'সংযোজক', Pronomen: 'সর্বনাম বা ছোট শব্দ', Zahl: 'সংখ্যা', Ausdruck: 'বাক্যাংশ' };
 
-  /* Lines with a number or a word inside them. */
+  /* Lines with a number or a word inside them: [German, English, Bangla]. */
   var PATTERNS = [
-    [/^Level \w\d · (Nomen|Verb|Adjektiv|Adverb|Präposition|Konjunktion|Pronomen|Zahl|Ausdruck)$/, function (m) { return 'word type: ' + WORDS[m[1]]; }],
-    [/^Plural: die (.+)$/, function () { return 'more than one'; }],
-    [/^(\d+) Karten wiederholt\.$/, function (m) { return m[1] + ' cards reviewed.'; }],
-    [/^(\d+) Punkte · längste Serie (\d+)$/, function (m) { return m[1] + ' points · longest streak ' + m[2]; }],
-    [/^Bestwert: (\d+)$/, function () { return 'best score'; }],
-    [/^(\d+) Nomen im aktuellen Niveau$/, function (m) { return m[1] + ' nouns at this level'; }],
-    [/^Deine Antwort: /, function () { return 'your answer'; }],
-    [/^Hilfsverb: .+ · Partizip II: /, function () { return 'helper verb · past participle'; }],
-    [/^Tipp: /, function () { return 'hint'; }],
-    [/^Frage (\d+) von (\d+)$/, function (m) { return 'Question ' + m[1] + ' of ' + m[2]; }],
-    [/^(\d+) von 2 Durchgängen$/, function (m) { return m[1] + ' of 2 plays'; }],
-    [/^noch (\d+) von (\d+) Mal$/, function (m) { return m[1] + ' of ' + m[2] + ' plays left'; }],
-    [/^(\d+) von (\d+) beantwortet$/, function (m) { return m[1] + ' of ' + m[2] + ' answered'; }],
-    [/^≈ (\d+) Wörter$/, function (m) { return 'about ' + m[1] + ' words'; }],
-    [/^(\d+) Wörter( \/ Ziel (\d+))?$/, function (m) { return m[1] + ' words' + (m[3] ? ', aim for ' + m[3] : ''); }],
-    [/^(\d+) \/ (\d+) richtig$/, function (m) { return m[1] + ' of ' + m[2] + ' correct'; }],
-    [/^Fehler wiederholen \((\d+)\)$/, function () { return 'Retry your mistakes'; }],
-    [/^Restzeit für /, function () { return 'time left'; }],
+    [/^Level \w\d · (Nomen|Verb|Adjektiv|Adverb|Präposition|Konjunktion|Pronomen|Zahl|Ausdruck)$/, function (m) { return 'word type: ' + WORDS[m[1]]; }, function (m) { return 'শব্দের ধরন: ' + WORDS_BN[m[1]]; }],
+    [/^Plural: die (.+)$/, function () { return 'more than one'; }, function () { return 'একের বেশি (বহুবচন)'; }],
+    [/^(\d+) Karten wiederholt\.$/, function (m) { return m[1] + ' cards reviewed.'; }, function (m) { return m[1] + 'টি কার্ড আবার দেখা হয়েছে।'; }],
+    [/^(\d+) Punkte · längste Serie (\d+)$/, function (m) { return m[1] + ' points · longest streak ' + m[2]; }, function (m) { return m[1] + ' পয়েন্ট · পরপর সবচেয়ে বেশি ঠিক ' + m[2]; }],
+    [/^Bestwert: (\d+)$/, function () { return 'best score'; }, function () { return 'সেরা স্কোর'; }],
+    [/^(\d+) Nomen im aktuellen Niveau$/, function (m) { return m[1] + ' nouns at this level'; }, function (m) { return 'এই লেভেলে ' + m[1] + 'টি বিশেষ্য'; }],
+    [/^Deine Antwort: /, function () { return 'your answer'; }, function () { return 'আপনার উত্তর'; }],
+    [/^Hilfsverb: .+ · Partizip II: /, function () { return 'helper verb · past participle'; }, function () { return 'সহায়ক ক্রিয়া · Partizip II (অতীত রূপ)'; }],
+    [/^Tipp: /, function () { return 'hint'; }, function () { return 'সংকেত'; }],
+    [/^Frage (\d+) von (\d+)$/, function (m) { return 'Question ' + m[1] + ' of ' + m[2]; }, function (m) { return 'প্রশ্ন ' + m[1] + ', মোট ' + m[2] + 'টি'; }],
+    [/^(\d+) von 2 Durchgängen$/, function (m) { return m[1] + ' of 2 plays'; }, function (m) { return '2 বারের মধ্যে ' + m[1] + ' বার'; }],
+    [/^noch (\d+) von (\d+) Mal$/, function (m) { return m[1] + ' of ' + m[2] + ' plays left'; }, function (m) { return m[2] + ' বারের মধ্যে আর ' + m[1] + ' বার বাকি'; }],
+    [/^(\d+) von (\d+) beantwortet$/, function (m) { return m[1] + ' of ' + m[2] + ' answered'; }, function (m) { return m[2] + 'টির মধ্যে ' + m[1] + 'টির উত্তর দেওয়া হয়েছে'; }],
+    [/^≈ (\d+) Wörter$/, function (m) { return 'about ' + m[1] + ' words'; }, function (m) { return 'প্রায় ' + m[1] + ' শব্দ'; }],
+    [/^(\d+) Wörter( \/ Ziel (\d+))?$/, function (m) { return m[1] + ' words' + (m[3] ? ', aim for ' + m[3] : ''); }, function (m) { return m[1] + ' শব্দ' + (m[3] ? ', লক্ষ্য ' + m[3] : ''); }],
+    [/^(\d+) \/ (\d+) richtig$/, function (m) { return m[1] + ' of ' + m[2] + ' correct'; }, function (m) { return m[2] + 'টির মধ্যে ' + m[1] + 'টি ঠিক'; }],
+    [/^Fehler wiederholen \((\d+)\)$/, function () { return 'Retry your mistakes'; }, function () { return 'ভুলগুলো আবার করুন'; }],
+    [/^Restzeit für /, function () { return 'time left'; }, function () { return 'বাকি সময়'; }],
     [/^Gesamt: ([\d,]+) von (\d+) Punkten · (.+)$/, function (m) {
       return 'Total: ' + m[1].replace(',', '.') + ' of ' + m[2] + ' points · ' + (/^nicht/.test(m[3]) ? 'not passed'
         : 'passed' + (/^sehr gut/.test(m[3]) ? ', very good' : /^gut/.test(m[3]) ? ', good' : /^befriedigend/.test(m[3]) ? ', satisfactory' : ''));
+    }, function (m) {
+      return 'মোট: ' + m[2] + ' পয়েন্টের মধ্যে ' + m[1].replace(',', '.') + ' · ' + (/^nicht/.test(m[3]) ? 'পাস হয়নি'
+        : 'পাস' + (/^sehr gut/.test(m[3]) ? ', খুব ভালো' : /^gut/.test(m[3]) ? ', ভালো' : /^befriedigend/.test(m[3]) ? ', সন্তোষজনক' : ''));
     }],
     [/^(Schriftliche Prüfung|Schriftlicher Teil|Mündliche Prüfung|Gesamt|Lesen|Hören|Schreiben|Sprechen): ([\d,]+) von (\d+) Punkten(.*)$/, function (m) {
       var name = { 'Schriftliche Prüfung': 'Written exam', 'Schriftlicher Teil': 'Written part', 'Mündliche Prüfung': 'Oral exam', Gesamt: 'Total', Lesen: 'Reading', 'Hören': 'Listening', Schreiben: 'Writing', Sprechen: 'Speaking' }[m[1]];
@@ -372,26 +378,40 @@
         : /nicht mehr erreichbar/.test(rest) ? ' so far. The pass mark is out of reach now, even with full points in the open parts.'
         : /reicht schon/.test(rest) ? ' so far. That is enough to pass in total, but the parts below still need your rating' + (/Nötig/.test(rest) ? ' and their minimum points.' : '.')
         : ' so far. Rate the open parts below to see whether you pass.');
+    }, function (m) {
+      var name = { 'Schriftliche Prüfung': 'লিখিত পরীক্ষা', 'Schriftlicher Teil': 'লিখিত অংশ', 'Mündliche Prüfung': 'মৌখিক পরীক্ষা', Gesamt: 'মোট', Lesen: 'পড়া', 'Hören': 'শোনা', Schreiben: 'লেখা', Sprechen: 'কথা বলা' }[m[1]];
+      var rest = m[4];
+      return name + ': ' + m[3] + ' পয়েন্টের মধ্যে ' + m[2].replace(',', '.') + (/nicht bestanden \(Mindest/.test(rest) ? ' · পাস হয়নি: একটি অংশ ন্যূনতম নম্বরের নিচে'
+        : /nicht bestanden/.test(rest) ? ' · পাস হয়নি' : /bestanden ✓/.test(rest) ? ' · পাস ✓'
+        : /nicht mehr erreichbar/.test(rest) ? ' (এখন পর্যন্ত)। বাকি অংশে পুরো পয়েন্ট পেলেও আর পাস করা সম্ভব নয়।'
+        : /reicht schon/.test(rest) ? ' (এখন পর্যন্ত)। মোটের হিসাবে পাসের জন্য যথেষ্ট, তবে নিচের অংশগুলোতে এখনো আপনার নম্বর দেওয়া বাকি' + (/Nötig/.test(rest) ? ' এবং সেখানে ন্যূনতম পয়েন্ট লাগবে।' : '।')
+        : ' (এখন পর্যন্ত)। পাস করেছেন কি না দেখতে নিচের বাকি অংশগুলোতে নম্বর দিন।');
     }],
     [/^Textlänge: (\d+) W(?:ort|örter)(?:\. Unter (\d+) Wörtern gibt es 0 Punkte\.|, das kostet (\S+) Punkte?\.|, kein Abzug\.)$/, function (m) {
       return 'Length: ' + m[1] + ' words' + (m[2] ? '. Under ' + m[2] + ' words you get 0 points.' : m[3] ? ', which costs points: ' + m[3] : ', nothing taken off');
+    }, function (m) {
+      return 'দৈর্ঘ্য: ' + m[1] + ' শব্দ' + (m[2] ? '। ' + m[2] + ' শব্দের কম হলে 0 পয়েন্ট।' : m[3] ? ', এ জন্য কাটা পয়েন্ট: ' + m[3] : ', কোনো পয়েন্ট কাটা হয়নি');
     }],
-    [/^0 Punkte bei (.+) heißt: insgesamt 0 Punkte\.$/, function () { return '0 points in one of these means 0 points altogether.'; }],
+    [/^0 Punkte bei (.+) heißt: insgesamt 0 Punkte\.$/, function () { return '0 points in one of these means 0 points altogether.'; }, function () { return 'এর যেকোনো একটিতে 0 পেলে মোট 0 পয়েন্ট।'; }],
     [/^Note: (.+)$/, function (m) {
       var g = { 'Sehr gut bestanden': 'passed, very good', 'Gut bestanden': 'passed, good', Befriedigend: 'passed, satisfactory', Ausreichend: 'passed', Bestanden: 'passed', 'Nicht bestanden': 'not passed' }[m[1]];
       return g ? 'Grade: ' + g : null;
+    }, function (m) {
+      var g = { 'Sehr gut bestanden': 'পাস, খুব ভালো', 'Gut bestanden': 'পাস, ভালো', Befriedigend: 'পাস, সন্তোষজনক', Ausreichend: 'পাস', Bestanden: 'পাস', 'Nicht bestanden': 'পাস হয়নি' }[m[1]];
+      return g ? 'গ্রেড: ' + g : null;
     }],
-    [/^(\d+) von (\d+) gewählt$/, function (m) { return m[1] + ' of ' + m[2] + ' chosen'; }],
-    [/^Lies zuerst die Aufgabe\. In der Prüfung hast du dafür (\d+) Sekunden\.$/, function (m) { return 'Read the task first. The exam gives you ' + m[1] + ' seconds for this.'; }]
+    [/^(\d+) von (\d+) gewählt$/, function (m) { return m[1] + ' of ' + m[2] + ' chosen'; }, function (m) { return m[2] + 'টির মধ্যে ' + m[1] + 'টি বাছা হয়েছে'; }],
+    [/^Lies zuerst die Aufgabe\. In der Prüfung hast du dafür (\d+) Sekunden\.$/, function (m) { return 'Read the task first. The exam gives you ' + m[1] + ' seconds for this.'; }, function (m) { return 'আগে কাজটি পড়ুন। পরীক্ষায় এর জন্য ' + m[1] + ' সেকেন্ড পাবেন।'; }]
   ];
 
-  function translate(text) {
-    var t = String(text).replace(/\s+/g, ' ').trim();
+  /* lang: 'en' (also when left out) or 'bn'. null: there is no help for this text. */
+  function translate(text, lang) {
+    var t = String(text).replace(/\s+/g, ' ').trim(), bn = lang === 'bn', lines = bn ? GG.help.bn.text : TEXT;
     if (!t) return null;
-    if (Object.prototype.hasOwnProperty.call(TEXT, t)) return TEXT[t] === t ? null : TEXT[t];
+    if (Object.prototype.hasOwnProperty.call(lines, t)) return lines[t] === t ? null : lines[t];
     for (var i = 0; i < PATTERNS.length; i++) {
       var m = PATTERNS[i][0].exec(t);
-      if (m) return PATTERNS[i][1](m);
+      if (m) return PATTERNS[i][bn ? 2 : 1](m);
     }
     return null;
   }
@@ -406,5 +426,12 @@
     sprechen: 'Speaking. You introduce yourself and talk with a partner in short everyday situations.'
   };
 
-  GG.help = { translate: translate, modules: MODULES, text: TEXT };
+  /* The last line of that explanation. */
+  var START = {
+    time: function (minutes) { return 'You have ' + minutes + ' minutes, and the clock keeps running if you leave.'; },
+    free: 'There is no time limit.',
+    mock: 'While the clock runs, everything is in German, as in the real exam.'
+  };
+
+  GG.help = { translate: translate, patterns: PATTERNS, en: { text: TEXT, modules: MODULES, start: START } };
 })(window.GG);

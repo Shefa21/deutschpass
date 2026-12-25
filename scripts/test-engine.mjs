@@ -15,7 +15,7 @@ const test = JSON.parse(read('src/data/exams/goethe-a1-01.json'));
 const window = { GG: {} };
 const sandbox = { window, localStorage: { getItem: () => null, setItem() {} } };
 vm.createContext(sandbox);
-for (const f of ['js/core.js', 'src/lib/words.js', 'src/ui/umlaut.js', 'src/ui/wordcard.js', 'src/engine/pacing.js', 'src/engine/session.js', 'src/engine/score.js', 'src/engine/diagnosis.js', 'src/engine/predict.js', 'src/engine/studyplan.js', 'src/ui/juice.js', 'src/ui/path.js', 'src/data/help.js', 'src/ui/help.js', 'src/lib/ai.js', 'src/lib/backup.js', 'src/lib/weather.js', 'src/data/guide.js', 'src/data/guide-a1.js', 'src/data/guide-a2b2.js', 'src/ui/phrases.js', 'src/ui/drawer.js', 'src/ui/overview.js', 'src/ui/herofx.js', 'src/lib/audio.js', 'src/lib/examstore.js']) vm.runInContext(read(f), sandbox);
+for (const f of ['js/core.js', 'src/lib/words.js', 'src/ui/umlaut.js', 'src/ui/wordcard.js', 'src/engine/pacing.js', 'src/engine/session.js', 'src/engine/score.js', 'src/engine/diagnosis.js', 'src/engine/predict.js', 'src/engine/studyplan.js', 'src/ui/juice.js', 'src/ui/path.js', 'src/data/help.js', 'src/data/help-bn.js', 'src/ui/help.js', 'src/lib/ai.js', 'src/lib/backup.js', 'src/lib/weather.js', 'src/data/guide.js', 'src/data/guide-a1.js', 'src/data/guide-a2b2.js', 'src/ui/phrases.js', 'src/ui/drawer.js', 'src/ui/overview.js', 'src/ui/herofx.js', 'src/lib/audio.js', 'src/lib/examstore.js']) vm.runInContext(read(f), sandbox);
 const { Session: S, Pacing: P, Score: G } = window.GG;
 
 const oesd = JSON.parse(read('src/data/exams/oesd-a1-01.json'));
@@ -547,6 +547,58 @@ it('English help is on for A1 and A2 unless the learner chose otherwise', () => 
   assert.equal(on(undefined, ['B1', 'B2']), false);
   assert.equal(on(false, ['A1']), false);
   assert.equal(on(true, ['B2']), true);
+});
+
+it('every help line, pattern, module text and phrase is there in Bangla too', () => {
+  const help = window.GG.help, bangla = /[\u0980-\u09FF]/, keys = o => Object.keys(o).sort();
+  assert.deepEqual(keys(help.bn.text), keys(help.en.text));
+  for (const [de, bn] of Object.entries(help.bn.text)) {
+    assert.match(bn, bangla, de);
+    assert.doesNotMatch(bn, /[\u0900-\u0963\u0966-\u097F„]/, de);   // no Hindi letters, no German quotes
+  }
+  for (const k of ['modules', 'start']) assert.deepEqual(keys(help.bn[k]), keys(help.en[k]));
+  const samples = ['Level A1 · Nomen', 'Plural: die Häuser', '12 Karten wiederholt.', '40 Punkte · längste Serie 7', 'Bestwert: 40', '99 Nomen im aktuellen Niveau',
+    'Deine Antwort: der', 'Hilfsverb: haben · Partizip II: gemacht', 'Tipp: Haus', 'Frage 2 von 9', '1 von 2 Durchgängen', 'noch 1 von 2 Mal', '3 von 5 beantwortet',
+    '≈ 30 Wörter', '12 Wörter / Ziel 30', '4 / 5 richtig', 'Fehler wiederholen (3)', 'Restzeit für Teil 1', 'Gesamt: 61,5 von 100 Punkten · befriedigend bestanden',
+    'Lesen: 12,5 von 25 Punkten · nicht bestanden', 'Textlänge: 8 Wörter. Unter 10 Wörtern gibt es 0 Punkte.', '0 Punkte bei Aufgabe 1 heißt: insgesamt 0 Punkte.',
+    'Note: Ausreichend', '3 von 4 gewählt', 'Lies zuerst die Aufgabe. In der Prüfung hast du dafür 30 Sekunden.'];
+  assert.equal(samples.length, help.patterns.length);
+  samples.forEach((s, i) => {
+    assert.ok(help.patterns[i][0].test(s), s);
+    const en = help.translate(s), bn = help.translate(s, 'bn');
+    assert.match(bn, bangla, s);
+    assert.doesNotMatch(bn, /undefined/, s);
+    assert.deepEqual([...bn.matchAll(/\d+(\.\d+)?/g)].map(m => m[0]).sort(), [...en.matchAll(/\d+(\.\d+)?/g)].map(m => m[0]).sort(), s);
+  });
+  for (const g of window.GG.guide.phrases) {
+    assert.match(help.bn.titles[g.id], bangla, g.id);
+    for (const [de] of g.lines) assert.match(help.bn.phrases[de] ?? '', bangla, de);
+  }
+  assert.equal(help.translate('Kein Hilfetext', 'bn'), null);
+});
+
+it('help can be English, Bangla, both or off, and is English unless chosen', () => {
+  const { Help, Store } = window.GG, before = { ...Store.settings };
+  delete Store.settings.help;
+  delete Store.settings.helpLang;
+  Store.settings.levels = ['A1'];
+  assert.equal(Help.choice(), 'en');
+  assert.equal(Help.line('Prüfen'), 'Check');
+  const set = (help, helpLang) => Object.assign(Store.settings, { help, helpLang });
+  set(true, 'bn');
+  assert.equal(Help.choice(), 'bn');
+  assert.equal(Help.line('Prüfen'), 'যাচাই করুন');
+  set(true, 'both');
+  assert.equal(Help.choice(), 'both');
+  assert.equal(Help.line('Prüfen'), 'Check · যাচাই করুন');
+  assert.match(Help.line('Sagen Sie, dass Sie gern helfen und was Sie machen können.'), /can do\.\nবলুন/);
+  assert.equal(Help.line('Kein Hilfetext'), null);
+  set(false, 'bn');
+  assert.equal(Help.choice(), 'off');
+  set(true, 'xx');
+  assert.equal(Help.choice(), 'en');
+  for (const k of Object.keys(Store.settings)) delete Store.settings[k];
+  Object.assign(Store.settings, before);
 });
 
 it('every model test instruction has English help', () => {

@@ -1,5 +1,5 @@
-/* help.js - puts a small English line under German instructions, buttons and
-   feedback. The line is drawn by CSS from data-en, so the German stays as it is. */
+/* help.js - puts a small English or Bangla line, or both, under German instructions,
+   buttons and feedback. The line is drawn by CSS from data-help, so the German stays as it is. */
 (function (GG) {
   'use strict';
 
@@ -9,6 +9,27 @@
     return levels.some(function (l) { return l === 'A1' || l === 'A2'; });
   }
   function on() { return wanted(GG.Store.settings.help, GG.activeLevels()); }
+
+  /* The languages to show, English unless the learner chose otherwise. */
+  function langs() {
+    var l = GG.Store.settings.helpLang;
+    return l === 'bn' ? ['bn'] : l === 'both' ? ['en', 'bn'] : ['en'];
+  }
+
+  /* 'off', 'en', 'bn' or 'both'. */
+  function choice() { return !on() ? 'off' : langs().length > 1 ? 'both' : langs()[0]; }
+  function choose(v) {
+    GG.Store.setSetting('help', v !== 'off');
+    if (v !== 'off') GG.Store.setSetting('helpLang', v);
+    annotate();
+  }
+
+  /* One text for one element. Two short lines share a row. */
+  function line(text, inline) {
+    var all = langs().map(function (l) { return GG.help.translate(text, l); }).filter(Boolean);
+    if (!all.length) return null;
+    return all.join(inline || all.join('').length <= 34 ? ' · ' : '\n');
+  }
 
   /* German only while the clock of a timed mock is running. */
   function examRunning() {
@@ -30,10 +51,11 @@
     var app = document.getElementById('app');
     if (!app) return;
     var show = on() && !examRunning();
+    app.classList.toggle('help-bn', langs().indexOf('bn') !== -1);
     Array.prototype.forEach.call(app.querySelectorAll(SELECTOR), function (node) {
-      var en = show ? GG.help.translate(ownText(node)) : null;
-      if (en === null) { if (node.hasAttribute('data-en')) node.removeAttribute('data-en'); }
-      else if (node.getAttribute('data-en') !== en) node.setAttribute('data-en', en);
+      var help = show ? line(ownText(node), /^(SPAN|B)$/.test(node.tagName)) : null;
+      if (help === null) { if (node.hasAttribute('data-help')) node.removeAttribute('data-help'); }
+      else if (node.getAttribute('data-help') !== help) node.setAttribute('data-help', help);
     });
   }
 
@@ -44,5 +66,5 @@
     annotate();
   });
 
-  GG.Help = { wanted: wanted, on: on, refresh: annotate };
+  GG.Help = { wanted: wanted, on: on, langs: langs, choice: choice, choose: choose, line: line };
 })(window.GG);

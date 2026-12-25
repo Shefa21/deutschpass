@@ -241,15 +241,17 @@
       c.appendChild(instant);
     }
     if (GG.Help.on()) {
-      var english = el('div', 'why help-intro');
-      english.lang = 'en';
-      together.forEach(function (x) { 
-        var noForm = x === 'schreiben' && !ctx.test.modules[x].parts.some(function (p) { return p.type === 'form'; });
-        english.appendChild(el('p', '', GG.help.modules[noForm ? 'texts' : x]));
+      GG.Help.langs().forEach(function (lang) {
+        var help = GG.help[lang], intro = el('div', 'why help-intro');
+        intro.lang = lang;
+        together.forEach(function (x) {
+          var noForm = x === 'schreiben' && !ctx.test.modules[x].parts.some(function (p) { return p.type === 'form'; });
+          intro.appendChild(el('p', '', help.modules[noForm ? 'texts' : x]));
+        });
+        intro.appendChild(el('p', '', (s.timed ? help.start.time(GG.Session.blockMinutes(s, ctx)) : help.start.free) +
+          (s.mode === 'mock' ? ' ' + help.start.mock : '')));
+        c.appendChild(intro);
       });
-      english.appendChild(el('p', '', (s.timed ? 'You have ' + GG.Session.blockMinutes(s, ctx) + ' minutes, and the clock keeps running if you leave.' : 'There is no time limit.') +
-        (s.mode === 'mock' ? ' While the clock runs, everything is in German, as in the real exam.' : '')));
-      c.appendChild(english);
     }
     c.appendChild(button('Modul beginnen', 'btn primary wide', function () {
       GG.Session.start(s, ctx, Date.now()); save(); draw(); window.scrollTo(0, 0);

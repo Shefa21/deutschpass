@@ -57,11 +57,12 @@ See [`exam-specs.md`](exam-specs.md) for the rules and their sources.
 
 The time targets per part are the app's own estimate where the exam does not set them.
 
-### Help for English speakers
+### Help in English and Bangla
 
-For A1 and A2, a small English line appears under German instructions, buttons and feedback, and each
-mock module is explained in English before it starts. While a mock's clock is running everything is in
-German, as in the exam. Turn it on or off under ⚙ → English help. Questions and texts are not translated.
+For A1 and A2, a small line in English, Bangla or both appears under German instructions, buttons and feedback,
+and each mock module is explained in the same language before it starts. The useful phrases (Redemittel) follow it too. While a mock's clock is running everything is in
+German, as in the exam. Choose Off, English, বাংলা or Both under ⚙ → Help language. Questions and texts are not translated.
+Word meanings, grammar notes, exam tips and the menus are in English only.
 
 ### Vocabulary: A1 to B2
 
