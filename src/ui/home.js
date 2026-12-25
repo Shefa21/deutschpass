@@ -142,7 +142,9 @@
     }
 
     /* What the rows of the "Everything for your German exam" section lead to. */
+    var ACCOUNT = { signedIn: function () { GG.go('exam'); } };
     var INSIDE = {
+      account: function () { GG.Account.open(ACCOUNT, true); },
       level: function (lv) { setLevel(lv); GG.go('vokabeln'); window.scrollTo(0, 0); },
       mock: function (test) {
         cfg.body = test.body; cfg.mode = 'mock'; cfg.testId = test.id;
@@ -492,6 +494,8 @@
       if (!inMock()) root.appendChild(GG.Plan.countdown('count-bar', GG.ExamStore.goal(), editGoal));
       var top = el('div', 'bento');
       var s = running();
+      var remind = !s && !inMock() && GG.Account.reminder(ACCOUNT);
+      if (remind) root.appendChild(remind);
       if (s) top.appendChild(resumePanel(s));
       var plan = !inMock() && planPanel();
       if (plan) top.appendChild(plan);

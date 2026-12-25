@@ -1,9 +1,9 @@
 /* account.js - the sign-in form (used by the settings and the welcome card) and the one-time
-   welcome card: an account, or go on as a guest. */
+   welcome card: an account, or go on as a guest. Guests who have something to lose get a reminder. */
 (function (GG) {
   'use strict';
   var el = GG.el;
-  var SEEN = 'gg.welcome.v1';
+  var SEEN = 'gg.welcome.v1', REMIND = 'gg.remind.v1';
 
   function button(cls, text, click) {
     var b = el('button', cls, text);
@@ -94,13 +94,31 @@
   /* on: { signedIn() } */
   function welcome(on) {
     if (!wanted()) return Promise.resolve(false);
-    var state = null, dialog = null, account, guest, note, promise;
+    var state = null, card = null;
+    var check = GG.Sync.check().then(function (s) { state = s; if (card) card(s); });
+    /* A moment for the answer, so that the card does not change under the finger. */
+    return Promise.race([check, new Promise(function (r) { setTimeout(r, 900); })]).then(home).then(function () {
+      /* Something else may be open or begun by now. */
+      if (document.querySelector('dialog[open]') || !document.body.classList.contains('view-home') || !wanted()) return false;
+      card = open(on, false);
+      card(state);
+      return true;
+    });
+  }
 
-    function paint() {
-      if (!dialog || !state || state === 'ok') return;
+  /* The card itself; direct: at once with the form. Returns what to call when the state of the server is known. */
+  function open(on, direct) {
+    var dialog, account, guest, note, promise;
+    build();
+    return paint;
+
+    function paint(state) {
+      if (!state || state === 'ok') return;
+      var here = document.activeElement === account;
       account.disabled = true;
       account.className = 'btn wide';
       guest.className = 'btn wide primary';
+      if (here) guest.focus();
       note.textContent = state === 'offline' ? 'You are offline, so accounts are not available right now. You can add one later in Settings.'
         : 'Accounts are not available right now. Start as a guest: you can add an account later in Settings, and your progress moves into it.';
       note.hidden = false;
@@ -143,7 +161,7 @@
         p.textContent = 'With an email address and a password. Anything you have practised here moves into your account.';
         choices.hidden = true;
         var f = form({ first: 'up', done: function () { remember('account'); dialog.close(); on.signedIn(); } });
-        f.appendChild(button('btn sm ghost welcome-back', 'Continue as guest instead', function () { dialog.close(); }));
+        f.appendChild(button('btn sm ghost welcome-back', direct ? 'Not now' : 'Continue as guest instead', function () { dialog.close(); }));
         body.appendChild(f);
         f.check();
         f.querySelector('input').focus();
@@ -154,21 +172,49 @@
         if (!seen()) remember('guest');
         dialog.remove();
       });
-      paint();
       document.body.appendChild(dialog);
       dialog.showModal();
-      (account.disabled ? guest : account).focus();
+      if (direct) openForm(); else account.focus();
     }
-
-    var check = GG.Sync.check().then(function (s) { state = s; paint(); });
-    /* A moment for the answer, so that the card does not change under the finger. */
-    return Promise.race([check, new Promise(function (r) { setTimeout(r, 900); })]).then(home).then(function () {
-      /* Something else may be open or begun by now. */
-      if (document.querySelector('dialog[open]') || !document.body.classList.contains('view-home') || !wanted()) return false;
-      build();
-      return true;
-    });
   }
 
-  GG.Account = { form: form, welcome: welcome, wanted: wanted, hasProgress: hasProgress };
+  /* ---------- the reminder for guests ------------------------------------ */
+  var DAY = 864e5, AGAIN = 14, DAYS = 3;
+  /* Guest: accounts exist here, but nobody is signed in. */
+  function guest() { return !!GG.Sync && GG.Sync.configured() && !GG.Sync.signedIn(); }
+  function closed() {
+    try { var c = JSON.parse(localStorage.getItem(REMIND)); return c && c.n > 0 ? c : { n: 0, at: 0 }; } catch (e) { return { n: 0, at: 0 }; }
+  }
+  /* After a finished mock or three days of practice. Closed once, it comes back after two weeks; closed twice, never. */
+  function due(now) {
+    if (!guest()) return false;
+    var X = GG.ExamStore, c = closed();
+    if (c.n >= 2 || (c.n && now - c.at < AGAIN * DAY)) return false;
+    return X.history().length > 0 || !!X.lastMock() || Object.keys(GG.Store.stats.days).length >= DAYS;
+  }
+  function close(now) { try { localStorage.setItem(REMIND, JSON.stringify({ n: closed().n + 1, at: now })); } catch (e) {} }
+
+  /* A strip for the home page, or null. It shows itself once the server has answered. */
+  var asked = null;
+  function reminder(on) {
+    if (!due(Date.now())) return null;
+    var box = el('section', 'remind');
+    box.hidden = true;
+    box.lang = 'en';
+    box.setAttribute('aria-labelledby', 'remind-title');
+    var text = el('div', 'remind-text'), h = el('h2', '', 'Keep your progress: create a free account');
+    h.id = 'remind-title';
+    text.appendChild(h);
+    text.appendChild(el('p', 'muted sm', 'Your words, streak and mock scores are saved only in this browser. If you clear its data or change your phone, they are gone.'));
+    box.appendChild(text);
+    var row = el('div', 'remind-actions');
+    row.appendChild(button('btn sm primary', 'Create account', function () { open(on, true); }));
+    row.appendChild(button('btn sm ghost', 'Not now', function () { close(Date.now()); box.remove(); }));
+    box.appendChild(row);
+    asked = asked || GG.Sync.check();
+    asked.then(function (state) { if (state === 'ok') box.hidden = false; else asked = null; });
+    return box;
+  }
+
+  GG.Account = { guest: guest, due: due, close: close, reminder: reminder, open: open, form: form, welcome: welcome, wanted: wanted, hasProgress: hasProgress };
 })(window.GG);

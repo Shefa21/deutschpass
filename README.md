@@ -366,7 +366,8 @@ It runs on [Supabase](https://supabase.com)'s free tier and still ships **no dep
 
 The **Account** section in the settings (⚙) then offers **Sign in** and **Create account**, and a first
 visit starts with a small card: an account, or go on as a guest. It is shown once, never to someone who
-has progress or an exam open.
+has progress or an exam open. Guests who have finished a mock or practised on three days see a small reminder on the
+home page. **Not now** hides it for two weeks, and the second time for good.
 
 ### When accounts stop working
 

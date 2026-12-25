@@ -173,6 +173,17 @@ body.view-home .stage, body.view-exam .stage { min-height: 0; }
 .inside-top { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; margin: 0 4px 14px; }
 .inside-top h2 { margin: 0; font-size: 20px; letter-spacing: -0.3px; }
 .inside-top p { margin: 0; }
+.inside-join { padding: 0; border: 0; background: none; color: var(--accent); font: inherit; font-weight: 650; text-align: left; text-decoration: underline;
+  text-underline-offset: 3px; cursor: pointer; }
+/* Guests with something to lose. */
+.remind { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: 14px; padding: 16px 20px; background: var(--card);
+  border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 14px; }
+.remind[hidden] { display: none; }
+.remind-text { flex: 1 1 320px; min-width: 0; }
+.remind h2 { margin: 0; font-size: 16px; }
+.remind p { margin: 4px 0 0; line-height: 1.5; }
+.remind-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+:root[data-theme="light"] .remind { border-color: var(--edge); border-left-color: var(--accent); box-shadow: var(--shadow-card); }
 .offer { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); gap: 20px; align-items: start; }
 .demo { margin: 0; min-width: 0; }
 .demo-frame { position: relative; border-radius: 22px; padding: 7px; background: #171a2b; box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 40%, transparent), 0 16px 34px -18px rgba(20, 24, 60, 0.55); }

@@ -1956,6 +1956,25 @@ it('the welcome card is only for someone new, and only once', () => {
   assert.equal(wanted({}, GG => { GG.config = {}; })[0], false);
 });
 
+it('guests with something to lose are reminded of an account, at most twice', () => {
+  const DAY = 864e5, NOW = Date.UTC(2026, 11, 26);
+  const days = n => JSON.stringify({ days: Object.fromEntries(Array.from({ length: n }, (_, i) => ['2026-12-1' + i, { d: { n: 5, ok: 4 } }])), best: {} });
+  const due = (stored, now = NOW, change) => { const b = browser(stored); if (change) change(b.GG); return b.GG.Account.due(now); };
+  assert.equal(due({}), false, 'nothing to lose yet');
+  assert.equal(due({ 'gg.stats.v2': days(2) }), false);
+  assert.equal(due({ 'gg.stats.v2': days(3) }), true);
+  assert.equal(due({ 'gg.exam.history.v1': '[{"at":1}]' }), true, 'one finished mock is enough');
+  assert.equal(due({ 'gg.stats.v2': days(5) }, NOW, GG => { GG.Sync.signedIn = () => true; }), false);
+  assert.equal(due({ 'gg.stats.v2': days(5) }, NOW, GG => { GG.config = {}; }), false, 'no accounts here');
+  const b = browser({ 'gg.stats.v2': days(5) }), A = b.GG.Account;
+  A.close(NOW);
+  assert.equal(A.due(NOW + 13 * DAY), false);
+  assert.equal(A.due(NOW + 14 * DAY), true);
+  A.close(NOW + 14 * DAY);
+  assert.equal(A.due(NOW + 400 * DAY), false, 'closed twice: never again');
+  assert.equal(due({ 'gg.stats.v2': days(5), 'gg.remind.v1': 'broken' }), true);
+});
+
 // ---- the German skyline ----
 it('the skyline is small, and its layers slide against the hand, the nearest the most', () => {
   vm.runInContext(read('src/ui/skyline.js'), sandbox);

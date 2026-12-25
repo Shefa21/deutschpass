@@ -182,7 +182,7 @@
   /* The open row stays open when the page is drawn again. Wide screens start with the first one. */
   var open;
 
-  /* on: { level(level), mock(test), guide(tab, button) } */
+  /* on: { level(level), mock(test), guide(tab, button), account() } */
   function section(f, on) {
     var names = GG.ExamNames;
     var box = el('section', 'inside');
@@ -192,7 +192,14 @@
     var h = el('h2', '', 'Everything for your German exam');
     h.id = 'inside-title';
     top.appendChild(h);
-    top.appendChild(el('p', 'muted sm', 'Free, in your browser, no account needed.'));
+    var line = el('p', 'muted sm', 'Free, in your browser. ');
+    if (GG.Account.guest()) {
+      var join = el('button', 'inside-join', 'Create an account to keep your progress safe.');
+      join.type = 'button';
+      join.addEventListener('click', on.account);
+      line.appendChild(join);
+    }
+    top.appendChild(line);
     box.appendChild(top);
     var grid = el('div', 'offer');
     grid.appendChild(demo());
