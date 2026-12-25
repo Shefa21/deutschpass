@@ -1,8 +1,10 @@
 /* words.js - loads the word lists, A1 to B2, and puts them in front of data/vokabeln.js.
-   Everything else keeps reading GG.data.vokabeln. */
+   Everything else keeps reading GG.data.vokabeln. The Bangla meanings are in files of
+   their own (bn-a1.json ...), fetched only when the learner chooses Bangla. */
 (function (GG) {
   'use strict';
-  var topics = [];
+  var LEVELS = ['a1', 'a2', 'b1', 'b2'];
+  var topics = [], bangla = null;
   var KINDS = { n: 'noun', v: 'verb', adj: 'adjective' };
 
   function kind(v) { return KINDS[v.p] || 'other'; }
@@ -19,16 +21,51 @@
     return words.concat(list.filter(function (v) { return !have[(v.a || '') + '|' + v.w]; }));
   }
 
-  function load() {
-    return Promise.all(['a1', 'a2', 'b1', 'b2'].map(function (level) {
-      return fetch('src/data/words/' + level + '.json').then(function (r) {
-        if (!r.ok) throw new Error('words ' + level + ': HTTP ' + r.status);
+  function files(prefix) {
+    return Promise.all(LEVELS.map(function (level) {
+      return fetch('src/data/words/' + prefix + level + '.json').then(function (r) {
+        if (!r.ok) throw new Error('words ' + prefix + level + ': HTTP ' + r.status);
         return r.json();
       });
-    })).then(function (lists) {
+    }));
+  }
+
+  function load() {
+    /* Without the Bangla the cards still work: they show English. */
+    var bn = GG.Help.langs().indexOf('bn') !== -1 ? fetchBangla().catch(function () {}) : null;
+    return files('').then(function (lists) {
       topics = lists[0].topics; /* all lists use the same topics */
       GG.data.vokabeln = merge(GG.data.vokabeln, [].concat.apply([], lists.map(function (l) { return l.words; })));
-    });
+      return bn;
+    }).then(function (lists) { if (lists) addBangla(GG.data.vokabeln, lists); });
+  }
+
+  function fetchBangla() {
+    if (!bangla) {
+      bangla = files('bn-');
+      bangla.catch(function () { bangla = null; });   /* try again next time */
+    }
+    return bangla;
+  }
+  function addBangla(list, files) {
+    var by = {};
+    files.forEach(function (f) { by[f.level] = f.words; });
+    list.forEach(function (v) { if (!v.bn && by[v.l]) v.bn = by[v.l][key(v)]; });
+  }
+  /* The learner has just chosen Bangla. */
+  function loadBangla() {
+    return fetchBangla().then(function (lists) { addBangla(GG.data.vokabeln, lists); });
+  }
+
+  /* What a word means in the learner's help languages: [language, text]. English
+     where there is no Bangla. */
+  function meaning(v) {
+    var bn = v.bn || (v.inf && verb(v.inf).bn);
+    return (bn ? GG.Help.langs() : ['en']).map(function (l) { return [l, l === 'bn' ? bn : v.en]; });
+  }
+  /* The verbs of the Verben drill (data/verben.js) are all in the lists too. */
+  function verb(inf) {
+    return GG.data.vokabeln.filter(function (v) { return v.p === 'v' && v.w.replace(/^sich /, '') === inf.replace(/^sich /, ''); })[0] || {};
   }
 
   function pick(list, topic, type) {
@@ -62,6 +99,7 @@
       if (rank !== null && (!best || rank < best.rank)) best = { rank: rank, note: note };
     }
     look(v.en, '');
+    if (v.bn) v.bn.split(/[,;]\s*/).concat(v.bn).forEach(function (bn) { look(bn, ''); });
     v.en.split(/[,;/]\s*/).forEach(function (en) { look(en.replace(/^(to|the|a|an) /, ''), ''); });
     forms(v).forEach(function (f) { look(f[1], f[0] ? f[0] + ': ' + f[1] : f[1] === full(v) ? '' : f[1]); });
     return best;
@@ -75,25 +113,25 @@
       .map(function (x) { return { word: x.word, note: x.hit.note }; });
   }
 
-  /* "the menu, card (short)" -> menu, card */
-  function meanings(en) {
-    return en.toLowerCase().replace(/\(.*?\)/g, '').split(/[,;\/]/)
+  /* "the menu, card (short)" -> menu, card; in every language the card shows. */
+  function meanings(v) {
+    return meaning(v).map(function (m) { return m[1]; }).join(', ').toLowerCase().replace(/\(.*?\)/g, '').split(/[,;\/]/)
       .map(function (m) { return m.replace(/^\s*(to|the|a|an)\s+/, '').trim(); }).filter(Boolean);
   }
 
   /* Another word of the list that was typed and shares a meaning with v: right in
      itself, but not the one this card is about. */
   function twin(given, v, list) {
-    var mine = meanings(v.en);
+    var mine = meanings(v);
     return list.filter(function (x) {
       return x !== v && x.p === v.p && [full(x)].concat(x.alt || []).some(function (f) { return GG.answerMatches(given, f); }) &&
-        meanings(x.en).some(function (m) { return mine.indexOf(m) !== -1; });
+        meanings(x).some(function (m) { return mine.indexOf(m) !== -1; });
     })[0] || null;
   }
 
   /* Missed before, and not yet remembered for a week. c: the saved card or nothing. */
   function weak(c) { return !!c && c.lapses > 0 && c.ivl < 7; }
 
-  GG.Words = { search: search, weak: weak, twin: twin, load: load, merge: merge, pick: pick, kind: kind, key: key, full: full, spoken: spoken,
+  GG.Words = { search: search, weak: weak, twin: twin, load: load, loadBangla: loadBangla, addBangla: addBangla, meaning: meaning, merge: merge, pick: pick, kind: kind, key: key, full: full, spoken: spoken,
     topics: function () { return topics; } };
 })(window.GG);

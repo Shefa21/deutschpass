@@ -26,6 +26,25 @@
       trick: 'Picture it in ' + COLOUR[v.a] + ', the colour of ' + v.a + ' in this app.' };
   }
 
+  /* What the word means, in the help languages. It follows a change of language. */
+  function meaning(v, cls, tag) {
+    var box = el(tag || 'div', 'meaning ' + cls);
+    box.word = v;
+    fill(box);
+    return box;
+  }
+  function fill(box) {
+    GG.clear(box);
+    GG.Words.meaning(box.word).forEach(function (m) {
+      var s = el('span', '', m[1]);
+      s.lang = m[0];
+      box.appendChild(s);
+    });
+  }
+  function retell() {
+    Array.prototype.forEach.call(document.querySelectorAll('.meaning'), function (box) { if (box.word) fill(box); });
+  }
+
   /* The short grey line under the word, as in a dictionary. */
   function formsLine(v) {
     if (v.forms) return [v.forms.er, v.forms.praet, v.forms.perf].join(', ');
@@ -102,7 +121,7 @@
     }
     var line = formsLine(v);
     if (line) box.appendChild(el('div', 'word-forms', line));
-    if (!o.compact) box.appendChild(el('div', 'word-en', v.en));
+    if (!o.compact) box.appendChild(meaning(v, 'word-en'));
     if (o.verdict) box.appendChild(o.verdict);
 
     var ex = el('div', 'word-ex');
@@ -130,5 +149,5 @@
     return box;
   }
 
-  GG.WordCard = { details: details, why: why, rows: rows, formsLine: formsLine, articleNote: articleNote, speaker: speaker };
+  GG.WordCard = { details: details, meaning: meaning, retell: retell, why: why, rows: rows, formsLine: formsLine, articleNote: articleNote, speaker: speaker };
 })(window.GG);

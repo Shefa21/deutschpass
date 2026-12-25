@@ -3,6 +3,7 @@
    tense (sein, haben, werden, Modalverben) - everything else is drilled in Perfekt.
    At B1 the irregular verbs have it too, as they come up in texts and stories.
    third: only makes sense with er/sie/es and sie.
+   bn: Bangla, only where the word lists (src/data/words/) lack the verb or this meaning.
    Separable verbs keep the prefix in the stored form: "rufe an".                   */
 window.GG = window.GG || {}; GG.data = GG.data || {};
 GG.data.verben = [
@@ -66,7 +67,7 @@ GG.data.verben = [
 {inf:"fernsehen",en:"to watch TV",l:"A2",aux:"haben",pp:"ferngesehen",pres:["sehe fern", "siehst fern", "sieht fern", "sehen fern", "seht fern", "sehen fern"],prat:null,sep:true},
 {inf:"aussteigen",en:"to get off",l:"A2",aux:"sein",pp:"ausgestiegen",pres:["steige aus", "steigst aus", "steigt aus", "steigen aus", "steigt aus", "steigen aus"],prat:null,sep:true},
 {inf:"umsteigen",en:"to change (trains)",l:"A2",aux:"sein",pp:"umgestiegen",pres:["steige um", "steigst um", "steigt um", "steigen um", "steigt um", "steigen um"],prat:null,sep:true},
-{inf:"zurückkommen",en:"to come back",l:"A2",aux:"sein",pp:"zurückgekommen",pres:["komme zurück", "kommst zurück", "kommt zurück", "kommen zurück", "kommt zurück", "kommen zurück"],prat:null,sep:true},
+{inf:"zurückkommen",en:"to come back",bn:"ফিরে আসা",l:"A2",aux:"sein",pp:"zurückgekommen",pres:["komme zurück", "kommst zurück", "kommt zurück", "kommen zurück", "kommt zurück", "kommen zurück"],prat:null,sep:true},
 {inf:"besuchen",en:"to visit",l:"A2",aux:"haben",pp:"besucht",pres:["besuche", "besuchst", "besucht", "besuchen", "besucht", "besuchen"],prat:null},
 {inf:"gewinnen",en:"to win",l:"A2",aux:"haben",pp:"gewonnen",pres:["gewinne", "gewinnst", "gewinnt", "gewinnen", "gewinnt", "gewinnen"],prat:null},
 {inf:"teilnehmen",en:"to take part",l:"B1",aux:"haben",pp:"teilgenommen",pres:["nehme teil","nimmst teil","nimmt teil","nehmen teil","nehmt teil","nehmen teil"],prat:null,sep:true},
@@ -103,17 +104,17 @@ GG.data.verben = [
 {inf:"sich beschweren",en:"to complain (sich beschweren über + Akk.)",l:"B1",aux:"haben",pp:"beschwert",pres:["beschwere mich", "beschwerst dich", "beschwert sich", "beschweren uns", "beschwert euch", "beschweren sich"],prat:null},
 {inf:"sich erinnern",en:"to remember (sich erinnern an + Akk.)",l:"B1",aux:"haben",pp:"erinnert",pres:["erinnere mich", "erinnerst dich", "erinnert sich", "erinnern uns", "erinnert euch", "erinnern sich"],prat:null},
 {inf:"sich gewöhnen",en:"to get used to (sich gewöhnen an + Akk.)",l:"B1",aux:"haben",pp:"gewöhnt",pres:["gewöhne mich", "gewöhnst dich", "gewöhnt sich", "gewöhnen uns", "gewöhnt euch", "gewöhnen sich"],prat:null},
-{inf:"sich verlassen",en:"to rely on (sich verlassen auf + Akk.)",l:"B1",aux:"haben",pp:"verlassen",pres:["verlasse mich", "verlässt dich", "verlässt sich", "verlassen uns", "verlasst euch", "verlassen sich"],prat:["verließ mich", "verließest dich", "verließ sich", "verließen uns", "verließt euch", "verließen sich"]},
+{inf:"sich verlassen",en:"to rely on (sich verlassen auf + Akk.)",bn:"নির্ভর করা, ভরসা করা (কারও ওপর)",l:"B1",aux:"haben",pp:"verlassen",pres:["verlasse mich", "verlässt dich", "verlässt sich", "verlassen uns", "verlasst euch", "verlassen sich"],prat:["verließ mich", "verließest dich", "verließ sich", "verließen uns", "verließt euch", "verließen sich"]},
 {inf:"sich unterhalten",en:"to chat (sich unterhalten über + Akk.)",l:"B1",aux:"haben",pp:"unterhalten",pres:["unterhalte mich", "unterhältst dich", "unterhält sich", "unterhalten uns", "unterhaltet euch", "unterhalten sich"],prat:["unterhielt mich", "unterhieltest dich", "unterhielt sich", "unterhielten uns", "unterhieltet euch", "unterhielten sich"]},
 {inf:"sich vorbereiten",en:"to prepare (sich vorbereiten auf + Akk.)",l:"B1",aux:"haben",pp:"vorbereitet",pres:["bereite mich vor", "bereitest dich vor", "bereitet sich vor", "bereiten uns vor", "bereitet euch vor", "bereiten sich vor"],prat:null,sep:true},
 {inf:"verzichten",en:"to do without (verzichten auf + Akk.)",l:"B1",aux:"haben",pp:"verzichtet",pres:["verzichte", "verzichtest", "verzichtet", "verzichten", "verzichtet", "verzichten"],prat:null},
 {inf:"leiden",en:"to suffer (leiden unter + Dat.)",l:"B1",aux:"haben",pp:"gelitten",pres:["leide", "leidest", "leidet", "leiden", "leidet", "leiden"],prat:["litt", "littest", "litt", "litten", "littet", "litten"]},
-{inf:"bestehen",en:"to pass; to consist (bestehen aus + Dat.)",l:"B1",aux:"haben",pp:"bestanden",pres:["bestehe", "bestehst", "besteht", "bestehen", "besteht", "bestehen"],prat:["bestand", "bestandest", "bestand", "bestanden", "bestandet", "bestanden"]},
+{inf:"bestehen",en:"to pass; to consist (bestehen aus + Dat.)",bn:"পাস করা (পরীক্ষায়); গঠিত হওয়া (কিছু দিয়ে)",l:"B1",aux:"haben",pp:"bestanden",pres:["bestehe", "bestehst", "besteht", "bestehen", "besteht", "bestehen"],prat:["bestand", "bestandest", "bestand", "bestanden", "bestandet", "bestanden"]},
 {inf:"abhängen",en:"to depend (abhängen von + Dat.)",l:"B1",aux:"haben",pp:"abgehangen",pres:["hänge ab", "hängst ab", "hängt ab", "hängen ab", "hängt ab", "hängen ab"],prat:["hing ab", "hingst ab", "hing ab", "hingen ab", "hingt ab", "hingen ab"],sep:true},
 {inf:"auffallen",en:"to be noticeable (auffallen + Dat.)",l:"B1",aux:"sein",pp:"aufgefallen",pres:["falle auf", "fällst auf", "fällt auf", "fallen auf", "fallt auf", "fallen auf"],prat:["fiel auf", "fielst auf", "fiel auf", "fielen auf", "fielt auf", "fielen auf"],sep:true},
 {inf:"einfallen",en:"to come to mind (einfallen + Dat.)",l:"B1",aux:"sein",pp:"eingefallen",pres:["falle ein", "fällst ein", "fällt ein", "fallen ein", "fallt ein", "fallen ein"],prat:["fiel ein", "fielst ein", "fiel ein", "fielen ein", "fielt ein", "fielen ein"],sep:true,third:true},
 {inf:"gelingen",en:"to succeed, work out (gelingen + Dat.)",l:"B1",aux:"sein",pp:"gelungen",pres:["gelinge", "gelingst", "gelingt", "gelingen", "gelingt", "gelingen"],prat:["gelang", "gelangst", "gelang", "gelangen", "gelangt", "gelangen"],third:true},
-{inf:"ausleihen",en:"to borrow, lend",l:"B1",aux:"haben",pp:"ausgeliehen",pres:["leihe aus", "leihst aus", "leiht aus", "leihen aus", "leiht aus", "leihen aus"],prat:["lieh aus", "liehst aus", "lieh aus", "liehen aus", "lieht aus", "liehen aus"],sep:true},
+{inf:"ausleihen",en:"to borrow, lend",bn:"ধার নেওয়া, ধার দেওয়া",l:"B1",aux:"haben",pp:"ausgeliehen",pres:["leihe aus", "leihst aus", "leiht aus", "leihen aus", "leiht aus", "leihen aus"],prat:["lieh aus", "liehst aus", "lieh aus", "liehen aus", "lieht aus", "liehen aus"],sep:true},
 {inf:"verschieben",en:"to postpone (verschieben auf + Akk.)",l:"B1",aux:"haben",pp:"verschoben",pres:["verschiebe", "verschiebst", "verschiebt", "verschieben", "verschiebt", "verschieben"],prat:["verschob", "verschobst", "verschob", "verschoben", "verschobt", "verschoben"]},
 {inf:"verbieten",en:"to forbid",l:"B1",aux:"haben",pp:"verboten",pres:["verbiete", "verbietest", "verbietet", "verbieten", "verbietet", "verbieten"],prat:["verbot", "verbotest", "verbot", "verboten", "verbotet", "verboten"]},
 {inf:"vergleichen",en:"to compare (vergleichen mit + Dat.)",l:"B1",aux:"haben",pp:"verglichen",pres:["vergleiche", "vergleichst", "vergleicht", "vergleichen", "vergleicht", "vergleichen"],prat:["verglich", "verglichst", "verglich", "verglichen", "verglicht", "verglichen"]},
@@ -134,7 +135,7 @@ GG.data.verben = [
 {inf:"gewährleisten",en:"to ensure",l:"B2",aux:"haben",pp:"gewährleistet",pres:["gewährleiste","gewährleistest","gewährleistet","gewährleisten","gewährleistet","gewährleisten"],prat:null},
 {inf:"nachvollziehen",en:"to comprehend",l:"B2",aux:"haben",pp:"nachvollzogen",pres:["vollziehe nach","vollziehst nach","vollzieht nach","vollziehen nach","vollzieht nach","vollziehen nach"],prat:null,sep:true},
 {inf:"unterscheiden",en:"to distinguish",l:"B2",aux:"haben",pp:"unterschieden",pres:["unterscheide","unterscheidest","unterscheidet","unterscheiden","unterscheidet","unterscheiden"],prat:null},
-{inf:"zusammenhängen",en:"to be connected",l:"B2",aux:"haben",pp:"zusammengehangen",pres:["hänge zusammen","hängst zusammen","hängt zusammen","hängen zusammen","hängt zusammen","hängen zusammen"],prat:null,sep:true},
+{inf:"zusammenhängen",en:"to be connected",bn:"সম্পর্কিত হওয়া, যোগসূত্র থাকা",l:"B2",aux:"haben",pp:"zusammengehangen",pres:["hänge zusammen","hängst zusammen","hängt zusammen","hängen zusammen","hängt zusammen","hängen zusammen"],prat:null,sep:true},
 {inf:"sich durchsetzen",en:"to prevail, catch on",l:"B2",aux:"haben",pp:"durchgesetzt",pres:["setze mich durch","setzt dich durch","setzt sich durch","setzen uns durch","setzt euch durch","setzen sich durch"],prat:null,sep:true},
 {inf:"abraten",en:"to advise against (abraten von + Dat.)",l:"B2",aux:"haben",pp:"abgeraten",pres:["rate ab", "rätst ab", "rät ab", "raten ab", "ratet ab", "raten ab"],prat:null,sep:true},
 {inf:"ausgleichen",en:"to compensate for, balance",l:"B2",aux:"haben",pp:"ausgeglichen",pres:["gleiche aus", "gleichst aus", "gleicht aus", "gleichen aus", "gleicht aus", "gleichen aus"],prat:null,sep:true},
@@ -148,7 +149,7 @@ GG.data.verben = [
 {inf:"überwinden",en:"to overcome",l:"B2",aux:"haben",pp:"überwunden",pres:["überwinde", "überwindest", "überwindet", "überwinden", "überwindet", "überwinden"],prat:null},
 {inf:"verfügen",en:"to have at one's disposal (verfügen über + Akk.)",l:"B2",aux:"haben",pp:"verfügt",pres:["verfüge", "verfügst", "verfügt", "verfügen", "verfügt", "verfügen"],prat:null},
 {inf:"verstoßen",en:"to violate (verstoßen gegen + Akk.)",l:"B2",aux:"haben",pp:"verstoßen",pres:["verstoße", "verstößt", "verstößt", "verstoßen", "verstoßt", "verstoßen"],prat:null},
-{inf:"verzweifeln",en:"to despair (verzweifeln an + Dat.)",l:"B2",aux:"sein",pp:"verzweifelt",pres:["verzweifle", "verzweifelst", "verzweifelt", "verzweifeln", "verzweifelt", "verzweifeln"],prat:null},
+{inf:"verzweifeln",en:"to despair (verzweifeln an + Dat.)",bn:"হতাশ হয়ে পড়া, সব আশা হারানো",l:"B2",aux:"sein",pp:"verzweifelt",pres:["verzweifle", "verzweifelst", "verzweifelt", "verzweifeln", "verzweifelt", "verzweifeln"],prat:null},
 {inf:"wahrnehmen",en:"to perceive; to keep (an appointment)",l:"B2",aux:"haben",pp:"wahrgenommen",pres:["nehme wahr", "nimmst wahr", "nimmt wahr", "nehmen wahr", "nehmt wahr", "nehmen wahr"],prat:null,sep:true},
 {inf:"zugeben",en:"to admit",l:"B2",aux:"haben",pp:"zugegeben",pres:["gebe zu", "gibst zu", "gibt zu", "geben zu", "gebt zu", "geben zu"],prat:null,sep:true},
 {inf:"zurückführen",en:"to attribute (zurückführen auf + Akk.)",l:"B2",aux:"haben",pp:"zurückgeführt",pres:["führe zurück", "führst zurück", "führt zurück", "führen zurück", "führt zurück", "führen zurück"],prat:null,sep:true}

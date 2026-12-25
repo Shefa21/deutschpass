@@ -150,7 +150,7 @@
       var c = card('');
       var search = el('input', 'input');
       search.type = 'search';
-      search.placeholder = 'Search: Haus, Häuser, house, gegangen …';
+      search.placeholder = 'Search: Haus, Häuser, house, ' + (GG.Help.langs().indexOf('bn') !== -1 ? 'বাড়ি' : 'gegangen') + ' …';
       search.setAttribute('aria-label', 'Search the word list');
       c.appendChild(search);
       c.appendChild(GG.Umlaut.bar([search]));
@@ -174,7 +174,7 @@
           de.appendChild(tag);
         }
         sum.appendChild(de);
-        sum.appendChild(el('span', 'muted sm', v.en));
+        sum.appendChild(GG.WordCard.meaning(v, 'muted sm', 'span'));
         d.appendChild(sum);
         d.addEventListener('toggle', function () {
           if (d.open && d.children.length === 1) d.appendChild(GG.WordCard.details(v));
@@ -185,7 +185,7 @@
         var hits = GG.Words.search(words, search.value);
         clear(list);
         info.textContent = hits.length ? hits.length + (hits.length === 1 ? ' word' : ' words') : 'No word found' +
-          (words.length < GG.levelWords().length ? ' with these filters. Try "All topics" and "All word types".' : '. Check the spelling, or try the English word.');
+          (words.length < GG.levelWords().length ? ' with these filters. Try "All topics" and "All word types".' : '. Check the spelling, or try what it means.');
         hits.slice(0, shown).forEach(function (h) { list.appendChild(row(h.word, h.note)); });
         if (hits.length > shown) {
           list.appendChild(button('Show more', 'btn ghost', function () { shown += 100; draw(); }));
@@ -225,7 +225,7 @@
 
       if (!this.shown) {
         /* Answer first: right moves on, wrong or unknown turns the card. */
-        c.appendChild(el('div', 'term', v.en));
+        c.appendChild(GG.WordCard.meaning(v, 'term'));
         c.appendChild(el('p', 'muted', 'Wie heißt das auf Deutsch?'));
         var form = el('form', 'answer-form');
         input = el('input', 'input');
@@ -511,7 +511,7 @@
       var c = card('center arcade');
       this.cardNode = c;
       c.appendChild(el('div', 'term de big-word', this.current.w));
-      c.appendChild(el('div', 'muted sm', this.current.en));
+      c.appendChild(GG.WordCard.meaning(this.current, 'muted sm'));
       var opts = el('div', 'opts three');
       ['der', 'die', 'das'].forEach(function (a, i) {
         var b = button(a, 'btn opt art-' + a, function () { self.answer(a); });
@@ -663,7 +663,9 @@
       this.round.bar();
 
       var meta = el('div', 'row between muted sm');
-      meta.appendChild(el('span', '', 'Level ' + q.verb.l + ' · ' + q.verb.en));
+      var about = el('span', '', 'Level ' + q.verb.l + ' · ');
+      about.appendChild(GG.WordCard.meaning(q.verb, 'inline', 'span'));
+      meta.appendChild(about);
       meta.appendChild(el('span', '', this.streak ? 'Serie ' + this.streak : ' '));
       root.appendChild(meta);
 

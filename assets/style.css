@@ -458,6 +458,13 @@ span[data-help]::after, b[data-help]::after { display: inline; content: ' · ' a
 /* Bangla letters are smaller at the same size and need more room above and below. */
 .help-bn [data-help]::after { font-size: 13px; line-height: 1.5; }
 [lang="bn"] { line-height: 1.6; }
+/* A word's meaning: one line per language, or side by side. */
+.meaning > span { display: block; }
+.meaning > span + span { font-size: 0.86em; }
+.meaning.inline > span { display: inline; font-size: inherit; }
+.meaning.inline > span + span::before { content: ' · '; }
+.term.meaning [lang="bn"] { line-height: 1.4; letter-spacing: 0; }
+.word-item summary .meaning { min-width: 0; text-align: right; }
 .help-intro { text-align: left; }
 .help-intro p { margin: 0 0 6px; }
 

@@ -94,7 +94,7 @@
       GG.refreshHeader();
     }));
     var help = { Off: 'off', English: 'en', 'বাংলা': 'bn', Both: 'both' };
-    row(card, 'Help language', 'A small line under German instructions', choice('set-seg', Object.keys(help), function (v) {
+    row(card, 'Help language', 'For German instructions, phrases and word meanings', choice('set-seg', Object.keys(help), function (v) {
       return GG.Help.choice() === help[v];
     }, function (v) { GG.Help.choose(help[v]); }));
   }

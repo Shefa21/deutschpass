@@ -12,7 +12,7 @@
 
   /* The languages to show, English unless the learner chose otherwise. */
   function langs() {
-    var l = GG.Store.settings.helpLang;
+    var l = GG.Store.settings.help === false ? 'en' : GG.Store.settings.helpLang;
     return l === 'bn' ? ['bn'] : l === 'both' ? ['en', 'bn'] : ['en'];
   }
 
@@ -22,6 +22,8 @@
     GG.Store.setSetting('help', v !== 'off');
     if (v !== 'off') GG.Store.setSetting('helpLang', v);
     annotate();
+    GG.WordCard.retell();
+    if (langs().indexOf('bn') !== -1) GG.Words.loadBangla().then(GG.WordCard.retell, function () {});
   }
 
   /* One text for one element. Two short lines share a row. */
@@ -40,6 +42,9 @@
 
   var SELECTOR = 'h2,h3,p,div,span,button,th,td,b,li';
 
+  /* The words being learned are no instructions, even when they read the same (Name, Pause). */
+  var WORDS = '.word-item-de,.term,.meaning';
+
   function ownText(node) {
     for (var c = node.firstChild; c; c = c.nextSibling) {
       if (c.nodeType === 3 && c.nodeValue.trim()) return c.nodeValue;
@@ -54,6 +59,7 @@
     app.classList.toggle('help-bn', langs().indexOf('bn') !== -1);
     Array.prototype.forEach.call(app.querySelectorAll(SELECTOR), function (node) {
       var help = show ? line(ownText(node), /^(SPAN|B)$/.test(node.tagName)) : null;
+      if (help !== null && node.closest(WORDS)) help = null;
       if (help === null) { if (node.hasAttribute('data-help')) node.removeAttribute('data-help'); }
       else if (node.getAttribute('data-help') !== help) node.setAttribute('data-help', help);
     });

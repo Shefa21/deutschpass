@@ -607,6 +607,54 @@ it('every model test instruction has English help', () => {
   }
 });
 
+it('every word card has a Bangla meaning, and it follows the help language', () => {
+  const { Words, Store } = window.GG, before = { ...Store.settings }, had = window.GG.data;
+  const data = window.GG.data = {}, toPlain = x => JSON.parse(JSON.stringify(x));
+  const files = ['a1', 'a2', 'b1', 'b2'].map(l => JSON.parse(read(`src/data/words/bn-${l}.json`)));
+  const lists = ['a1', 'a2', 'b1', 'b2'].map(l => JSON.parse(read(`src/data/words/${l}.json`)).words);
+  lists.forEach((words, i) => {
+    assert.deepEqual(Object.keys(files[i].words).sort(), words.map(w => Words.key(w)).sort());
+    const seen = {};
+    for (const w of words) {
+      const bn = files[i].words[Words.key(w)];
+      assert.match(bn, /[\u0980-\u09FF]/, w.w);
+      assert.doesNotMatch(bn, /[\u0900-\u0963\u0966-\u097F]|undefined|^\s|\s$/, w.w);
+      assert.equal(bn.split('(').length, bn.split(')').length, w.w);
+      // Two cards of one level must not look the same.
+      assert.equal(seen[w.p + bn], undefined, `${w.w} and ${seen[w.p + bn]}: ${bn}`);
+      seen[w.p + bn] = w.w;
+      const digits = /\(\d[\d,]*\)/.exec(w.en);
+      if (digits && w.p === 'num') assert.ok(bn.includes(digits[0]), w.w);
+    }
+  });
+  const all = lists.flat(), own = { w: 'Eigenes', a: '', p: 'adv', l: 'A1', en: 'my own word' };
+  data.vokabeln = [...all, own];
+  Words.addBangla(data.vokabeln, files);
+  const haus = all.find(w => w.w === 'Haus'), say = v => toPlain(Words.meaning(v));
+  Object.assign(Store.settings, { help: true, helpLang: 'en' });
+  assert.deepEqual(say(haus), [['en', 'house']]);
+  Store.settings.helpLang = 'both';
+  assert.deepEqual(say(haus), [['en', 'house'], ['bn', haus.bn]]);
+  Store.settings.helpLang = 'bn';
+  assert.deepEqual(say(haus), [['bn', haus.bn]]);
+  assert.deepEqual(say(own), [['en', 'my own word']]);
+  assert.equal(Words.search(all, 'বাড়ি')[0].word.w, 'Haus');
+  assert.equal(Words.search(all, 'Häuser')[0].word.w, 'Haus');
+  // A second word that means the same in Bangla is no mistake either.
+  const by = w => all.find(x => x.w === w);
+  assert.equal(Words.twin('der Lift', by('Aufzug'), all).w, 'Lift');
+  // The verbs of the Verben drill take their Bangla from the lists.
+  vm.runInContext('var GG = window.GG;' + read('data/verben.js'), sandbox);
+  for (const v of data.verben) assert.equal(say(v)[0][0], 'bn', v.inf);
+  assert.match(say(data.verben.find(v => v.inf === 'sich verlassen'))[0][1], /ভরসা/);
+  Store.settings.help = false;
+  assert.deepEqual(say(haus), [['en', 'house']]);
+  window.GG.data = had;
+  for (const w of all) delete w.bn;
+  for (const k of Object.keys(Store.settings)) delete Store.settings[k];
+  Object.assign(Store.settings, before);
+});
+
 // ---- the word lists ----
 const a1 = JSON.parse(read('src/data/words/a1.json'));
 const a2 = JSON.parse(read('src/data/words/a2.json'));
