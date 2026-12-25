@@ -176,75 +176,26 @@
         out.disabled = true;
         S.signOut().then(function () { render(); GG.refreshHeader(); });
       });
-      var r = row(card, S.email() || 'Signed in', S.lastError ? 'Last sync failed: ' + S.lastError
+      var r = row(card, S.email() || 'Signed in', S.lastError ? S.lastError
         : S.lastSync ? 'Last synced at ' + S.lastSync.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : 'Not synced yet', actions(sync, out));
       r.querySelector('.set-name').classList.add('set-status', S.lastError ? 'bad' : 'good');
       return;
     }
 
-    var form = signInForm(S);
+    var form = GG.Account.form({ first: 'in', done: function () { signIn = false; render(); GG.refreshHeader(); if (document.body.classList.contains('view-home')) hooks.remount(); } });
     var open = button('btn sm', '', function () {
       signIn = !signIn;
       paint();
-      if (signIn) form.querySelector('input').focus();
+      if (signIn) { form.querySelector('input').focus(); form.check(); }
     });
     function paint() {
       form.hidden = !signIn;
       open.textContent = signIn ? 'Cancel' : 'Sign in';
       open.setAttribute('aria-expanded', String(signIn));
     }
-    row(card, 'Sync across devices', 'Sign in to have the same progress everywhere', actions(open));
+    row(card, 'You are a guest', 'Your progress is saved on this device. Sign in to sync it with your other devices.', actions(open));
     card.appendChild(form);
     paint();
-  }
-
-  function signInForm(S) {
-    var form = el('form', 'set-form');
-    function field(label, type, fill) {
-      var wrap = el('label', '', label), input = el('input', 'input');
-      input.type = type;
-      input.autocomplete = fill;
-      input.required = true;
-      wrap.appendChild(input);
-      form.appendChild(wrap);
-      return input;
-    }
-    var mail = field('Email', 'email', 'username');
-    var pw = field('Password (at least 6 characters)', 'password', 'current-password');
-    pw.minLength = 6;
-    var inBtn = el('button', 'btn primary sm', 'Sign in');
-    inBtn.type = 'submit';
-    var upBtn = button('btn sm', 'Create account', function () {
-      if (form.reportValidity()) run(S.signUp(mail.value.trim(), pw.value), 'Creating your account …');
-    });
-    var msg = el('p', 'set-note');
-    msg.setAttribute('role', 'status');
-
-    function say(text, bad) { msg.textContent = text; msg.classList.toggle('err', !!bad); }
-    function run(job, working) {
-      say(working);
-      inBtn.disabled = upBtn.disabled = true;
-      job.then(function (res) {
-        if (res && !res.access_token) {
-          say('Almost done: open the link in your email, then sign in here.');
-          inBtn.disabled = upBtn.disabled = false;
-          return;
-        }
-        signIn = false;
-        render();
-        GG.refreshHeader();
-      }).catch(function (e) {
-        say(e.message || 'That did not work. Please try again.', true);
-        inBtn.disabled = upBtn.disabled = false;
-      });
-    }
-    form.addEventListener('submit', function (e) {
-      e.preventDefault();
-      run(S.signIn(mail.value.trim(), pw.value), 'Signing in …');
-    });
-    form.appendChild(actions(inBtn, upBtn));
-    form.appendChild(msg);
-    return form;
   }
 
   function data() {

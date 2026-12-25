@@ -14,7 +14,7 @@
   'use strict';
   var Store = GG.Store, KEY = GG.storageKeys, save = GG.saveRaw;
   var SESSION = 'gg.session';
-  var PUSH_DELAY = 4000;
+  var PUSH_DELAY = 4000, TIMEOUT = 15000;
 
   var session = null, timer = null, busy = false;
 
@@ -41,11 +41,21 @@
     if (useAuth && session && session.access_token) {
       headers['Authorization'] = 'Bearer ' + session.access_token;
     }
+    var stop = window.AbortController ? new AbortController() : null;
+    var clock = setTimeout(function () { if (stop) stop.abort(); }, opts.timeout || TIMEOUT);
     return fetch(cfg().supabaseUrl.replace(/\/+$/, '') + path, {
       method: opts.method || 'GET',
       headers: headers,
-      body: opts.body ? JSON.stringify(opts.body) : undefined
+      body: opts.body ? JSON.stringify(opts.body) : undefined,
+      signal: stop ? stop.signal : undefined
+    }).catch(function () {
+      /* No answer at all: the browser only says "Failed to fetch". */
+      clearTimeout(clock);
+      var err = new Error('no answer');
+      err.kind = isOffline() ? 'offline' : 'down';
+      throw err;
     }).then(function (res) {
+      clearTimeout(clock);
       return res.text().then(function (txt) {
         var data = null;
         try { data = txt ? JSON.parse(txt) : null; } catch (e) { data = txt; }
@@ -54,11 +64,50 @@
                               data.error || data.hint)) || ('HTTP ' + res.status);
           var err = new Error(msg);
           err.status = res.status;
+          err.code = (data && (data.error_code || data.code)) || '';
           throw err;
         }
         return data;
       });
     });
+  }
+
+  /* ---------- errors in plain words ------------------------------------- */
+  function isOffline() { return typeof navigator !== 'undefined' && navigator.onLine === false; }
+
+  var SAFE = 'Your progress is still saved on this device.';
+  var CODES = {
+    invalid_credentials: 'Email or password is not right. No account yet? Choose “Create account”.',
+    email_not_confirmed: 'Please open the link in the email we sent you first, then sign in.',
+    user_already_exists: 'There is already an account with this email. Choose “Sign in” instead.',
+    email_exists: 'There is already an account with this email. Choose “Sign in” instead.',
+    weak_password: 'This password is too easy to guess. Please choose a longer one.',
+    email_address_invalid: 'This email address does not work. Please check it.',
+    validation_failed: 'This email address does not work. Please check it.',
+    email_address_not_authorized: 'The confirmation email could not be sent to this address. ' + SAFE,
+    over_email_send_rate_limit: 'Too many accounts were created in the last hour. Please try again later. ' + SAFE,
+    over_request_rate_limit: 'Too many tries. Please wait a few minutes and try again.',
+    signup_disabled: 'New accounts are switched off right now. ' + SAFE,
+    email_provider_disabled: 'New accounts are switched off right now. ' + SAFE,
+    refresh_token_not_found: 'You were signed out. Please sign out here and sign in again. ' + SAFE,
+    refresh_token_already_used: 'You were signed out. Please sign out here and sign in again. ' + SAFE,
+    session_not_found: 'You were signed out. Please sign out here and sign in again. ' + SAFE,
+    PGRST205: 'You are signed in, but the server has no place for your progress yet. ' + SAFE,
+    '42P01': 'You are signed in, but the server has no place for your progress yet. ' + SAFE
+  };
+
+  /* What to tell the learner. The raw text of an error never reaches the page. */
+  function explain(e) {
+    e = e || {};
+    if (e.kind === 'offline') return 'You are offline. ' + SAFE + ' Connect to the internet and try again.';
+    if (e.kind === 'down' || e.status >= 500) {
+      return 'The sync server cannot be reached right now. It is not your email or password. ' + SAFE +
+        ' Try again later, or export a backup in Settings.';
+    }
+    if (CODES[e.code]) return CODES[e.code];
+    if (e.status === 429) return CODES.over_request_rate_limit;
+    if (/invalid login/i.test(e.message || '')) return CODES.invalid_credentials;
+    return 'That did not work' + (e.code || e.status ? ' (' + (e.code || 'HTTP ' + e.status) + ')' : '') + '. ' + SAFE + ' Please try again.';
   }
 
   /* Access tokens expire after an hour; swap the refresh token for a new pair. */
@@ -136,6 +185,37 @@
     return out;
   }
 
+  /* Practice per level and skill: the device with more answers knows more. */
+  function mergeSkill(a, b) {
+    var out = { n: {}, log: {} };
+    [a, b].forEach(function (s) {
+      var n = (s && s.n) || {}, log = (s && s.log) || {};
+      Object.keys(n).forEach(function (level) {
+        Object.keys(n[level]).forEach(function (skill) {
+          var mine = out.n[level] || (out.n[level] = {}), logs = out.log[level] || (out.log[level] = {});
+          var theirs = (log[level] || {})[skill] || [];
+          if (n[level][skill] < (mine[skill] || 0)) return;
+          if (n[level][skill] === mine[skill] && theirs.join('') <= logs[skill].join('')) return;
+          mine[skill] = n[level][skill];
+          logs[skill] = theirs;
+        });
+      });
+    });
+    return out;
+  }
+
+  /* Exam results: every sitting once, the newest 20. After a later self-assessment the
+     same sitting has more in it, so the longer entry wins. */
+  function mergeHistory(a, b) {
+    var by = {};
+    (a || []).concat(b || []).forEach(function (h) {
+      if (!h || !h.at) return;
+      var old = by[h.at], x = JSON.stringify(h), y = old ? JSON.stringify(old) : '';
+      if (!old || x.length > y.length || (x.length === y.length && x > y)) by[h.at] = h;
+    });
+    return Object.keys(by).map(function (k) { return by[k]; }).sort(function (x, y) { return y.at - x.at; }).slice(0, 20);
+  }
+
   function localDrafts() {
     try { return JSON.parse(localStorage.getItem('gg.drafts') || '{}'); }
     catch (e) { return {}; }
@@ -147,7 +227,9 @@
       cards: Store.progress || {},
       days: (Store.stats && Store.stats.days) || {},
       best: (Store.stats && Store.stats.best) || {},
-      drafts: localDrafts()
+      drafts: localDrafts(),
+      skill: Store.skill(),
+      history: GG.ExamStore ? GG.ExamStore.history() : []
     };
   }
 
@@ -158,6 +240,8 @@
     save(KEY.prog, Store.progress);
     save(KEY.stats, Store.stats);
     try { localStorage.setItem('gg.drafts', JSON.stringify(m.drafts)); } catch (e) {}
+    save(KEY.skill, m.skill);
+    save('gg.exam.history.v1', m.history);
   }
 
   function mergeInto(remote) {
@@ -168,7 +252,9 @@
       cards: mergeCards(local.cards, remote.cards || {}),
       days: mergeDays(local.days, remote.days || {}),
       best: mergeBest(local.best, remote.best || {}),
-      drafts: mergeDrafts(local.drafts, remote.drafts || {})
+      drafts: mergeDrafts(local.drafts, remote.drafts || {}),
+      skill: mergeSkill(local.skill, remote.skill),
+      history: mergeHistory(local.history, remote.history)
     };
   }
 
@@ -206,23 +292,39 @@
 
     init: function () {
       if (!configured()) return;
+      var self = this;
       session = loadSession();
-      if (this.signedIn()) {
-        var self = this;
-        this.sync().catch(function () {});
-        window.addEventListener('beforeunload', function () { self.flush(); });
-        document.addEventListener('visibilitychange', function () {
-          if (document.visibilityState === 'hidden') self.flush();
-        });
-      }
+      if (this.signedIn()) this.sync().catch(function () {});
+      /* Leaving the page: send what is still waiting. */
+      document.addEventListener('visibilitychange', function () {
+        if (document.visibilityState === 'hidden' && timer) self.flushNow().catch(function () {});
+      });
+    },
+
+    /* What went wrong, in words for the learner. */
+    explain: explain,
+
+    /* 'ok', 'offline' or 'down'. Sends nothing about the learner. */
+    check: function () {
+      if (isOffline()) return Promise.resolve('offline');
+      return api('/auth/v1/health', { timeout: 6000 }).then(function () { return 'ok'; }, function (e) {
+        return e.kind || (e.status >= 500 ? 'down' : 'ok');
+      });
     },
 
     signUp: function (email, password) {
       var self = this;
       return api('/auth/v1/signup', { method: 'POST', body: { email: email, password: password } })
         .then(function (res) {
-          /* With email confirmation on, there is no session yet - that is fine. */
-          if (res && res.access_token) { saveSession(res); return self.sync().then(function () { return res; }); }
+          if (res && res.access_token) return self.enter(res);
+          /* With email confirmation on, there is no session yet - that is fine. An address that
+             already has an account looks the same, but has no identities. */
+          var user = (res && res.user) || res;
+          if (user && user.identities && !user.identities.length) {
+            var err = new Error('exists');
+            err.code = 'user_already_exists';
+            throw err;
+          }
           return res;
         });
     },
@@ -231,10 +333,14 @@
       var self = this;
       return api('/auth/v1/token?grant_type=password', {
         method: 'POST', body: { email: email, password: password }
-      }).then(function (res) {
-        saveSession(res);
-        return self.sync().then(function () { return res; });
-      });
+      }).then(function (res) { return self.enter(res); });
+    },
+
+    /* Signed in: what is on this device and what is in the account are merged. If that fails now,
+       the learner is still signed in; the settings say so, and the next sync tries again. */
+    enter: function (res) {
+      saveSession(res);
+      return this.sync().catch(function () {}).then(function () { return res; });
     },
 
     signOut: function () {
@@ -269,7 +375,7 @@
         })
         .catch(function (e) {
           busy = false;
-          self.lastError = e.message || String(e);
+          self.lastError = explain(e);
           if (GG.onSyncChange) GG.onSyncChange();
           throw e;
         });
@@ -280,7 +386,7 @@
       if (!configured() || !this.signedIn()) return;
       clearTimeout(timer);
       var self = this;
-      timer = setTimeout(function () { self.sync().catch(function () {}); }, PUSH_DELAY);
+      timer = setTimeout(function () { timer = null; self.sync().catch(function () {}); }, PUSH_DELAY);
     },
     flush: function () { clearTimeout(timer); timer = null; },
     flushNow: function () { this.flush(); return this.sync(); },
@@ -294,7 +400,7 @@
     },
 
     /* exposed for testing */
-    _merge: { cards: mergeCards, days: mergeDays, best: mergeBest, drafts: mergeDrafts },
+    _merge: { cards: mergeCards, days: mergeDays, best: mergeBest, drafts: mergeDrafts, skill: mergeSkill, history: mergeHistory },
     _snapshot: snapshot
   };
 

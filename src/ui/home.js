@@ -214,6 +214,7 @@
       var sky = GG.Weather.current();
       var look = LOOK[sky] || window.GGTheme.season();
       var h = el('section', 'hero' + (sky ? ' sky-' + sky : ''));
+      h.appendChild(GG.Skyline.build());
       var heap = pile(look);
       if (heap) h.appendChild(heap);
 

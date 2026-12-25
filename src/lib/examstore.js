@@ -1,5 +1,5 @@
 /* examstore.js - loads the rules and model tests, and saves the running session.
-   Its own localStorage keys, so none of this goes through account sync. */
+   Its own localStorage keys. With an account, only the history (the results) is synced. */
 (function (GG) {
   'use strict';
   var KEY = {
@@ -107,6 +107,7 @@
       var i = all.map(function (x) { return x.at; }).indexOf(entry.at);
       if (i === -1) all.unshift(entry); else all[i] = entry;
       GG.saveRaw(KEY.history, all.slice(0, 20));
+      GG.Store.touch();
     }
   };
 })(window.GG);

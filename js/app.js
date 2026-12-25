@@ -244,7 +244,12 @@
       var note = el('div', 'notice', 'The word lists did not load. Check your connection and reload the page.');
       note.setAttribute('role', 'alert');
       document.body.appendChild(note);
-    }).then(function () { go(route() || 'exam'); });
+    }).then(function () {
+      var id = route() || 'exam';
+      go(id);
+      /* New here: an account or a guest? Not in the middle of something else. */
+      if (current.id === 'exam') GG.Account.welcome({ signedIn: remount });
+    });
   }
 
   GG.refreshHeader = function () {};   /* replaced on boot */

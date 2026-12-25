@@ -1384,4 +1384,141 @@ it('hero particles: a tap pushes outward, and nothing is ever lost', () => {
   }
 });
 
+// ---- account, guest and sync ----
+/* A browser of its own with real storage and a pretend server: reply(path, options) -> [status, body] or an Error. */
+function browser(stored = {}, reply = () => [200, {}], online = true) {
+  const kept = new Map(Object.entries(stored)), calls = [];
+  const w = { GG: { config: { supabaseUrl: 'https://sync.test', supabaseKey: 'k' } } };
+  const box = {
+    window: w, navigator: { onLine: online }, setTimeout, clearTimeout,
+    document: { addEventListener() {} },
+    localStorage: { getItem: k => kept.has(k) ? kept.get(k) : null, setItem: (k, v) => kept.set(k, String(v)), removeItem: k => kept.delete(k) },
+    fetch: async (url, o) => {
+      const path = url.replace('https://sync.test', '');
+      calls.push([o.method, path, o.body && JSON.parse(o.body)]);
+      const r = reply(path, o);
+      if (r instanceof Error) throw r;
+      return { ok: r[0] < 300, status: r[0], text: async () => r[1] === undefined ? '' : JSON.stringify(r[1]) };
+    }
+  };
+  vm.createContext(box);
+  for (const f of ['js/core.js', 'js/sync.js', 'src/engine/studyplan.js', 'src/lib/examstore.js', 'src/ui/account.js']) vm.runInContext(read(f), box);
+  return { GG: w.GG, kept, calls };
+}
+const plainly = x => JSON.parse(JSON.stringify(x));
+const failure = async job => { try { await job; } catch (e) { return e; } throw new Error('should have failed'); };
+const down = () => new TypeError('Failed to fetch');
+const signedIn = { access_token: 't', refresh_token: 'r', user: { id: 'u1', email: 'a@b.de' } };
+
+{
+  const gone = browser({}, down), off = browser({}, down, false), up = browser(), paused = browser({}, () => [540, 'x']);
+  const states = await Promise.all([gone, off, up, paused].map(b => b.GG.Sync.check()));
+  const e1 = await failure(gone.GG.Sync.signIn('a@b.de', 'secret1')), e2 = await failure(gone.GG.Sync.signUp('a@b.de', 'secret1'));
+  const e3 = await failure(off.GG.Sync.signIn('a@b.de', 'secret1'));
+  it('an unreachable sync server is explained, never shown as "Failed to fetch"', () => {
+    assert.deepEqual(states, ['down', 'offline', 'ok', 'down']);
+    for (const e of [e1, e2]) {
+      const text = gone.GG.Sync.explain(e);
+      assert.match(text, /cannot be reached/);
+      assert.match(text, /still saved on this device/);
+      assert.match(text, /backup/);
+    }
+    assert.match(off.GG.Sync.explain(e3), /offline.*still saved on this device/);
+    for (const e of [e1, e2, e3, down(), {}, undefined, new Error('duplicate key value violates'), { status: 503 }]) {
+      assert.doesNotMatch(up.GG.Sync.explain(e), /fetch|duplicate|undefined|TypeError/i);
+    }
+    assert.equal(gone.GG.Sync.signedIn(), false);
+  });
+}
+{
+  const say = (status, body) => { const b = browser({}, () => [status, body]); return failure(b.GG.Sync.signIn('a@b.de', 'secret1')).then(e => b.GG.Sync.explain(e)); };
+  const [wrong, old, mail, busy, odd] = await Promise.all([
+    say(400, { code: 400, error_code: 'invalid_credentials', msg: 'Invalid login credentials' }),
+    say(400, { error: 'invalid_grant', error_description: 'Invalid login credentials' }),
+    say(400, { error_code: 'email_not_confirmed', msg: 'Email not confirmed' }), say(429, {}), say(418, { msg: 'raw server text' })
+  ]);
+  const twice = browser({}, () => [200, { id: 'x', identities: [] }]), taken = await failure(twice.GG.Sync.signUp('a@b.de', 'secret1'));
+  it('wrong passwords, unconfirmed emails and taken addresses each say what to do', () => {
+    assert.match(wrong, /Email or password is not right/);
+    assert.equal(old, wrong);
+    assert.match(mail, /link in the email/);
+    assert.match(busy, /wait a few minutes/);
+    assert.match(odd, /did not work.*418/);
+    assert.doesNotMatch(odd, /raw server text/);
+    assert.match(twice.GG.Sync.explain(taken), /already an account/);
+  });
+}
+{
+  const guest = {
+    'gg.progress.v1': JSON.stringify({ 'v:a': { due: '2026-12-30', reps: 3 } }),
+    'gg.stats.v2': JSON.stringify({ days: { '2026-12-24': { phone: { n: 20, ok: 15 } } }, best: { artikel: 9 } }),
+    'gg.drafts': JSON.stringify({ d1: { text: 'Hallo', at: 5 } }),
+    'gg.skill.v1': JSON.stringify({ n: { A1: { vokabeln: 20 } }, log: { A1: { vokabeln: [1, 0, 1] } } }),
+    'gg.exam.history.v1': JSON.stringify([{ at: 200, testId: 'goethe-a1-01', mode: 'mock' }])
+  };
+  const cloud = { v: 2, cards: { 'v:b': { due: '2026-12-28', reps: 1 } }, days: { '2026-12-24': { laptop: { n: 5, ok: 5 } } }, best: { artikel: 12 }, drafts: {} };
+  let row = null;
+  const b = browser(guest, (path, o) => path.startsWith('/auth') ? [200, signedIn] : o.method === 'GET' ? [200, [{ data: cloud }]] : (row = JSON.parse(o.body).data, [201]));
+  await b.GG.Sync.signIn('a@b.de', 'secret1');
+  it('what a guest did moves into the account, and what was in the account stays', () => {
+    assert.deepEqual(Object.keys(row.cards).sort(), ['v:a', 'v:b']);
+    assert.deepEqual(plainly(row.days['2026-12-24']), { phone: { n: 20, ok: 15 }, laptop: { n: 5, ok: 5 } });
+    assert.equal(row.best.artikel, 12);
+    assert.equal(row.drafts.d1.text, 'Hallo');
+    assert.equal(row.skill.n.A1.vokabeln, 20);
+    assert.equal(row.history[0].at, 200);
+    for (const k of Object.keys(guest)) assert.ok(b.kept.get(k).length >= guest[k].length, k + ' is still on the device');
+    assert.equal(JSON.parse(b.kept.get('gg.exam.history.v1')).length, 1);
+  });
+
+  const half = browser(guest, path => path.startsWith('/auth') ? [200, signedIn] : [404, { code: 'PGRST205', message: "Could not find the table 'public.progress'" }]);
+  await half.GG.Sync.signIn('a@b.de', 'secret1');
+  it('a sync that fails right after signing in loses nothing and is explained', () => {
+    assert.equal(half.GG.Sync.signedIn(), true);
+    assert.match(half.GG.Sync.lastError, /no place for your progress yet/);
+    assert.equal(half.kept.get('gg.progress.v1'), guest['gg.progress.v1']);
+  });
+}
+
+it('exam results and skills merge the same way round and twice over', () => {
+  const { history, skill } = browser().GG.Sync._merge;
+  const a = [{ at: 3, r: 1 }, { at: 1 }], b = [{ at: 3, r: 1, self: { s1: 5 } }, { at: 2 }];
+  const ab = plainly(history(a, b));
+  assert.deepEqual(ab.map(h => h.at), [3, 2, 1]);
+  assert.deepEqual(ab[0].self, { s1: 5 });
+  assert.deepEqual(plainly(history(b, a)), ab);
+  assert.deepEqual(plainly(history(ab, a)), ab);
+  assert.equal(history(Array.from({ length: 30 }, (_, i) => ({ at: i + 1 })), []).length, 20);
+  const x = { n: { A1: { lesen: 5 } }, log: { A1: { lesen: [1, 1] } } }, y = { n: { A1: { lesen: 7 }, B1: { kasus: 2 } }, log: { A1: { lesen: [0] }, B1: { kasus: [1] } } };
+  assert.deepEqual(plainly(skill(x, y)), plainly(skill(y, x)));
+  assert.deepEqual(plainly(skill(x, y)), y);
+  assert.deepEqual(plainly(skill(undefined, x)), x);
+});
+
+it('the welcome card is only for someone new, and only once', () => {
+  const wanted = (stored, change) => { const b = browser(stored); if (change) change(b.GG); return [b.GG.Account.wanted(), b.kept.get('gg.welcome.v1')]; };
+  assert.deepEqual(wanted({}), [true, undefined]);
+  assert.deepEqual(wanted({ 'gg.welcome.v1': 'guest' }), [false, 'guest']);
+  const day = { days: { '2026-12-24': { d: { n: 1, ok: 1 } } }, best: {} };
+  for (const known of [
+    { 'gg.stats.v2': JSON.stringify(day) }, { 'gg.progress.v1': '{"v:a":{"due":"2026-12-30"}}' }, { 'gg.drafts': '{"d":{"text":"x"}}' },
+    { 'gg.exam.session.v1': '{"v":1,"phase":"run","mode":"mock"}' }, { 'gg.exam.history.v1': '[{"at":1}]' }
+  ]) assert.deepEqual(wanted(known), [false, 'known'], Object.keys(known)[0]);
+  assert.equal(wanted({}, GG => { GG.Sync.signedIn = () => true; })[0], false);
+  assert.equal(wanted({}, GG => { GG.config = {}; })[0], false);
+});
+
+// ---- the German skyline ----
+it('the skyline is small, and its layers slide against the hand, the nearest the most', () => {
+  vm.runInContext(read('src/ui/skyline.js'), sandbox);
+  const { layers, shift } = window.GG.Skyline, all = JSON.stringify(layers());
+  assert.equal(layers().length, 3);
+  assert.doesNotMatch(all, /NaN|undefined|null,/);
+  assert.ok(all.length < 12000, String(all.length));
+  const right = [0, 1, 2].map(i => shift(i, 1, 0)[0]);
+  assert.ok(right[0] < 0 && right[1] < right[0] && right[2] < right[1], right.join());
+  assert.ok(shift(2, 0, 1)[1] < 0 && Math.abs(shift(2, 0, 1)[1]) <= 8, 'never lifts off the ground');
+  assert.equal(Math.abs(shift(2, 0, 0)[0]), 0);
+});
+
 console.log(`\n${count} tests passed`);

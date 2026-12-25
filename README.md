@@ -13,6 +13,7 @@ your browser. An account and AI grading are both optional.
 The home page sums this up under **Everything for your German exam**: a 27-second film of the app
 (`assets/demo.mp4`, no sound) and four rows that open. The numbers there are counted from the data files,
 so a new word or test shows up by itself. The film is a recording: record it again after a big redesign.
+The skyline in the hero is drawn in code (`src/ui/skyline.js`), without image files.
 
 ### Exam simulation
 
@@ -344,7 +345,19 @@ It runs on [Supabase](https://supabase.com)'s free tier and still ships **no dep
 5. Optional: under **Authentication → Providers → Email**, turn off *Confirm email* if you
    want sign-up to log you straight in instead of sending a confirmation link first.
 
-The **Account** section in the settings (⚙) then offers **Sign in** and **Create account**.
+The **Account** section in the settings (⚙) then offers **Sign in** and **Create account**, and a first
+visit starts with a small card: an account, or go on as a guest. It is shown once, never to someone who
+has progress or an exam open.
+
+### When accounts stop working
+
+Supabase [pauses free projects](https://supabase.com/docs/guides/platform/free-project-pausing) after about
+a week with little use. The project's address then disappears, and the browser only reports "Failed to
+fetch". The app says that the sync server cannot be reached, and everything stays on the device.
+To fix it, open the project in the Supabase dashboard and press **Resume project** (possible for a year).
+
+Supabase's own email service only writes to members of your Supabase team, about two emails an hour. So
+for other people to sign up, turn off *Confirm email* (step 5) or set up your own SMTP server.
 
 ### Is it safe to commit the key to a public repo?
 
@@ -379,7 +392,8 @@ is what removes the whole class of "which device's XP is right?" conflicts. One 
 of upgrading: your XP number is recomputed from your day records, so it may shift slightly
 the first time you open this version.
 
-Exam sittings, mistakes, diagnoses and plans stay on the device; they are not synced. **⚙ → Backup** saves
+Also merged: practice per skill (the device with more answers wins) and the last 20 exam results.
+Missed questions, diagnoses, the study plan and the exam date stay on the device. **⚙ → Backup** saves
 everything as one file and loads it in another browser.
 
 Syncing happens on sign-in, four seconds after your last answer, and when you close the tab.

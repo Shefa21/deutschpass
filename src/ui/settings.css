@@ -66,12 +66,29 @@ label.set-row { flex-wrap: nowrap; cursor: pointer; }
 .set-form .input { flex: none; padding: 10px 12px; }
 .set-note { flex: 1 0 100%; margin: 0; font-size: 13px; line-height: 1.45; color: var(--muted); }
 .set-note:empty { display: none; }
-.set-note.err { color: var(--no); }
+.set-alert { padding: 10px 12px; border-left: 3px solid var(--no); border-radius: 4px 10px 10px 4px; color: var(--text);
+  background: color-mix(in srgb, var(--no) 10%, transparent); }
+.set-alert.calm { border-left-color: var(--accent); background: color-mix(in srgb, var(--accent) 10%, transparent); }
+.set-alert[hidden] { display: none; }
 .set-status::before { content: ''; display: inline-block; width: 8px; height: 8px; margin-right: 8px; border-radius: 50%; background: var(--ok); vertical-align: 1px; }
 .set-status.bad::before { background: var(--no); }
 
 .settings :is(button, summary, .switch):focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .set-more summary:focus-visible { outline-offset: -3px; border-radius: 12px; }
+
+/* ---------- the welcome card (account.js) -------------------------------- */
+.dach-band { flex: none; height: 6px; background: linear-gradient(#111 33.3%, #d00 33.3% 66.6%, #ffce00 66.6%); }
+.welcome { width: min(440px, calc(100vw - 32px)); }
+.welcome-body { overflow-y: auto; padding: 26px 26px 24px; background: var(--card); }
+.welcome h2 { margin: 0; font-size: 23px; line-height: 1.25; letter-spacing: -0.4px; text-wrap: balance; }
+.welcome-text { margin: 8px 0 20px; line-height: 1.5; }
+.welcome-choices .btn { padding: 14px 18px; font-size: 15px; }
+.welcome-choices .set-text { margin: 10px 2px 20px; }
+.welcome-choices .set-text:last-child { margin-bottom: 0; }
+.welcome-choices .set-alert { margin: 12px 0 18px; }
+.welcome .set-form { padding: 0; }
+.welcome .set-actions { flex-wrap: wrap; }
+.welcome-back { align-self: flex-start; }
 
 /* phones: a sheet over the whole width, from the bottom */
 @media (max-width: 620px) {

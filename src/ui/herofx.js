@@ -168,6 +168,7 @@
   }
 
   /* ---------- one running hero --------------------------------------------- */
+  var leanX = 0, leanY = 0;   /* how far the skyline leans; kept for the same reason as `last` */
   var active = null, last = null;   /* last: where the particles were, so a redraw of the page does not jump */
 
   function stop() {
@@ -190,6 +191,7 @@
     var me = { frame: 0, frames: 0, off: [] }, w = 0, h = 0, list = [], ripples = [], seen = false;
     var before = 0, t = last && last.kind === kind ? last.t : 0, theme = '', sprite = null, tone = null;
     var hand = { x: 0, y: 0, vx: 0, vy: 0, on: 0, want: 0, at: 0 };
+    var skyline = hero.querySelector('.skyline');
     active = me;
     me.off.push(function () { canvas.remove(); });
 
@@ -247,7 +249,17 @@
       list.forEach(function (p) { step(kind, p, dt, t, hand, w, h); });
       ripples = ripples.filter(function (r) { r.age += dt; return r.age < 0.7; });
       draw();
+      if (skyline) follow(dt);
       me.frame = requestAnimationFrame(tick);
+    }
+
+    /* The skyline glides after the hand, and back to the middle when it is gone. */
+    function follow(dt) {
+      var k = Math.min(1, dt * 3.5);
+      var dx = (hand.want ? hand.x / w * 2 - 1 : 0) - leanX, dy = (hand.want ? hand.y / h * 2 - 1 : 0) - leanY;
+      if (Math.abs(dx) + Math.abs(dy) < 0.004) return;
+      leanX += dx * k; leanY += dy * k;
+      GG.Skyline.lean(skyline, leanX, leanY);
     }
 
     function run(on) {
@@ -294,6 +306,7 @@
     me.off.push(function () { themes.disconnect(); });
     size();   /* at once if the hero is already on the page */
     if (still) return;   /* reduced motion: a still picture, no listeners */
+    if (skyline) GG.Skyline.lean(skyline, leanX, leanY);
 
     var view = new IntersectionObserver(function (entries) {
       var now = entries[entries.length - 1].isIntersecting;

@@ -128,7 +128,7 @@ window.GG = window.GG || {};
     setSetting: function (k, v) { this.settings[k] = v; save(KEY.set, this.settings); },
 
     /* Per level and skill: how many answers, and the last 40 right/wrong.
-       Stays on this device; feeds the skill path and the predicted score. */
+       Feeds the skill path and the predicted score. */
     skill: function () { return load(KEY.skill, { n: {}, log: {} }); },
     note: function (level, skill, correct) {
       var all = this.skill();
