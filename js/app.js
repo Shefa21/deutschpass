@@ -255,6 +255,7 @@
       go(id);
       /* New here: an account or a guest? Not in the middle of something else. */
       if (current.id === 'exam') GG.Account.welcome({ signedIn: remount });
+      GG.Install.keepCopy();
     });
   }
 

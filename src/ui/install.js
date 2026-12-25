@@ -111,17 +111,21 @@
     }[k] || 'With its own icon, in full screen, and with word practice without internet' };
   }
 
-  GG.Install = { kind: kind, offer: offer, about: about, install: install };
+  /* Called when the first page is drawn: the copy must not hold up what the learner is waiting for. */
+  function keepCopy() {
+    var n = window.navigator;
+    /* The copy is about 1 MB: not for people who asked their browser to save data. */
+    if (!n.serviceWorker || (n.connection && n.connection.saveData)) return;
+    setTimeout(function () {
+      n.serviceWorker.register('/sw.js').then(function () { return n.serviceWorker.ready; }).then(function (r) {
+        setTimeout(function () { if (r.active) r.active.postMessage('refill'); }, 5000);
+      }).catch(function () {});
+    }, 3000);
+  }
+
+  GG.Install = { kind: kind, offer: offer, about: about, install: install, keepCopy: keepCopy };
 
   if (!window.addEventListener) return;
   window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); ask = e; changed(); });
   window.addEventListener('appinstalled', function () { ask = null; done = true; changed(); });
-  window.addEventListener('load', function () {
-    var n = window.navigator;
-    /* The copy is about 1 MB: not for people who asked their browser to save data. */
-    if (!n.serviceWorker || (n.connection && n.connection.saveData)) return;
-    n.serviceWorker.register('/sw.js').then(function () { return n.serviceWorker.ready; }).then(function (r) {
-      setTimeout(function () { if (r.active) r.active.postMessage('refill'); }, 8000);
-    }).catch(function () {});
-  });
 })(window.GG);
