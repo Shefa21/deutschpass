@@ -17,6 +17,7 @@
     'Runde geschafft': 'রাউন্ড শেষ',
     'Eine Runde hat bis zu 20 Nomen. Nach jeder Antwort siehst du, warum. Weiter geht es erst, wenn du willst.': 'এক রাউন্ডে সর্বোচ্চ 20টি বিশেষ্য। প্রতিটি উত্তরের পর কারণ দেখানো হয়। আপনি তৈরি হলে তবেই পরেরটি আসবে।',
     'Tempo-Runde: 60 Sekunden': 'দ্রুত রাউন্ড: 60 সেকেন্ড',
+    'Regel lesen': 'নিয়মটা পড়ুন', 'Übung zur Regel': 'একটা নিয়মের অনুশীলন', 'Alle Aufgaben': 'সব অনুশীলন',
     'Für Wörter, die du schon kannst. Jeder Treffer in Serie zählt mehr.': 'যেসব শব্দ আগে থেকেই জানেন, সেগুলোর জন্য। পরপর ঠিক হলে বেশি পয়েন্ট।',
     'Neuer Bestwert!': 'নতুন সেরা স্কোর!',
     'Zeit um': 'সময় শেষ',

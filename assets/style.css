@@ -510,6 +510,11 @@ span[data-bn]::after, b[data-bn]::after, a[data-bn]::after { display: inline; co
 .edge-der { border-left-color: var(--der); } .edge-die { border-left-color: var(--die); } .edge-das { border-left-color: var(--das); }
 .art-after { display: flex; flex-direction: column; gap: 10px; width: 100%; }
 .art-fast { margin-top: 14px; }
+.rule-line { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; padding: 10px 14px;
+  background: var(--card2); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 10px; }
+.rule-line-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.rule-line-title { font-size: 14.5px; overflow-wrap: anywhere; }
+.rule-line .btn { flex: none; }
 .art-after:empty { display: none; }
 .art-after > * { animation: pop 0.2s ease; }
 .word-list { display: flex; flex-direction: column; gap: 6px; }

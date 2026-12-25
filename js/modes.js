@@ -18,6 +18,39 @@
     b.title = 'Vorlesen (Taste: H)';
     return b;
   }
+  /* Opens the note that explains this question; closing it leads on to "Weiter". */
+  function ruleBtn(drill, item) {
+    var n = GG.Drawer.ready() && GG.Rules.note(drill, item);
+    if (!n) return null;
+    return button('Regel lesen', 'btn ghost sm', function () {
+      GG.Drawer.open('grammar', n.level, this.closest('.card').querySelector('.btn.primary'), n.section, n.topic);
+    });
+  }
+  function afterwards(text, drill, item) {
+    var row = el('div', 'row gap wrap'), rule = ruleBtn(drill, item);
+    row.appendChild(speakerBtn(text));
+    if (rule) row.appendChild(rule);
+    return row;
+  }
+  /* Above a round that trains one rule only, with the way back to all exercises. */
+  function ruleLine(mode) {
+    var box = el('div', 'rule-line'), text = el('div', 'rule-line-text');
+    text.appendChild(el('span', 'muted sm', 'Übung zur Regel'));
+    text.appendChild(GG.WordCard.note(mode.rule.title, 'rule-line-title', 'b'));
+    box.appendChild(text);
+    box.appendChild(button('Alle Aufgaben', 'btn ghost sm', function () { mode.rule = null; mode.streak = 0; mode.restart(); }));
+    return box;
+  }
+  /* Up to n different ones, those that are hard or new more likely. */
+  function several(list, idOf, n) {
+    var left = list.slice(), out = [];
+    while (left.length && out.length < n) {
+      var one = SRS.weightedPick(left, idOf);
+      left.splice(left.indexOf(one), 1);
+      out.push(one);
+    }
+    return out;
+  }
   function flash(node, ok) {
     node.classList.remove('flash-ok', 'flash-no');
     void node.offsetWidth;
@@ -458,14 +491,8 @@
     start: function () { if (this.fast) this.sprint(); else this.practise(); },
     /* Every noun once, those that are hard or new more likely. */
     practise: function () {
-      var left = this.nouns.slice(), list = [];
-      while (left.length && list.length < this.NOUNS) {
-        var v = SRS.weightedPick(left, this.idOf);
-        left.splice(left.indexOf(v), 1);
-        list.push(v);
-      }
       this.fast = false;
-      this.calm(list);
+      this.calm(several(this.nouns, this.idOf, this.NOUNS));
     },
     sprint: function () {
       var self = this;
@@ -567,6 +594,8 @@
       if (ok) box.appendChild(GG.WordCard.note(known ? why.rule : why.trick || why.rule, 'art-badge edge-' + v.a));
       else box.appendChild(GG.WordCard.articleNote(v));
       var next = button('Weiter →', 'btn primary wide', function () { self.next(); });
+      var rule = this.queue && ruleBtn('artikel', v);      /* not while the speed round waits */
+      if (rule) box.appendChild(rule);
       box.appendChild(next);
       if (this.queue) return;
       box.appendChild(el('div', 'muted sm center-text', 'The clock is paused.'));
@@ -659,14 +688,16 @@
     mount: function (root) {
       this.root = root;
       this.verbs = GG.byLevel(GG.data.verben);
+      this.rule = GG.Rules.take('verben');
       this.streak = 0;
       this.restart();
     },
     idOf: function (v) { return 'k:' + v.inf; },
 
     restart: function (again) {
-      this.queue = again ? again.slice() : null;
-      this.round = GG.Juice.round(again ? again.length : 10, !!again);
+      var self = this;
+      this.queue = again ? again.slice() : this.rule ? several(this.rule.items, function (q) { return self.idOf(q.verb); }, 10) : null;
+      this.round = GG.Juice.round(this.queue ? this.queue.length : 10, !!again);
       this.next();
     },
 
@@ -689,6 +720,7 @@
       var root = this.root, self = this, q = this.q;
       clear(root);
       this.round.bar();
+      if (this.rule) root.appendChild(ruleLine(this));
 
       var meta = el('div', 'row between muted sm');
       var about = el('span', '', 'Level ' + q.verb.l + ' · ');
@@ -738,7 +770,7 @@
         c.appendChild(res);
         var full = PRON[q.p].split('/')[0] + ' ' + q.answer;
         c.appendChild(el('div', 'example', full + '.'));
-        c.appendChild(speakerBtn(full));
+        c.appendChild(afterwards(full, 'verben', q));
         if (q.tense === 'Perfekt') {
           c.appendChild(el('div', 'muted sm', 'Hilfsverb: ' + q.verb.aux + ' · Partizip II: ' + q.verb.pp));
         }
@@ -771,6 +803,7 @@
       this.state = 'sum';
       this.input = null;
       clear(this.root);
+      if (this.rule) this.root.appendChild(ruleLine(this));
       GG.Juice.summary(this.root, r, {
         onContinue: function () { self.restart(); },
         onRetry: function () { self.restart(r.missed); }
@@ -799,14 +832,15 @@
     mount: function (root) {
       this.root = root;
       this.items = GG.byLevel(GG.data.kasus);
+      this.rule = GG.Rules.take('kasus');
       this.streak = 0;
       this.restart();
     },
     idOf: function (it) { return 'g:' + it.q; },
 
     restart: function (again) {
-      this.queue = again ? again.slice() : null;
-      this.round = GG.Juice.round(again ? again.length : 10, !!again);
+      this.queue = again ? again.slice() : this.rule ? several(this.rule.items, this.idOf, 10) : null;
+      this.round = GG.Juice.round(this.queue ? this.queue.length : 10, !!again);
       this.next();
     },
 
@@ -822,6 +856,7 @@
       var root = this.root, self = this, it = this.item;
       clear(root);
       this.round.bar();
+      if (this.rule) root.appendChild(ruleLine(this));
 
       var meta = el('div', 'row between muted sm');
       meta.appendChild(el('span', '', 'Level ' + it.l));
@@ -857,7 +892,7 @@
       if (this.state !== 'ask') {
         c.appendChild(el('div', 'why', it.why));
         var full = it.q.replace('___', it.a);
-        c.appendChild(speakerBtn(full));
+        c.appendChild(afterwards(full, 'kasus', it));
         c.appendChild(button('Weiter  ↵', 'btn primary wide', function () { self.next(); }));
       }
       root.appendChild(c);
@@ -881,6 +916,7 @@
       var self = this, r = this.round;
       this.state = 'sum';
       clear(this.root);
+      if (this.rule) this.root.appendChild(ruleLine(this));
       GG.Juice.summary(this.root, r, {
         onContinue: function () { self.restart(); },
         onRetry: function () { self.restart(r.missed); }

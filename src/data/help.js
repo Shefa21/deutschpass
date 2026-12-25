@@ -13,6 +13,7 @@
     'Eine Runde hat bis zu 20 Nomen. Nach jeder Antwort siehst du, warum. Weiter geht es erst, wenn du willst.':
       'Up to 20 nouns per round. After every answer you see why. You move on when you are ready.',
     'Tempo-Runde: 60 Sekunden': 'Speed round: 60 seconds',
+    'Regel lesen': 'Read the rule', 'Übung zur Regel': 'Practice for one rule', 'Alle Aufgaben': 'All exercises',
     'Für Wörter, die du schon kannst. Jeder Treffer in Serie zählt mehr.': 'For words you already know. A streak scores more.',
     'Neuer Bestwert!': 'New best score!', 'Zeit um': 'Time is up',
     'Prüfen': 'Check', 'Weiter ↵': 'Next', 'Weiter →': 'Next', 'Richtig': 'True / correct', 'Falsch': 'False',

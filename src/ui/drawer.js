@@ -1,4 +1,4 @@
-/* drawer.js - the collapsible Grammar & Strategy panel. It is help, so it is
+/* drawer.js - the collapsible "Rules & tips" panel. It is help, so it is
    not available while a timed full mock is on screen or its clock is running. */
 (function (GG) {
   'use strict';
@@ -16,7 +16,8 @@
   /* An open book. Icon: Lucide "book-open" (ISC licence). */
   var BOOK = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" ' +
     'stroke-linejoin="round" aria-hidden="true"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg>';
-  var toggle, panel, scrim, level = null, tab = 'tips', at = 0, open = false, from = null;
+  var NAME = 'Rules & tips', LOOK = 'Look things up';
+  var toggle, panel, scrim, level = null, tab = 'tips', at = 0, here = null, open = false, from = null;
 
   function onExam() { return document.body.classList.contains('view-exam'); }
 
@@ -94,8 +95,8 @@
     var top = el('div', 'guide-top');
     var head = el('div', 'guide-head');
     var names = el('div', '');
-    names.appendChild(el('h2', '', 'Grammar & Strategy'));
-    names.appendChild(el('p', 'guide-sub', 'Short notes and phrases for your exam'));
+    names.appendChild(el('h2', '', NAME));
+    names.appendChild(el('p', 'guide-sub', LOOK + ': short notes and phrases for your exam'));
     head.appendChild(names);
     var shut = el('button', 'btn ghost sm guide-close', '✕');
     shut.setAttribute('aria-label', 'Close');
@@ -103,10 +104,10 @@
     head.appendChild(shut);
     top.appendChild(head);
     top.appendChild(choices('guide-tabs', 'Section', [['tips', 'Exam tips'], ['grammar', 'Grammar'], ['phrases', 'Phrases'], ['day', 'Exam day']], tab,
-      function (t) { tab = t; at = 0; }));
+      function (t) { tab = t; at = 0; here = null; }));
     if (tab === 'phrases') top.appendChild(el('p', 'guide-sub', 'Redemittel for A1 and up, by situation. Tap a phrase to hear it.'));
     else top.appendChild(choices('guide-levels', 'Level', (tab === 'grammar' ? LEVELS : LEVELS.concat(HIGH)).map(function (l) { return [l, l]; }), tab === 'grammar' ? GG.drillLevel(level) : level,
-      function (l) { level = l; at = 0; }));
+      function (l) { level = l; at = 0; here = null; }));
     panel.appendChild(top);
 
     panel.appendChild(el('div', 'guide-list'));
@@ -134,19 +135,30 @@
     } else if (tab === 'day') {
       day(where.exam.split('-')[0]);
     } else {
-      GG.guide.grammar[GG.drillLevel(level)].forEach(function (g, i) {
+      var lv = GG.drillLevel(level);
+      GG.guide.grammar[lv].forEach(function (g, i) {
         var body = section(g.icon, g.title, g.topics.length + (g.topics.length === 1 ? ' rule' : ' rules'), i === at);
-        g.topics.forEach(function (topic) {
-          body.appendChild(GG.WordCard.note(topic[0], 'guide-topic', 'h3'));
+        g.topics.forEach(function (topic, k) {
+          body.appendChild(GG.WordCard.note(topic[0], 'guide-topic' + (i === at && k === here ? ' guide-here' : ''), 'h3'));
           body.appendChild(GG.WordCard.note(topic[1], '', 'p'));
           if (topic[3]) body.appendChild(forms(topic[3]));
           /* The same tappable lines as the phrases: German to hear, English below. */
           var examples = el('div', 'guide-examples');
           examples.appendChild(GG.Phrases.list({ lines: topic[2] }, true));
           body.appendChild(examples);
+          var x = GG.Rules.exercise(lv, g.title, topic[0]);
+          if (x) body.appendChild(practise(x));
         });
       });
     }
+  }
+
+  /* The way from a rule to its exercise. */
+  function practise(x) {
+    var row = el('div', 'guide-links'), b = el('button', 'btn ghost sm', 'Practise this →');
+    b.addEventListener('click', function () { show(false); GG.Rules.practise(x); window.scrollTo(0, 0); });
+    row.appendChild(b);
+    return row;
   }
 
   function points(list) {
@@ -184,12 +196,27 @@
     }).catch(function () { body.appendChild(el('p', '', 'The times did not load. Check your connection.')); });
   }
 
-  /* where: { tab, level, at: which grammar topic is open }, or nothing for the exam tips. */
+  /* Scrolls to the rule that was asked for, or to its section. */
+  function aim() {
+    scroll();
+    requestAnimationFrame(scroll);      /* the Bangla can make the title taller */
+  }
+  function scroll() {
+    var item = panel.querySelector('.guide-here') || (at && panel.querySelector('.guide-item[open]'));
+    if (!item) { panel.scrollTop = 0; return; }
+    var top = item.getBoundingClientRect().top - panel.getBoundingClientRect().top + panel.scrollTop;
+    panel.scrollTop = top - panel.querySelector('.guide-top').offsetHeight - 10;
+  }
+
+  /* where: { tab, level, at: which grammar section is open, here: which rule in it },
+     or nothing for the exam tips. */
   function show(value, where) {
     open = value;
     if (open) {
-      level = where ? where.level : null; tab = where ? where.tab : 'tips'; at = where && where.at || 0; draw();
-      GG.Help.loadNotes().then(function (fresh) { if (fresh && open) draw(); });
+      level = where ? where.level : null; tab = where ? where.tab : 'tips'; at = where && where.at || 0;
+      here = where && where.here !== undefined ? where.here : null;
+      draw();
+      GG.Help.loadNotes().then(function (fresh) { if (fresh && open) { draw(); aim(); } });
     }
     panel.hidden = !open;
     scrim.hidden = !open;
@@ -197,8 +224,7 @@
     toggle.setAttribute('aria-expanded', String(open));
     if (!open) return;
     panel.querySelector('.guide-close').focus();
-    var item = at && panel.querySelector('.guide-item[open]');
-    panel.scrollTop = item ? item.offsetTop - panel.querySelector('.guide-top').offsetHeight - 10 : 0;
+    aim();
   }
 
   /* Closes, and puts the focus back on the button that opened the drawer. */
@@ -217,8 +243,11 @@
   function init() {
     toggle = el('button', 'guide-toggle');
     toggle.innerHTML = BOOK;
-    toggle.appendChild(el('span', 'guide-label', 'Grammar & Strategy'));
-    toggle.setAttribute('aria-label', 'Grammar & Strategy');
+    var label = el('span', 'guide-label');
+    label.appendChild(el('span', '', NAME));
+    label.appendChild(el('span', 'guide-look', LOOK));
+    toggle.appendChild(label);
+    toggle.setAttribute('aria-label', NAME);
     toggle.setAttribute('aria-controls', 'guide');
     toggle.setAttribute('aria-expanded', 'false');
     toggle.addEventListener('click', function () {
@@ -229,7 +258,8 @@
     panel = el('aside', 'guide');
     panel.id = 'guide';
     panel.hidden = true;
-    panel.setAttribute('aria-label', 'Grammar & Strategy');
+    panel.setAttribute('aria-label', NAME);
+    panel.tabIndex = -1;      /* a click on the text keeps the keyboard in here */
     /* Keys pressed in here must not also drive the drill underneath. */
     panel.addEventListener('keydown', function (e) {
       e.stopPropagation();
@@ -246,14 +276,16 @@
     sync();
   }
 
-  /* Opens one section directly; button: where the focus returns to. */
-  function openAt(t, lv, button, index) {
-    sync();
-    if (toggle.hidden) return;
+  /* Not while a mock is running. */
+  function ready() { sync(); return !toggle.hidden; }
+
+  /* Opens one section directly, at one of its rules if given; button: where the focus returns to. */
+  function openAt(t, lv, button, index, rule) {
+    if (!ready()) return;
     from = button || null;
-    show(true, { tab: t, level: lv, at: index });
+    show(true, { tab: t, level: lv, at: index, here: rule });
   }
 
-  GG.Drawer = { allowed: allowed, open: openAt };
+  GG.Drawer = { allowed: allowed, ready: ready, open: openAt };
   if (typeof document !== 'undefined') document.addEventListener('DOMContentLoaded', init);
 })(window.GG);

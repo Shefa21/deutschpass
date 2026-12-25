@@ -717,11 +717,11 @@ it('every menu text and exam tip has Bangla', () => {
     ...['bring', 'arrive', 'breaks', 'time'].flatMap(k => guide.examDay[k].flat()), ...Object.values(guide.examDay.pause)]);
   assert.deepEqual(Object.keys(file.tips).sort(), [...tips].sort());
 
-  // The English texts in the code (the word cards are in the test above). German words, class names and texts for the AI are no menus.
+  // The English texts in the code (the word cards are in the test above; rules.js names notes of the guide). German words, class names and texts for the AI are no menus.
   const known = Object.keys(file.menu).join('\n'), missing = [];
   const english = /\b(the|your|you|to|and|of|is|are|for|days?|with|not|no|this|it|answers?)\b/i;
   const other = /[{<=]|^[\w-]+$|^(word|term|card)-? |^(so|Tage|Eine|Die|Lies) |^src\/|\/v1\/|^\.opt,|bleiben|Prüfung|startet|Stimme/i;
-  const src = ['js', 'src/ui', 'src/lib', 'src/engine'].flatMap(d => readdirSync(new URL('../' + d + '/', import.meta.url)).filter(f => f.endsWith('.js') && f !== 'wordcard.js').map(f => `${d}/${f}`));
+  const src = ['js', 'src/ui', 'src/lib', 'src/engine'].flatMap(d => readdirSync(new URL('../' + d + '/', import.meta.url)).filter(f => f.endsWith('.js') && f !== 'wordcard.js' && f !== 'rules.js').map(f => `${d}/${f}`));
   for (const f of src) {
     const code = read(f).replace(/\/\*[\s\S]*?\*\//g, '');
     for (const m of code.match(/'(?:[^'\\\n]|\\.)*'/g) || []) {
@@ -1967,6 +1967,35 @@ it('the skyline is small, and its layers slide against the hand, the nearest the
   assert.ok(right[0] < 0 && right[1] < right[0] && right[2] < right[1], right.join());
   assert.ok(shift(2, 0, 1)[1] < 0 && Math.abs(shift(2, 0, 1)[1]) <= 8, 'never lifts off the ground');
   assert.equal(Math.abs(shift(2, 0, 0)[0]), 0);
+});
+
+// ---- rules and exercises ----
+it('every question leads to its rule, and every rule only to questions of its own', () => {
+  for (const f of ['data/kasus.js', 'data/verben.js', 'src/engine/rules.js']) vm.runInContext(read(f), sandbox);
+  const { LIST, note, place, exercise } = window.GG.Rules, D = window.GG.data;
+  for (const r of LIST) for (const n of r.notes) assert.ok(place(n), 'no such rule: ' + n.join(' / '));
+  const missing = D.kasus.filter(it => !note('kasus', it)).map(it => it.why);
+  assert.deepEqual([...missing], ['gegenüber + Dativ.'], 'the notes do not explain gegenüber');
+  const verbs = D.verben.flatMap(v => [...window.GG.verbQuestions(v)]);
+  for (const q of verbs) assert.ok(note('verben', q), q.verb.inf + ' ' + q.tense);
+  assert.equal(note('artikel', { w: 'Tisch', a: 'der', l: 'B2' }).title, 'der, die, das');
+  const of = (inf, tense) => { const n = note('verben', verbs.find(q => q.verb.inf === inf && q.tense === tense)); return n.level + ' ' + n.title; };
+  assert.equal(of('sein', 'Präsens'), 'A1 sein and haben');
+  assert.equal(of('fahren', 'Präsens'), 'A1 Verbs that change their vowel');
+  assert.equal(of('einkaufen', 'Präsens'), 'A1 Separable verbs');
+  assert.equal(of('gehen', 'Perfekt'), 'A1 Perfekt with sein');
+  assert.equal(of('fliegen', 'Perfekt'), 'A2 Perfekt: haben or sein?');
+  assert.equal(of('können', 'Präteritum'), 'A2 Modal verbs in the past');
+  const levels = ['A1', 'A2', 'B1', 'B2'];
+  let linked = 0;
+  for (const l of levels) for (const s of window.GG.guide.grammar[l]) for (const t of s.topics) {
+    const x = exercise(l, s.title, t[0]);
+    if (!x) continue;
+    linked++;
+    assert.match(x.drill, /^(artikel|verben|kasus)$/);
+    if (x.items) assert.ok(x.items.length >= 3 && x.items.every(i => levels.indexOf(i.l || i.verb.l) <= levels.indexOf(l)), l + ' ' + t[0]);
+  }
+  assert.ok(linked >= 20, String(linked));
 });
 
 console.log(`\n${count} tests passed`);

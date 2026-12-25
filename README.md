@@ -40,9 +40,11 @@ The skyline in the hero is drawn in code (`src/ui/skyline.js`), without image fi
   14 to 45 days: a balanced plan with one mock a week; under 14 days: timed practice and weak words.
   It is worked out on the device ([`src/engine/studyplan.js`](src/engine/studyplan.js)), is part of the
   backup, is not synced between devices, and is hidden while a full mock is open.
-- **Grammar & Strategy drawer:** exam tips, grammar from A1 to B2 in 34 topics with English
+- **Rules & tips drawer** (to look things up): exam tips, grammar from A1 to B2 in 34 topics with English
   explanations, tables and examples, useful phrases (Redemittel) by situation, and an exam-day
-  checklist. A tap reads phrases and grammar examples aloud. The speaking and writing tasks open the matching ones in practice; a full mock locks them. The drawer is everywhere except while a timed full mock is on screen or its clock
+  checklist. **Practise this** under a rule starts a round with that rule only, where the drills have at least three
+  questions for it; **Regel lesen** after an answer in Artikel, Verben or Kasus opens the matching rule
+  ([`src/engine/rules.js`](src/engine/rules.js) holds the map). A tap reads phrases and grammar examples aloud. The speaking and writing tasks open the matching ones in practice; a full mock locks them. The drawer is everywhere except while a timed full mock is on screen or its clock
   is running.
 
 - **ÖSD A1** runs by its own rules: 10 minutes to prepare speaking, pictures to choose from, the
@@ -327,7 +329,7 @@ Every exam in `specs.json` has one test that uses all its task types, so copy th
 | `H` | Hear it spoken |
 | `N` | New exam task |
 | `Shift` + `1`–`8` | Jump between drills |
-| `Esc` | Close settings or the Grammar & Strategy drawer |
+| `Esc` | Close settings or the Rules & tips drawer |
 
 ## How the scheduling works
 

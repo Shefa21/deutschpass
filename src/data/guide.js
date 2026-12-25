@@ -1,4 +1,4 @@
-/* guide.js - the text of the Grammar & Strategy drawer. Original notes; add a
+/* guide.js - the text of the "Rules & tips" drawer. Original notes; add a
    line to any list and reload. The A1 grammar and the useful phrases are in
    guide-a1.js, the grammar from A2 to B2 in guide-a2b2.js. */
 (function (GG) {

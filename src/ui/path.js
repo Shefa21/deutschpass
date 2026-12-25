@@ -72,7 +72,10 @@
     var list = states(GG.Store.skill().n, level, seenBefore(), free);
     var box = el('section', 'panel p-path');
     var head = el('div', 'ready-head');
-    head.appendChild(el('h2', '', 'Your skill path · ' + level));
+    var names = el('div', 'path-names');
+    names.appendChild(el('h2', '', 'Your skill path · ' + level));
+    names.appendChild(el('p', 'muted sm', 'Practise step by step'));
+    head.appendChild(names);
     var done = list.filter(function (s) { return s.state === 'done'; }).length;
     head.appendChild(modeSwitch(free, function (on) {
       setFree(on);
