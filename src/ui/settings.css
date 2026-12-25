@@ -89,6 +89,13 @@ label.set-row { flex-wrap: nowrap; cursor: pointer; }
 .welcome .set-form { padding: 0; }
 .welcome .set-actions { flex-wrap: wrap; }
 .welcome-back { align-self: flex-start; }
+/* The way to the app on an iPhone. */
+.install-steps { margin: 18px 0; padding: 0; list-style: none; counter-reset: step; }
+.install-steps li { position: relative; margin-bottom: 16px; padding-left: 42px; counter-increment: step; line-height: 1.4; }
+.install-steps li::before { content: counter(step); position: absolute; left: 0; top: 0; width: 28px; height: 28px; display: grid; place-items: center;
+  border-radius: 50%; background: color-mix(in srgb, var(--accent) 16%, transparent); color: var(--accent); font-weight: 700; font-size: 14px; }
+.install-steps b, .install-steps span { display: block; }
+.install-note { margin: 0 0 18px; padding: 12px 14px; border-radius: 12px; background: var(--card2); font-size: 14px; line-height: 1.5; }
 
 /* phones: a sheet over the whole width, from the bottom */
 @media (max-width: 620px) {

@@ -1,0 +1,18 @@
+{
+  "id": "/",
+  "name": "DeutschPass: Goethe & ÖSD Exam Prep",
+  "short_name": "DeutschPass",
+  "description": "Free exam prep for Goethe and ÖSD, A1 to C2: timed mock exams, explained answers and short daily German drills.",
+  "lang": "en",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#10111a",
+  "theme_color": "#10111a",
+  "categories": ["education"],
+  "icons": [
+    { "src": "/assets/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/assets/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

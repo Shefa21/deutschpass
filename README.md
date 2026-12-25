@@ -198,6 +198,19 @@ node scripts/test-api.mjs
 node scripts/validate-exams.mjs
 ```
 
+## The app: installing and offline use
+
+The site can be installed on phones and computers: [`manifest.webmanifest`](manifest.webmanifest) holds the name and
+the icons, [`src/ui/install.js`](src/ui/install.js) the **Install app** button on the home page and in the settings.
+Browsers that cannot be asked show where to find it in their menu; iPhones and iPads get the two steps by hand. There
+the installed app does not see what a guest has practised in Safari, so guests are told to create an account first.
+
+[`sw.js`](sw.js) keeps a copy of the whole app (about 1 MB), so it opens without internet, with the drills and
+exams. AI grading, signing in, syncing and the film need a connection; what was practised offline is synced once
+there is one. With internet every file comes from the site, so an update is there at once. A new script in
+`index.html` or a new exam is copied by itself; another JSON file has to be added to `LATER` in `sw.js` (a test
+checks this). All this needs HTTPS or `localhost`, and the site at the root of its address.
+
 ## Browser features
 
 | Feature | Needs | Without it |

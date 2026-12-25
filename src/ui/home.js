@@ -495,7 +495,9 @@
       var top = el('div', 'bento');
       var s = running();
       var remind = !s && !inMock() && GG.Account.reminder(ACCOUNT);
-      if (remind) root.appendChild(remind);
+      /* One at a time: the account first, it is the one that can lose something. */
+      var offer = !remind && !s && !inMock() && GG.Install.offer();
+      if (remind || offer) root.appendChild(remind || offer);
       if (s) top.appendChild(resumePanel(s));
       var plan = !inMock() && planPanel();
       if (plan) top.appendChild(plan);

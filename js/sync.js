@@ -295,6 +295,8 @@
       var self = this;
       session = loadSession();
       if (this.signedIn()) this.sync().catch(function () {});
+      /* Practised without internet: send it as soon as there is some again. */
+      window.addEventListener('online', function () { self.sync().catch(function () {}); });
       /* Leaving the page: send what is still waiting. */
       document.addEventListener('visibilitychange', function () {
         if (document.visibilityState === 'hidden' && timer) self.flushNow().catch(function () {});

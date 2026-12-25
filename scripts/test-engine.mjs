@@ -1834,7 +1834,7 @@ it('hero particles: a tap pushes outward, and nothing is ever lost', () => {
 
 // ---- account, guest and sync ----
 /* A browser of its own with real storage and a pretend server: reply(path, options) -> [status, body] or an Error. */
-function browser(stored = {}, reply = () => [200, {}], online = true) {
+function browser(stored = {}, reply = () => [200, {}], online = true, more = []) {
   const kept = new Map(Object.entries(stored)), calls = [];
   const w = { GG: { config: { supabaseUrl: 'https://sync.test', supabaseKey: 'k' } } };
   const box = {
@@ -1850,7 +1850,7 @@ function browser(stored = {}, reply = () => [200, {}], online = true) {
     }
   };
   vm.createContext(box);
-  for (const f of ['js/core.js', 'js/sync.js', 'src/engine/studyplan.js', 'src/lib/examstore.js', 'src/ui/account.js']) vm.runInContext(read(f), box);
+  for (const f of ['js/core.js', 'js/sync.js', 'src/engine/studyplan.js', 'src/lib/examstore.js', 'src/ui/account.js', ...more]) vm.runInContext(read(f), box);
   return { GG: w.GG, kept, calls };
 }
 const plainly = x => JSON.parse(JSON.stringify(x));
@@ -1981,6 +1981,108 @@ it('guests with something to lose are reminded of an account, at most twice', ()
   assert.equal(A.due(NOW + 400 * DAY), false, 'closed twice: never again');
   assert.equal(due({ 'gg.stats.v2': days(5), 'gg.remind.v1': 'broken' }), true);
 });
+
+// ---- the app: installing and without internet ----
+it('the app details name icons that exist in the size they claim', () => {
+  const m = JSON.parse(read('manifest.webmanifest'));
+  assert.ok(read('index.html').includes('<link rel="manifest" href="manifest.webmanifest">'));
+  assert.deepEqual([m.start_url, m.scope, m.display, m.short_name], ['/', '/', 'standalone', 'DeutschPass']);
+  for (const i of m.icons) {
+    const png = readFileSync(join(root, i.src));
+    assert.equal(png.readUInt32BE(16) + 'x' + png.readUInt32BE(20), i.sizes, i.src);
+  }
+  for (const [size, purpose] of [['192x192', 'any'], ['512x512', 'any'], ['512x512', 'maskable']]) assert.ok(m.icons.some(i => i.sizes === size && i.purpose === purpose));
+});
+it('the install button fits the browser: asked, by hand on iPhones and iPads, not in the app itself', () => {
+  const { kind } = browser({}, undefined, true, ['src/ui/install.js']).GG.Install;
+  const mac = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)', phone = 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X)', android = 'Mozilla/5.0 (Linux; Android 15)';
+  assert.equal(kind({ agent: android, touch: 5, ask: true }), 'ask');
+  assert.equal(kind({ agent: android, touch: 5 }), 'menu');
+  assert.equal(kind({ agent: phone, touch: 5 }), 'ios');
+  assert.equal(kind({ agent: mac, touch: 5 }), 'ios', 'an iPad');
+  assert.equal(kind({ agent: mac, touch: 0 }), 'menu');
+  assert.equal(kind({ agent: android, touch: 5, done: true }), 'done');
+  assert.equal(kind({ agent: phone, touch: 5, app: true, ask: true }), 'app');
+});
+
+/* sw.js with a pretend network and store. net: what the site answers with, or null for no internet. */
+function worker(net = path => readFileSync(join(root, path === '/' ? 'index.html' : path))) {
+  const store = new Map(), on = {}, asked = [];
+  const w = { net };
+  const cache = { match: async p => store.get(p)?.clone(), put: async (p, r) => { store.set(p, r); } };
+  const box = {
+    self: { addEventListener: (n, f) => { on[n] = f; }, location: { origin: 'https://dp.test' }, skipWaiting() {}, clients: { claim() {} } },
+    caches: { open: async () => cache, keys: async () => ['deutschpass-v0', 'deutschpass-v1', 'other'], delete: async n => { w.gone = (w.gone || []).concat(n); } },
+    fetch: async r => {
+      const path = typeof r === 'string' ? r : new URL(r.url).pathname;
+      asked.push(path);
+      if (!w.net) throw new TypeError('Failed to fetch');
+      let body;
+      try { body = w.net(path); } catch (e) { return new Response('', { status: 404 }); }
+      const answer = new Response(body);
+      Object.defineProperty(answer, 'type', { value: 'basic' });
+      return answer;
+    },
+    Response, URL, Promise, setTimeout: (f, ms) => setTimeout(f, Math.min(ms, 30)), Date, console
+  };
+  vm.createContext(box);
+  vm.runInContext(read('sw.js'), box);
+  const wait = async name => { let p; on[name]({ data: 'refill', waitUntil: x => { p = x; } }); await p; };
+  /* undefined: left to the browser */
+  const open = async (url, o = {}) => {
+    let p;
+    on.fetch({ request: { url: new URL(url, 'https://dp.test').href, method: o.method || 'GET', mode: o.page ? 'navigate' : 'no-cors', headers: new Headers(o.headers) },
+      clientId: o.client || 'c0', resultingClientId: o.page, respondWith: x => { p = x; } });
+    return p && (await p).text();
+  };
+  return Object.assign(w, { store, asked, wait, open });
+}
+{
+  const w = worker();
+  await w.wait('install');
+  const saved = [...w.store.keys()], html = await w.store.get('/').clone().text();
+  await w.wait('activate');
+  const before = w.asked.length;
+  await w.wait('message');
+  const quiet = w.asked.length === before;
+  w.net = null;
+  const page = await w.open('/', { page: 'c1' }), n = w.asked.length;
+  const words = await w.open('/src/data/words/bn-a2.json', { client: 'c1' }), direct = w.asked.length === n;
+  const other = await w.open('/js/core.js', { client: 'c2' });
+  const outside = [await w.open('https://sync.test/rest/v1/progress'), await w.open('/api/evaluate', { method: 'POST' }), await w.open('/api/evaluate'), await w.open('/assets/demo.mp4')];
+  it('without internet the whole app is there: every script, word list, exam and translation', () => {
+    for (const src of [...html.matchAll(/(?:src|href)="((?:js|src|data|assets)\/[^"]+)"/g)].map(m => '/' + m[1])) assert.ok(saved.includes(src), src);
+    for (const dir of ['src/data', 'src/data/words', 'src/data/exams']) {
+      for (const f of readdirSync(join(root, dir)).filter(f => f.endsWith('.json'))) assert.ok(saved.includes('/' + dir + '/' + f), dir + '/' + f);
+    }
+    assert.equal(page, html);
+    assert.equal(words, read('src/data/words/bn-a2.json'));
+    assert.ok(direct, 'a page from the copy takes its files from the copy');
+    assert.equal(other, read('js/core.js'), 'the internet went away while the page was open');
+  });
+  it('accounts, the AI and the film never go through the copy; old copies are removed', () => {
+    assert.deepEqual(outside, [undefined, undefined, undefined, undefined]);
+    assert.deepEqual(plainly(w.gone), ['deutschpass-v0']);
+    assert.ok(quiet, 'the copy is renewed once a day, not on every visit');
+  });
+}
+{
+  const w = worker();
+  await w.wait('install');
+  w.net = path => 'new ' + path;
+  const fresh = [await w.open('/', { page: 'c1' }), await w.open('/js/core.js', { client: 'c1' })];
+  await new Promise(r => setTimeout(r, 5));
+  w.net = null;
+  const later = await w.open('/js/core.js', { client: 'c2' });
+  const half = worker(path => { if (path.includes('bn-b1')) throw new Error('gone'); return readFileSync(join(root, path === '/' ? 'index.html' : path)); });
+  const e = await failure(half.wait('install'));
+  it('with internet an update is there at once, and a copy is stored whole or not at all', () => {
+    assert.deepEqual(fresh, ['new /', 'new /js/core.js']);
+    assert.equal(later, 'new /js/core.js');
+    assert.match(e.message, /bn-b1.*404/);
+    assert.equal(half.store.size, 0);
+  });
+}
 
 // ---- the German skyline ----
 it('the skyline is small, and its layers slide against the hand, the nearest the most', () => {

@@ -206,6 +206,11 @@
     paint();
   }
 
+  function app() {
+    var a = GG.Install.about();
+    row(group('App'), 'DeutschPass app', a.text, a.button ? actions(button('btn sm', 'Install app', GG.Install.install)) : null);
+  }
+
   function data() {
     var card = group('Your data');
     var note = el('p', 'set-note', backupNote);
@@ -282,6 +287,7 @@
     learning();
     sound();
     account();
+    app();
     data();
     body.scrollTop = top;
   }
