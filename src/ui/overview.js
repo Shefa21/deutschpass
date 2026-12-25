@@ -94,15 +94,15 @@
   /* What the film shows from which second on. */
   var SCENES = [
     [0, 'Dark or light, with the days until your exam'],
-    [10.4, 'Help in English, Bangla or both'],
-    [18.8, 'Learn words with article, plural and example'],
-    [30.7, 'Practise every skill in short drills'],
-    [36.5, 'Sit a mock exam against the clock'],
-    [47.4, 'See why an answer is right'],
-    [50.8, 'Write a text and get it graded by AI'],
-    [61.2, 'Speak, and the app writes it down'],
-    [65, 'See your result and your predicted score'],
-    [72.1, 'Look up grammar and phrases any time']
+    [12, 'Help in English, Bangla or both'],
+    [20.4, 'Learn words with article, plural and example'],
+    [32.3, 'Practise every skill in short drills'],
+    [38.1, 'Sit a mock exam against the clock'],
+    [49, 'See why an answer is right'],
+    [52.4, 'Write a text and get it graded by AI'],
+    [62.8, 'Speak, and the app writes it down'],
+    [66.6, 'See your result and your predicted score'],
+    [73.7, 'Look up grammar and phrases any time']
   ];
   function sceneAt(s) { return SCENES.filter(function (x) { return x[0] <= s; }).length - 1; }
 
