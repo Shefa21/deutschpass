@@ -323,6 +323,7 @@ button:focus-visible, .brand:focus-visible, input:focus-visible { outline: 2px s
 .ready-score { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 6px; }
 .dial { --ring: var(--line); width: 128px; height: 128px; border-radius: 50%; display: grid; place-items: center;
   background: conic-gradient(var(--ring) calc(var(--p) * 1%), var(--card2) 0); }
+.dial.part { --ring: var(--accent); }
 .dial.pass { --ring: var(--ok); }
 .dial.fail { --ring: var(--warn); }
 .dial-inner { width: 102px; height: 102px; border-radius: 50%; background: var(--card); display: flex; flex-direction: column; align-items: center; justify-content: center; }

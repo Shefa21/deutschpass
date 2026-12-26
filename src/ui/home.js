@@ -386,7 +386,7 @@
       var acc = GG.Store.todayAccuracy();
       grid.appendChild(stat('🔥 ' + GG.Store.streak(), 'day streak'));
       grid.appendChild(stat('★ ' + GG.Store.xp(), 'XP'));
-      grid.appendChild(stat(GG.dueCount(), 'to review'));
+      grid.appendChild(stat(GG.dueCount(), 'words to review'));
       grid.appendChild(stat(acc === null ? '–' : acc + '%', 'right today'));
       p.appendChild(grid);
       return p;

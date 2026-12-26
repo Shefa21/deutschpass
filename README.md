@@ -113,14 +113,17 @@ module with the 60 % line, and the weakest module.
 Only exam results count: full mocks and single exam modules. Per module it takes your last three
 results; newer ones and full mocks count more. Drills and Retry Mistakes never change the score, because
 they say little about a timed exam. The badge says how much to trust it: **No data yet** (no exam result),
-**Low data** (no full mock, or a module missing), **Estimated**, or **solid data** (two full mocks with all
+**Low data** (no full mock, or a module missing; then it names the modules and gives no grade), **Estimated**, or **solid data** (two full mocks with all
 four modules). It is the app's estimate, not an exam result, and it ignores the per-part minimums some
 exams have. The study plan still uses drill answers to find your weakest skill until exam results show one.
 
 ### Skill path
 
 The drills sit on a path: Vokabeln → Artikel → Verben → Kasus → Lesen → Hören → Schreiben → Sprechen.
-A few answers on one stop open the next; a stop is complete after enough answers at the chosen level.
+A few answers on one stop open the next. Each stop counts what you know of everything there is at the
+chosen level, for example 27 of 810 words: something counts while your last answer to it was right (a whole
+text once a pass had no mistake, a writing or speaking task once it passed). A stop is complete only when
+all of it is learned. The recommended stop moves on after a good start.
 Stops you practised before the path existed stay open. The **Guided / Free practice** switch opens all
 eight at once, for example to go straight to Schreiben or Sprechen; progress and the recommended next stop
 stay the same. Each drill runs as a round with a progress
@@ -440,7 +443,8 @@ everything as one file and loads it in another browser.
 
 Syncing happens on sign-in, four seconds after your last answer, and when you close the tab.
 "Fortschritt löschen" while signed in overwrites the server too, rather than merging — you
-asked to delete it, so it deletes on every device.
+asked to delete it, so it deletes on every device: each deletion has a time, and a device that has synced
+with the account before empties itself when it hears of a newer one.
 
 ## About the exam content
 

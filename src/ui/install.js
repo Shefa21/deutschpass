@@ -63,7 +63,7 @@
     body.appendChild(list);
     var guest = GG.Account.guest(), row = el('div', 'set-actions');
     if (guest || (GG.Sync && GG.Sync.signedIn())) {
-      body.appendChild(el('p', 'install-note', guest ? 'On an iPhone the app starts without what you have practised in Safari. Create an account first, then sign in inside the app, and it is all there.'
+      body.appendChild(el('p', 'install-note', guest ? 'On an iPhone the app starts without what you have practised in Safari. Create an account first, then sign in inside the app, and your words, streak and results are there.'
         : 'Sign in again inside the app, and your progress is there.'));
     }
     if (guest) row.appendChild(button('btn sm primary', 'Create account', function () {

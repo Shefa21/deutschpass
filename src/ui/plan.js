@@ -181,7 +181,7 @@
         li.appendChild(bar);
         li.appendChild(el('b', '', p.name));
         li.appendChild(el('span', 'muted xs phase-what', p.what));
-        li.appendChild(el('span', 'muted xs', !p.left ? 'Done ✓' : p.left + (p.left === 1 ? ' day' : ' days') + (p.current ? ' left' : '')));
+        li.appendChild(el('span', 'muted xs', !p.left ? 'Past' : p.left + (p.left === 1 ? ' day' : ' days') + (p.current ? ' left' : '')));
         track.appendChild(li);
       });
       box.appendChild(track);

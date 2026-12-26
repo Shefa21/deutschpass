@@ -89,7 +89,7 @@
     fill.parentNode.setAttribute('aria-valuenow', String(Math.round(pct)));
   }
 
-  /* o: {title, note, onContinue, onRetry}. r.wrong/right may both be 0
+  /* o: {title, note, skill, onContinue, onRetry}; skill: the drill, to say how far the level is. r.wrong/right may both be 0
      where nothing is marked. */
   function summary(root, r, o) {
     var tried = r.right + r.wrong;
@@ -97,6 +97,12 @@
     box.appendChild(el('div', 'summary-badge', tried && r.right / tried < 0.5 ? '💪' : '🏆'));
     box.appendChild(el('h2', '', o.title || (r.retry ? 'Retry done' : 'Round complete')));
     if (o.note) box.appendChild(el('p', 'muted', o.note));
+    var far = o.skill && GG.SkillPath.sum(o.skill, GG.activeLevels());
+    if (far && far.total) {
+      var line = el('p', 'muted sm', far.count.toLocaleString('en') + ' of ' + far.total.toLocaleString('en') + ' ' + far.unit + ' learned at ' + GG.activeLevels().join(', ') + '.');
+      line.lang = 'en';
+      box.appendChild(line);
+    }
     var grid = el('div', 'summary-grid');
     function stat(value, name, cls) {
       var s = el('div', 'summary-stat ' + cls);
@@ -122,7 +128,7 @@
     progress(1);
     go.focus({ preventScroll: true });
     /* The screen can be redrawn (transcript shown); celebrate only once. */
-    if (!r.celebrated) { r.celebrated = true; celebrate(); }
+    if (!r.celebrated) { r.celebrated = true; if (!tried || r.right / tried >= 0.5) celebrate(); }
   }
 
   /* A soft click on buttons. Answers have their own sounds, and the exam stays quiet. */

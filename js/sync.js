@@ -16,7 +16,7 @@
   var SESSION = 'gg.session';
   var PUSH_DELAY = 4000, TIMEOUT = 15000;
 
-  var session = null, timer = null, busy = false, again = false, refreshing = null;
+  var session = null, timer = null, busy = false, again = false, refreshing = null, wiped = false;
 
   function cfg() { return GG.config || {}; }
   function configured() { return !!(cfg().supabaseUrl && cfg().supabaseKey); }
@@ -230,6 +230,21 @@
     return Object.keys(sat).map(function (k) { return sat[k]; }).sort(function (x, y) { return y.at - x.at; }).slice(0, 20);
   }
 
+  /* "Delete progress" in one place has to win over the copies elsewhere, which a merge would
+     bring back. Each deletion has a time; a device that has synced with this account before
+     and has not heard of the newest one empties itself first. A guest signing in keeps theirs. */
+  var SEEN = 'gg.synced.v1';   /* { user, reset } */
+  function seen() {
+    var m = null;
+    try { m = JSON.parse(localStorage.getItem(SEEN) || 'null'); } catch (e) {}
+    return m && session && session.user && m.user === session.user.id ? m : null;
+  }
+  function saw(reset) { save(SEEN, { user: session.user.id, reset: reset }); }
+  function wipe() {
+    Store.reset();
+    if (GG.Backup) GG.Backup.forget(localStorage);
+  }
+
   function localDrafts() {
     try { return JSON.parse(localStorage.getItem('gg.drafts') || '{}'); }
     catch (e) { return {}; }
@@ -244,7 +259,8 @@
       drafts: localDrafts(),
       skill: Store.skill(),
       history: GG.ExamStore ? GG.ExamStore.history() : [],
-      exam: GG.ExamStore ? GG.ExamStore.current() : null
+      exam: GG.ExamStore ? GG.ExamStore.current() : null,
+      reset: (seen() || {}).reset || 0
     };
   }
 
@@ -258,11 +274,19 @@
     save(KEY.skill, m.skill);
     save('gg.exam.history.v1', m.history);
     if (GG.ExamStore) GG.ExamStore.adopt(m.exam);
+    saw(m.reset || 0);
   }
 
   function mergeInto(remote) {
+    var known = seen(), there = (remote && remote.reset) || 0;
+    if (!remote || typeof remote !== 'object') return snapshot();
+    /* Deleted here, but the account has not been told yet. */
+    if (known && known.reset > there) return snapshot();
+    if (known && known.reset < there) {
+      wipe();
+      wiped = true;
+    }
     var local = snapshot();
-    if (!remote || typeof remote !== 'object') return local;
     return {
       v: 2,
       cards: mergeCards(local.cards, remote.cards || {}),
@@ -271,7 +295,8 @@
       drafts: mergeDrafts(local.drafts, remote.drafts || {}),
       skill: mergeSkill(local.skill, remote.skill),
       history: mergeHistory(local.history, remote.history),
-      exam: GG.ExamStore ? GG.ExamStore.newer(local.exam, remote.exam) : remote.exam
+      exam: GG.ExamStore ? GG.ExamStore.newer(local.exam, remote.exam) : remote.exam,
+      reset: there
     };
   }
 
@@ -394,6 +419,7 @@
           busy = false;
           if (GG.refreshHeader) GG.refreshHeader();
           if (GG.onSyncChange) GG.onSyncChange();
+          if (wiped) { wiped = false; if (GG.onExamMoved) GG.onExamMoved(null); }
           if (again) { again = false; return self.sync(); }
         })
         .catch(function (e) {
@@ -429,6 +455,7 @@
     overwriteRemote: function () {
       if (!configured() || !this.signedIn()) return Promise.resolve();
       this.flush();
+      saw(Math.max(Date.now(), ((seen() || {}).reset || 0) + 1));
       return putRemote(snapshot());
     },
 

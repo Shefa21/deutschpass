@@ -246,6 +246,17 @@ window.GG = window.GG || {};
       if (c.lapses > 0) c.lapses--;
       this.put(id, c);
     },
+    /* Known at the moment: the last answer was right, and no mistake is still open. */
+    learned: function (id) {
+      var c = Store.progress[id];
+      return !!c && (c.ivl > 0 || (c.reps > 0 && !c.lapses));
+    },
+    /* A whole text: known once a pass through its questions had no mistake. */
+    settle: function (id, ok) {
+      var c = this.get(id);
+      c.lapses = ok ? 0 : Math.max(1, c.lapses || 0);
+      this.put(id, c);
+    },
     /* Weight: unseen items first, then items you keep missing. */
     weight: function (id) {
       var c = Store.progress[id];

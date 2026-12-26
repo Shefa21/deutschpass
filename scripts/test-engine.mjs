@@ -540,25 +540,32 @@ it('unmarked modules and other levels are left out', () => {
   assert.equal(predict([sat('mock', flat(80))], {}, 'A2').score, null);
 });
 
+const far = (more = {}) => Object.fromEntries(window.GG.SkillPath.STOPS.map(s => [s[0], more[s[0]] || { count: 0, total: 50 }]));
 it('the skill path opens one stop at a time and keeps earlier practice open', () => {
-  const states = (counts, seen = {}) => [...window.GG.SkillPath.states(counts, 'A1', seen)].map(x => x.state);
+  const states = (counts, seen = {}, x) => [...window.GG.SkillPath.states(counts, 'A1', seen, false, far(x))].map(s => s.state);
   assert.deepEqual(states({}).slice(0, 3), ['current', 'locked', 'locked']);
   assert.deepEqual(states({ A1: { vokabeln: 5 } }).slice(0, 3), ['current', 'open', 'locked']);
-  assert.deepEqual(states({ A1: { vokabeln: 30 } }).slice(0, 3), ['done', 'current', 'locked']);
+  assert.deepEqual(states({ A1: { vokabeln: 30 } }).slice(0, 3), ['open', 'current', 'locked'], '30 answers recommend the next stop, but complete nothing');
+  assert.deepEqual(states({ A1: { vokabeln: 900 } }, {}, { vokabeln: { count: 49, total: 50 } })[0], 'open');
+  assert.deepEqual(states({ A1: { vokabeln: 900 } }, {}, { vokabeln: { count: 50, total: 50 } })[0], 'done');
   assert.equal(states({}, { kasus: true })[3], 'open', 'progress from before the path still counts');
-  assert.equal(states({ B1: { vokabeln: 30 } })[0], 'current', 'completion is per level');
+  assert.equal(states({ B1: { vokabeln: 30 } })[0], 'current', 'per level');
+  const all = { A1: Object.fromEntries(window.GG.SkillPath.STOPS.map(s => [s[0], 99])) };
+  assert.equal(states(all, {}, { artikel: { count: 40, total: 50 }, vokabeln: { count: 9, total: 50 } }).indexOf('current'), 2, 'then the one with the most left');
 });
 
 it('free practice opens all eight stops and keeps the next stop and the finished ones', () => {
-  const run = (counts, free, seen = {}) => [...window.GG.SkillPath.states(counts, 'A1', seen, free)];
+  const run = (counts, free, x) => [...window.GG.SkillPath.states(counts, 'A1', {}, free, far(x))];
   assert.deepEqual(run({}, true).map(s => s.state), ['current', ...Array(7).fill('open')]);
-  for (const counts of [{}, { A1: { vokabeln: 5 } }, { A1: { vokabeln: 30, artikel: 30 } }, { A1: { sprechen: 3 }, B1: { verben: 9 } }]) {
-    const guided = run(counts, false), free = run(counts, true);
+  const x = { vokabeln: { count: 50, total: 50 }, artikel: { count: 7, total: 50 } };
+  for (const counts of [{ A1: { vokabeln: 5 } }, { A1: { vokabeln: 90, artikel: 12 } }, { A1: { vokabeln: 90, artikel: 30 } }]) {
+    const guided = run(counts, false, x), free = run(counts, true, x);
     assert.ok(free.every(s => s.state !== 'locked'));
     assert.deepEqual(free.map(s => s.count), guided.map(s => s.count), 'the same progress');
     for (const state of ['current', 'done']) assert.deepEqual(free.filter(s => s.state === state).map(s => s.id), guided.filter(s => s.state === state).map(s => s.id), state);
   }
 });
+
 it('the path mode starts as guided, is saved, and leaves the progress alone', () => {
   const kept = {}, own = sandbox.localStorage.setItem, P = window.GG.SkillPath, store = window.GG.Store;
   sandbox.localStorage.setItem = (k, v) => { kept[k] = v; };
@@ -602,7 +609,7 @@ it('every help line, pattern, module text and phrase is there in Bangla too', ()
     assert.doesNotMatch(bn, /[\u0900-\u0963\u0966-\u097F„]/, de);   // no Hindi letters, no German quotes
   }
   for (const k of ['modules', 'start']) assert.deepEqual(keys(help.bn[k]), keys(help.en[k]));
-  const samples = ['Level A1 · Nomen', 'Plural: die Häuser', '12 Karten wiederholt.', '40 Punkte · längste Serie 7', 'Bestwert: 40', '99 Nomen im aktuellen Niveau',
+  const samples = ['Level A1 · Nomen', 'Plural: die Häuser', '12 Karten geübt.', '40 Punkte · längste Serie 7', 'Bestwert: 40', '99 Nomen im aktuellen Niveau',
     'Deine Antwort: der', 'Richtige Antwort: die', '5 · erfüllt', 'Selbstbewertung: Schreiben', 'Dein Text · 34 Wörter', 'Lösung: trotzdem', '0 Punkte: Das Wort „Einfluss“ fehlt oder ist verändert.', 'Hilfsverb: haben · Partizip II: gemacht', 'Tipp: Haus', 'Frage 2 von 9', '1 von 2 Durchgängen', 'noch 1 von 2 Mal', '3 von 5 beantwortet',
     '≈ 30 Wörter', '12 Wörter / Ziel 30', '4 / 5 richtig', 'Fehler wiederholen (3)', 'Restzeit für Teil 1', 'Gesamt: 61,5 von 100 Punkten · befriedigend bestanden',
     'Lesen: 12,5 von 25 Punkten · nicht bestanden', 'Textlänge: 8 Wörter. Unter 10 Wörtern gibt es 0 Punkte.', '0 Punkte bei Aufgabe 1 heißt: insgesamt 0 Punkte.',
@@ -1858,7 +1865,7 @@ function browser(stored = {}, reply = () => [200, {}], online = true, more = [])
   const kept = new Map(Object.entries(stored)), calls = [];
   const w = { GG: { config: { supabaseUrl: 'https://sync.test', supabaseKey: 'k' } } };
   const box = {
-    window: w, navigator: { onLine: online }, setTimeout, clearTimeout,
+    window: w, GG: w.GG, navigator: { onLine: online }, setTimeout, clearTimeout,
     document: { addEventListener() {} },
     localStorage: { getItem: k => kept.has(k) ? kept.get(k) : null, setItem: (k, v) => kept.set(k, String(v)), removeItem: k => kept.delete(k) },
     fetch: async (url, o) => {
@@ -1948,6 +1955,33 @@ const signedIn = { access_token: 't', refresh_token: 'r', user: { id: 'u1', emai
   });
 }
 
+it('the path counts what is known now: the last answer was right', () => {
+  const { GG } = browser({}, undefined, true, ['data/vokabeln.js', 'data/verben.js', 'data/kasus.js', 'data/lesen.js', 'data/hoeren.js', 'data/pruefung.js', 'src/lib/words.js', 'src/ui/path.js', 'js/modes.js']);
+  const { SRS, SkillPath: P } = GG;
+  GG.data.vokabeln = GG.Words.merge(GG.data.vokabeln, ['a1', 'a2', 'b1', 'b2'].flatMap(l => JSON.parse(read(`src/data/words/${l}.json`)).words));
+  assert.equal(SRS.learned('v:x'), false);
+  SRS.grade('v:x', 0); assert.equal(SRS.learned('v:x'), false, 'seen is not learned');
+  SRS.grade('v:x', 2); assert.equal(SRS.learned('v:x'), true);
+  SRS.grade('v:x', 0); assert.equal(SRS.learned('v:x'), false, 'forgotten again');
+  SRS.miss('a:x'); assert.equal(SRS.learned('a:x'), false);
+  SRS.hit('a:x'); assert.equal(SRS.learned('a:x'), true);
+  SRS.hit('l:x'); SRS.settle('l:x', false); assert.equal(SRS.learned('l:x'), false, 'a text with a mistake');
+  SRS.hit('l:x'); SRS.settle('l:x', true); assert.equal(SRS.learned('l:x'), true);
+  for (const s of P.STOPS) for (const level of ['A1', 'A2', 'B1', 'B2']) {
+    const x = P.learned(s[0], level);
+    assert.equal(x.count, 0, s[0]);
+    assert.ok(x.total > 0, `${s[0]} ${level} has something to learn`);
+  }
+  assert.equal(P.learned('vokabeln', 'A1').total, 810);
+  for (const id of ['verben', 'kasus', 'lesen', 'hoeren']) {
+    const ids = GG.data[id].map(GG.modes.find(m => m.id === id).idOf, GG.modes.find(m => m.id === id));
+    assert.equal(new Set(ids).size, ids.length, id + ': each has a key of its own');
+  }
+  const t = GG.data.pruefung.find(t => t.l === 'A1' && t.skill === 'Schreiben');
+  SRS.hit(P.taskId(t)); SRS.hit(P.taskId(t));
+  assert.equal(P.learned('schreiben', 'A1').count, 1, 'the same task twice is one task');
+});
+
 // ---- the exam in progress, on two devices ----
 {
   let row = null;
@@ -2013,6 +2047,29 @@ const signedIn = { access_token: 't', refresh_token: 'r', user: { id: 'u1', emai
     assert.deepEqual(plainly(ended), [null, null, null]);
     assert.equal(stillEnded, null);
     assert.deepEqual(plainly(thrown), [null, null, null]);
+  });
+}
+{
+  let row = null, down = false;
+  const server = (path, o) => path.startsWith('/auth') ? [200, signedIn] : down ? [503, {}] : o.method === 'GET' ? [200, row ? [{ data: row }] : []] : (row = JSON.parse(o.body).data, [201]);
+  const stats = n => ({ 'gg.stats.v2': JSON.stringify({ days: { '2026-12-24': { [n]: { n: 20, ok: 15 } } }, best: {} }), 'gg.exam.mistakes.v1': '[{"testId":"t"}]' });
+  const device = async n => { const b = browser(stats(n), server, true, ['src/lib/backup.js']); await b.GG.Sync.signIn('a@b.de', 'secret1'); return b; };
+  const a = await device('a'), b = await device('b');
+  await a.GG.Sync.flushNow();
+  const before = a.GG.Store.xp();
+  // Deleted on a while the server cannot be reached.
+  down = true;
+  a.GG.Store.reset(); a.GG.Backup.forget({ removeItem: k => a.kept.delete(k) });
+  await a.GG.Sync.overwriteRemote().catch(() => {});
+  down = false;
+  await a.GG.Sync.flushNow(); await b.GG.Sync.flushNow(); await a.GG.Sync.flushNow();
+  const left = [a.GG.Store.xp(), b.GG.Store.xp(), Object.keys(row.days).length, b.kept.get('gg.exam.mistakes.v1')];
+  const guest = await device('c');
+  it('deleted progress is gone on every device, and a new guest signing in keeps theirs', () => {
+    assert.ok(before > 300, 'both devices counted');
+    assert.deepEqual(left, [0, 0, 0, undefined]);
+    assert.ok(guest.GG.Store.xp() > 0);
+    assert.equal(Object.keys(row.days).length, 1);
   });
 }
 it('exams saved before syncing existed are sent too, and damaged ones are ignored', () => {

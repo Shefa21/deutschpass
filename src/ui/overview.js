@@ -221,7 +221,7 @@
     words.body.appendChild(pills);
     list.appendChild(words);
 
-    var mocks = fold('mocks', 'Mock exams', f.mocks.length + ' full tests, official timing and scoring');
+    var mocks = fold('mocks', 'Mock exams', f.mocks.filter(function (m) { return !m.test.twin; }).length + ' full tests, official timing and scoring');
     var tests = el('div', 'inside-tests');
     f.mocks.forEach(function (m) {
       var b = row(m.test.level, 'cefr', m.name.replace(' ' + m.test.level, ''), m.minutes + ' min', function () { on.mock(m.test); });

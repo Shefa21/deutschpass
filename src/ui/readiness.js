@@ -26,16 +26,20 @@
 
     var grid = el('div', 'ready-grid');
     var left = el('div', 'ready-score');
-    var dial = el('div', 'dial' + (p.score === null ? ' empty' : p.grade.pass ? ' pass' : ' fail'));
+    /* Some modules are missing: no grade and no pass mark, those are for the whole exam. */
+    var known = p.modules.filter(function (m) { return m.pct !== null; }).map(function (m) { return GG.ExamNames[m.id]; });
+    var part = p.score !== null && known.length < p.modules.length;
+    var dial = el('div', 'dial' + (p.score === null ? ' empty' : part ? ' part' : p.grade.pass ? ' pass' : ' fail'));
     dial.style.setProperty('--p', p.score === null ? 0 : p.score);
     var inner = el('div', 'dial-inner');
     inner.appendChild(el('b', '', p.score === null ? '–' : String(p.score)));
     inner.appendChild(el('span', 'muted xs', 'of 100'));
     dial.appendChild(inner);
     left.appendChild(dial);
-    left.appendChild(el('div', 'ready-grade', p.score === null ? 'No score yet' : p.grade.label));
+    left.appendChild(el('div', 'ready-grade', p.score === null ? 'No score yet' : part ? 'Only ' + known.join(' and ') : p.grade.label));
     left.appendChild(el('div', 'muted sm', p.score === null
       ? 'Take a mock or a single exam module to see your score.'
+      : part ? 'It says nothing about the other modules yet.'
       : p.toPass ? p.toPass + ' points short of passing (' + p.pass + ')' : (p.score - p.pass) + ' points above the pass mark'));
     grid.appendChild(left);
 

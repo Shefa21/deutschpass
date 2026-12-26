@@ -237,7 +237,8 @@
       if (!this.queue.length) {
         GG.Juice.summary(root, r, {
           title: 'Stapel geschafft',
-          note: r.done + ' Karten wiederholt.',
+          note: r.done + ' Karten geübt.',
+          skill: 'vokabeln',
           onContinue: function () { self.mount(root); },
           onRetry: function () { self.mount(root, r.missed); }
         });
@@ -643,6 +644,7 @@
       GG.Juice.summary(root, r, {
         title: record ? 'Neuer Bestwert!' : r.retry ? 'Retry done' : timed ? 'Zeit um' : 'Runde geschafft',
         note: !timed ? '' : this.score + ' Punkte · längste Serie ' + this.maxCombo,
+        skill: 'artikel',
         onContinue: function () { self.start(); },
         onRetry: function () { self.calm(r.missed, true); }
       });
@@ -805,6 +807,7 @@
       clear(this.root);
       if (this.rule) this.root.appendChild(ruleLine(this));
       GG.Juice.summary(this.root, r, {
+        skill: 'verben',
         onContinue: function () { self.restart(); },
         onRetry: function () { self.restart(r.missed); }
       });
@@ -918,6 +921,7 @@
       clear(this.root);
       if (this.rule) this.root.appendChild(ruleLine(this));
       GG.Juice.summary(this.root, r, {
+        skill: 'kasus',
         onContinue: function () { self.restart(); },
         onRetry: function () { self.restart(r.missed); }
       });
@@ -1100,6 +1104,7 @@
       if (first) {
         this.recorded = true;
         Store.record(true, { level: t.l, skill: this.id });
+        SRS.hit(GG.SkillPath.taskId(t));
         if (written) this.markCounted(t, text);
       }
       this.evaluated(r, ok
@@ -1271,6 +1276,7 @@
         var r = this.round;
         GG.Juice.summary(root, r, {
           title: r.wrong ? 'Durch' : 'Alles richtig',
+          skill: cfg.id,
           onContinue: function () { self.next(); },
           onRetry: function () { self.next(r.missed); }
         });
@@ -1327,6 +1333,7 @@
     advance: function () {
       if (this.qi >= this.qs.length - 1) {
         this.state = 'sum';
+        SRS.settle(this.idOf(this.item), !this.round.wrong);
       } else {
         this.qi++;
         this.state = 'ask';

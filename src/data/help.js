@@ -420,7 +420,7 @@
   var PATTERNS = [
     [/^Level \w\d · (Nomen|Verb|Adjektiv|Adverb|Präposition|Konjunktion|Pronomen|Zahl|Ausdruck)$/, function (m) { return 'word type: ' + WORDS[m[1]]; }, function (m) { return 'শব্দের ধরন: ' + WORDS_BN[m[1]]; }],
     [/^Plural: die (.+)$/, function () { return 'more than one'; }, function () { return 'একের বেশি (বহুবচন)'; }],
-    [/^(\d+) Karten wiederholt\.$/, function (m) { return m[1] + ' cards reviewed.'; }, function (m) { return m[1] + 'টি কার্ড আবার দেখা হয়েছে।'; }],
+    [/^(\d+) Karten geübt\.$/, function (m) { return m[1] + ' cards practised.'; }, function (m) { return m[1] + 'টি কার্ড অনুশীলন হয়েছে।'; }],
     [/^(\d+) Punkte · längste Serie (\d+)$/, function (m) { return m[1] + ' points · longest streak ' + m[2]; }, function (m) { return m[1] + ' পয়েন্ট · পরপর সবচেয়ে বেশি ঠিক ' + m[2]; }],
     [/^Bestwert: (\d+)$/, function () { return 'best score'; }, function () { return 'সেরা স্কোর'; }],
     [/^(\d+) Nomen im aktuellen Niveau$/, function (m) { return m[1] + ' nouns at this level'; }, function (m) { return 'এই লেভেলে ' + m[1] + 'টি বিশেষ্য'; }],

@@ -33,6 +33,7 @@
       var twin = {}, k;
       for (k in t) if (k !== 'joint') twin[k] = t[k];
       for (k in t.joint) twin[k] = t.joint[k];
+      twin.twin = true;
       return out.concat(twin);
     }, []);
   }

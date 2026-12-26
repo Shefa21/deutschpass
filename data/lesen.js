@@ -22,7 +22,7 @@ GG.data.lesen = [
   {q:"Welche Anzeige passt?",opts:["Anzeige a","Anzeige b"],a:"Anzeige b",why:"Nur Anzeige b bietet den Kurs am Wochenende an (samstags)."}
  ]},
 
-{l:"A1",teil:"Teil 2",typ:"Anzeigen",quelle:"Zwei Anzeigen",
+{l:"A1",id:"a1-zimmer",teil:"Teil 2",typ:"Anzeigen",quelle:"Zwei Anzeigen",
  text:"Sie suchen ein Zimmer für zwei Nächte in der Stadt.\n\n— a —\nHOTEL SONNE\nZimmer ab 45 Euro pro Nacht\ndirekt am Bahnhof\nauch für eine Nacht\n\n— b —\nWG-ZIMMER\n350 Euro pro Monat\nMindestmietzeit: 6 Monate\nruhige Lage",
  fragen:[
   {q:"Welche Anzeige passt?",opts:["Anzeige a","Anzeige b"],a:"Anzeige a",why:"Sie brauchen nur zwei Nächte. Anzeige b verlangt mindestens sechs Monate."}
